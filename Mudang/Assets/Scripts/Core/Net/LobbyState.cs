@@ -1,0 +1,148 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+
+namespace Mudang.Core.Net
+{
+    /// <summary>
+    /// 대기실 · 캐릭터 선택 규칙 (혼자 하기 · 멀티 같이 씀). 멀티에서는 방장만 이 상태를 바꾸고,
+    /// 손님은 「이 자리 맡기 / 이 캐릭터로」 요청만 보낸다 → 방장이 여기서 확인한 뒤 결과를 모두에게 보냄.
+    ///
+    /// 확정 규칙 (결정 기록 D):
+    /// - 진형 = 캐릭터 선택 자리 1 · 2 · 3 (앞 · 가운데 · 뒤), 한 판 동안 고정
+    /// - 2인: 각자 파티 자리를 고름 (최소 1명씩). 3인: 한 사람이 한 자리
+    /// - 파티는 항상 3명, 같은 캐릭터 둘은 안 됨
+    /// </summary>
+    public sealed class LobbyState
+    {
+        public const int Slots = 3;
+        public const int NoPlayer = -1;
+
+        /// <summary>자리마다 맡은 사람(플레이어 번호, 없으면 -1)과 캐릭터(없으면 null).</summary>
+        public readonly int[] Owner = { NoPlayer, NoPlayer, NoPlayer };
+        public readonly string[] Character = new string[Slots];
+
+        /// <summary>방에 있는 사람 (0 = 방장). 혼자 하기면 [0].</summary>
+        public readonly List<int> Players = new List<int> { 0 };
+
+        readonly IReadOnlyCollection<string> validCharacters;
+
+        public LobbyState(IReadOnlyCollection<string> validCharacters)
+        {
+            this.validCharacters = validCharacters;
+        }
+
+        public int SlotsOf(int player) => Owner.Count(o => o == player);
+
+        public void AddPlayer(int player)
+        {
+            if (!Players.Contains(player)) Players.Add(player);
+        }
+
+        /// <summary>사람이 나가면 그 사람 자리는 비고 캐릭터도 빠짐.</summary>
+        public void RemovePlayer(int player)
+        {
+            Players.Remove(player);
+            for (int i = 0; i < Slots; i++)
+                if (Owner[i] == player) { Owner[i] = NoPlayer; Character[i] = null; }
+        }
+
+        /// <summary>빈 자리 맡기. 다른 사람이 자리를 고를 수 있도록, 한 사람이 가질 수 있는 자리 수를 제한한다.</summary>
+        public string Take(int player, int slot)
+        {
+            if (!Players.Contains(player)) return "방에 없는 사람";
+            if (slot < 0 || slot >= Slots) return "없는 자리";
+            if (Owner[slot] == player) return null;
+            if (Owner[slot] != NoPlayer) return "다른 사람이 맡은 자리예요";
+            if (SlotsOf(player) >= MaxSlotsPerPlayer) return $"지금 인원에서는 한 사람이 {MaxSlotsPerPlayer}자리까지 맡을 수 있어요";
+            Owner[slot] = player;
+            return null;
+        }
+
+        /// <summary>내 자리 비우기.</summary>
+        public string Release(int player, int slot)
+        {
+            if (slot < 0 || slot >= Slots) return "없는 자리";
+            if (Owner[slot] != player) return "내 자리가 아니에요";
+            Owner[slot] = NoPlayer;
+            Character[slot] = null;
+            return null;
+        }
+
+        /// <summary>내 자리에 캐릭터 놓기. 다른 자리에 있는 캐릭터는 고를 수 없음.</summary>
+        public string Pick(int player, int slot, string characterId)
+        {
+            if (slot < 0 || slot >= Slots) return "없는 자리";
+            if (Owner[slot] != player) return "내 자리가 아니에요";
+            if (characterId == null || !validCharacters.Contains(characterId)) return "없는 캐릭터";
+            for (int i = 0; i < Slots; i++)
+                if (i != slot && Character[i] == characterId) return "이미 파티에 있는 캐릭터예요";
+            Character[slot] = characterId;
+            return null;
+        }
+
+        /// <summary>1명 = 3자리, 2명 = 2자리(그래야 상대가 1자리 이상), 3명 = 1자리.</summary>
+        public int MaxSlotsPerPlayer => Slots - (Math.Min(Players.Count, Slots) - 1);
+
+        /// <summary>시작할 수 있으면 null, 아니면 이유.</summary>
+        public string CanStart()
+        {
+            if (Players.Count > Slots) return "사람이 너무 많아요";
+            for (int i = 0; i < Slots; i++)
+            {
+                if (Owner[i] == NoPlayer) return $"자리 {i + 1}을 맡은 사람이 없어요";
+                if (Character[i] == null) return $"자리 {i + 1}의 캐릭터를 골라 주세요";
+            }
+            foreach (var p in Players)
+                if (SlotsOf(p) == 0) return "모든 사람이 자리를 하나 이상 맡아야 해요";
+            return null;
+        }
+
+        /// <summary>자리 1 · 2 · 3 순서의 캐릭터 = 진형.</summary>
+        public List<string> PartyInSlotOrder() => Character.ToList();
+
+        // ---------- 주고받기 (방장 → 모두) ----------
+        // 모양: 「사람,사람,..;주인,주인,주인;캐릭터,캐릭터,캐릭터」 (빈 캐릭터는 -)
+
+        public string Encode()
+        {
+            var sb = new StringBuilder();
+            sb.Append(string.Join(",", Players)).Append(';');
+            sb.Append(string.Join(",", Owner)).Append(';');
+            sb.Append(string.Join(",", Character.Select(c => c ?? "-")));
+            return sb.ToString();
+        }
+
+        /// <summary>받은 글로 상태를 덮어씀. 모양이 이상하면 false (아무것도 안 바꿈).</summary>
+        public bool TryDecode(string text)
+        {
+            if (string.IsNullOrEmpty(text) || text.Length > 400) return false;
+            var parts = text.Split(';');
+            if (parts.Length != 3) return false;
+            var players = new List<int>();
+            foreach (var s in parts[0].Split(','))
+            {
+                if (!int.TryParse(s, out int p) || p < 0 || p > 1000) return false;
+                players.Add(p);
+            }
+            var owners = parts[1].Split(',');
+            var chars = parts[2].Split(',');
+            if (owners.Length != Slots || chars.Length != Slots || players.Count == 0 || players.Count > 8) return false;
+            var o = new int[Slots];
+            for (int i = 0; i < Slots; i++)
+            {
+                if (!int.TryParse(owners[i], out o[i]) || (o[i] != NoPlayer && !players.Contains(o[i]))) return false;
+                if (chars[i] != "-" && !validCharacters.Contains(chars[i])) return false;
+            }
+            Players.Clear();
+            Players.AddRange(players);
+            for (int i = 0; i < Slots; i++)
+            {
+                Owner[i] = o[i];
+                Character[i] = chars[i] == "-" ? null : chars[i];
+            }
+            return true;
+        }
+    }
+}

@@ -21,7 +21,7 @@ namespace Mudang.UI.Map
         [SerializeField] string[] partyIds = { "park_gyuhyuk", "ha_young", "sim_yeore" };
         [SerializeField] int seed = 1;
         [SerializeField] bool randomSeedEachTime = true;
-        [Tooltip("저장한 판이 있으면 이어서 (타이틀 화면은 9단계)")]
+        [Tooltip("지도 씬에서 바로 Play할 때: 저장한 판이 있으면 이어서")]
         [SerializeField] bool continueSavedRun = true;
 
         [Header("칸 배치")]
@@ -52,6 +52,7 @@ namespace Mudang.UI.Map
         [SerializeField] GameObject resultPanel;
         [SerializeField] TMP_Text resultText;
         [SerializeField] Button newRunButton;
+        [SerializeField] Button titleButton;
 
         RunState run;
         readonly Dictionary<int, MapNodeView> views = new Dictionary<int, MapNodeView>();
@@ -61,7 +62,10 @@ namespace Mudang.UI.Map
         {
             restButton.onClick.AddListener(() => { Show(run.Rest()); Refresh(); });
             deckButton.onClick.AddListener(() => deckScreen.Open(run));
-            newRunButton.onClick.AddListener(() => { RunSaveStore.Delete(); RunSession.Current = null; NewRunIfNeeded(); Build(); Refresh(); });
+            // 판 결과 → 타이틀로 (저장 파일은 판이 끝날 때 이미 지움)
+            newRunButton.onClick.AddListener(() => { RunSaveStore.Delete(); RunSession.Current = null; RunSession.GoToTitle(); });
+            // 지도에서 타이틀로: 칸을 고르는 때라 이미 저장돼 있음 → 타이틀의 「이어 하기」로 돌아옴
+            titleButton.onClick.AddListener(() => { if (run.CanSave) RunSaveStore.Save(run); RunSession.Current = null; RunSession.GoToTitle(); });
             shopScreen.gameObject.SetActive(false);
             deckScreen.gameObject.SetActive(false);
             NewRunIfNeeded();
@@ -151,6 +155,7 @@ namespace Mudang.UI.Map
             if (run.CanSave) RunSaveStore.Save(run);
             if (run.Phase == RunPhase.Won || run.Phase == RunPhase.Lost) RunSaveStore.Delete();
             resultPanel.SetActive(run.Phase == RunPhase.Won || run.Phase == RunPhase.Lost);
+            titleButton.gameObject.SetActive(run.CanSave);
             if (run.Phase == RunPhase.Won) resultText.text = $"억쇠를 봉인했다!\n판 클리어\n돈 {run.Gold} · 옥구슬 {run.Jade}";
             else if (run.Phase == RunPhase.Lost) resultText.text = $"전멸…\n{run.Current.Floor}층에서 판이 끝났어요";
 
