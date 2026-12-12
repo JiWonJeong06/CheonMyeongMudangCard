@@ -1,4 +1,4 @@
-using System.IO;
+﻿using System.IO;
 using System.Linq;
 using Mudang.Core.Battle;
 using Mudang.Core.Data;
@@ -70,8 +70,8 @@ namespace Mudang.Tests
             Assert.IsNull(run.FinishBattle(b));
             Assert.AreEqual(RunPhase.Reward, run.Phase);
             Assert.AreEqual("S", run.Reward.Grade);
-            Assert.AreEqual(500, run.Gold);
-            Assert.AreEqual(300, run.Jade);
+            Assert.AreEqual(db.BattleRewards["S"].Item1, run.Gold); // 수치는 battle_rewards.csv
+            Assert.AreEqual(db.BattleRewards["S"].Item2, run.Jade);
             Assert.IsTrue(run.Reward.Options.All(o => o.Count == 3));
 
             int deck0 = run.Party[0].Deck.Count;
