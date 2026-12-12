@@ -1,0 +1,372 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using Mudang.Core.Data;
+
+namespace Mudang.Core.Battle
+{
+    public enum BattleState { Running, Won, Lost }
+
+    /// <summary>전투에 들어가는 아군 한 명. 체력 · 덱은 한 판 진행(Run)이 들고 있다가 넘긴다.</summary>
+    public sealed class AllySetup
+    {
+        public string CharacterId;
+        public int Slot;              // 0 = 앞, 1 = 가운데, 2 = 뒤
+        public int Hp;                // 체력은 전투가 끝나도 이어진다
+        public List<string> DeckCardIds;
+    }
+
+    /// <summary>
+    /// 전투 하나의 규칙 계산부. 화면 · 네트워크와 상관없이 「명령」만 받아 처리한다.
+    /// 명령 = PlayCard(누가, 어떤 카드를, 누구에게) / EndTurn / Discard.
+    /// 멀티에서는 손님이 이 명령을 방장에게 보내고, 방장이 이 클래스로 확인 · 처리한다.
+    /// 명령이 잘못되면 이유(글)를 돌려주고 아무것도 바꾸지 않는다. 성공하면 null.
+    /// </summary>
+    public sealed partial class Battle
+    {
+        public readonly List<AllyUnit> Allies = new List<AllyUnit>();
+        public readonly List<EnemyUnit> Enemies = new List<EnemyUnit>();
+        public readonly List<string> Log = new List<string>();
+        public readonly Rng Rng;
+
+        /// <summary>적의 다음 행동을 고르는 방법. 지금은 「임시」 행동 (5단계에서 적마다 바꿈).</summary>
+        public Func<EnemyUnit, EnemyIntent> EnemyBrain = TempEnemyBrain.Choose;
+
+        public BattleState State { get; private set; } = BattleState.Running;
+
+        /// <summary>몇 번째 바퀴인지 (모든 아군 · 적이 한 번씩 움직이면 한 바퀴).</summary>
+        public int Round { get; private set; }
+
+        public Unit CurrentActor { get; private set; }
+
+        /// <summary>「손패 N장 버리기」처럼 고르기를 기다리는 중이면 버릴 장수, 아니면 0.</summary>
+        public int PendingDiscard { get; private set; }
+
+        List<Unit> turnOrder = new List<Unit>();
+        int turnIndex;
+        int nextCardId = 1;
+        int nextUnitId = 1;
+
+        public Battle(GameDatabase db, IList<AllySetup> allies, IList<string> enemyIds, int seed)
+        {
+            Rng = new Rng(seed);
+            foreach (var a in allies.OrderBy(a => a.Slot))
+            {
+                var ally = new AllyUnit(nextUnitId++, db.Characters[a.CharacterId], a.Slot, a.Hp);
+                foreach (var id in a.DeckCardIds) ally.DrawPile.Add(new CardInstance(nextCardId++, db.Cards[id]));
+                Rng.Shuffle(ally.DrawPile);
+                Allies.Add(ally);
+            }
+            int order = 0;
+            foreach (var id in enemyIds) Enemies.Add(new EnemyUnit(nextUnitId++, db.Enemies[id], order++));
+        }
+
+        public IEnumerable<Unit> AllUnits => Allies.Cast<Unit>().Concat(Enemies);
+        public IReadOnlyList<Unit> TurnOrder => turnOrder;
+
+        public Unit FindUnit(int unitId) => AllUnits.FirstOrDefault(u => u.UnitId == unitId);
+
+        /// <summary>전투 시작: 적의 첫 행동을 정하고, 첫 아군 차례까지 진행한다.</summary>
+        public void Start()
+        {
+            foreach (var e in Enemies) SetNextIntent(e);
+            BeginRound();
+            AdvanceToNextActor();
+        }
+
+        // ================= 명령 =================
+
+        public string PlayCard(int actorUnitId, int cardInstanceId, int? targetUnitId = null)
+        {
+            if (!CanAct(actorUnitId, out var ally, out var error)) return error;
+            if (PendingDiscard > 0) return $"먼저 손패 {PendingDiscard}장을 버려야 함";
+
+            var card = ally.Hand.FirstOrDefault(c => c.InstanceId == cardInstanceId);
+            if (card == null) return "손패에 없는 카드";
+
+            int cost = CostOf(ally, card);
+            if (cost > ally.Energy) return $"에너지 부족 (필요 {cost}, 있음 {ally.Energy})";
+
+            Unit chosen = null;
+            if (NeedsChosenTarget(card.Def.Target))
+            {
+                if (targetUnitId == null) return "대상을 골라야 함";
+                chosen = FindUnit(targetUnitId.Value);
+                var targetError = CheckChosenTarget(ally, card.Def.Target, chosen);
+                if (targetError != null) return targetError;
+            }
+
+            // ---- 여기부터 실제로 바뀜 ----
+            ally.Energy -= cost;
+            ally.Hand.Remove(card);
+            bool isAttack = card.Def.Type == CardType.Attack;
+            if (isAttack)
+            {
+                ally.AttacksPlayedThisTurn++;
+                if (ally.NextAttackCostDown > 0) ally.NextAttackCostDown = 0;
+            }
+            Log.Add($"{ally.Name}: 「{card.Def.Name}」 (에너지 {cost})" + (chosen != null ? $" → {chosen.Name}" : ""));
+
+            ResolveCard(ally, card, chosen);
+
+            if (isAttack)
+            {
+                ally.NextAttackDamageUp = 0;
+                if (ally.PowerOnAttack > 0) ally.AddPower(ally.Kind, ally.PowerOnAttack);
+            }
+
+            if (card.Def.Type == CardType.Power) ally.PowersInPlay.Add(card);
+            else if (card.Def.Exhaust) ally.ExhaustPile.Add(card);
+            else ally.DiscardPile.Add(card);
+
+            if (PendingDiscard > 0 && ally.Hand.Count <= PendingDiscard)
+            {
+                // 버릴 카드가 모자라면 고를 것 없이 전부 버림
+                ally.DiscardPile.AddRange(ally.Hand);
+                ally.Hand.Clear();
+                PendingDiscard = 0;
+            }
+
+            CheckBattleEnd();
+            return null;
+        }
+
+        public string Discard(int actorUnitId, IList<int> cardInstanceIds)
+        {
+            if (!CanAct(actorUnitId, out var ally, out var error)) return error;
+            if (PendingDiscard == 0) return "지금은 버릴 차례가 아님";
+            if (cardInstanceIds.Count != PendingDiscard) return $"{PendingDiscard}장을 골라야 함";
+            var cards = new List<CardInstance>();
+            foreach (var id in cardInstanceIds.Distinct())
+            {
+                var c = ally.Hand.FirstOrDefault(h => h.InstanceId == id);
+                if (c == null) return "손패에 없는 카드";
+                cards.Add(c);
+            }
+            if (cards.Count != PendingDiscard) return "같은 카드를 두 번 고름";
+            foreach (var c in cards) { ally.Hand.Remove(c); ally.DiscardPile.Add(c); }
+            PendingDiscard = 0;
+            return null;
+        }
+
+        public string EndTurn(int actorUnitId)
+        {
+            if (!CanAct(actorUnitId, out var ally, out var error)) return error;
+            if (PendingDiscard > 0) return $"먼저 손패 {PendingDiscard}장을 버려야 함";
+
+            // 턴 끝에 남은 손패는 버린 카드 더미로
+            ally.DiscardPile.AddRange(ally.Hand);
+            ally.Hand.Clear();
+            ally.AttacksPlayedThisTurn = 0;
+            ally.NextAttackCostDown = 0;
+            ally.NextAttackDamageUp = 0;
+            ally.EnemiesAttackedThisTurn.Clear();
+            Log.Add($"{ally.Name}: 차례 끝");
+
+            AdvanceToNextActor();
+            return null;
+        }
+
+        /// <summary>이 카드를 지금 낼 때 드는 에너지.</summary>
+        public int CostOf(AllyUnit ally, CardInstance card)
+        {
+            int cost = card.Def.Cost;
+            if (card.Def.Type == CardType.Attack) cost -= ally.NextAttackCostDown;
+            return Math.Max(0, cost);
+        }
+
+        bool CanAct(int actorUnitId, out AllyUnit ally, out string error)
+        {
+            ally = null; error = null;
+            if (State != BattleState.Running) { error = "전투가 끝남"; return false; }
+            if (CurrentActor == null || CurrentActor.UnitId != actorUnitId) { error = "지금은 이 캐릭터의 차례가 아님"; return false; }
+            ally = CurrentActor as AllyUnit;
+            if (ally == null) { error = "적의 차례"; return false; }
+            return true;
+        }
+
+        static bool NeedsChosenTarget(CardTarget t) =>
+            t == CardTarget.Chosen || t == CardTarget.ChosenAlly || t == CardTarget.DownedAlly;
+
+        string CheckChosenTarget(AllyUnit actor, CardTarget t, Unit target)
+        {
+            if (target == null) return "없는 대상";
+            switch (t)
+            {
+                case CardTarget.Chosen:
+                    return !target.IsAlly && target.Alive ? null : "살아 있는 적을 골라야 함";
+                case CardTarget.ChosenAlly:
+                    return target.IsAlly && target.Alive ? null : "살아 있는 아군을 골라야 함";
+                case CardTarget.DownedAlly:
+                    return target.IsAlly && target.Downed ? null : "쓰러진 아군을 골라야 함";
+            }
+            return null;
+        }
+
+        // ================= 차례 진행 =================
+
+        /// <summary>
+        /// 행동 순서: 속도 높은 순. 같으면 아군 먼저, 아군끼리는 진형 앞 → 뒤, 적끼리는 앞줄 → 뒷줄 → 나온 순서.
+        /// </summary>
+        public static int CompareTurnOrder(Unit a, Unit b)
+        {
+            if (a.Speed != b.Speed) return b.Speed.CompareTo(a.Speed);
+            if (a.IsAlly != b.IsAlly) return a.IsAlly ? -1 : 1;
+            if (a is AllyUnit aa && b is AllyUnit ab) return aa.Slot.CompareTo(ab.Slot);
+            var ea = (EnemyUnit)a; var eb = (EnemyUnit)b;
+            if (ea.Row != eb.Row) return ea.Row == EnemyRow.Front ? -1 : 1;
+            return ea.Order.CompareTo(eb.Order);
+        }
+
+        void BeginRound()
+        {
+            Round++;
+            turnOrder = AllUnits.ToList();
+            turnOrder.Sort(CompareTurnOrder);
+            turnIndex = -1;
+            Log.Add($"── {Round}번째 바퀴 ──");
+        }
+
+        void AdvanceToNextActor()
+        {
+            CurrentActor = null;
+            while (State == BattleState.Running)
+            {
+                turnIndex++;
+                if (turnIndex >= turnOrder.Count)
+                {
+                    BeginRound();
+                    continue;
+                }
+                var actor = turnOrder[turnIndex];
+                if (actor.Downed) continue;
+
+                CurrentActor = actor;
+                StartTurn(actor);
+                if (actor is EnemyUnit enemy)
+                {
+                    EnemyAct(enemy);
+                    CheckBattleEnd();
+                    continue;
+                }
+                return; // 아군 차례: 명령을 기다림
+            }
+            CurrentActor = null;
+        }
+
+        void StartTurn(Unit u)
+        {
+            // 방어도는 내 다음 차례가 시작될 때 사라지고, 보호막이 방어도로 바뀐다 (더해지지 않음)
+            u.Block = u.Shield;
+            u.Shield = 0;
+            u.Undying = false;
+            u.Counter = 0;
+            foreach (var a in Allies) if (a.CoveredBy == u) a.CoveredBy = null;
+
+            if (u is AllyUnit ally)
+            {
+                ally.Energy = Math.Min(ally.Def.EnergyMax, ally.Energy + ally.Def.EnergyPerTurn + ally.PendingEnergy);
+                ally.PendingEnergy = 0;
+                if (ally.Regen > 0) Heal(ally, ally.Regen);
+                Draw(ally, ally.Def.HandSize);
+                Log.Add($"{ally.Name}: 차례 시작 (에너지 {ally.Energy}, 손패 {ally.Hand.Count})");
+            }
+        }
+
+        public void Draw(AllyUnit ally, int count)
+        {
+            for (int i = 0; i < count; i++)
+            {
+                if (ally.DrawPile.Count == 0)
+                {
+                    if (ally.DiscardPile.Count == 0) return;
+                    ally.DrawPile.AddRange(ally.DiscardPile);
+                    ally.DiscardPile.Clear();
+                    Rng.Shuffle(ally.DrawPile);
+                }
+                var card = ally.DrawPile[ally.DrawPile.Count - 1];
+                ally.DrawPile.RemoveAt(ally.DrawPile.Count - 1);
+                ally.Hand.Add(card);
+            }
+        }
+
+        // ================= 적 =================
+
+        void SetNextIntent(EnemyUnit e)
+        {
+            e.Intent = EnemyBrain(e);
+            e.Intent.Target = PickAllyTarget(e.Intent.TargetType);
+        }
+
+        Unit PickAllyTarget(CardTarget t)
+        {
+            var alive = Allies.Where(a => a.Alive).OrderBy(a => a.Slot).ToList();
+            if (alive.Count == 0) return null;
+            switch (t)
+            {
+                case CardTarget.Front: return alive[0];
+                case CardTarget.Back: return alive[alive.Count - 1];
+                case CardTarget.Chosen:
+                case CardTarget.Random: return Rng.Pick(alive);
+                default: return null;
+            }
+        }
+
+        void EnemyAct(EnemyUnit e)
+        {
+            var intent = e.Intent;
+            if (intent == null) { SetNextIntent(e); return; }
+
+            List<Unit> targets;
+            if (intent.TargetType == CardTarget.AllEnemies)
+                targets = Allies.Where(a => a.Alive).Cast<Unit>().ToList();
+            else
+            {
+                // 노리던 대상이 쓰러졌으면 같은 방식으로 다시 고름
+                if (intent.Target == null || intent.Target.Downed) intent.Target = PickAllyTarget(intent.TargetType);
+                targets = intent.Target == null ? new List<Unit>() : new List<Unit> { intent.Target };
+            }
+
+            Log.Add($"{e.Name}: 「{intent.Name}」");
+            foreach (var t in targets)
+                for (int h = 0; h < intent.Hits; h++)
+                    if (t.Alive) DealDamage(e, t, intent.Damage + e.PowerFor(intent.Kind), intent.Range, intent.Kind);
+
+            SetNextIntent(e);
+        }
+
+        // ================= 끝 =================
+
+        void CheckBattleEnd()
+        {
+            if (State != BattleState.Running) return;
+            if (Enemies.All(e => e.Downed))
+            {
+                State = BattleState.Won;
+                CurrentActor = null;
+                // 전투를 이기면 쓰러진 아군은 체력 30%로 부활
+                foreach (var a in Allies.Where(a => a.Downed))
+                {
+                    a.Downed = false;
+                    a.Hp = Math.Max(1, Percent(a.MaxHp, 30));
+                }
+                Log.Add($"승리 ({Round}바퀴, 성적 {Grade})");
+            }
+            else if (Allies.All(a => a.Downed))
+            {
+                State = BattleState.Lost;
+                CurrentActor = null;
+                Log.Add("전멸");
+            }
+        }
+
+        /// <summary>성적: 3바퀴 이내 S, 6 이내 A, 9 이내 B, 넘으면 C, 지면 F.</summary>
+        public string Grade =>
+            State == BattleState.Lost ? "F" :
+            State != BattleState.Won ? "-" :
+            Round <= 3 ? "S" : Round <= 6 ? "A" : Round <= 9 ? "B" : "C";
+
+        public static int Percent(int value, int percent) =>
+            (int)Math.Round(value * percent / 100.0, MidpointRounding.AwayFromZero);
+    }
+}
