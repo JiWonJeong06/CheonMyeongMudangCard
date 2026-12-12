@@ -1,0 +1,8 @@
+# OS / 편집기 임시 파일
+Thumbs.db
+desktop.ini
+.DS_Store
+~$*
+*.tmp
+
+# Unity 프로젝트 전용 규칙은 Mudang/.gitignore 에 있음
