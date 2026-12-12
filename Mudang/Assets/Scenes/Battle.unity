@@ -1658,9 +1658,9 @@ MonoBehaviour:
   - {fileID: 1495867502}
   handArea: {fileID: 1091442816}
   turnOrderArea: {fileID: 1917968654}
-  unitViewPrefab: {fileID: 0}
-  cardViewPrefab: {fileID: 0}
-  turnOrderItemPrefab: {fileID: 0}
+  unitViewPrefab: {fileID: 6659404962653046637, guid: 9e4314e22792624428f34ea715b5e41b, type: 3}
+  cardViewPrefab: {fileID: 2004113273181481678, guid: 050845e41e87e0f42bf42c5c7e45218b, type: 3}
+  turnOrderItemPrefab: {fileID: 3774098875530717186, guid: 3993f61b8a53d5e49a14f94e8cd671e3, type: 3}
   roundText: {fileID: 1037818766}
   energyText: {fileID: 1746701852}
   promptText: {fileID: 1142775740}
