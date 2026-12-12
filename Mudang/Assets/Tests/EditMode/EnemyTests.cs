@@ -27,7 +27,9 @@ namespace Mudang.Tests
             {
                 CharacterId = id, Slot = i, Hp = 9999, DeckCardIds = db.BuildStarterDeck(id),
             }).ToList();
-            return new Battle(db, party, enemies, 7);
+            var b = new Battle(db, party, enemies, 7);
+            foreach (var a in b.Allies) a.Hp = 9999; // 체력은 최대 체력으로 줄어들므로 만든 뒤에 넣음
+            return b;
         }
 
         /// <summary>아군은 아무것도 안 하고 차례만 넘김. until이 참이 되면 멈춤.</summary>
