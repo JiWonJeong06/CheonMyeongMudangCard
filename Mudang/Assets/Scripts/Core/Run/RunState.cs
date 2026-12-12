@@ -224,16 +224,11 @@ namespace Mudang.Core.Run
         RewardOption PickCard(PartyMember m, bool elite, List<RewardOption> taken)
         {
             var pool = CardPool(m).Where(c => !taken.Any(t => t.Card == c)).ToList();
-            if (elite)
-            {
-                var high = pool.Where(c => c.Rarity >= Rarity.Rare).ToList();
-                if (high.Count > 0) pool = high; // 「임시」 고유 · 공통 카드가 아직 전부 일반이라 지금은 아무 카드나 나옴
-            }
-            else
-            {
-                var rarity = WeightedRarity(pool.Select(c => c.Rarity).Distinct().ToList(), "보상_카드_");
-                pool = pool.Where(c => c.Rarity == rarity).ToList();
-            }
+            // 엘리트는 희귀 이상만. 희귀도는 둘 다 run_settings.csv 확률로 고름 (엘리트는 일반을 뺀 나머지 비율)
+            var rarities = pool.Select(c => c.Rarity).Distinct().ToList();
+            if (elite && rarities.Any(r => r >= Rarity.Rare)) rarities = rarities.Where(r => r >= Rarity.Rare).ToList();
+            var rarity = WeightedRarity(rarities, "보상_카드_");
+            pool = pool.Where(c => c.Rarity == rarity).ToList();
             return pool.Count == 0 ? null : new RewardOption { Card = Rng.Pick(pool) };
         }
 
