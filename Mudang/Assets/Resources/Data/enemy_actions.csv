@@ -1,56 +1,56 @@
 ﻿적아이디,단계,순서,이름,대상,거리,공격유형,효과식,N,M,메모
-mongdalgwi,,1,할퀴기,선두,근거리,물리,dmg:N,7,,
-mongdalgwi,,2,할퀴기,선두,근거리,물리,dmg:N,7,,
+mongdalgwi,,1,할퀴기,선두,근거리,물리,dmg:N,8,,
+mongdalgwi,,2,할퀴기,선두,근거리,물리,dmg:N,8,,
 mongdalgwi,,3,웅크리기,자신,근거리,물리,block_self:N,6,,
 dalgyalgwisin,,1,몸통 박치기,무작위,근거리,물리,dmg:N:M,4,2,빠름: 작게 두 번
-dalgyalgwisin,,2,굴러 오기,선두,근거리,물리,dmg:N,6,,
-songaksi,,1,원한의 손길,선두,근거리,마법,dmg:N,6,,
+dalgyalgwisin,,2,굴러 오기,선두,근거리,물리,dmg:N,7,,
+songaksi,,1,원한의 손길,선두,근거리,마법,dmg:N,7,,
 songaksi,,2,단단해지기,자신,근거리,마법,block_self:N,10,,
 songaksi,,3,감싸 주기,동료 전체,근거리,마법,block_allies:N,5,,
-agwi,,1,굶주린 물기,선두,근거리,물리,dmg:N,12,,세게 때림
+agwi,,1,굶주린 물기,선두,근거리,물리,dmg:N,13,,세게 때림
 agwi,,2,입 벌리기,자신,근거리,물리,power_self:N,3,,
-agwi,,3,먹어 치우기,선두,근거리,물리,dmg:N ; heal_self:M,8,5,
-mulgwisin,,1,끌어당기기,후방,원거리,마법,dmg:N ; strip_block,6,,뒷줄을 노림
-mulgwisin,,2,물 뿌리기,후방,원거리,마법,dmg:N,8,,
+agwi,,3,먹어 치우기,선두,근거리,물리,dmg:N ; heal_self:M,9,5,
+mulgwisin,,1,끌어당기기,후방,원거리,마법,dmg:N ; strip_block,7,,뒷줄을 노림
+mulgwisin,,2,물 뿌리기,후방,원거리,마법,dmg:N,9,,
 yeokgwi,,1,역병,전체,원거리,마법,dmg:N,4,,전체 공격
-yeokgwi,,2,열병,무작위,원거리,마법,dmg:N,7,,
-changgwi,,1,졸개 찌르기,선두,근거리,물리,dmg:N,7,,
+yeokgwi,,2,열병,무작위,원거리,마법,dmg:N,8,,
+changgwi,,1,졸개 찌르기,선두,근거리,물리,dmg:N,8,,
 changgwi,,2,범을 부르는 소리,동료 전체,근거리,물리,power_allies:N,2,,호연 세력의 졸개: 동료를 북돋움
-changgwi,,3,졸개 찌르기,선두,근거리,물리,dmg:N,7,,
-gaekgwi,,1,떠돌이 손톱,선두,근거리,물리,dmg:N,5,,무리 지어 나옴 (나오는 수는 지도 단계에서)
-gaekgwi,,2,떠돌이 손톱,무작위,근거리,물리,dmg:N,5,,
-geuseundae,,1,그림자 덮치기,선두,근거리,마법,dmg:N,8,,
+changgwi,,3,졸개 찌르기,선두,근거리,물리,dmg:N,8,,
+gaekgwi,,1,떠돌이 손톱,선두,근거리,물리,dmg:N,6,,무리 지어 나옴 (나오는 수는 지도 단계에서)
+gaekgwi,,2,떠돌이 손톱,무작위,근거리,물리,dmg:N,6,,
+geuseundae,,1,그림자 덮치기,선두,근거리,마법,dmg:N,9,,
 geuseundae,,2,그림자에 숨기,자신,근거리,마법,block_self:N,8,,
 yagwanggwi,,1,신발 훔치기,무작위,원거리,물리,dmg:N ; steal_gold:M,4,15,
 yagwanggwi,,2,신발 훔치기,무작위,원거리,물리,dmg:N ; steal_gold:M,4,15,
 yagwanggwi,,3,달아나기,자신,원거리,물리,flee,,,도망치면 훔친 돈을 잃음. 그전에 쓰러뜨리면 돌려받음
-keun_jine,,1,독니,선두,근거리,물리,dmg:N ; drain_energy:M,6,1,독: 다음 차례 에너지 -1
+keun_jine,,1,독니,선두,근거리,물리,dmg:N ; drain_energy:M,7,1,독: 다음 차례 에너지 -1
 keun_jine,,2,백 개의 다리,무작위,근거리,물리,dmg:N:M,3,3,
-keun_baem,,1,휘감기,선두,근거리,물리,dmg:N ; strip_block,6,,
-keun_baem,,2,물기,선두,근거리,물리,dmg:N,9,,
+keun_baem,,1,휘감기,선두,근거리,물리,dmg:N ; strip_block,7,,
+keun_baem,,2,물기,선두,근거리,물리,dmg:N,10,,
 keun_baem,,3,허물 벗기,자신,근거리,물리,heal_self:N ; block_self:M,8,4,
 yeou_yogoe,,1,홀리기,무작위,원거리,마법,dmg:N ; drain_energy:M,4,1,속임: 회피 규칙이 없어서 에너지를 빼앗는 것으로 표현
-yeou_yogoe,,2,여우불,무작위,원거리,마법,dmg:N,7,,
+yeou_yogoe,,2,여우불,무작위,원거리,마법,dmg:N,8,,
 yeou_yogoe,,3,둔갑해 숨기,자신,원거리,마법,block_self:N,8,,
-jeoseung_kkamagwi,,1,쪼기,체력 최저,원거리,물리,dmg:N,6,,체력이 낮은 아군을 노림
+jeoseung_kkamagwi,,1,쪼기,체력 최저,원거리,물리,dmg:N,7,,체력이 낮은 아군을 노림
 jeoseung_kkamagwi,,2,날개 치기,체력 최저,원거리,물리,dmg:N:M,3,2,
 dokkaebibul,,1,일렁이기,자신,원거리,마법,power_self:N,4,,
-dokkaebibul,,2,불꽃 터뜨리기,무작위,원거리,마법,dmg:N,10,,체력은 낮고 피해가 큼
-eorin_eoksoe,,1,방망이 내려치기,선두,근거리,물리,dmg:N,14,,
+dokkaebibul,,2,불꽃 터뜨리기,무작위,원거리,마법,dmg:N,11,,체력은 낮고 피해가 큼
+eorin_eoksoe,,1,방망이 내려치기,선두,근거리,물리,dmg:N,17,,
 eorin_eoksoe,,2,금 나와라 뚝딱,자신,근거리,물리,power_self:N,3,,
-eorin_eoksoe,,3,배지기,무작위,근거리,물리,dmg:N ; strip_block,9,,
+eorin_eoksoe,,3,배지기,무작위,근거리,물리,dmg:N ; strip_block,11,,
 jangsanbeom,,1,흉내 소리,전체,원거리,마법,drain_energy:N,1,,홀림: 아군 전체 다음 차례 에너지 -1
-jangsanbeom,,2,덮치기,후방,근거리,물리,dmg:N,13,,
-jangsanbeom,,3,할퀴기,선두,근거리,물리,dmg:N:M,6,2,
-gumiho,,1,여우구슬 빼앗기,무작위,근거리,마법,dmg:N ; heal_self:M,10,6,
-gumiho,,2,아홉 꼬리,전체,원거리,마법,dmg:N,6,,
+jangsanbeom,,2,덮치기,후방,근거리,물리,dmg:N,16,,
+jangsanbeom,,3,할퀴기,선두,근거리,물리,dmg:N:M,7,2,
+gumiho,,1,여우구슬 빼앗기,무작위,근거리,마법,dmg:N ; heal_self:M,12,6,
+gumiho,,2,아홉 꼬리,전체,원거리,마법,dmg:N,7,,
 gumiho,,3,홀리기,무작위,원거리,마법,drain_energy:N ; block_self:M,2,8,
 bulgasari,,1,쇠 먹기,자신,근거리,물리,block_self:N ; power_self:M,12,2,
-bulgasari,,2,들이받기,선두,근거리,물리,dmg:N,12,,
-bulgasari,,3,짓밟기,전체,근거리,물리,dmg:N,7,,
+bulgasari,,2,들이받기,선두,근거리,물리,dmg:N,14,,
+bulgasari,,3,짓밟기,전체,근거리,물리,dmg:N,8,,
 sontop_jwi,,1,둔갑,자신,근거리,물리,mimic,,,전투 시작에 파티 중 1명으로 둔갑해 그 캐릭터 고유 카드를 순서대로 씀. 체력 절반 아래면 다른 아군으로 재둔갑 (1번)
-eoksoe,,1,방망이 내려치기,선두,근거리,물리,dmg:N,16,,
-eoksoe,,2,배지기,무작위,근거리,물리,dmg:N ; strip_block,10,,잡아서 던짐: 방어도 · 보호막을 모두 없앰
+eoksoe,,1,방망이 내려치기,선두,근거리,물리,dmg:N,18,,
+eoksoe,,2,배지기,무작위,근거리,물리,dmg:N ; strip_block,12,,잡아서 던짐: 방어도 · 보호막을 모두 없앰
 eoksoe,,3,금 나와라 뚝딱,자신,근거리,물리,power_self:N,3,,
 eoksoe,,4,원귀 부르기,동료 전체,근거리,물리,summon:N:M,1,2,원귀 일반 적 1~2마리 (적은 최대 4마리)
-eoksoe,2,0,땅 꺼짐,전체,근거리,물리,dmg:N,10,,2단계(체력 50% 아래)에서만. 2단계가 되면 부른 원귀를 먹고 그만큼 회복 · 한 바퀴 2번 행동
+eoksoe,2,0,땅 꺼짐,전체,근거리,물리,dmg:N,12,,2단계(체력 50% 아래)에서만. 2단계가 되면 부른 원귀를 먹고 그만큼 회복 · 한 바퀴 2번 행동
