@@ -38,6 +38,12 @@ namespace Mudang.Core.Data
 
     public enum EnemyRow { Front, Back }
 
+    /// <summary>장비 칸 4종. 같은 종류는 교체.</summary>
+    public enum EquipSlot { Weapon, Armor, Accessory, Talisman }
+
+    /// <summary>지도 칸 종류 · 전투 구성 종류.</summary>
+    public enum NodeType { Battle, Elite, Boss, CardShop, EquipShop, Rest }
+
     /// <summary>적 행동의 대상 (적 기준). 아군 쪽: 선두 · 후방 · 무작위 · 전체 · 체력 최저 / 적 쪽: 자신 · 동료 전체.</summary>
     public enum EnemyTarget { Front, Back, Random, AllParty, LowestHp, Self, AllFoes }
 
@@ -100,6 +106,24 @@ namespace Mudang.Core.Data
             { "전체", EnemyTarget.AllParty }, { "체력 최저", EnemyTarget.LowestHp },
             { "자신", EnemyTarget.Self }, { "동료 전체", EnemyTarget.AllFoes },
         };
+
+        static readonly Dictionary<string, EquipSlot> slots = new Dictionary<string, EquipSlot>
+        {
+            { "무기", EquipSlot.Weapon }, { "방어구", EquipSlot.Armor }, { "장신구", EquipSlot.Accessory }, { "부적", EquipSlot.Talisman },
+        };
+
+        static readonly Dictionary<string, NodeType> nodeTypes = new Dictionary<string, NodeType>
+        {
+            { "일반", NodeType.Battle }, { "엘리트", NodeType.Elite }, { "보스", NodeType.Boss },
+            { "카드 상점", NodeType.CardShop }, { "장비 상점", NodeType.EquipShop }, { "휴식", NodeType.Rest },
+        };
+
+        public static bool TrySlot(string s, out EquipSlot v) => slots.TryGetValue(s, out v);
+        public static bool TryNodeType(string s, out NodeType v) => nodeTypes.TryGetValue(s, out v);
+
+        public static string Name(EquipSlot v) { foreach (var kv in slots) if (kv.Value == v) return kv.Key; return v.ToString(); }
+        public static string Name(NodeType v) { foreach (var kv in nodeTypes) if (kv.Value == v) return kv.Key; return v.ToString(); }
+        public static string Name(Rarity v) { foreach (var kv in rarities) if (kv.Value == v) return kv.Key; return v.ToString(); }
 
         public static bool TryRange(string s, out AttackRange v) => ranges.TryGetValue(s, out v);
         public static bool TryEnemyTarget(string s, out EnemyTarget v) => enemyTargets.TryGetValue(s, out v);

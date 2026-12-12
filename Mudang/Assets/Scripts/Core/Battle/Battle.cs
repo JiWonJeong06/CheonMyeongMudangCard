@@ -14,6 +14,7 @@ namespace Mudang.Core.Battle
         public int Slot;              // 0 = 앞, 1 = 가운데, 2 = 뒤
         public int Hp;                // 체력은 전투가 끝나도 이어진다
         public List<string> DeckCardIds;
+        public List<EquipmentDef> Equipment = new List<EquipmentDef>();
     }
 
     /// <summary>
@@ -62,7 +63,7 @@ namespace Mudang.Core.Battle
             EnemyBrain = ChooseEnemyAction;
             foreach (var a in allies.OrderBy(a => a.Slot))
             {
-                var ally = new AllyUnit(nextUnitId++, db.Characters[a.CharacterId], a.Slot, a.Hp);
+                var ally = new AllyUnit(nextUnitId++, db.Characters[a.CharacterId], a.Slot, a.Hp, a.Equipment);
                 foreach (var id in a.DeckCardIds) ally.DrawPile.Add(new CardInstance(nextCardId++, db.Cards[id]));
                 Rng.Shuffle(ally.DrawPile);
                 Allies.Add(ally);
@@ -85,6 +86,7 @@ namespace Mudang.Core.Battle
         /// <summary>전투 시작: 적의 첫 행동을 정하고, 첫 아군 차례까지 진행한다.</summary>
         public void Start()
         {
+            foreach (var a in Allies) ApplyEquipmentAtStart(a);
             foreach (var e in Enemies) if (IsMimic(e)) Disguise(e);
             foreach (var e in Enemies) SetNextIntent(e);
             BeginRound();
@@ -92,6 +94,18 @@ namespace Mudang.Core.Battle
         }
 
         // ================= 명령 =================
+
+        /// <summary>장비 효과 중 전투 시작에 걸리는 것.</summary>
+        void ApplyEquipmentAtStart(AllyUnit a)
+        {
+            if (a.Downed || a.Equipment.Count == 0) return;
+            int power = EquipStats.Sum(a.Equipment, "power");
+            if (power != 0) a.AddPower(a.Kind, power);
+            a.Shield += EquipStats.Sum(a.Equipment, "shield_start");
+            a.PendingEnergy += EquipStats.Sum(a.Equipment, "energy_start");
+            a.FirstTurnExtraDraw += EquipStats.Sum(a.Equipment, "draw_start");
+            a.FirstTurnAttackUp += EquipStats.Sum(a.Equipment, "first_attack_up");
+        }
 
         public string PlayCard(int actorUnitId, int cardInstanceId, int? targetUnitId = null)
         {
@@ -289,7 +303,10 @@ namespace Mudang.Core.Battle
                 ally.Energy = Math.Max(0, Math.Min(ally.Def.EnergyMax, ally.Energy + ally.Def.EnergyPerTurn + ally.PendingEnergy));
                 ally.PendingEnergy = 0;
                 if (ally.Regen > 0) Heal(ally, ally.Regen);
-                Draw(ally, ally.Def.HandSize);
+                Draw(ally, ally.Def.HandSize + ally.FirstTurnExtraDraw);
+                ally.FirstTurnExtraDraw = 0;
+                ally.NextAttackDamageUp += ally.FirstTurnAttackUp;
+                ally.FirstTurnAttackUp = 0;
                 Log.Add($"{ally.Name}: 차례 시작 (에너지 {ally.Energy}, 손패 {ally.Hand.Count})");
             }
         }

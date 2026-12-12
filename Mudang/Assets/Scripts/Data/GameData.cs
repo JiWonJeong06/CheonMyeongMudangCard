@@ -18,8 +18,7 @@ namespace Mudang.Data
 
         static GameDatabase Load()
         {
-            var result = GameDataLoader.Load(
-                Read("characters"), Read("cards"), Read("enemies"), Read("starter_decks"), Read("enemy_actions"));
+            var result = GameDataLoader.Load(Read);
             foreach (var e in result.Errors) Debug.LogError("[데이터] " + e);
             Debug.Log($"[데이터] 캐릭터 {result.Database.Characters.Count} · 카드 {result.Database.Cards.Count} · 적 {result.Database.Enemies.Count} · 적 행동 {CountActions(result.Database)} 읽음 (오류 {result.Errors.Count})");
             return result.Database;

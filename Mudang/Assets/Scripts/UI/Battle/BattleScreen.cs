@@ -3,6 +3,8 @@ using System.Linq;
 using Mudang.Core.Battle;
 using Mudang.Core.Data;
 using Mudang.Data;
+using Mudang.Run;
+using Mudang.Core.Run;
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -50,6 +52,9 @@ namespace Mudang.UI.Battle
         [SerializeField] GameObject resultPanel;
         [SerializeField] TMP_Text resultText;
         [SerializeField] Button restartButton;
+        [Tooltip("판 진행 중일 때 결과 화면에서 보상 · 지도로 넘어가는 버튼")]
+        [SerializeField] Button continueButton;
+        [SerializeField] RewardScreen rewardScreen;
 
         BattleCore battle;
         readonly List<UnitView> unitViews = new List<UnitView>();
@@ -63,6 +68,8 @@ namespace Mudang.UI.Battle
         {
             endTurnButton.onClick.AddListener(OnEndTurn);
             restartButton.onClick.AddListener(StartBattle);
+            continueButton.onClick.AddListener(OnContinue);
+            rewardScreen.gameObject.SetActive(false);
             StartBattle();
         }
 
@@ -91,7 +98,11 @@ namespace Mudang.UI.Battle
                 enemies.Remove(id);
             }
 
-            battle = new BattleCore(db, setups, enemies, randomSeedEachTime ? Random.Range(1, int.MaxValue) : seed);
+            // 판 진행 중이면 판의 파티 · 전투 구성으로, 아니면 Inspector의 시험 설정으로
+            var run = RunSession.Current;
+            battle = run != null && run.Phase == RunPhase.Battle
+                ? run.CreateBattle()
+                : new BattleCore(db, setups, enemies, randomSeedEachTime ? Random.Range(1, int.MaxValue) : seed);
             selectedCard = null;
             discardPicks.Clear();
             message = "";
@@ -159,6 +170,9 @@ namespace Mudang.UI.Battle
             logText.text = string.Join("\n", battle.Log.Skip(Mathf.Max(0, battle.Log.Count - logLines)));
 
             resultPanel.SetActive(battle.State != BattleState.Running);
+            bool inRun = RunSession.Current != null && RunSession.Current.Phase == RunPhase.Battle;
+            restartButton.gameObject.SetActive(!inRun);
+            continueButton.gameObject.SetActive(inRun);
             if (battle.State == BattleState.Won)
                 resultText.text = $"승리!\n{battle.Round}바퀴 · 성적 {battle.Grade}" + (battle.GoldStolen > 0 ? $"\n도둑맞은 돈 {battle.GoldStolen}" : "");
             else if (battle.State == BattleState.Lost) resultText.text = "전멸…\n성적 F";
@@ -256,6 +270,17 @@ namespace Mudang.UI.Battle
             selectedCard = null;
             Show(battle.EndTurn(actor.UnitId));
             Refresh();
+        }
+
+        /// <summary>판 진행: 결과를 판에 반영 → 보상 화면 → 지도.</summary>
+        void OnContinue()
+        {
+            var run = RunSession.Current;
+            if (run == null) return;
+            Show(run.FinishBattle(battle));
+            resultPanel.SetActive(false);
+            if (run.Phase == RunPhase.Reward) rewardScreen.Show(run, RunSession.GoToMap);
+            else RunSession.GoToMap(); // 전멸 · 보스 처치는 지도 화면에서 판 결과를 보여 줌
         }
 
         /// <summary>명령이 거절되면 이유를 보여 준다.</summary>
