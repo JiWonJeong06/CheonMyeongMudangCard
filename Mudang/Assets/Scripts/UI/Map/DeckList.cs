@@ -1,0 +1,120 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using Mudang.Core.Data;
+using Mudang.Core.Run;
+using Mudang.UI.Battle;
+using TMPro;
+using UnityEngine;
+using UnityEngine.UI;
+
+namespace Mudang.UI.Map
+{
+    public enum DeckListMode { View, CardShop, EquipShop }
+
+    /// <summary>
+    /// 캐릭터 탭 3개 + 그 캐릭터의 장비 · 덱 목록. 덱 보기 · 카드 상점 · 장비 상점에서 같이 쓴다.
+    /// 카드 상점: 카드마다 팔기 · 강화 A · 강화 B / 장비 상점: 장비마다 팔기.
+    /// </summary>
+    public class DeckList : MonoBehaviour
+    {
+        [SerializeField] Button[] tabs = new Button[3];
+        [SerializeField] TMP_Text[] tabLabels = new TMP_Text[3];
+        [SerializeField] Color tabOn = new Color(0.85f, 0.65f, 0.3f);
+        [SerializeField] Color tabOff = new Color(0.3f, 0.3f, 0.35f);
+        [SerializeField] TMP_Text headerText;
+        [SerializeField] RectTransform rowsArea;
+        [SerializeField] DeckRowView rowPrefab;
+
+        RunState run;
+        DeckListMode mode;
+        int member;
+        Action<string> onResult; // 명령 결과(오류 글 또는 null)
+        readonly List<DeckRowView> rows = new List<DeckRowView>();
+
+        void Awake()
+        {
+            for (int i = 0; i < tabs.Length; i++)
+            {
+                int k = i;
+                tabs[i].onClick.AddListener(() => { member = k; Refresh(); });
+            }
+        }
+
+        public void Bind(RunState run, DeckListMode mode, Action<string> onResult)
+        {
+            this.run = run;
+            this.mode = mode;
+            this.onResult = onResult;
+            member = Mathf.Clamp(member, 0, run.Party.Count - 1);
+            Refresh();
+        }
+
+        public void Refresh()
+        {
+            if (run == null) return;
+            for (int i = 0; i < tabs.Length; i++)
+            {
+                bool on = i < run.Party.Count;
+                tabs[i].gameObject.SetActive(on);
+                if (!on) continue;
+                tabLabels[i].text = run.Party[i].Def.Name;
+                tabs[i].image.color = i == member ? tabOn : tabOff;
+            }
+
+            var m = run.Party[member];
+            headerText.text = $"{m.Def.Name}  체력 {m.Hp}/{m.MaxHp}  덱 {m.Deck.Count}장";
+
+            var lines = new List<(string name, string detail, (string, Action)[] acts)>();
+            foreach (EquipSlot slot in Enum.GetValues(typeof(EquipSlot)))
+            {
+                if (!m.Equipment.TryGetValue(slot, out var e)) { lines.Add(($"[{Korean.Name(slot)}] 없음", "", new (string, Action)[0])); continue; }
+                var acts = mode == DeckListMode.EquipShop
+                    ? new (string, Action)[] { ($"팔기 +{run.EquipSellPrice(e)}", () => Do(run.SellEquipment(member, slot))) }
+                    : new (string, Action)[0];
+                lines.Add(($"[{Korean.Name(slot)}] {e.Name} ({Korean.Name(e.Grade)})", Fill(e.Text, e.N, e.M), acts));
+            }
+            for (int i = 0; i < m.Deck.Count; i++)
+            {
+                int idx = i;
+                var c = run.Db.GetCard(m.Deck[i]);
+                var acts = new List<(string, Action)>();
+                if (mode == DeckListMode.CardShop)
+                {
+                    acts.Add(($"팔기 +{run.CardSellPrice}", () => Do(run.SellCard(member, idx))));
+                    foreach (var up in run.UpgradeChoices(c.Id))
+                    {
+                        var path = up.UpgradePath;
+                        acts.Add(($"강화 {path} -{run.UpgradePrice}", () => Do(run.UpgradeCard(member, idx, path))));
+                    }
+                }
+                var detail = $"{c.Cost} · {CardView.TypeName(c.Type)} · {CardView.TargetName(c.Target)} — {CardView.FillNumbers(c)}";
+                if (mode == DeckListMode.CardShop)
+                    foreach (var up in run.UpgradeChoices(c.Id))
+                        detail += $"\n  {up.UpgradePath}: {up.Cost} · {CardView.FillNumbers(up)}";
+                lines.Add((c.Name, detail, acts.ToArray()));
+            }
+
+            while (rows.Count < lines.Count) rows.Add(Instantiate(rowPrefab, rowsArea));
+            for (int i = 0; i < rows.Count; i++)
+            {
+                bool on = i < lines.Count;
+                rows[i].gameObject.SetActive(on);
+                if (on) rows[i].Set(lines[i].name, lines[i].detail, lines[i].acts);
+            }
+        }
+
+        void Do(string error)
+        {
+            onResult?.Invoke(error);
+            Refresh();
+        }
+
+        static string Fill(string s, int? n, int? m)
+        {
+            if (n != null) s = s.Replace("N", n.Value.ToString());
+            if (m != null) s = s.Replace("M", m.Value.ToString());
+            return s;
+        }
+    }
+}

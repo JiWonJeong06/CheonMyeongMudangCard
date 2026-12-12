@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Linq;
 using Mudang.Core.Data;
 using Mudang.Core.Run;
@@ -21,6 +21,8 @@ namespace Mudang.UI.Map
         [SerializeField] string[] partyIds = { "park_gyuhyuk", "ha_young", "sim_yeore" };
         [SerializeField] int seed = 1;
         [SerializeField] bool randomSeedEachTime = true;
+        [Tooltip("지도 씬에서 바로 Play할 때: 저장한 판이 있으면 이어서")]
+        [SerializeField] bool continueSavedRun = true;
 
         [Header("칸 배치")]
         [SerializeField] RectTransform content;     // ScrollRect 안의 내용
@@ -41,15 +43,16 @@ namespace Mudang.UI.Map
         [SerializeField] TMP_Text partyText;
         [SerializeField] TMP_Text messageText;
 
-        [Header("휴식 · 상점 · 판 결과")]
+        [Header("휴식 · 상점 · 덱 보기 · 판 결과")]
         [SerializeField] GameObject restPanel;
         [SerializeField] Button restButton;
-        [SerializeField] GameObject shopPanel;
-        [SerializeField] TMP_Text shopText;
-        [SerializeField] Button leaveShopButton;
+        [SerializeField] ShopScreen shopScreen;
+        [SerializeField] DeckScreen deckScreen;
+        [SerializeField] Button deckButton;
         [SerializeField] GameObject resultPanel;
         [SerializeField] TMP_Text resultText;
         [SerializeField] Button newRunButton;
+        [SerializeField] Button titleButton;
 
         RunState run;
         readonly Dictionary<int, MapNodeView> views = new Dictionary<int, MapNodeView>();
@@ -58,8 +61,13 @@ namespace Mudang.UI.Map
         void Start()
         {
             restButton.onClick.AddListener(() => { Show(run.Rest()); Refresh(); });
-            leaveShopButton.onClick.AddListener(() => { Show(run.LeaveShop()); Refresh(); });
-            newRunButton.onClick.AddListener(() => { RunSession.Current = null; NewRunIfNeeded(); Build(); Refresh(); });
+            deckButton.onClick.AddListener(() => deckScreen.Open(run));
+            // 판 결과 → 타이틀로 (저장 파일은 판이 끝날 때 이미 지움)
+            newRunButton.onClick.AddListener(() => { RunSaveStore.Delete(); RunSession.Current = null; RunSession.GoToTitle(); });
+            // 지도에서 타이틀로: 칸을 고르는 때라 이미 저장돼 있음 → 타이틀의 「이어 하기」로 돌아옴
+            titleButton.onClick.AddListener(() => { if (run.CanSave) RunSaveStore.Save(run); RunSession.Current = null; RunSession.GoToTitle(); });
+            shopScreen.gameObject.SetActive(false);
+            deckScreen.gameObject.SetActive(false);
             NewRunIfNeeded();
             Build();
             Refresh();
@@ -69,6 +77,12 @@ namespace Mudang.UI.Map
         void NewRunIfNeeded()
         {
             if (RunSession.Current != null) { run = RunSession.Current; return; }
+            if (continueSavedRun && RunSaveStore.Exists)
+            {
+                run = RunSaveStore.Load(GameData.Db, out var error);
+                if (run != null) { RunSession.Current = run; Show("저장한 판을 이어서 해요"); return; }
+                Show("저장 파일을 쓸 수 없어 새 판을 시작해요: " + error);
+            }
             run = new RunState(GameData.Db, partyIds.Where(id => !string.IsNullOrEmpty(id)).Take(3).ToList(),
                 randomSeedEachTime ? Random.Range(1, int.MaxValue) : seed);
             RunSession.Current = run;
@@ -134,10 +148,14 @@ namespace Mudang.UI.Map
                 (m.Equipment.Count > 0 ? "  장비: " + string.Join(", ", m.Equipment.Values.Select(e => e.Name)) : "")));
 
             restPanel.SetActive(run.Phase == RunPhase.Rest);
-            shopPanel.SetActive(run.Phase == RunPhase.Shop);
-            if (run.Phase == RunPhase.Shop)
-                shopText.text = $"{Korean.Name(run.Current.Type)}\n(상점 화면은 7단계에서 만들어요)";
+            if (run.Phase == RunPhase.Shop && !shopScreen.gameObject.activeSelf)
+                shopScreen.Open(run, () => { Show(run.LeaveShop()); shopScreen.gameObject.SetActive(false); Refresh(); });
+
+            // 저장: 칸을 고를 때(= 앞 칸을 마친 뒤)마다. 판이 끝나면 지움
+            if (run.CanSave) RunSaveStore.Save(run);
+            if (run.Phase == RunPhase.Won || run.Phase == RunPhase.Lost) RunSaveStore.Delete();
             resultPanel.SetActive(run.Phase == RunPhase.Won || run.Phase == RunPhase.Lost);
+            titleButton.gameObject.SetActive(run.CanSave);
             if (run.Phase == RunPhase.Won) resultText.text = $"억쇠를 봉인했다!\n판 클리어\n돈 {run.Gold} · 옥구슬 {run.Jade}";
             else if (run.Phase == RunPhase.Lost) resultText.text = $"전멸…\n{run.Current.Floor}층에서 판이 끝났어요";
 

@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using Mudang.Core.Data;
@@ -88,6 +88,9 @@ namespace Mudang.Core.Battle
                     break;
                 case "on_kill_block_self":
                     if (ctx.KilledAny) a.Block += Val(ctx, s, 0);
+                    break;
+                case "on_kill_energy_self":
+                    if (ctx.KilledAny) a.Energy = System.Math.Min(a.Def.EnergyMax, a.Energy + Val(ctx, s, 0));
                     break;
                 case "undying_self":
                     a.Undying = true;

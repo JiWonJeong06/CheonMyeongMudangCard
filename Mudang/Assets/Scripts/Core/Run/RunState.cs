@@ -43,7 +43,7 @@ namespace Mudang.Core.Run
     /// 한 판 진행 (1장: 지도 12층 → 강제 휴식 → 보스). 규칙만 계산하고 화면 · 네트워크와 상관없다.
     /// 명령이 잘못되면 이유(글)를 돌려주고 아무것도 바꾸지 않는다. 성공하면 null.
     /// </summary>
-    public sealed class RunState
+    public sealed partial class RunState
     {
         public readonly GameDatabase Db;
         public readonly Rng Rng;
@@ -59,8 +59,14 @@ namespace Mudang.Core.Run
         /// <summary>지나온 칸 (지도에 표시).</summary>
         public readonly List<int> Visited = new List<int>();
 
-        readonly HashSet<string> usedElites = new HashSet<string>();
+        HashSet<string> usedElites = new HashSet<string>();
         string lastEncounter;
+
+        /// <summary>저장한 판 불러오기용 (RunSave.cs).</summary>
+        RunState(GameDatabase db, Rng rng, RunMap map)
+        {
+            Db = db; Rng = rng; Map = map;
+        }
 
         public RunState(GameDatabase db, IList<string> characterIds, int seed)
         {
@@ -108,7 +114,8 @@ namespace Mudang.Core.Run
                     Phase = RunPhase.Rest;
                     break;
                 default:
-                    Phase = RunPhase.Shop; // 상점은 7단계에서. 지금은 「지나가기」만
+                    Phase = RunPhase.Shop;
+                    OpenShop(node.Type);
                     break;
             }
             return null;
@@ -266,14 +273,7 @@ namespace Mudang.Core.Run
             {
                 var o = options[optionIndex];
                 if (o.Card != null) m.Deck.Add(o.Card.Id);
-                else
-                {
-                    // 같은 종류는 교체. 최대 체력이 바뀌면 체력도 같이
-                    int oldMax = m.MaxHp;
-                    m.Equipment[o.Equipment.Slot] = o.Equipment;
-                    int diff = m.MaxHp - oldMax;
-                    m.Hp = Math.Max(1, Math.Min(m.MaxHp, m.Hp + Math.Max(0, diff)));
-                }
+                else Equip(m, o.Equipment); // 같은 종류는 교체
                 Log.Add($"{m.Def.Name}: 보상 「{o.Name}」");
             }
             else Log.Add($"{m.Def.Name}: 보상 건너뜀");
@@ -295,10 +295,10 @@ namespace Mudang.Core.Run
             return null;
         }
 
-        /// <summary>상점 떠나기 (상점 화면은 7단계).</summary>
         public string LeaveShop()
         {
             if (Phase != RunPhase.Shop) return "상점이 아님";
+            Shop = null;
             Phase = RunPhase.ChooseNode;
             return null;
         }

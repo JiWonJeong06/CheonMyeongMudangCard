@@ -12,6 +12,16 @@ namespace Mudang.Core.Data
         /// <summary>적 아이디 → 행동 목록 (단계 · 순서대로 정렬).</summary>
         public readonly Dictionary<string, List<EnemyActionDef>> EnemyActions = new Dictionary<string, List<EnemyActionDef>>();
 
+        /// <summary>강화한 카드 (아이디 = 원래아이디+A 또는 +B). Cards에는 없음.</summary>
+        public readonly Dictionary<string, CardDef> UpgradedCards = new Dictionary<string, CardDef>();
+
+        /// <summary>원래 카드 아이디 → 고를 수 있는 강화 (A · B 중 데모에 있는 것).</summary>
+        public readonly Dictionary<string, List<CardDef>> Upgrades = new Dictionary<string, List<CardDef>>();
+
+        /// <summary>원래 카드 · 강화한 카드 모두에서 찾기.</summary>
+        public CardDef GetCard(string id) =>
+            Cards.TryGetValue(id, out var c) ? c : UpgradedCards.TryGetValue(id, out var u) ? u : null;
+
         public readonly Dictionary<string, EquipmentDef> Equipment = new Dictionary<string, EquipmentDef>();
         public readonly List<EncounterDef> Encounters = new List<EncounterDef>();
 

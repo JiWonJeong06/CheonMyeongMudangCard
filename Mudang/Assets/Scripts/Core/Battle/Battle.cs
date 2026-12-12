@@ -64,7 +64,7 @@ namespace Mudang.Core.Battle
             foreach (var a in allies.OrderBy(a => a.Slot))
             {
                 var ally = new AllyUnit(nextUnitId++, db.Characters[a.CharacterId], a.Slot, a.Hp, a.Equipment);
-                foreach (var id in a.DeckCardIds) ally.DrawPile.Add(new CardInstance(nextCardId++, db.Cards[id]));
+                foreach (var id in a.DeckCardIds) ally.DrawPile.Add(new CardInstance(nextCardId++, db.GetCard(id)));
                 Rng.Shuffle(ally.DrawPile);
                 Allies.Add(ally);
             }

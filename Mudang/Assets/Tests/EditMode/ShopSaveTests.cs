@@ -1,0 +1,158 @@
+﻿using System.IO;
+using System.Linq;
+using Mudang.Core.Battle;
+using Mudang.Core.Data;
+using Mudang.Core.Run;
+using NUnit.Framework;
+using UnityEngine;
+
+namespace Mudang.Tests
+{
+    /// <summary>7단계: 상점 · 카드 강화 · 저장.</summary>
+    public class ShopSaveTests
+    {
+        static GameDatabase Db()
+        {
+            string dir = Path.Combine(Application.dataPath, "Resources", "Data");
+            var r = GameDataLoader.Load(n => File.ReadAllText(Path.Combine(dir, n + ".csv")));
+            Assert.IsTrue(r.Ok, string.Join("\n", r.Errors));
+            return r.Database;
+        }
+
+        static readonly string[] Party = { "park_gyuhyuk", "ha_young", "sim_yeore" };
+
+        /// <summary>2층에 상점이 있는 판을 찾아 1층 전투는 건너뛰고 상점에 들어감.</summary>
+        static RunState AtShop(GameDatabase db, NodeType type)
+        {
+            for (int s = 1; s < 1000; s++)
+            {
+                var run = new RunState(db, Party, s);
+                var shop = run.Map.Nodes.FirstOrDefault(n => n.Floor == 2 && n.Type == type);
+                if (shop == null) continue;
+                run.Choose(run.Map.OnFloor(1).First(n => n.Next.Contains(shop.Id)).Id);
+                typeof(RunState).GetProperty("Phase").SetValue(run, RunPhase.ChooseNode);
+                run.Gold = 1000; run.Jade = 1000;
+                Assert.IsNull(run.Choose(shop.Id));
+                return run;
+            }
+            Assert.Fail("상점 판을 못 찾음");
+            return null;
+        }
+
+        [Test]
+        public void 강화_카드는_직업군_공통_카드만()
+        {
+            var db = Db();
+            Assert.Greater(db.UpgradedCards.Count, 40);
+            foreach (var c in db.UpgradedCards.Values)
+            {
+                Assert.IsNotNull(db.Cards[c.BaseId].OwnerRole, c.Id);
+                Assert.AreEqual(c.BaseId + "+" + c.UpgradePath, c.Id);
+            }
+        }
+
+        [Test]
+        public void 카드_상점_사기_팔기_강화()
+        {
+            var run = AtShop(Db(), NodeType.CardShop);
+            Assert.AreEqual(6, run.Shop.Items.Count);
+            var item = run.Shop.Items[0];
+            var m = run.Party[item.MemberIndex];
+            int deck = m.Deck.Count;
+            Assert.IsNull(run.BuyCard(0));
+            Assert.AreEqual(deck + 1, m.Deck.Count);
+            Assert.AreEqual(1000 - item.Price, run.Gold);
+            Assert.IsNotNull(run.BuyCard(0), "같은 물건 두 번");
+
+            var tank = run.Party[0];
+            int i = tank.Deck.IndexOf("tk2");
+            int gold = run.Gold;
+            Assert.IsNull(run.UpgradeCard(0, i, "B"));
+            Assert.AreEqual("tk2+B", tank.Deck[i]);
+            Assert.AreEqual(gold - run.UpgradePrice, run.Gold);
+            Assert.IsNotNull(run.UpgradeCard(0, i, "A"), "두 번 강화");
+            int unique = tank.Deck.FindIndex(id => run.Db.Cards.TryGetValue(id, out var c) && c.OwnerCharacterId != null);
+            Assert.IsNotNull(run.UpgradeCard(0, unique, "A"), "고유 카드 강화");
+
+            while (tank.Deck.Count > run.MinDeck) Assert.IsNull(run.SellCard(0, 0));
+            Assert.IsNotNull(run.SellCard(0, 0), "최소 덱 아래로");
+        }
+
+        [Test]
+        public void 장비_상점_사기_팔기()
+        {
+            var run = AtShop(Db(), NodeType.EquipShop);
+            var item = run.Shop.Items[0];
+            Assert.IsNull(run.BuyEquipment(0, 1));
+            Assert.AreSame(item.Equipment, run.Party[1].Equipment[item.Equipment.Slot]);
+            Assert.AreEqual(1000 - item.Price, run.Jade);
+            Assert.IsNull(run.SellEquipment(1, item.Equipment.Slot));
+            Assert.AreEqual(1000 - item.Price + run.EquipSellPrice(item.Equipment), run.Jade);
+            Assert.IsNotNull(run.BuyCard(0), "장비 상점에서 카드");
+        }
+
+        [Test]
+        public void 저장하고_불러오면_같은_판()
+        {
+            var db = Db();
+            var run = AtShop(db, NodeType.CardShop);
+            run.UpgradeCard(0, run.Party[0].Deck.IndexOf("tk2"), "A");
+            run.LeaveShop();
+            var json = JsonUtility.ToJson(run.ToSave());
+            var back = RunState.FromSave(db, JsonUtility.FromJson<RunSaveData>(json), out var err);
+            Assert.IsNull(err);
+            Assert.AreEqual(run.Gold, back.Gold);
+            Assert.AreEqual(run.Current.Id, back.Current.Id);
+            CollectionAssert.AreEqual(run.Party[0].Deck, back.Party[0].Deck);
+            CollectionAssert.AreEqual(run.Choices().Select(n => n.Id), back.Choices().Select(n => n.Id));
+        }
+
+        [Test]
+        public void 잘못된_저장_파일은_거절()
+        {
+            var db = Db();
+            var run = new RunState(db, Party, 3);
+            string good = JsonUtility.ToJson(run.ToSave());
+
+            RunSaveData Bad(System.Action<RunSaveData> change)
+            {
+                var d = JsonUtility.FromJson<RunSaveData>(good);
+                change(d);
+                return d;
+            }
+            Assert.IsNotNull(RunState.FromSave(db, JsonUtility.FromJson<RunSaveData>(good), out var ok), ok);
+            Assert.IsNull(RunState.FromSave(db, Bad(d => d.Party[0].Deck.Add("없는카드")), out var e1), e1); Assert.IsNotNull(e1);
+            Assert.IsNull(RunState.FromSave(db, Bad(d => d.Gold = -1), out var e2)); Assert.IsNotNull(e2);
+            Assert.IsNull(RunState.FromSave(db, Bad(d => d.Nodes[0].Next.Add(999)), out var e3)); Assert.IsNotNull(e3);
+            Assert.IsNull(RunState.FromSave(db, Bad(d => d.Party[1].CharacterId = d.Party[0].CharacterId), out var e4)); Assert.IsNotNull(e4);
+            Assert.IsNull(RunState.FromSave(db, Bad(d => d.Version = 99), out var e5)); Assert.IsNotNull(e5);
+            Assert.IsNull(RunState.FromSave(db, null, out var e6)); Assert.IsNotNull(e6);
+        }
+
+        [Test]
+        public void 강화_카드로_전투_끝까지()
+        {
+            var db = Db();
+            var ids = db.UpgradedCards.Keys.ToList();
+            var setups = Enumerable.Range(0, 3).Select(i => new AllySetup { CharacterId = Party[i], Slot = i, Hp = 80, DeckCardIds = ids }).ToList();
+            for (int seed = 1; seed <= 10; seed++)
+            {
+                var b = new Mudang.Core.Battle.Battle(db, setups, new[] { "mongdalgwi", "mulgwisin" }, seed);
+                b.Start();
+                var rng = new System.Random(seed);
+                for (int step = 0; step < 3000 && b.State == BattleState.Running; step++)
+                {
+                    var a = (AllyUnit)b.CurrentActor;
+                    if (b.PendingDiscard > 0) { b.Discard(a.UnitId, a.Hand.Take(b.PendingDiscard).Select(c => c.InstanceId).ToList()); continue; }
+                    var cards = a.Hand.Where(c => b.CostOf(a, c) <= a.Energy && c.Def.Target != CardTarget.DownedAlly).ToList();
+                    if (cards.Count == 0) { b.EndTurn(a.UnitId); continue; }
+                    var card = cards[rng.Next(cards.Count)];
+                    int? t = card.Def.Target == CardTarget.Chosen ? b.LivingEnemies()[0].UnitId
+                           : card.Def.Target == CardTarget.ChosenAlly ? a.UnitId : (int?)null;
+                    Assert.IsNull(b.PlayCard(a.UnitId, card.InstanceId, t), card.Def.Id);
+                }
+                Assert.AreNotEqual(BattleState.Running, b.State, $"seed {seed}");
+            }
+        }
+    }
+}
