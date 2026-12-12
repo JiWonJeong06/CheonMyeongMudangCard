@@ -90,6 +90,8 @@ namespace Mudang.UI.Title
             onBack = back;
             lobby.Changed += Refresh;
             lobby.Refused += ShowMessage;
+            // 대기실이 방 준비(초대 코드)보다 먼저 열릴 수 있음 → 방 상태가 바뀌어도 다시 그림
+            if (SessionManager.Instance != null) { SessionManager.Instance.Changed -= Refresh; SessionManager.Instance.Changed += Refresh; }
             characterIds = GameData.Db.Characters.Keys.ToArray();
             selectedSlot = 0;
             previewCharacter = null;
@@ -101,6 +103,7 @@ namespace Mudang.UI.Title
         public void Close()
         {
             if (lobby != null) { lobby.Changed -= Refresh; lobby.Refused -= ShowMessage; }
+            if (SessionManager.Instance != null) SessionManager.Instance.Changed -= Refresh;
             lobby = null;
             gameObject.SetActive(false);
         }
