@@ -185,15 +185,15 @@ namespace Mudang.UI.Title
             if (show != null && db.Characters.TryGetValue(show, out var d))
             {
                 var art = Resources.Load<Sprite>("Illust/" + d.Id);
-                illustrationImage.sprite = art;
-                illustrationImage.enabled = art != null;
+                if (illustrationImage != null) { illustrationImage.sprite = art; illustrationImage.enabled = art != null; }
+                else art = null; // 그림 칸이 연결 안 된 씬이면 이름 글자로
                 illustrationText.text = art != null ? "" : Texts.T("lobby.13", d.Name);
                 descriptionText.text = Describe(db, d);
             }
             else
             {
                 illustrationText.text = "";
-                illustrationImage.enabled = false;
+                if (illustrationImage != null) illustrationImage.enabled = false;
                 descriptionText.text = Texts.T("lobby.14");
             }
 
