@@ -10,7 +10,7 @@ namespace Mudang.UI.Battle
 {
     /// <summary>
     /// 아군 · 적 한 명. 프리팹(Assets/Prefabs/UI/UnitView)에서 모양을 고친다.
-    /// 몸(body)의 그림은 Inspector에서 넣으면 되고, 비어 있으면 색 네모 + 이름으로 보인다.
+    /// 몸(body)에는 Resources/Dot/아이디 도트가 들어가고, 없으면 색 네모 + 이름으로 보인다.
     /// </summary>
     public class UnitView : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
     {
@@ -51,6 +51,11 @@ namespace Mudang.UI.Battle
             Unit = unit;
             onClick = click;
             onHover = hover;
+            // 도트 그림: Resources/Dot/아이디 (뱀서 천명 도트의 첫 장면). 없으면 색 네모
+            string id = unit is AllyUnit al ? al.Def.Id : unit is EnemyUnit en ? en.Def.Id : null;
+            var dot = id != null ? Resources.Load<Sprite>("Dot/" + id) : null;
+            body.sprite = dot != null ? dot : defaultSprite;
+            body.preserveAspect = dot != null;
         }
 
         public void OnPointerEnter(PointerEventData e) => onHover?.Invoke(this, true);
@@ -62,6 +67,8 @@ namespace Mudang.UI.Battle
             nameText.text = u.Name;
             if (body.sprite == defaultSprite)
                 body.color = u.Downed ? downedColor : (u.IsAlly ? allyColor : enemyColor);
+            else
+                body.color = u.Downed ? new Color(0.35f, 0.35f, 0.35f, 0.6f) : Color.white;
             hpFill.fillAmount = u.MaxHp == 0 ? 0 : (float)u.Hp / u.MaxHp;
             hpText.text = u.Downed ? "쓰러짐" : $"{u.Hp} / {u.MaxHp}";
 

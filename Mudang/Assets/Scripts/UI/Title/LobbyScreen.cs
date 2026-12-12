@@ -34,6 +34,7 @@ namespace Mudang.UI.Title
 
         [Header("설명 · 큰 일러스트")]
         [SerializeField] TMP_Text illustrationText;
+        [SerializeField] Image illustrationImage;   // Resources/Illust/캐릭터아이디 그림 (없으면 이름 글자)
         [SerializeField] TMP_Text descriptionText;
 
         [Header("방 · 버튼")]
@@ -183,12 +184,16 @@ namespace Mudang.UI.Title
             var show = previewCharacter ?? s.Character[selectedSlot];
             if (show != null && db.Characters.TryGetValue(show, out var d))
             {
-                illustrationText.text = $"{d.Name}\n<size=40%>(일러스트 자리)</size>";
+                var art = Resources.Load<Sprite>("Illust/" + d.Id);
+                illustrationImage.sprite = art;
+                illustrationImage.enabled = art != null;
+                illustrationText.text = art != null ? "" : $"{d.Name}\n<size=40%>(일러스트 자리)</size>";
                 descriptionText.text = Describe(db, d);
             }
             else
             {
                 illustrationText.text = "";
+                illustrationImage.enabled = false;
                 descriptionText.text = "자리를 고르고, 아래 얼굴을 눌러 캐릭터를 놓아요.\n자리 1이 맨 앞(선두), 자리 3이 맨 뒤예요. 한 판 동안 바뀌지 않아요.";
             }
 
