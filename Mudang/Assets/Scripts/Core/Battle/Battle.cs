@@ -64,6 +64,9 @@ namespace Mudang.Core.Battle
         public IEnumerable<Unit> AllUnits => Allies.Cast<Unit>().Concat(Enemies);
         public IReadOnlyList<Unit> TurnOrder => turnOrder;
 
+        /// <summary>이번 바퀴에서 몇 번째 칸이 움직이는 중인지 (TurnOrder의 위치).</summary>
+        public int TurnIndex => turnIndex;
+
         public Unit FindUnit(int unitId) => AllUnits.FirstOrDefault(u => u.UnitId == unitId);
 
         /// <summary>전투 시작: 적의 첫 행동을 정하고, 첫 아군 차례까지 진행한다.</summary>
