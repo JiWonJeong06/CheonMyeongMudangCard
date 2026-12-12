@@ -26,8 +26,8 @@ ml6,A,2,지정,N 피해,dmg:N,13,,X,피해 증가
 ml6,B,1,지정,N 피해,dmg:N,9,,X,비용 1
 ml7,A,2,선두,N 피해,dmg:N,14,,X,피해 증가
 ml7,B,2,선두,N 피해 · 처치하면 에너지 1 회복,dmg:N ; on_kill_energy_self:1,10,,X,처치하면 에너지 1 회복
-ml8,A,0,자신,공격 카드를 쓸 때마다 공격력/주술력 +1,power_on_attack_self:1,,,X,비용 0
-ml8,B,1,자신,공격 카드를 쓸 때마다 공격력/주술력 +1 · 지금 공격력/주술력 +N,power_on_attack_self:1 ; power_self:N,1,,X,시작할 때 공격력/주술력 +N 추가
+ml8,A,1,선두,N 피해. 대상 체력이 가득이면 피해 2배,dmg:N ; x2_if_target_full_hp,7,,X,피해 증가
+ml8,B,0,선두,N 피해. 대상 체력이 가득이면 피해 2배,dmg:N ; x2_if_target_full_hp,5,,X,비용 0
 rg1,A,1,지정,N 피해,dmg:N,9,,X,피해 증가 (B는 상태이상이라 데모 제외)
 rg2,A,1,후방,N 피해,dmg:N,11,,X,피해 증가
 rg2,B,0,후방,N 피해,dmg:N,8,,X,비용 0
@@ -37,8 +37,8 @@ rg4,B,1,자신,방어도 N · 카드 2장 뽑기,block_self:N ; draw_self:2,4,,X
 rg5,A,1,무작위,N 피해를 무작위로 3번,dmg:N:3,3,,X,피해 증가
 rg5,B,1,무작위,N 피해를 무작위로 4번,dmg:N:4,2,,X,4번
 rg7,B,2,전체,N 피해,dmg:N,6,,X,대상 → 전체 (비용 2) (A는 상태이상이라 데모 제외)
-rg8,A,1,자신,지정 · 후방 공격 피해 +N,dmg_bonus_chosen_back_self:N,3,,X,증가량 +
-rg8,B,0,자신,지정 · 후방 공격 피해 +N,dmg_bonus_chosen_back_self:N,2,,X,비용 0
+rg8,A,1,지정,N 피해. 대상이 엘리트 · 보스면 피해 2배,dmg:N ; x2_if_elite_or_boss,7,,X,피해 증가
+rg8,B,1,지정,N 피해. 대상이 엘리트 · 보스면 피해 2배 · 카드 1장 뽑기,dmg:N ; x2_if_elite_or_boss ; draw_self:1,5,,X,카드 1장 뽑기 추가
 sp1,A,1,지정 아군,체력 N 회복,heal:N,10,,X,회복 증가
 sp1,B,1,아군 전체,아군 전체 체력 N 회복,heal:N,4,,X,대상 → 아군 전체 (회복 감소)
 sp2,A,1,지정 아군,방어도 N,block:N,9,,X,방어도 증가
@@ -50,5 +50,5 @@ sp6,A,1,지정 아군,대상 아군의 다음 행동 때 에너지 +2 · 소멸,
 sp6,B,0,지정 아군,대상 아군의 다음 행동 때 에너지 +1,energy_next_turn:1,,,X,비용 0
 sp7,A,2,아군 전체,아군 전체 방어도 N,block:N,6,,X,방어도 증가
 sp7,B,1,아군 전체,아군 전체 방어도 N,block:N,4,,X,비용 1
-sp8,A,2,아군 전체,아군 전체 자기 턴 시작마다 체력 N 회복,regen:N,3,,X,회복 증가
-sp8,B,1,아군 전체,아군 전체 자기 턴 시작마다 체력 N 회복,regen:N,2,,X,비용 1
+sp8,A,1,지정 아군,체력 N 회복 · 나는 카드 1장 뽑기,heal:N ; draw_self:1,7,,X,회복 증가
+sp8,B,0,지정 아군,체력 N 회복 · 나는 카드 1장 뽑기,heal:N ; draw_self:1,5,,X,비용 0
