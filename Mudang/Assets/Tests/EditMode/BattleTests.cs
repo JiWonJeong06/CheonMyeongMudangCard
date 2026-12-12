@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using Mudang.Core.Battle;
@@ -17,7 +17,7 @@ namespace Mudang.Tests
         {
             string dir = Path.Combine(Application.dataPath, "Resources", "Data");
             string Read(string name) => File.ReadAllText(Path.Combine(dir, name + ".csv"));
-            var r = GameDataLoader.Load(Read("characters"), Read("cards"), Read("enemies"), Read("starter_decks"));
+            var r = GameDataLoader.Load(Read("characters"), Read("cards"), Read("enemies"), Read("starter_decks"), Read("enemy_actions"));
             Assert.IsTrue(r.Ok, string.Join("\n", r.Errors));
             return r.Database;
         }
@@ -64,11 +64,11 @@ namespace Mudang.Tests
 
         static AllyUnit Cur(Battle b) => (AllyUnit)b.CurrentActor;
 
-        /// <summary>시험용 전투. 적은 기본으로 아무 피해도 주지 않음 (attack: true면 임시 행동 그대로).</summary>
+        /// <summary>시험용 전투. 적은 기본으로 아무 피해도 주지 않음 (attack: true면 기본 행동: 행동 데이터가 없는 시험용 적은 선두에게 5 + 최대 체력/10).</summary>
         static Battle New(GameDatabase db, AllySetup[] allies, string[] enemies, bool attack = false)
         {
             var b = new Battle(db, allies, enemies, 1);
-            if (!attack) b.EnemyBrain = e => new EnemyIntent { Name = "가만히", TargetType = CardTarget.Front, Damage = 0 };
+            if (!attack) b.EnemyBrain = e => EnemyIntent.Attack("가만히", EnemyTarget.Front, 0);
             return b;
         }
 

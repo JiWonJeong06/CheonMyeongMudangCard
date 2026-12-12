@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Linq;
 using Mudang.Core.Battle;
 using TMPro;
@@ -77,11 +77,18 @@ namespace Mudang.UI.Battle
             }
             else if (u is EnemyUnit e)
             {
-                infoText.text = e.Row == Core.Data.EnemyRow.Front ? "앞줄" : "뒷줄";
+                infoText.text = (e.Row == Core.Data.EnemyRow.Front ? "앞줄" : "뒷줄")
+                                + (e.Disguise != null ? $"\n{e.Disguise.Name}(으)로 둔갑" : "")
+                                + (e.StolenGold > 0 ? $"\n훔친 돈 {e.StolenGold}" : "")
+                                + (e.Phase == 2 ? "\n2단계 (2번 행동)" : "");
+                if (e.Fled) hpText.text = "도망침";
                 intentRoot.SetActive(!e.Downed && e.Intent != null);
                 if (e.Intent != null)
                 {
-                    string target = e.Intent.TargetType == Core.Data.CardTarget.AllEnemies ? "아군 전체"
+                    var tt = e.Intent.TargetType;
+                    string target = tt == Core.Data.EnemyTarget.AllParty ? "아군 전체"
+                        : tt == Core.Data.EnemyTarget.Self ? "자신"
+                        : tt == Core.Data.EnemyTarget.AllFoes ? "적 전체"
                         : e.Intent.Target != null ? e.Intent.Target.Name : "?";
                     intentText.text = showIntentTarget ? $"?\n→ {target}" : "?";
                 }

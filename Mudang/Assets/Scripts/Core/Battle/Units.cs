@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using Mudang.Core.Data;
 
 namespace Mudang.Core.Battle
@@ -97,6 +97,20 @@ namespace Mudang.Core.Battle
 
         /// <summary>뒤집힌 카드: 다음에 할 행동. 손님에게는 대상 힌트만 보낸다.</summary>
         public EnemyIntent Intent;
+
+        public int ActionIndex;          // 정해진 순서에서 다음 행동 위치
+        public int Phase = 1;            // 보스 단계 (체력 50% 아래면 2)
+        public int ActionsPerRound = 1;  // 한 바퀴에 행동하는 횟수
+        public EnemyUnit SummonedBy;     // 보스가 부른 졸개면 그 보스
+        public int StolenGold;           // 야광귀가 훔친 돈
+        public bool Fled;                // 도망침 (쓰러진 것으로 셈, 훔친 돈은 잃음)
+
+        // 손톱 먹은 쥐: 둔갑
+        public CharacterDef Disguise;
+        public bool Redisguised;
+        public List<EnemyActionDef> MimicActions;
+
+        public bool IsBoss => Def.Tier == EnemyTier.Boss;
 
         public EnemyUnit(int unitId, EnemyDef def, int order)
             : base(unitId, def.Name, def.MaxHp, def.Speed, def.Resist)

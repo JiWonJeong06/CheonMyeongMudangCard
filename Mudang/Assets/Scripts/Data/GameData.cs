@@ -1,4 +1,4 @@
-using Mudang.Core.Data;
+﻿using Mudang.Core.Data;
 using UnityEngine;
 
 namespace Mudang.Data
@@ -19,10 +19,17 @@ namespace Mudang.Data
         static GameDatabase Load()
         {
             var result = GameDataLoader.Load(
-                Read("characters"), Read("cards"), Read("enemies"), Read("starter_decks"));
+                Read("characters"), Read("cards"), Read("enemies"), Read("starter_decks"), Read("enemy_actions"));
             foreach (var e in result.Errors) Debug.LogError("[데이터] " + e);
-            Debug.Log($"[데이터] 캐릭터 {result.Database.Characters.Count} · 카드 {result.Database.Cards.Count} · 적 {result.Database.Enemies.Count} 읽음 (오류 {result.Errors.Count})");
+            Debug.Log($"[데이터] 캐릭터 {result.Database.Characters.Count} · 카드 {result.Database.Cards.Count} · 적 {result.Database.Enemies.Count} · 적 행동 {CountActions(result.Database)} 읽음 (오류 {result.Errors.Count})");
             return result.Database;
+        }
+
+        static int CountActions(GameDatabase d)
+        {
+            int n = 0;
+            foreach (var list in d.EnemyActions.Values) n += list.Count;
+            return n;
         }
 
         static string Read(string name)

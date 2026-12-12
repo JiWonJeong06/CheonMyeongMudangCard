@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 
 namespace Mudang.Core.Data
 {
@@ -80,8 +80,36 @@ namespace Mudang.Core.Data
                 { "fortune", (2, 2) },                // 오늘의 운세: 공격력/주술력 +N · 2장 뽑기 · 방어도 M
             };
 
+        /// <summary>적 행동(enemy_actions.csv)에 쓰는 조각과 값 개수.</summary>
+        public static readonly IReadOnlyDictionary<string, (int min, int max)> EnemyOps =
+            new Dictionary<string, (int, int)>
+            {
+                { "dmg", (1, 2) },              // 대상에게 피해 N [, 횟수]
+                { "strip_block", (0, 0) },      // 대상의 방어도 · 보호막을 모두 없앰
+                { "drain_energy", (1, 1) },     // 대상 아군의 다음 차례 에너지 -N
+                { "steal_gold", (1, 1) },       // 돈 N을 훔침 (도망치면 잃음, 쓰러뜨리면 돌려받음)
+                { "flee", (0, 0) },             // 도망침 (훔친 돈이 있을 때만)
+                { "block_self", (1, 1) },
+                { "shield_self", (1, 1) },
+                { "power_self", (1, 1) },       // 자기 공격 유형에 맞춰 공격력 또는 주술력
+                { "heal_self", (1, 1) },
+                { "undying_self", (0, 0) },
+                { "block_allies", (1, 1) },     // 동료 적 전체 (자신 포함)
+                { "shield_allies", (1, 1) },
+                { "power_allies", (1, 1) },
+                { "heal_allies", (1, 1) },
+                { "heal_lowest_ally", (1, 1) }, // 체력 비율이 가장 낮은 동료 적
+                { "revive_ally", (1, 1) },      // 쓰러진 동료 적 1마리를 최대 체력 N%로 부활
+                { "summon", (2, 2) },           // 원귀 일반 적을 N~M마리 부름 (적은 최대 4마리)
+                { "mimic", (0, 0) },            // 손톱 먹은 쥐: 둔갑한 캐릭터의 고유 카드를 따라 씀
+            };
+
         /// <summary>글자로 된 효과식을 조각 목록으로 바꾼다. 잘못된 곳은 errors에 적는다.</summary>
-        public static List<EffectStep> Parse(string script, int? n, int? m, List<string> errors, string where)
+        public static List<EffectStep> Parse(string script, int? n, int? m, List<string> errors, string where) =>
+            Parse(script, n, m, errors, where, KnownOps);
+
+        public static List<EffectStep> Parse(string script, int? n, int? m, List<string> errors, string where,
+            IReadOnlyDictionary<string, (int min, int max)> knownOps)
         {
             var steps = new List<EffectStep>();
             if (string.IsNullOrWhiteSpace(script))
@@ -99,7 +127,7 @@ namespace Mudang.Core.Data
                 var args = new List<string>();
                 for (int i = 1; i < bits.Length; i++) args.Add(bits[i].Trim());
 
-                if (!KnownOps.TryGetValue(op, out var count))
+                if (!knownOps.TryGetValue(op, out var count))
                 {
                     errors.Add($"{where}: 모르는 효과 「{op}」");
                     continue;

@@ -1,9 +1,9 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 
 namespace Mudang.Core.Data
 {
     /// <summary>
-    /// CSV 글 4개 → GameDatabase. 잘못 적힌 칸은 멈추지 않고 Errors에 모두 모은다
+    /// CSV 글 5개 → GameDatabase. 잘못 적힌 칸은 멈추지 않고 Errors에 모두 모은다
     /// (엑셀에서 고친 뒤 한 번에 확인할 수 있게).
     /// </summary>
     public static class GameDataLoader
@@ -15,13 +15,14 @@ namespace Mudang.Core.Data
             public bool Ok => Errors.Count == 0;
         }
 
-        public static Result Load(string charactersCsv, string cardsCsv, string enemiesCsv, string starterDecksCsv)
+        public static Result Load(string charactersCsv, string cardsCsv, string enemiesCsv, string starterDecksCsv, string enemyActionsCsv)
         {
             var r = new Result { Database = new GameDatabase() };
             LoadCharacters(charactersCsv, r);
             LoadCards(cardsCsv, r);
             LoadEnemies(enemiesCsv, r);
             LoadStarterDecks(starterDecksCsv, r);
+            LoadEnemyActions(enemyActionsCsv, r);
             return r;
         }
 
@@ -121,6 +122,35 @@ namespace Mudang.Core.Data
                     db.StarterEntries[owner] = list = new List<(string, int)>();
                 list.Add((cardId, count));
             }
+        }
+
+        static void LoadEnemyActions(string text, Result r)
+        {
+            var db = r.Database;
+            foreach (var row in Csv.ParseWithHeader(text))
+            {
+                var at = $"enemy_actions.csv {row.LineNumber}번째 줄 ({row["적아이디"]} {row["이름"]})";
+                var a = new EnemyActionDef
+                {
+                    EnemyId = row["적아이디"], Name = row["이름"], Memo = row["메모"], EffectScriptText = row["효과식"],
+                };
+                if (!db.Enemies.ContainsKey(a.EnemyId)) r.Errors.Add($"{at}: 적 「{a.EnemyId}」가 enemies.csv에 없음");
+                a.Phase = row["단계"].Length == 0 ? 0 : Int(row, "단계", at, r);
+                a.Order = Int(row, "순서", at, r);
+                if (!Korean.TryEnemyTarget(row["대상"], out a.Target))
+                    r.Errors.Add($"{at}: 대상 「{row["대상"]}」을 모름 (선두 / 후방 / 무작위 / 전체 / 체력 최저 / 자신 / 동료 전체)");
+                if (!Korean.TryRange(row["거리"], out a.Range)) r.Errors.Add($"{at}: 거리 「{row["거리"]}」를 모름 (근거리 / 원거리)");
+                if (!Korean.TryKind(row["공격유형"], out a.Kind)) r.Errors.Add($"{at}: 공격유형 「{row["공격유형"]}」을 모름 (물리 / 마법)");
+                a.N = OptionalInt(row, "N", at, r);
+                a.M = OptionalInt(row, "M", at, r);
+                a.Effects = EffectScript.Parse(a.EffectScriptText, a.N, a.M, r.Errors, at, EffectScript.EnemyOps);
+
+                if (!db.EnemyActions.TryGetValue(a.EnemyId, out var list)) db.EnemyActions[a.EnemyId] = list = new List<EnemyActionDef>();
+                list.Add(a);
+            }
+            foreach (var list in db.EnemyActions.Values) list.Sort((x, y) => x.Phase != y.Phase ? x.Phase.CompareTo(y.Phase) : x.Order.CompareTo(y.Order));
+            foreach (var e in db.Enemies.Values)
+                if (!db.EnemyActions.ContainsKey(e.Id)) r.Errors.Add($"enemy_actions.csv: 적 「{e.Name}」({e.Id})의 행동이 하나도 없음");
         }
 
         // ---- 칸 읽기 도우미 ----
