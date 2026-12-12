@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Linq;
 using Mudang.Core.Net;
 using Mudang.Data;
@@ -76,6 +76,15 @@ namespace Mudang.Network
             if (IsServer) return;
             if (!State.TryDecode(value.ToString())) { Debug.LogWarning("[무당 대기실] 이상한 대기실 상태를 받음"); return; }
             Changed?.Invoke();
+        }
+
+        /// <summary>방장: 저장한 판의 캐릭터로 고정하거나 풂.</summary>
+        public string Lock(System.Collections.Generic.IList<string> characters)
+        {
+            if (!IsServer) return "방장만 할 수 있어요";
+            var e = State.Lock(characters);
+            if (e == null) Publish();
+            return e;
         }
 
         // ---------- 요청 (누구나) ----------

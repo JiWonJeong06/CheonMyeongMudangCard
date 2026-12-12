@@ -3,6 +3,7 @@ using System.Linq;
 using Mudang.Core.Battle;
 using TMPro;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 namespace Mudang.UI.Battle
@@ -11,7 +12,7 @@ namespace Mudang.UI.Battle
     /// 아군 · 적 한 명. 프리팹(Assets/Prefabs/UI/UnitView)에서 모양을 고친다.
     /// 몸(body)의 그림은 Inspector에서 넣으면 되고, 비어 있으면 색 네모 + 이름으로 보인다.
     /// </summary>
-    public class UnitView : MonoBehaviour
+    public class UnitView : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
     {
         [Header("연결")]
         [SerializeField] Image body;
@@ -36,6 +37,7 @@ namespace Mudang.UI.Battle
 
         public Unit Unit { get; private set; }
         Action<UnitView> onClick;
+        Action<UnitView, bool> onHover; // 멀티: 노리는 대상을 동료에게 보여 주기
         Sprite defaultSprite;
 
         void Awake()
@@ -44,11 +46,15 @@ namespace Mudang.UI.Battle
             button.onClick.AddListener(() => onClick?.Invoke(this));
         }
 
-        public void Bind(Unit unit, Action<UnitView> click)
+        public void Bind(Unit unit, Action<UnitView> click, Action<UnitView, bool> hover = null)
         {
             Unit = unit;
             onClick = click;
+            onHover = hover;
         }
+
+        public void OnPointerEnter(PointerEventData e) => onHover?.Invoke(this, true);
+        public void OnPointerExit(PointerEventData e) => onHover?.Invoke(this, false);
 
         public void Refresh(bool isCurrent, bool selectable)
         {

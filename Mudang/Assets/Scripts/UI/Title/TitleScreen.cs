@@ -55,6 +55,7 @@ namespace Mudang.UI.Title
 
             if (SessionManager.Instance != null) SessionManager.Instance.Changed += Refresh;
             versionText.text = $"버전 {Application.version}";
+            if (!string.IsNullOrEmpty(RunSession.TitleMessage)) { versionText.text = RunSession.TitleMessage; RunSession.TitleMessage = null; }
             settingsScreen.gameObject.SetActive(false);
             lobbyScreen.gameObject.SetActive(false);
             Show(titlePanel);

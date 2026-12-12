@@ -1,4 +1,4 @@
-using Mudang.Core.Net;
+﻿using Mudang.Core.Net;
 using NUnit.Framework;
 
 namespace Mudang.Tests
@@ -62,10 +62,25 @@ namespace Mudang.Tests
             var copy = new LobbyState(Chars);
             Assert.IsTrue(copy.TryDecode(s.Encode()));
             Assert.AreEqual(s.Encode(), copy.Encode());
-            Assert.IsFalse(copy.TryDecode("0;0,0;a,a"));
-            Assert.IsFalse(copy.TryDecode("0;0,5,-1;a,-,-"), "방에 없는 주인");
-            Assert.IsFalse(copy.TryDecode("0;0,-1,-1;hack,-,-"), "없는 캐릭터");
+            Assert.IsFalse(copy.TryDecode("0;0,0;a,a;"));
+            Assert.IsFalse(copy.TryDecode("0;0,5,-1;a,-,-;"), "방에 없는 주인");
+            Assert.IsFalse(copy.TryDecode("0;0,-1,-1;hack,-,-;"), "없는 캐릭터");
             Assert.AreEqual(s.Encode(), copy.Encode(), "실패하면 그대로");
+        }
+
+        [Test]
+        public void 저장한_판은_캐릭터_고정()
+        {
+            var s = new LobbyState(Chars);
+            s.AddPlayer(1);
+            Assert.IsNull(s.Lock(new[] { "c", "a", "b" }));
+            s.Take(0, 0); s.Take(1, 1); s.Take(0, 2);
+            Assert.IsNotNull(s.Pick(0, 0, "d"), "고정된 캐릭터 바꾸기");
+            s.RemovePlayer(1);
+            Assert.AreEqual("a", s.Character[1], "나가도 캐릭터는 그대로");
+            var copy = new LobbyState(Chars);
+            Assert.IsTrue(copy.TryDecode(s.Encode()));
+            Assert.IsTrue(copy.Locked);
         }
     }
 }

@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Linq;
 using Mudang.Core.Data;
 using Mudang.Core.Net;
@@ -45,6 +45,9 @@ namespace Mudang.UI.Title
         [SerializeField] TMP_Text startLabel;
         [SerializeField] Button releaseButton;
         [SerializeField] Button backButton;
+        [Tooltip("멀티 방장: 저장한 판을 이어서 (캐릭터 고정)")]
+        [SerializeField] Button savedRunButton;
+        [SerializeField] TMP_Text savedRunLabel;
 
         ILobby lobby;
         Action onBack;
@@ -67,6 +70,17 @@ namespace Mudang.UI.Title
             startButton.onClick.AddListener(OnStart);
             releaseButton.onClick.AddListener(() => lobby?.Release(selectedSlot));
             backButton.onClick.AddListener(() => onBack?.Invoke());
+            savedRunButton.onClick.AddListener(ToggleSavedRun);
+        }
+
+        /// <summary>저장한 판의 파티(자리 순서)로 고정하거나 풂.</summary>
+        void ToggleSavedRun()
+        {
+            if (lobby.State.Locked) { ShowMessage(lobby.Lock(null) ?? "새 판으로 바꿨어요"); return; }
+            var run = RunSaveStore.Load(GameData.Db, out var error);
+            if (run == null) { ShowMessage(error ?? "저장한 판이 없어요"); return; }
+            var party = run.Party.OrderBy(m => m.Slot).Select(m => m.Def.Id).ToList();
+            ShowMessage(lobby.Lock(party) ?? "저장한 판을 이어 해요. 자리만 골라 주세요");
         }
 
         public void Open(ILobby lobby, Action back)
@@ -120,8 +134,21 @@ namespace Mudang.UI.Title
         {
             var why = lobby.State.CanStart();
             if (why != null) { ShowMessage(why); return; }
-            if (lobby.IsMulti) { ShowMessage("멀티 판 진행은 다음 단계(8단계)에서 붙여요. 지금은 대기실까지 돼요."); return; }
-            RunSession.StartNew(lobby.State.PartyInSlotOrder());
+            if (!lobby.IsMulti) { RunSession.StartNew(lobby.State.PartyInSlotOrder()); return; }
+
+            // 멀티 방장: 새 판 또는 저장한 판 → 모두 지도로
+            Mudang.Core.Run.RunState run;
+            if (lobby.State.Locked)
+            {
+                run = RunSaveStore.Load(GameData.Db, out var error);
+                if (run == null) { ShowMessage(error ?? "저장한 판을 못 읽었어요"); return; }
+            }
+            else
+            {
+                RunSaveStore.Delete();
+                run = new Mudang.Core.Run.RunState(GameData.Db, lobby.State.PartyInSlotOrder(), UnityEngine.Random.Range(1, int.MaxValue));
+            }
+            RunSession.StartMultiHost(run, lobby.State.Owner);
         }
 
         void Refresh()
@@ -172,6 +199,8 @@ namespace Mudang.UI.Title
             }
 
             releaseButton.gameObject.SetActive(lobby.IsMulti && s.Owner[selectedSlot] == me);
+            savedRunButton.gameObject.SetActive(lobby.IsMulti && lobby.IsHost && (RunSaveStore.Exists || s.Locked));
+            savedRunLabel.text = s.Locked ? "새 판으로" : "저장한 판 이어 하기";
             startButton.gameObject.SetActive(lobby.IsHost);
             var why = s.CanStart();
             startButton.interactable = why == null;

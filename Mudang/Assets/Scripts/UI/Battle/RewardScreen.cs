@@ -1,6 +1,5 @@
-using System;
-using System.Collections.Generic;
 using Mudang.Core.Run;
+using Mudang.Run;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -10,53 +9,49 @@ namespace Mudang.UI.Battle
     /// <summary>
     /// 전투 결과 · 보상 화면 (전투 씬 안의 덮개). 성적 · 돈 · 옥구슬 + 캐릭터마다 3개 중 1개 (건너뛰기 가능).
     /// 캐릭터 한 줄 = Columns 아래 RewardColumn 오브젝트 하나 (씬에 3개를 미리 둠).
+    /// 멀티: 각자 자기 캐릭터 것만 고름. 모두 고르면 지도로 넘어감.
     /// </summary>
     public class RewardScreen : MonoBehaviour
     {
         [SerializeField] TMP_Text headerText;
         [SerializeField] RewardColumn[] columns = new RewardColumn[3];
         [SerializeField] RewardOptionView optionPrefab;
+        [Tooltip("지금은 쓰지 않음: 모두 고르면 자동으로 지도로 넘어감")]
         [SerializeField] Button continueButton;
         [SerializeField] TMP_Text messageText;
 
-        RunState run;
-        Action onDone;
+        string shownKey; // 같은 보상이면 다시 만들지 않음 (손님 PC는 판 모습마다 새 객체라 등급 · 선택지로 비교)
 
-        void Awake() => continueButton.onClick.AddListener(() => onDone?.Invoke());
+        void OnEnable() => RunSession.Message += ShowMessage;
+        void OnDisable() => RunSession.Message -= ShowMessage;
 
-        public void Show(RunState run, Action done)
+        void ShowMessage(string m) { if (messageText != null) messageText.text = m ?? ""; }
+
+        public void Show(RunState run)
         {
-            this.run = run;
-            onDone = done;
-            gameObject.SetActive(true);
             var r = run.Reward;
+            if (r == null) return;
+            gameObject.SetActive(true);
+            continueButton.gameObject.SetActive(false);
             headerText.text = $"성적 {r.Grade}   돈 +{r.Gold}" + (r.GoldStolen > 0 ? $" (도둑맞음 -{r.GoldStolen})" : "") + $"   옥구슬 +{r.Jade}";
+
+            string key = r.Grade + string.Join("|", r.Options.ConvertAll(o => string.Join(",", o.ConvertAll(x => x.Name))));
+            bool rebuild = key != shownKey;
+            shownKey = key;
+
             for (int i = 0; i < columns.Length; i++)
             {
                 bool on = i < run.Party.Count;
                 columns[i].gameObject.SetActive(on);
                 if (!on) continue;
                 int member = i;
-                columns[i].Build(run.Party[i].Def.Name, r.Options[i], optionPrefab,
-                    pick => Take(member, pick), () => Take(member, -1));
+                if (rebuild)
+                    columns[i].Build(run.Party[i].Def.Name, r.Options[i], optionPrefab,
+                        pick => RunSession.Do(RunCommand.TakeReward(member, pick)),
+                        () => RunSession.Do(RunCommand.TakeReward(member, -1)));
+                bool mine = RunSession.ControlsMember(i);
+                columns[i].SetState(r.Done[i], mine, RunSession.SlotOwnerName(run.Party[i].Slot));
             }
-            Refresh();
-        }
-
-        void Take(int member, int option)
-        {
-            var err = run.TakeReward(member, option);
-            if (messageText != null) messageText.text = err ?? "";
-            Refresh();
-        }
-
-        void Refresh()
-        {
-            var r = run.Reward;
-            bool all = r == null || r.AllDone;
-            for (int i = 0; i < columns.Length && i < run.Party.Count; i++)
-                columns[i].SetDone(r == null || r.Done[i]);
-            continueButton.gameObject.SetActive(all);
         }
     }
 }

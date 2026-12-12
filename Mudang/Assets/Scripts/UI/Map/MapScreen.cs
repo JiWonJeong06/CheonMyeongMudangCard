@@ -13,6 +13,7 @@ namespace Mudang.UI.Map
     /// <summary>
     /// 지도 화면. 판이 없으면(이 씬에서 바로 Play) Inspector의 파티로 새 판을 만든다.
     /// 칸 배치 간격 · 색은 Inspector와 프리팹에서 고친다.
+    /// 멀티: 칸을 누르면 투표 (모두 투표하면 정해짐, 동률이면 방장), 휴식은 모두 준비하면.
     /// </summary>
     public class MapScreen : MonoBehaviour
     {
@@ -60,32 +61,56 @@ namespace Mudang.UI.Map
 
         void Start()
         {
-            restButton.onClick.AddListener(() => { Show(run.Rest()); Refresh(); });
+            restButton.onClick.AddListener(() => RunSession.Do(RunCommand.Ready()));
+            restLabel = restButton.GetComponentInChildren<TMP_Text>();
             deckButton.onClick.AddListener(() => deckScreen.Open(run));
             // 판 결과 → 타이틀로 (저장 파일은 판이 끝날 때 이미 지움)
-            newRunButton.onClick.AddListener(() => { RunSaveStore.Delete(); RunSession.Current = null; RunSession.GoToTitle(); });
-            // 지도에서 타이틀로: 칸을 고르는 때라 이미 저장돼 있음 → 타이틀의 「이어 하기」로 돌아옴
-            titleButton.onClick.AddListener(() => { if (run.CanSave) RunSaveStore.Save(run); RunSession.Current = null; RunSession.GoToTitle(); });
+            newRunButton.onClick.AddListener(() => RunSession.LeaveToTitle());
+            // 지도에서 타이틀로: 칸을 고르는 때라 이미 저장돼 있음 → 타이틀의 「이어 하기」로 (멀티면 방에서 나감)
+            titleButton.onClick.AddListener(() => RunSession.LeaveToTitle());
             shopScreen.gameObject.SetActive(false);
             deckScreen.gameObject.SetActive(false);
             NewRunIfNeeded();
+            RunSession.Changed += OnChanged;
+            RunSession.Message += Show;
+            if (run == null) { Show("방장에게서 판을 받는 중…"); return; }
             Build();
             Refresh();
             ScrollToCurrent();
         }
 
+        void OnDestroy()
+        {
+            RunSession.Changed -= OnChanged;
+            RunSession.Message -= Show;
+        }
+
+        TMP_Text restLabel;
+
+        void OnChanged()
+        {
+            if (RunSession.Current == null) return;
+            bool rebuild = run == null || run.Map.Nodes.Count != RunSession.Current.Map.Nodes.Count || views.Count == 0;
+            run = RunSession.Current;
+            if (rebuild) { Build(); ScrollToCurrent(); }
+            else foreach (var v in views.Values) v.Rebind(run.Map.Get(v.Node.Id));
+            Refresh();
+        }
+
         void NewRunIfNeeded()
         {
             if (RunSession.Current != null) { run = RunSession.Current; return; }
+            if (RunSession.IsClient) return; // 손님: 방장이 보낼 때까지 기다림
+            RunState start = null;
             if (continueSavedRun && RunSaveStore.Exists)
             {
-                run = RunSaveStore.Load(GameData.Db, out var error);
-                if (run != null) { RunSession.Current = run; Show("저장한 판을 이어서 해요"); return; }
-                Show("저장 파일을 쓸 수 없어 새 판을 시작해요: " + error);
+                start = RunSaveStore.Load(GameData.Db, out var error);
+                Show(start != null ? "저장한 판을 이어서 해요" : "저장 파일을 쓸 수 없어 새 판을 시작해요: " + error);
             }
-            run = new RunState(GameData.Db, partyIds.Where(id => !string.IsNullOrEmpty(id)).Take(3).ToList(),
+            start ??= new RunState(GameData.Db, partyIds.Where(id => !string.IsNullOrEmpty(id)).Take(3).ToList(),
                 randomSeedEachTime ? Random.Range(1, int.MaxValue) : seed);
-            RunSession.Current = run;
+            RunSession.StartSolo(start, loadScene: false);
+            run = RunSession.Current;
         }
 
         void Build()
@@ -133,8 +158,15 @@ namespace Mudang.UI.Map
         {
             var choices = new HashSet<int>(run.Choices().Select(n => n.Id));
             var visited = new HashSet<int>(run.Visited);
+            var coop = RunSession.Coop;
             foreach (var v in views.Values)
-                v.Refresh(choices.Contains(v.Node.Id), run.Current == v.Node, visited.Contains(v.Node.Id));
+            {
+                v.Refresh(choices.Contains(v.Node.Id), run.Current != null && run.Current.Id == v.Node.Id, visited.Contains(v.Node.Id));
+                // 투표 표시: 누가 이 칸에 투표했는지
+                var who = Enumerable.Range(0, coop.VoteNodes.Count).Where(i => coop.VoteNodes[i] == v.Node.Id)
+                    .Select(i => RunSession.PlayerName(coop.VotePlayers[i])).ToList();
+                v.SetVotes(who.Count > 0 ? string.Join("\n", who) : "");
+            }
             foreach (var (line, from, to) in lines)
             {
                 int fi = run.Visited.IndexOf(from);
@@ -144,23 +176,22 @@ namespace Mudang.UI.Map
 
             moneyText.text = $"돈 {run.Gold}   옥구슬 {run.Jade}";
             partyText.text = string.Join("\n", run.Party.Select(m =>
-                $"{m.Def.Name}  체력 {m.Hp}/{m.MaxHp}  덱 {m.Deck.Count}장" +
+                $"{m.Def.Name}{(RunSession.IsMulti ? $" ({RunSession.SlotOwnerName(m.Slot)})" : "")}  체력 {m.Hp}/{m.MaxHp}  덱 {m.Deck.Count}장" +
                 (m.Equipment.Count > 0 ? "  장비: " + string.Join(", ", m.Equipment.Values.Select(e => e.Name)) : "")));
 
             restPanel.SetActive(run.Phase == RunPhase.Rest);
-            if (run.Phase == RunPhase.Shop && !shopScreen.gameObject.activeSelf)
-                shopScreen.Open(run, () => { Show(run.LeaveShop()); shopScreen.gameObject.SetActive(false); Refresh(); });
+            if (restLabel != null)
+                restLabel.text = (coop.Ready.Contains(RunSession.LocalPlayer) && RunSession.IsMulti ? "준비 취소" : "휴식하기") + RunSession.CountText(coop.Ready);
+            if (run.Phase == RunPhase.Shop) shopScreen.Open(run);
+            else if (shopScreen.gameObject.activeSelf) shopScreen.gameObject.SetActive(false);
+            if (deckScreen.gameObject.activeSelf) deckScreen.Open(run);
 
-            // 저장: 칸을 고를 때(= 앞 칸을 마친 뒤)마다. 판이 끝나면 지움
-            if (run.CanSave) RunSaveStore.Save(run);
-            if (run.Phase == RunPhase.Won || run.Phase == RunPhase.Lost) RunSaveStore.Delete();
             resultPanel.SetActive(run.Phase == RunPhase.Won || run.Phase == RunPhase.Lost);
-            titleButton.gameObject.SetActive(run.CanSave);
+            titleButton.gameObject.SetActive(run.CanSave || RunSession.IsMulti);
+            if (RunSession.IsMulti && run.Phase == RunPhase.ChooseNode)
+                Show(coop.VotePlayers.Contains(RunSession.LocalPlayer) ? $"투표했어요{RunSession.CountText(coop.VotePlayers)} — 다른 칸을 눌러 바꿀 수 있어요" : "갈 칸에 투표해 주세요 (동률이면 방장)");
             if (run.Phase == RunPhase.Won) resultText.text = $"억쇠를 봉인했다!\n판 클리어\n돈 {run.Gold} · 옥구슬 {run.Jade}";
             else if (run.Phase == RunPhase.Lost) resultText.text = $"전멸…\n{run.Current.Floor}층에서 판이 끝났어요";
-
-            // 전투 칸이면 (전투 씬에서 돌아왔는데 아직 전투면) 바로 전투로
-            if (run.Phase == RunPhase.Battle) RunSession.GoToBattle();
         }
 
         void ScrollToCurrent()
@@ -170,11 +201,7 @@ namespace Mudang.UI.Map
             scroll.verticalNormalizedPosition = Mathf.Clamp01((floor - 1f) / (run.Map.Floors + 1f));
         }
 
-        void OnNodeClicked(MapNodeView v)
-        {
-            Show(run.Choose(v.Node.Id));
-            Refresh();
-        }
+        void OnNodeClicked(MapNodeView v) => RunSession.Do(RunCommand.VoteNode(v.Node.Id));
 
         void Show(string error) { if (messageText != null) messageText.text = error ?? ""; }
     }

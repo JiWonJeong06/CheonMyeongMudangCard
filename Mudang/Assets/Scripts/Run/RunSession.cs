@@ -1,28 +1,51 @@
-﻿using System.Collections.Generic;
+using System;
+using System.Collections.Generic;
 using Mudang.Core.Run;
 using Mudang.Data;
+using Mudang.Network;
+using Unity.Netcode;
+using UnityEngine;
 using UnityEngine.SceneManagement;
+using BattleCore = Mudang.Core.Battle.Battle;
 
 namespace Mudang.Run
 {
     /// <summary>
-    /// 씬이 바뀌어도 이어지는 지금 판. 지도 씬이 만들고, 전투 씬이 읽는다.
-    /// (멀티에서는 방장만 들고 있고 손님에게는 보여 줄 것만 보낸다 — 8단계)
+    /// 씬이 바뀌어도 이어지는 지금 판. 화면은 여기서 판 · 전투를 읽고, 명령은 Do()로 보낸다.
+    /// - 혼자 하기 · 방장: RunHost가 직접 계산 (방장은 바뀔 때마다 손님에게 판 모습을 보냄)
+    /// - 손님: 방장이 보낸 판 모습으로 만든 「보기용 판」을 들고, 명령은 방장에게 보냄
+    /// 씬(지도 · 전투)은 판 단계에 맞춰 바꾼다 (멀티면 방장이 바꾸고 손님은 따라감).
     /// </summary>
     public static class RunSession
     {
-        public static RunState Current;
-
         public const string TitleScene = "Title";
         public const string MapScene = "Map";
         public const string BattleScene = "Battle";
+
+        public static RunHost Host { get; private set; }
+        public static RunState Current { get; private set; }
+        public static BattleCore CurrentBattle { get; private set; }
+        public static CoopSnap Coop { get; private set; } = new CoopSnap();
+        public static bool IsMulti { get; private set; }
+        public static bool IsClient => IsMulti && Host == null;
+        public static int LocalPlayer { get; private set; }
+
+        /// <summary>판 · 전투가 바뀜 → 화면 다시 그리기.</summary>
+        public static event Action Changed;
+
+        /// <summary>명령이 거절된 이유 등 (화면 아래 글).</summary>
+        public static event Action<string> Message;
+
+        /// <summary>타이틀에 돌아갔을 때 보여 줄 글 (방장이 나감 등).</summary>
+        public static string TitleMessage;
+
+        // ================= 시작 · 끝 =================
 
         /// <summary>새 판 (자리 1 · 2 · 3 순서의 캐릭터 = 진형). 저장한 판은 지움.</summary>
         public static void StartNew(IList<string> partyInSlotOrder)
         {
             RunSaveStore.Delete();
-            Current = new RunState(GameData.Db, partyInSlotOrder, UnityEngine.Random.Range(1, int.MaxValue));
-            GoToMap();
+            StartSolo(new RunState(GameData.Db, partyInSlotOrder, UnityEngine.Random.Range(1, int.MaxValue)));
         }
 
         /// <summary>저장한 판 이어 하기. 못 읽으면 이유.</summary>
@@ -30,13 +53,151 @@ namespace Mudang.Run
         {
             var run = RunSaveStore.Load(GameData.Db, out var error);
             if (run == null) return error ?? "저장한 판이 없어요";
-            Current = run;
-            GoToMap();
+            StartSolo(run);
             return null;
         }
 
+        /// <summary>혼자 하기 (지도 · 전투 씬에서 바로 Play할 때는 loadScene = false).</summary>
+        public static void StartSolo(RunState run, bool loadScene = true)
+        {
+            End();
+            IsMulti = false;
+            LocalPlayer = 0;
+            SetHost(new RunHost(run, new[] { 0, 0, 0 }));
+            if (loadScene) SyncScene();
+            Changed?.Invoke();
+        }
+
+        /// <summary>멀티 방장: 대기실의 자리 주인(손님 번호)으로 판 시작. 손님들은 RunNet이 생기면 따라온다.</summary>
+        public static void StartMultiHost(RunState run, IList<int> slotOwners)
+        {
+            End();
+            IsMulti = true;
+            LocalPlayer = RunHost.HostPlayer;
+            SetHost(new RunHost(run, slotOwners));
+            RunNet.SpawnForHost();
+            SyncScene();
+        }
+
+        /// <summary>손님: 방장이 보낸 판 모습을 받음.</summary>
+        public static void ApplyView(RunView view)
+        {
+            var run = RunState.FromView(GameData.Db, view, out var battle, out var error);
+            if (run == null) { Debug.LogWarning("[무당 멀티] 판 모습을 못 읽음: " + error); return; }
+            IsMulti = true;
+            Host = null;
+            LocalPlayer = NetworkManager.Singleton != null ? (int)NetworkManager.Singleton.LocalClientId : 0;
+            Current = run;
+            CurrentBattle = battle;
+            Coop = view.Coop ?? new CoopSnap();
+            Changed?.Invoke();
+        }
+
+        /// <summary>판을 내려놓음 (저장 파일은 그대로).</summary>
+        public static void End()
+        {
+            if (Host != null) Host.Changed -= OnHostChanged;
+            Host = null;
+            Current = null;
+            CurrentBattle = null;
+            Coop = new CoopSnap();
+            IsMulti = false;
+        }
+
+        /// <summary>타이틀로. 멀티면 방에서 나감 (방장이 나가면 판이 끝나고, 저장은 마지막으로 마친 칸까지).</summary>
+        public static async void LeaveToTitle(string message = null)
+        {
+            bool multi = IsMulti;
+            End();
+            TitleMessage = message;
+            if (multi && SessionManager.Instance != null) await SessionManager.Instance.LeaveAsync();
+            SceneManager.LoadScene(TitleScene);
+        }
+
+        /// <summary>손님: 방장과 끊김.</summary>
+        public static void LostHost()
+        {
+            if (!IsClient) return;
+            LeaveToTitle("방장과 연결이 끊겨 판이 끝났어요.");
+        }
+
+        static void SetHost(RunHost host)
+        {
+            Host = host;
+            Host.Changed += OnHostChanged;
+            Current = host.Run;
+            CurrentBattle = host.Battle;
+            Coop = host.Coop();
+        }
+
+        static void OnHostChanged()
+        {
+            Current = Host.Run;
+            CurrentBattle = Host.Battle;
+            Coop = Host.Coop();
+            // 저장: 칸을 고를 때(= 앞 칸을 마친 뒤)마다, 판이 끝나면 지움. 멀티면 방장 PC에만
+            if (Current.CanSave) RunSaveStore.Save(Current);
+            if (Current.Phase == RunPhase.Won || Current.Phase == RunPhase.Lost) RunSaveStore.Delete();
+            if (IsMulti && RunNet.Instance != null) RunNet.Instance.Broadcast();
+            SyncScene();
+            Changed?.Invoke();
+        }
+
+        // ================= 명령 =================
+
+        public static void Do(RunCommand command)
+        {
+            if (IsClient)
+            {
+                if (RunNet.Instance == null) { Message?.Invoke("방장과 연결 중이에요"); return; }
+                RunNet.Instance.Send(command);
+                return;
+            }
+            if (Host == null) return;
+            Message?.Invoke(Host.Apply(LocalPlayer, command) ?? "");
+        }
+
+        /// <summary>방장이 손님 명령을 거절한 이유 (손님 PC).</summary>
+        public static void ShowRefusal(string reason) => Message?.Invoke(reason);
+
+        /// <summary>내가 이 자리 캐릭터를 조작하는지.</summary>
+        public static bool ControlsSlot(int slot)
+        {
+            if (!IsMulti) return true;
+            return slot >= 0 && slot < Coop.SlotOwner.Count && Coop.SlotOwner[slot] == LocalPlayer;
+        }
+
+        public static bool ControlsMember(int memberIndex) =>
+            Current != null && memberIndex >= 0 && memberIndex < Current.Party.Count && ControlsSlot(Current.Party[memberIndex].Slot);
+
+        public static string PlayerName(int p) => p == RunHost.HostPlayer ? "방장" : $"손님 {p}";
+
+        /// <summary>그 자리를 조작하는 사람 이름 (멀티일 때만).</summary>
+        public static string SlotOwnerName(int slot) =>
+            IsMulti && slot >= 0 && slot < Coop.SlotOwner.Count ? PlayerName(Coop.SlotOwner[slot]) : "";
+
+        /// <summary>「 (1/2)」 같은 준비 · 투표 수 (멀티일 때만).</summary>
+        public static string CountText(IList<int> list) => IsMulti ? $" ({list.Count}/{Coop.Players.Count})" : "";
+
+        // ================= 씬 =================
+
+        static string loading;
+
+        static RunSession() => SceneManager.sceneLoaded += (s, m) => { if (s.name == loading) loading = null; };
+
+        /// <summary>판 단계에 맞는 씬으로 (전투 · 보상 = 전투 씬, 나머지 = 지도 씬).</summary>
+        static void SyncScene()
+        {
+            if (Current == null || IsClient) return;
+            string want = Current.Phase == RunPhase.Battle || Current.Phase == RunPhase.Reward ? BattleScene : MapScene;
+            if (SceneManager.GetActiveScene().name == want || loading == want) return;
+            loading = want;
+            var nm = NetworkManager.Singleton;
+            if (IsMulti && nm != null && nm.IsServer && nm.SceneManager != null)
+                nm.SceneManager.LoadScene(want, LoadSceneMode.Single);
+            else SceneManager.LoadScene(want);
+        }
+
         public static void GoToTitle() => SceneManager.LoadScene(TitleScene);
-        public static void GoToMap() => SceneManager.LoadScene(MapScene);
-        public static void GoToBattle() => SceneManager.LoadScene(BattleScene);
     }
 }
