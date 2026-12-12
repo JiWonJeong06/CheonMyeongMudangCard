@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using Mudang.Core.Run;
 using Mudang.Data;
@@ -114,11 +114,13 @@ namespace Mudang.Run
             SceneManager.LoadScene(TitleScene);
         }
 
-        /// <summary>손님: 방장과 끊김.</summary>
-        public static void LostHost()
+        /// <summary>멀티 연결이 끊김 (일부러 나간 게 아닐 때). 방장 PC의 저장은 마지막으로 마친 칸까지 남아 있음.</summary>
+        public static void ConnectionLost(bool wasHost)
         {
-            if (!IsClient) return;
-            LeaveToTitle("방장과 연결이 끊겨 판이 끝났어요.");
+            if (!IsMulti) return;
+            LeaveToTitle(wasHost
+                ? "연결이 끊겨 판을 멈췄어요. 방을 다시 만들고 「저장한 판 이어 하기」로 이어 할 수 있어요."
+                : "방장과 연결이 끊겨 판이 끝났어요.");
         }
 
         static void SetHost(RunHost host)

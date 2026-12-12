@@ -1,6 +1,7 @@
-using System;
+﻿using System;
 using System.IO;
 using System.IO.Compression;
+using System.Linq;
 using System.Text;
 using Mudang.Core.Run;
 using Mudang.Run;
@@ -47,7 +48,8 @@ namespace Mudang.Network
         {
             if (IsServer && NetworkManager != null) NetworkManager.OnClientDisconnectCallback -= OnClientLeft;
             if (Instance == this) Instance = null;
-            if (!IsServer) RunSession.LostHost();
+            // 일부러 나간 게 아니면 (끊김 · 방장 나감) 타이틀로
+            if (RunSession.IsMulti) RunSession.ConnectionLost(IsServer);
         }
 
         static int ToPlayer(ulong id) => id > 1000 ? 1000 : (int)id;
@@ -88,15 +90,41 @@ namespace Mudang.Network
 
         // ---------- 방장 → 손님 ----------
 
+        // 판 모습은 조각(4KB)으로 나눠 보냄: Netcode 기본 최대 크기(6KB)를 넘지 않게
+        const int ChunkSize = 4000;
+        const int MaxChunks = 256;
+        int sendSeq;
+        int recvSeq = -1, recvCount;
+        byte[][] recvParts;
+
         public void Broadcast()
         {
-            if (!IsServer || RunSession.Host == null) return;
-            ViewRpc(Pack(RunSession.Host.View()));
+            if (!IsServer || RunSession.Host == null || !IsSpawned) return;
+            var data = Pack(RunSession.Host.View());
+            int count = (data.Length + ChunkSize - 1) / ChunkSize;
+            if (count > MaxChunks) { Debug.LogError("[무당 멀티] 판 모습이 너무 큼"); return; }
+            sendSeq++;
+            for (int i = 0; i < count; i++)
+            {
+                int len = Math.Min(ChunkSize, data.Length - i * ChunkSize);
+                var part = new byte[len];
+                Buffer.BlockCopy(data, i * ChunkSize, part, 0, len);
+                ViewChunkRpc(sendSeq, i, count, part);
+            }
         }
 
         [Rpc(SendTo.NotServer)]
-        void ViewRpc(byte[] data)
+        void ViewChunkRpc(int seq, int index, int count, byte[] part)
         {
+            if (count <= 0 || count > MaxChunks || index < 0 || index >= count || part == null || part.Length > ChunkSize) return;
+            if (seq != recvSeq) { recvSeq = seq; recvCount = 0; recvParts = new byte[count][]; }
+            if (recvParts.Length != count || recvParts[index] != null) return;
+            recvParts[index] = part;
+            if (++recvCount < count) return;
+            var data = new byte[recvParts.Sum(p => p.Length)];
+            int at = 0;
+            foreach (var p in recvParts) { Buffer.BlockCopy(p, 0, data, at, p.Length); at += p.Length; }
+            recvParts = null;
             var view = Unpack(data);
             if (view != null) RunSession.ApplyView(view);
         }

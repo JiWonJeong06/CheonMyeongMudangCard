@@ -50,6 +50,9 @@ namespace Mudang.Network
             subscribed.ConnectionApprovalCallback = ApproveConnection;
             subscribed.OnClientConnectedCallback += OnClientConnected;
             subscribed.OnClientDisconnectCallback += OnClientDisconnected;
+            subscribed.OnTransportFailure += OnTransportFailure;
+            subscribed.OnServerStopped += OnStopped;
+            subscribed.OnClientStopped += OnStopped;
         }
 
         void OnDestroy()
@@ -59,6 +62,9 @@ namespace Mudang.Network
                 subscribed.ConnectionApprovalCallback = null;
                 subscribed.OnClientConnectedCallback -= OnClientConnected;
                 subscribed.OnClientDisconnectCallback -= OnClientDisconnected;
+                subscribed.OnTransportFailure -= OnTransportFailure;
+                subscribed.OnServerStopped -= OnStopped;
+                subscribed.OnClientStopped -= OnStopped;
             }
             if (Instance == this) Instance = null;
         }
@@ -70,8 +76,10 @@ namespace Mudang.Network
             if (!await BeginAsync()) return;
             try
             {
+                // 암호화(DTLS)는 새 방식(WithNetworkOptions)으로 지정
                 var options = new SessionOptions { MaxPlayers = MaxPlayers }
-                    .WithRelayNetwork(new RelayNetworkOptions(RelayProtocol.DTLS));
+                    .WithNetworkOptions(new NetworkOptions { RelayProtocol = RelayProtocol.DTLS })
+                    .WithRelayNetwork();
                 session = await MultiplayerService.Instance.CreateSessionAsync(options);
                 Say($"방을 만들었어요. 초대 코드: {session.Code}");
             }
@@ -121,9 +129,6 @@ namespace Mudang.Network
                 IsBusy = false;
                 return false;
             }
-            // 판 모습(압축)이 한 번에 갈 수 있게 (기본 6KB)
-            var transport = NetworkManager.Singleton.GetComponent<Unity.Netcode.Transports.UTP.UnityTransport>();
-            if (transport != null) transport.MaxPayloadSize = 256 * 1024;
             // 손님 · 방장 모두 내 버전을 실어 보냄
             NetworkManager.Singleton.NetworkConfig.ConnectionData =
                 Encoding.UTF8.GetBytes(NetVersion.BuildPayload(Application.version));
@@ -163,6 +168,26 @@ namespace Mudang.Network
             string reason = string.IsNullOrEmpty(nm.DisconnectReason) ? "방장과 연결이 끊겼어요." : nm.DisconnectReason;
             Say(reason);
             _ = LeaveAsync();
+        }
+
+        // ================= 끊김 정리 =================
+
+        /// <summary>Relay 연결이 끊김 (Netcode가 알아서 멈춤) → 방을 정리해야 다시 만들 수 있음.</summary>
+        void OnTransportFailure() => Say("Relay 서버와 연결이 끊겼어요. 방을 다시 만들어 주세요.");
+
+        /// <summary>Netcode가 멈췄는데 방(세션)이 남아 있으면 정리 (끊김 · 거절 · 방장 나감 모두).</summary>
+        void OnStopped(bool wasHost)
+        {
+            if (session == null) return;
+            var s = session;
+            session = null;
+            _ = LeaveQuietly(s);
+            Changed?.Invoke();
+        }
+
+        static async Task LeaveQuietly(ISession s)
+        {
+            try { await s.LeaveAsync(); } catch (Exception e) { Debug.LogWarning("[무당 연결] 방 정리: " + e.Message); }
         }
 
         // ================= 기록 =================
