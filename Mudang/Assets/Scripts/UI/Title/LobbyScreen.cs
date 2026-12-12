@@ -58,6 +58,12 @@ namespace Mudang.UI.Title
 
         void Awake()
         {
+            // 그림 칸이 연결 안 된 예전 씬이면: 일러스트 글자 상자의 바탕 그림을 그림 칸으로 씀
+            if (illustrationImage == null && illustrationText != null)
+            {
+                illustrationImage = illustrationText.transform.parent.GetComponent<Image>();
+                if (illustrationImage != null) { illustrationImage.color = Color.white; illustrationImage.preserveAspect = true; }
+            }
             for (int i = 0; i < slotButtons.Length; i++)
             {
                 int k = i;
@@ -186,7 +192,7 @@ namespace Mudang.UI.Title
             {
                 var art = Resources.Load<Sprite>("Illust/" + d.Id);
                 if (illustrationImage != null) { illustrationImage.sprite = art; illustrationImage.enabled = art != null; }
-                else art = null; // 그림 칸이 연결 안 된 씬이면 이름 글자로
+                else art = null;
                 illustrationText.text = art != null ? "" : Texts.T("lobby.13", d.Name);
                 descriptionText.text = Describe(db, d);
             }
