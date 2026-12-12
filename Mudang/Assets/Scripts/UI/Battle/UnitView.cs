@@ -39,6 +39,8 @@ namespace Mudang.UI.Battle
         Action<UnitView> onClick;
         Action<UnitView, bool> onHover; // 멀티: 노리는 대상을 동료에게 보여 주기
         Sprite defaultSprite;
+        Sprite[] idleFrames;   // 아이들 모션 (Resources/DotIdle/아이디/00, 01, …). 없으면 첫 장면만
+        float idleFps, idleTime;
 
         void Awake()
         {
@@ -56,6 +58,23 @@ namespace Mudang.UI.Battle
             var dot = id != null ? Resources.Load<Sprite>("Dot/" + id) : null;
             body.sprite = dot != null ? dot : defaultSprite;
             body.preserveAspect = dot != null;
+            // 아이들 모션: 뱀서 천명과 같은 속도 (캐릭터 초당 6장, 억쇠 · 어린 억쇠 10장)
+            idleFrames = id != null ? Resources.LoadAll<Sprite>("DotIdle/" + id) : null;
+            if (idleFrames != null && idleFrames.Length > 1)
+            {
+                System.Array.Sort(idleFrames, (a, b) => string.CompareOrdinal(a.name, b.name));
+                idleFps = unit.IsAlly ? 6f : 10f;
+                idleTime = UnityEngine.Random.value * idleFrames.Length / idleFps; // 모두 똑같이 움직이지 않게
+                body.sprite = idleFrames[0];
+            }
+            else idleFrames = null;
+        }
+
+        void Update()
+        {
+            if (idleFrames == null || Unit == null || Unit.Downed) return;
+            idleTime += Time.deltaTime;
+            body.sprite = idleFrames[(int)(idleTime * idleFps) % idleFrames.Length];
         }
 
         public void OnPointerEnter(PointerEventData e) => onHover?.Invoke(this, true);
