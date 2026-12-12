@@ -63,16 +63,16 @@ namespace Mudang.UI.Map
 
             var m = run.Party[member];
             bool mine = RunSession.ControlsMember(member);
-            headerText.text = $"{m.Def.Name}  체력 {m.Hp}/{m.MaxHp}  덱 {m.Deck.Count}장"
-                              + (RunSession.IsMulti ? $"  ({RunSession.SlotOwnerName(m.Slot)}{(mine ? " · 나" : "")})" : "");
+            headerText.text = Texts.T("decklist.01", m.Def.Name, m.Hp, m.MaxHp, m.Deck.Count)
+                              + (RunSession.IsMulti ? Texts.T("decklist.02", RunSession.SlotOwnerName(m.Slot), (mine ? Texts.T("common.01") : "")) : "");
             int mi = member;
 
             var lines = new List<(string name, string detail, (string, Action)[] acts)>();
             foreach (EquipSlot slot in Enum.GetValues(typeof(EquipSlot)))
             {
-                if (!m.Equipment.TryGetValue(slot, out var e)) { lines.Add(($"[{Korean.Name(slot)}] 없음", "", new (string, Action)[0])); continue; }
+                if (!m.Equipment.TryGetValue(slot, out var e)) { lines.Add((Texts.T("decklist.03", Korean.Name(slot)), "", new (string, Action)[0])); continue; }
                 var acts = mode == DeckListMode.EquipShop && mine
-                    ? new (string, Action)[] { ($"팔기 +{run.EquipSellPrice(e)}", () => RunSession.Do(RunCommand.SellEquipment(mi, (int)slot))) }
+                    ? new (string, Action)[] { (Texts.T("decklist.04", run.EquipSellPrice(e)), () => RunSession.Do(RunCommand.SellEquipment(mi, (int)slot))) }
                     : new (string, Action)[0];
                 lines.Add(($"[{Korean.Name(slot)}] {e.Name} ({Korean.Name(e.Grade)})", Fill(e.Text, e.N, e.M), acts));
             }
@@ -83,11 +83,11 @@ namespace Mudang.UI.Map
                 var acts = new List<(string, Action)>();
                 if (mode == DeckListMode.CardShop && mine)
                 {
-                    acts.Add(($"팔기 +{run.CardSellPrice}", () => RunSession.Do(RunCommand.SellCard(mi, idx))));
+                    acts.Add((Texts.T("decklist.04", run.CardSellPrice), () => RunSession.Do(RunCommand.SellCard(mi, idx))));
                     foreach (var up in run.UpgradeChoices(c.Id))
                     {
                         int path = up.UpgradePath == "A" ? 0 : 1;
-                        acts.Add(($"강화 {up.UpgradePath} -{run.UpgradePrice}", () => RunSession.Do(RunCommand.UpgradeCard(mi, idx, path))));
+                        acts.Add((Texts.T("decklist.05", up.UpgradePath, run.UpgradePrice), () => RunSession.Do(RunCommand.UpgradeCard(mi, idx, path))));
                     }
                 }
                 var detail = $"{c.Cost} · {CardView.TypeName(c.Type)} · {CardView.TargetName(c.Target)} — {CardView.FillNumbers(c)}";

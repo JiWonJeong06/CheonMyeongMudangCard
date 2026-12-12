@@ -1,4 +1,4 @@
-using Mudang.Run;
+﻿using Mudang.Run;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -36,7 +36,7 @@ namespace Mudang.UI.Title
 
         void Refresh()
         {
-            volumeText.text = $"소리 크기 {Mathf.RoundToInt(GameSettings.Volume * 100)}%";
+            volumeText.text = Texts.T("settings.01", Mathf.RoundToInt(GameSettings.Volume * 100));
             var r = GameSettings.Resolutions[GameSettings.ResolutionIndex];
             resolutionText.text = $"{r.x} × {r.y}";
         }

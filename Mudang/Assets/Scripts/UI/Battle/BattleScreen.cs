@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Linq;
 using Mudang.Core.Battle;
 using Mudang.Core.Data;
@@ -199,17 +199,17 @@ namespace Mudang.UI.Battle
             RefreshHand(actor, mine, showCard);
             RefreshTurnOrder();
 
-            roundText.text = $"{battle.Round}번째 바퀴";
+            roundText.text = Texts.T("battle.01", battle.Round);
             string owner = actor != null && inRun && RunSession.IsMulti ? $" ({RunSession.SlotOwnerName(actor.Slot)})" : "";
-            energyText.text = actor != null ? $"{actor.Name}{owner}\n에너지 {actor.Energy} / {actor.Def.EnergyMax}" : "";
+            energyText.text = actor != null ? Texts.T("battle.02", actor.Name, owner, actor.Energy, actor.Def.EnergyMax) : "";
             endTurnButton.interactable = mine && battle.PendingDiscard == 0;
 
             if (!mine && actor != null && battle.State == BattleState.Running)
-                promptText.text = $"{RunSession.SlotOwnerName(actor.Slot)}의 차례 — {actor.Name}" + (message.Length > 0 ? $"\n{message}" : "");
+                promptText.text = Texts.T("battle.03", RunSession.SlotOwnerName(actor.Slot), actor.Name) + (message.Length > 0 ? $"\n{message}" : "");
             else if (battle.PendingDiscard > 0)
-                promptText.text = $"버릴 카드를 {battle.PendingDiscard - discardPicks.Count}장 더 고르세요";
+                promptText.text = Texts.T("battle.04", battle.PendingDiscard - discardPicks.Count);
             else if (selectedCard >= 0)
-                promptText.text = $"「{actor?.Hand.FirstOrDefault(c => c.InstanceId == selectedCard)?.Def.Name}」 대상을 고르세요 (오른쪽 클릭 / Esc: 취소)";
+                promptText.text = Texts.T("battle.05", actor?.Hand.FirstOrDefault(c => c.InstanceId == selectedCard)?.Def.Name);
             else promptText.text = message;
 
             logText.text = string.Join("\n", battle.Log.Skip(Mathf.Max(0, battle.Log.Count - logLines)));
@@ -220,10 +220,10 @@ namespace Mudang.UI.Battle
             restartButton.gameObject.SetActive(!inRun);
             continueButton.gameObject.SetActive(inRun);
             if (continueLabel != null && inRun)
-                continueLabel.text = (RunSession.IsMulti && coop.Ready.Contains(RunSession.LocalPlayer) ? "준비 취소" : "계속") + RunSession.CountText(coop.Ready);
+                continueLabel.text = (RunSession.IsMulti && coop.Ready.Contains(RunSession.LocalPlayer) ? Texts.T("battle.06") : Texts.T("battle.07")) + RunSession.CountText(coop.Ready);
             if (battle.State == BattleState.Won)
-                resultText.text = $"승리!\n{battle.Round}바퀴 · 성적 {battle.Grade}" + (battle.GoldStolen > 0 ? $"\n도둑맞은 돈 {battle.GoldStolen}" : "");
-            else if (battle.State == BattleState.Lost) resultText.text = "전멸…\n성적 F";
+                resultText.text = Texts.T("battle.08", battle.Round, battle.Grade) + (battle.GoldStolen > 0 ? Texts.T("battle.09", battle.GoldStolen) : "");
+            else if (battle.State == BattleState.Lost) resultText.text = Texts.T("battle.10");
         }
 
         void RefreshHand(AllyUnit actor, bool mine, int showCard)

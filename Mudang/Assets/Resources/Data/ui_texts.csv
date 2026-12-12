@@ -1,0 +1,180 @@
+﻿키,글,메모
+battle.01,{0}번째 바퀴,BattleScreen.cs
+battle.02,{0}{1}\n에너지 {2} / {3},BattleScreen.cs
+battle.03,{0}의 차례 — {1},BattleScreen.cs
+battle.04,버릴 카드를 {0}장 더 고르세요,BattleScreen.cs
+battle.05,「{0}」 대상을 고르세요 (오른쪽 클릭 / Esc: 취소),BattleScreen.cs
+battle.06,준비 취소,BattleScreen.cs
+battle.07,계속,BattleScreen.cs
+battle.08,승리!\n{0}바퀴 · 성적 {1},BattleScreen.cs
+battle.09,\n도둑맞은 돈 {0},BattleScreen.cs
+battle.10,전멸…\n성적 F,BattleScreen.cs
+card.01, · 소멸,CardView.cs
+card.02,공격,CardView.cs
+card.03,스킬,CardView.cs
+card.04,지속,CardView.cs
+card.05,선두,CardView.cs
+card.06,후방,CardView.cs
+card.07,지정,CardView.cs
+card.08,무작위,CardView.cs
+card.09,전체,CardView.cs
+card.10,자신,CardView.cs
+card.11,지정 아군,CardView.cs
+card.12,아군 전체,CardView.cs
+card.13,다른 아군 전체,CardView.cs
+card.14,쓰러진 아군,CardView.cs
+rewardcolumn.01,골랐어요,RewardColumn.cs
+rewardcolumn.02,{0} 고르는 중,RewardColumn.cs
+rewardoption.01,카드 · {0} · {1} · {2},RewardOptionView.cs
+rewardoption.02,장비 · {0} · {1},RewardOptionView.cs
+reward.01,성적 {0}   돈 +{1},RewardScreen.cs
+reward.02, (도둑맞음 -{0}),RewardScreen.cs
+reward.03,   옥구슬 +{0},RewardScreen.cs
+turnorderitem.01,{0}\n속도 {1},TurnOrderItem.cs
+unit.01,쓰러짐,UnitView.cs
+unit.02,방어도 {0}  ,UnitView.cs
+unit.03,보호막 {0}  ,UnitView.cs
+unit.04,공격력 {0}  ,UnitView.cs
+unit.05,주술력 {0}  ,UnitView.cs
+unit.06,반격 {0}  ,UnitView.cs
+unit.07,버팀  ,UnitView.cs
+unit.08,{0}가 지킴  ,UnitView.cs
+unit.09,에너지 {0}/{1}\n덱 {2} · 버림 {3}\n손패: {4},UnitView.cs
+unit.10,앞줄,UnitView.cs
+unit.11,뒷줄,UnitView.cs
+unit.12,\n{0}(으)로 둔갑,UnitView.cs
+unit.13,\n훔친 돈 {0},UnitView.cs
+unit.14,\n2단계 (2번 행동),UnitView.cs
+unit.15,도망침,UnitView.cs
+unit.16,적 전체,UnitView.cs
+decklist.01,{0}  체력 {1}/{2}  덱 {3}장,DeckList.cs
+decklist.02,  ({0}{1}),DeckList.cs
+decklist.03,[{0}] 없음,DeckList.cs
+decklist.04,팔기 +{0},DeckList.cs
+decklist.05,강화 {0} -{1},DeckList.cs
+map.01,방장에게서 판을 받는 중…,MapScreen.cs
+map.02,저장한 판을 이어서 해요,MapScreen.cs
+map.03,저장 파일을 쓸 수 없어 새 판을 시작해요: ,MapScreen.cs
+map.04,돈 {0}   옥구슬 {1},MapScreen.cs
+map.05,{0}{1}  체력 {2}/{3}  덱 {4}장,MapScreen.cs
+map.06,  장비: ,MapScreen.cs
+map.07,휴식하기,MapScreen.cs
+map.08,투표했어요{0} — 다른 칸을 눌러 바꿀 수 있어요,MapScreen.cs
+map.09,갈 칸에 투표해 주세요 (동률이면 방장),MapScreen.cs
+map.10,억쇠를 봉인했다!\n판 클리어\n돈 {0} · 옥구슬 {1},MapScreen.cs
+map.11,전멸…\n{0}층에서 판이 끝났어요,MapScreen.cs
+shop.01,"카드 상점 — 사기 · 팔기 · 강화 (직업군 공통 카드만, 강화 {0})",ShopScreen.cs
+shop.02,장비 상점 — 사기 · 팔기 (같은 종류는 교체),ShopScreen.cs
+shop.03,나가기 취소,ShopScreen.cs
+shop.04,상점 나가기,ShopScreen.cs
+shop.05,사기,ShopScreen.cs
+shop.06,돈,ShopScreen.cs
+shop.07,옥구슬,ShopScreen.cs
+lobby.01,자리 1 · 앞,LobbyScreen.cs
+lobby.02,자리 2 · 가운데,LobbyScreen.cs
+lobby.03,자리 3 · 뒤,LobbyScreen.cs
+lobby.04,새 판으로 바꿨어요,LobbyScreen.cs
+lobby.05,저장한 판이 없어요,LobbyScreen.cs
+lobby.06,저장한 판을 이어 해요. 자리만 골라 주세요,LobbyScreen.cs
+lobby.07,먼저 내 자리를 골라 주세요,LobbyScreen.cs
+lobby.08,저장한 판을 못 읽었어요,LobbyScreen.cs
+lobby.09,비어 있음,LobbyScreen.cs
+lobby.10,누르면 맡기,LobbyScreen.cs
+lobby.11, (나),LobbyScreen.cs
+lobby.12,\n<size=70%>자리 {0}</size>,LobbyScreen.cs
+lobby.13,{0}\n<size=40%>(일러스트 자리)</size>,LobbyScreen.cs
+lobby.14,"자리를 고르고, 아래 얼굴을 눌러 캐릭터를 놓아요.\n자리 1이 맨 앞(선두), 자리 3이 맨 뒤예요. 한 판 동안 바뀌지 않아요.",LobbyScreen.cs
+lobby.15,초대 코드  {0},LobbyScreen.cs
+lobby.16,들어온 사람\n,LobbyScreen.cs
+lobby.17,{0}{1} — 자리 {2},LobbyScreen.cs
+lobby.18,새 판으로,LobbyScreen.cs
+lobby.19,저장한 판 이어 하기,LobbyScreen.cs
+lobby.20,게임 시작,LobbyScreen.cs
+lobby.21,게임 시작\n<size=55%>,LobbyScreen.cs
+lobby.22,방장,LobbyScreen.cs
+lobby.23,손님 {0},LobbyScreen.cs
+lobby.24,물리,LobbyScreen.cs
+lobby.25,마법,LobbyScreen.cs
+lobby.26,근거리,LobbyScreen.cs
+lobby.27,원거리,LobbyScreen.cs
+lobby.28,체력 {0}   속도 {1}   에너지 {2}/턴   손패 {3}\n,LobbyScreen.cs
+lobby.29,고유 카드: {0},LobbyScreen.cs
+settings.01,소리 크기 {0}%,SettingsScreen.cs
+title.01,버전 {0},TitleScreen.cs
+title.02,연결 중…,TitleScreen.cs
+title.03,새로 시작하면 저장한 판은 지워져요.,TitleScreen.cs
+runsave.01,저장 파일이 너무 큼,RunSaveStore.cs
+runsave.02,저장 파일을 읽지 못함: ,RunSaveStore.cs
+run.01,연결이 끊겨 판을 멈췄어요. 방을 다시 만들고 「저장한 판 이어 하기」로 이어 할 수 있어요.,RunSession.cs
+run.02,방장과 연결이 끊겨 판이 끝났어요.,RunSession.cs
+run.03,방장과 연결 중이에요,RunSession.cs
+lobby.30,방장만 할 수 있어요,LobbySync.cs
+runnet.01,판 모습이 너무 큼,RunNet.cs
+session.01,NetworkManager가 씬에 없음,SessionManager.cs
+session.02,방을 만들었어요. 초대 코드: {0},SessionManager.cs
+session.03,방 만들기 실패,SessionManager.cs
+session.04,초대 코드를 입력해 주세요.,SessionManager.cs
+session.05,방에 들어가는 중… (코드 {0}),SessionManager.cs
+session.06,참가 실패,SessionManager.cs
+session.07,방에서 나왔어요.,SessionManager.cs
+session.08,이미 방에 있거나 처리 중이에요.,SessionManager.cs
+session.09,온라인 서비스 연결 실패 (Project Settings → Services 연결을 확인해 주세요),SessionManager.cs
+session.10,접속 거절: {0},SessionManager.cs
+session.11,방장으로 시작했어요.,SessionManager.cs
+session.12,손님이 들어왔어요. (지금 {0}명),SessionManager.cs
+session.13,방에 들어왔어요. 버전 확인 통과.,SessionManager.cs
+session.14,손님이 나갔어요.,SessionManager.cs
+session.15,방장과 연결이 끊겼어요.,SessionManager.cs
+session.16,Relay 서버와 연결이 끊겼어요. 방을 다시 만들어 주세요.,SessionManager.cs
+common.01, · 나,DeckList.cs (내 캐릭터 표시)
+common.02, (나),LobbyScreen.cs (나 표시)
+scene_title.01,천명 : 무당,Scenes/Title.unity · Logo
+scene_title.02,이어 하기,Scenes/Title.unity · Label
+scene_title.03,설정,Scenes/Title.unity · Label
+scene_title.04,종료,Scenes/Title.unity · Label
+scene_title.05,버전,Scenes/Title.unity · Version
+scene_title.06,깡정 KKANGJEONG,Scenes/Title.unity · Company
+scene_title.07,시작 방식,Scenes/Title.unity · Header
+scene_title.08,혼자 하기,Scenes/Title.unity · Label
+scene_title.09,방 만들기 (초대 코드),Scenes/Title.unity · Label
+scene_title.10,초대 코드,Scenes/Title.unity · Placeholder
+scene_title.11,코드로 참가,Scenes/Title.unity · Label
+scene_title.12,Steam 친구 초대는 Steam을 붙인 뒤에 생겨요,Scenes/Title.unity · SteamNote
+scene_title.13,뒤로,Scenes/Title.unity · Label
+scene_title.14,자리,Scenes/Title.unity · Label
+scene_title.15,자리 비우기,Scenes/Title.unity · Label
+scene_title.16,나가기,Scenes/Title.unity · Label
+scene_title.17,소리 크기,Scenes/Title.unity · VolumeText
+scene_title.18,전체 화면,Scenes/Title.unity · Label
+scene_title.19,해상도 · 전체 화면은 빌드한 게임에서 적용돼요,Scenes/Title.unity · Note
+scene_title.20,닫기,Scenes/Title.unity · Label
+scene_map.01,돈 0   옥구슬 0,Scenes/Map.unity · MoneyText
+scene_map.02,"빛나는 칸을 눌러 이동\n(1층이 아래, 보스가 맨 위)",Scenes/Map.unity · HelpText
+scene_map.03,휴식\n모두 체력 30% 회복,Scenes/Map.unity · Text
+scene_map.04,쉬기,Scenes/Map.unity · Label
+scene_map.05,타이틀로,Scenes/Map.unity · Label
+scene_map.06,판 결과,Scenes/Map.unity · Text
+scene_map.07,덱 · 장비 보기,Scenes/Map.unity · Label
+scene_map.08,상점,Scenes/Map.unity · Title
+scene_map.09,돈 0,Scenes/Map.unity · Money
+scene_map.10,이름,Scenes/Map.unity · Label
+scene_battle.01,1번째 바퀴,Scenes/Battle.unity · RoundText
+scene_battle.02,에너지,Scenes/Battle.unity · EnergyText
+scene_battle.03,차례 끝,Scenes/Battle.unity · Label
+scene_battle.04,승리!,Scenes/Battle.unity · ResultText
+scene_battle.05,다시 싸우기,Scenes/Battle.unity · Label
+scene_battle.06,성적,Scenes/Battle.unity · Header
+scene_battle.07,캐릭터마다 하나씩 고르거나 건너뛰세요,Scenes/Battle.unity · Guide
+scene_battle.08,건너뛰기,Scenes/Battle.unity · Label
+scene_battle.09,지도로,Scenes/Battle.unity · Label
+prefab_cardview.01,카드 이름,Prefabs\UI\CardView.prefab · Name
+prefab_cardview.02,공격 · 선두,Prefabs\UI\CardView.prefab · Type
+prefab_cardview.03,효과,Prefabs\UI\CardView.prefab · Body
+prefab_deckrowview.01,카드,Prefabs\UI\DeckRowView.prefab · Name
+prefab_deckrowview.02,버튼,Prefabs\UI\DeckRowView.prefab · Label
+prefab_mapnodeview.01,● 지금,Prefabs\UI\MapNodeView.prefab · CurrentMark
+prefab_mapnodeview.02,일반,Prefabs\UI\MapNodeView.prefab · Label
+prefab_shopitemview.01,종류,Prefabs\UI\ShopItemView.prefab · Kind
+prefab_shopitemview.02,돈 150,Prefabs\UI\ShopItemView.prefab · Price
+prefab_shopitemview.03,팔림,Prefabs\UI\ShopItemView.prefab · SoldMark
+prefab_unitview.01,▼ 차례,Prefabs\UI\UnitView.prefab · TurnMarker

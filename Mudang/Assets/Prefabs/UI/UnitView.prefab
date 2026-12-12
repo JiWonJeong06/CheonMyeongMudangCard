@@ -285,6 +285,7 @@ GameObject:
   - component: {fileID: 6664409444958635368}
   - component: {fileID: 1839306693170972820}
   - component: {fileID: 457615034486799381}
+  - component: {fileID: 1881465550135666846}
   m_Layer: 0
   m_Name: Name
   m_TagString: Untagged
@@ -411,6 +412,19 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &1881465550135666846
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2050309223280042141}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a91f018eec592664f8df2df222bbd878, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Mudang.LocalizedText
+  key: scene_map.10
 --- !u!1 &2714668005760979108
 GameObject:
   m_ObjectHideFlags: 0
@@ -785,6 +799,7 @@ GameObject:
   - component: {fileID: 1320837908641347903}
   - component: {fileID: 6840155042938064726}
   - component: {fileID: 6949483794538052992}
+  - component: {fileID: 9055027039725099166}
   m_Layer: 0
   m_Name: TurnMarker
   m_TagString: Untagged
@@ -911,6 +926,19 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &9055027039725099166
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4116626981527246552}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a91f018eec592664f8df2df222bbd878, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Mudang.LocalizedText
+  key: prefab_unitview.01
 --- !u!1 &4419695055234916432
 GameObject:
   m_ObjectHideFlags: 0

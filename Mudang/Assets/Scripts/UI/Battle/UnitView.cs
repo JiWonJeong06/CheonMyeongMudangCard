@@ -70,38 +70,38 @@ namespace Mudang.UI.Battle
             else
                 body.color = u.Downed ? new Color(0.35f, 0.35f, 0.35f, 0.6f) : Color.white;
             hpFill.fillAmount = u.MaxHp == 0 ? 0 : (float)u.Hp / u.MaxHp;
-            hpText.text = u.Downed ? "쓰러짐" : $"{u.Hp} / {u.MaxHp}";
+            hpText.text = u.Downed ? Texts.T("unit.01") : $"{u.Hp} / {u.MaxHp}";
 
             var status = "";
-            if (u.Block > 0) status += $"방어도 {u.Block}  ";
-            if (u.Shield > 0) status += $"보호막 {u.Shield}  ";
-            if (u.AttackPower != 0) status += $"공격력 {u.AttackPower}  ";
-            if (u.SpellPower != 0) status += $"주술력 {u.SpellPower}  ";
-            if (u.Counter > 0) status += $"반격 {u.Counter}  ";
-            if (u.Undying) status += "버팀  ";
-            if (u.CoveredBy != null) status += $"{u.CoveredBy.Name}가 지킴  ";
+            if (u.Block > 0) status += Texts.T("unit.02", u.Block);
+            if (u.Shield > 0) status += Texts.T("unit.03", u.Shield);
+            if (u.AttackPower != 0) status += Texts.T("unit.04", u.AttackPower);
+            if (u.SpellPower != 0) status += Texts.T("unit.05", u.SpellPower);
+            if (u.Counter > 0) status += Texts.T("unit.06", u.Counter);
+            if (u.Undying) status += Texts.T("unit.07");
+            if (u.CoveredBy != null) status += Texts.T("unit.08", u.CoveredBy.Name);
             statusText.text = status;
 
             if (u is AllyUnit a)
             {
                 var hand = a.Hand.Count == 0 ? "-" : string.Join(", ", a.Hand.Select(c => c.Def.Name));
-                infoText.text = $"에너지 {a.Energy}/{a.Def.EnergyMax}\n덱 {a.DrawPile.Count} · 버림 {a.DiscardPile.Count}\n손패: {hand}";
+                infoText.text = Texts.T("unit.09", a.Energy, a.Def.EnergyMax, a.DrawPile.Count, a.DiscardPile.Count, hand);
                 intentRoot.SetActive(false);
             }
             else if (u is EnemyUnit e)
             {
-                infoText.text = (e.Row == Core.Data.EnemyRow.Front ? "앞줄" : "뒷줄")
-                                + (e.Disguise != null ? $"\n{e.Disguise.Name}(으)로 둔갑" : "")
-                                + (e.StolenGold > 0 ? $"\n훔친 돈 {e.StolenGold}" : "")
-                                + (e.Phase == 2 ? "\n2단계 (2번 행동)" : "");
-                if (e.Fled) hpText.text = "도망침";
+                infoText.text = (e.Row == Core.Data.EnemyRow.Front ? Texts.T("unit.10") : Texts.T("unit.11"))
+                                + (e.Disguise != null ? Texts.T("unit.12", e.Disguise.Name) : "")
+                                + (e.StolenGold > 0 ? Texts.T("unit.13", e.StolenGold) : "")
+                                + (e.Phase == 2 ? Texts.T("unit.14") : "");
+                if (e.Fled) hpText.text = Texts.T("unit.15");
                 intentRoot.SetActive(!e.Downed && e.Intent != null);
                 if (e.Intent != null)
                 {
                     var tt = e.Intent.TargetType;
-                    string target = tt == Core.Data.EnemyTarget.AllParty ? "아군 전체"
-                        : tt == Core.Data.EnemyTarget.Self ? "자신"
-                        : tt == Core.Data.EnemyTarget.AllFoes ? "적 전체"
+                    string target = tt == Core.Data.EnemyTarget.AllParty ? Texts.T("card.12")
+                        : tt == Core.Data.EnemyTarget.Self ? Texts.T("card.10")
+                        : tt == Core.Data.EnemyTarget.AllFoes ? Texts.T("unit.16")
                         : e.Intent.Target != null ? e.Intent.Target.Name : "?";
                     intentText.text = showIntentTarget ? $"?\n→ {target}" : "?";
                 }

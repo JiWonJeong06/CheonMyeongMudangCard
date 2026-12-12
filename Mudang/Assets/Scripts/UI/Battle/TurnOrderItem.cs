@@ -1,4 +1,4 @@
-using Mudang.Core.Battle;
+﻿using Mudang.Core.Battle;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -18,7 +18,7 @@ namespace Mudang.UI.Battle
 
         public void Set(Unit u, bool isCurrent, bool alreadyActed)
         {
-            label.text = $"{u.Name}\n속도 {u.Speed}";
+            label.text = Texts.T("turnorderitem.01", u.Name, u.Speed);
             background.color = u.Downed || alreadyActed ? doneColor : (u.IsAlly ? allyColor : enemyColor);
             outline.enabled = isCurrent;
             outline.effectColor = currentOutline;

@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.IO;
 using Mudang.Core.Data;
 using Mudang.Core.Run;
@@ -45,7 +45,7 @@ namespace Mudang.Run
             try
             {
                 var info = new FileInfo(FilePath);
-                if (info.Length > MaxBytes) { error = "저장 파일이 너무 큼"; Quarantine(); return null; }
+                if (info.Length > MaxBytes) { error = Texts.T("runsave.01"); Quarantine(); return null; }
                 var data = JsonUtility.FromJson<RunSaveData>(File.ReadAllText(FilePath));
                 var run = RunState.FromSave(db, data, out error);
                 if (run == null) Quarantine();
@@ -53,7 +53,7 @@ namespace Mudang.Run
             }
             catch (Exception e)
             {
-                error = "저장 파일을 읽지 못함: " + e.Message;
+                error = Texts.T("runsave.02") + e.Message;
                 Quarantine();
                 return null;
             }

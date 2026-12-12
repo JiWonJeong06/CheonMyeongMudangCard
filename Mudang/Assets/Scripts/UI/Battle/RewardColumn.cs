@@ -42,7 +42,7 @@ namespace Mudang.UI.Battle
             group.interactable = !done && mine;
             group.alpha = done || !mine ? 0.4f : 1f;
             doneText.gameObject.SetActive(done || !mine);
-            doneText.text = done ? "골랐어요" : $"{ownerName} 고르는 중";
+            doneText.text = done ? Texts.T("rewardcolumn.01") : Texts.T("rewardcolumn.02", ownerName);
         }
     }
 }

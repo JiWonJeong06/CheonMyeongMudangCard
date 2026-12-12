@@ -52,7 +52,7 @@ namespace Mudang.Run
         public static string Continue()
         {
             var run = RunSaveStore.Load(GameData.Db, out var error);
-            if (run == null) return error ?? "저장한 판이 없어요";
+            if (run == null) return error ?? Texts.T("lobby.05");
             StartSolo(run);
             return null;
         }
@@ -119,8 +119,8 @@ namespace Mudang.Run
         {
             if (!IsMulti) return;
             LeaveToTitle(wasHost
-                ? "연결이 끊겨 판을 멈췄어요. 방을 다시 만들고 「저장한 판 이어 하기」로 이어 할 수 있어요."
-                : "방장과 연결이 끊겨 판이 끝났어요.");
+                ? Texts.T("run.01")
+                : Texts.T("run.02"));
         }
 
         static void SetHost(RunHost host)
@@ -151,7 +151,7 @@ namespace Mudang.Run
         {
             if (IsClient)
             {
-                if (RunNet.Instance == null) { Message?.Invoke("방장과 연결 중이에요"); return; }
+                if (RunNet.Instance == null) { Message?.Invoke(Texts.T("run.03")); return; }
                 RunNet.Instance.Send(command);
                 return;
             }
@@ -172,7 +172,7 @@ namespace Mudang.Run
         public static bool ControlsMember(int memberIndex) =>
             Current != null && memberIndex >= 0 && memberIndex < Current.Party.Count && ControlsSlot(Current.Party[memberIndex].Slot);
 
-        public static string PlayerName(int p) => p == RunHost.HostPlayer ? "방장" : $"손님 {p}";
+        public static string PlayerName(int p) => p == RunHost.HostPlayer ? Texts.T("lobby.22") : Texts.T("lobby.23", p);
 
         /// <summary>그 자리를 조작하는 사람 이름 (멀티일 때만).</summary>
         public static string SlotOwnerName(int slot) =>

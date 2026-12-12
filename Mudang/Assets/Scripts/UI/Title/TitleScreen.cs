@@ -54,7 +54,7 @@ namespace Mudang.UI.Title
             codeInput.contentType = TMP_InputField.ContentType.Alphanumeric;
 
             if (SessionManager.Instance != null) SessionManager.Instance.Changed += Refresh;
-            versionText.text = $"버전 {Application.version}";
+            versionText.text = Texts.T("title.01", Application.version);
             if (!string.IsNullOrEmpty(RunSession.TitleMessage)) { versionText.text = RunSession.TitleMessage; RunSession.TitleMessage = null; }
             settingsScreen.gameObject.SetActive(false);
             lobbyScreen.gameObject.SetActive(false);
@@ -116,9 +116,9 @@ namespace Mudang.UI.Title
             if (sm != null && modePanel.activeSelf)
             {
                 string last = sm.Messages.Count > 0 ? sm.Messages[sm.Messages.Count - 1] : "";
-                modeMessage.text = sm.IsBusy ? "연결 중…" : last;
+                modeMessage.text = sm.IsBusy ? Texts.T("title.02") : last;
                 if (RunSaveStore.Exists && string.IsNullOrEmpty(modeMessage.text))
-                    modeMessage.text = "새로 시작하면 저장한 판은 지워져요.";
+                    modeMessage.text = Texts.T("title.03");
             }
             if (waitingForRoom && sm != null && !sm.IsBusy && !sm.InSession) waitingForRoom = false; // 실패
         }

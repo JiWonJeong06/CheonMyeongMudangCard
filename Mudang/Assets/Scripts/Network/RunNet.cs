@@ -148,7 +148,7 @@ namespace Mudang.Network
                 while ((n = input.Read(buffer, 0, buffer.Length)) > 0)
                 {
                     output.Write(buffer, 0, n);
-                    if (output.Length > MaxViewBytes) throw new InvalidDataException("판 모습이 너무 큼");
+                    if (output.Length > MaxViewBytes) throw new InvalidDataException(Texts.T("runnet.01"));
                 }
                 return JsonUtility.FromJson<RunView>(Encoding.UTF8.GetString(output.ToArray()));
             }

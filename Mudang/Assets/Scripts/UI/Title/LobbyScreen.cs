@@ -18,7 +18,7 @@ namespace Mudang.UI.Title
     /// </summary>
     public class LobbyScreen : MonoBehaviour
     {
-        static readonly string[] SlotNames = { "자리 1 · 앞", "자리 2 · 가운데", "자리 3 · 뒤" };
+        static string[] SlotNames => new[] { Texts.T("lobby.01"), Texts.T("lobby.02"), Texts.T("lobby.03") };
 
         [Header("자리 1 · 2 · 3")]
         [SerializeField] Button[] slotButtons = new Button[3];
@@ -77,11 +77,11 @@ namespace Mudang.UI.Title
         /// <summary>저장한 판의 파티(자리 순서)로 고정하거나 풂.</summary>
         void ToggleSavedRun()
         {
-            if (lobby.State.Locked) { ShowMessage(lobby.Lock(null) ?? "새 판으로 바꿨어요"); return; }
+            if (lobby.State.Locked) { ShowMessage(lobby.Lock(null) ?? Texts.T("lobby.04")); return; }
             var run = RunSaveStore.Load(GameData.Db, out var error);
-            if (run == null) { ShowMessage(error ?? "저장한 판이 없어요"); return; }
+            if (run == null) { ShowMessage(error ?? Texts.T("lobby.05")); return; }
             var party = run.Party.OrderBy(m => m.Slot).Select(m => m.Def.Id).ToList();
-            ShowMessage(lobby.Lock(party) ?? "저장한 판을 이어 해요. 자리만 골라 주세요");
+            ShowMessage(lobby.Lock(party) ?? Texts.T("lobby.06"));
         }
 
         public void Open(ILobby lobby, Action back)
@@ -130,7 +130,7 @@ namespace Mudang.UI.Title
             previewCharacter = id;
             messageText.text = "";
             if (lobby.State.Owner[selectedSlot] == lobby.LocalPlayer) lobby.Pick(selectedSlot, id);
-            else ShowMessage("먼저 내 자리를 골라 주세요");
+            else ShowMessage(Texts.T("lobby.07"));
             Refresh();
         }
 
@@ -145,7 +145,7 @@ namespace Mudang.UI.Title
             if (lobby.State.Locked)
             {
                 run = RunSaveStore.Load(GameData.Db, out var error);
-                if (run == null) { ShowMessage(error ?? "저장한 판을 못 읽었어요"); return; }
+                if (run == null) { ShowMessage(error ?? Texts.T("lobby.08")); return; }
             }
             else
             {
@@ -164,8 +164,8 @@ namespace Mudang.UI.Title
 
             for (int i = 0; i < LobbyState.Slots; i++)
             {
-                var ch = s.Character[i] != null ? db.Characters[s.Character[i]].Name : "비어 있음";
-                string who = s.Owner[i] == LobbyState.NoPlayer ? "누르면 맡기" : PlayerName(s.Owner[i]) + (s.Owner[i] == me ? " (나)" : "");
+                var ch = s.Character[i] != null ? db.Characters[s.Character[i]].Name : Texts.T("lobby.09");
+                string who = s.Owner[i] == LobbyState.NoPlayer ? Texts.T("lobby.10") : PlayerName(s.Owner[i]) + (s.Owner[i] == me ? Texts.T("lobby.11") : "");
                 slotTexts[i].text = $"{SlotNames[i]}\n<size=130%>{ch}</size>\n{(lobby.IsMulti ? who : "")}";
                 slotButtons[i].image.color = i == selectedSlot ? selectedColor
                     : s.Owner[i] == me ? mineColor : s.Owner[i] == LobbyState.NoPlayer ? emptyColor : otherColor;
@@ -178,7 +178,7 @@ namespace Mudang.UI.Title
                 if (!has) { faceTexts[i].text = "?"; continue; }
                 var c = db.Characters[characterIds[i]];
                 int inSlot = Array.IndexOf(s.Character, c.Id);
-                faceTexts[i].text = c.Name + (inSlot >= 0 ? $"\n<size=70%>자리 {inSlot + 1}</size>" : "");
+                faceTexts[i].text = c.Name + (inSlot >= 0 ? Texts.T("lobby.12", inSlot + 1) : "");
             }
 
             var show = previewCharacter ?? s.Character[selectedSlot];
@@ -187,44 +187,44 @@ namespace Mudang.UI.Title
                 var art = Resources.Load<Sprite>("Illust/" + d.Id);
                 illustrationImage.sprite = art;
                 illustrationImage.enabled = art != null;
-                illustrationText.text = art != null ? "" : $"{d.Name}\n<size=40%>(일러스트 자리)</size>";
+                illustrationText.text = art != null ? "" : Texts.T("lobby.13", d.Name);
                 descriptionText.text = Describe(db, d);
             }
             else
             {
                 illustrationText.text = "";
                 illustrationImage.enabled = false;
-                descriptionText.text = "자리를 고르고, 아래 얼굴을 눌러 캐릭터를 놓아요.\n자리 1이 맨 앞(선두), 자리 3이 맨 뒤예요. 한 판 동안 바뀌지 않아요.";
+                descriptionText.text = Texts.T("lobby.14");
             }
 
             roomPanel.SetActive(lobby.IsMulti);
             if (lobby.IsMulti)
             {
                 var sm = SessionManager.Instance;
-                codeText.text = sm != null && sm.InSession ? $"초대 코드  {sm.JoinCode}" : "";
-                playersText.text = "들어온 사람\n" + string.Join("\n", s.Players.Select(p =>
-                    $"{PlayerName(p)}{(p == me ? " (나)" : "")} — 자리 {string.Join(", ", Enumerable.Range(0, 3).Where(i => s.Owner[i] == p).Select(i => i + 1))}"));
+                codeText.text = sm != null && sm.InSession ? Texts.T("lobby.15", sm.JoinCode) : "";
+                playersText.text = Texts.T("lobby.16") + string.Join("\n", s.Players.Select(p =>
+                    Texts.T("lobby.17", PlayerName(p), (p == me ? Texts.T("common.02") : ""), string.Join(", ", Enumerable.Range(0, 3).Where(i => s.Owner[i] == p).Select(i => i + 1)))));
             }
 
             releaseButton.gameObject.SetActive(lobby.IsMulti && s.Owner[selectedSlot] == me);
             savedRunButton.gameObject.SetActive(lobby.IsMulti && lobby.IsHost && (RunSaveStore.Exists || s.Locked));
-            savedRunLabel.text = s.Locked ? "새 판으로" : "저장한 판 이어 하기";
+            savedRunLabel.text = s.Locked ? Texts.T("lobby.18") : Texts.T("lobby.19");
             startButton.gameObject.SetActive(lobby.IsHost);
             var why = s.CanStart();
             startButton.interactable = why == null;
-            startLabel.text = why == null ? "게임 시작" : "게임 시작\n<size=55%>" + why + "</size>";
+            startLabel.text = why == null ? Texts.T("lobby.20") : Texts.T("lobby.21") + why + "</size>";
         }
 
-        static string PlayerName(int p) => p == 0 ? "방장" : $"손님 {p}";
+        static string PlayerName(int p) => p == 0 ? Texts.T("lobby.22") : Texts.T("lobby.23", p);
 
         static string Describe(GameDatabase db, CharacterDef d)
         {
-            string kind = d.Kind == AttackKind.Physical ? "물리" : "마법";
-            string range = d.Range == AttackRange.Melee ? "근거리" : "원거리";
+            string kind = d.Kind == AttackKind.Physical ? Texts.T("lobby.24") : Texts.T("lobby.25");
+            string range = d.Range == AttackRange.Melee ? Texts.T("lobby.26") : Texts.T("lobby.27");
             var unique = db.Cards.Values.Where(c => c.OwnerCharacterId == d.Id).Select(c => c.Name);
             return $"<b>{d.Name}</b>  {Korean.Name(d.Role)} · {range} {kind}\n" +
-                   $"체력 {d.MaxHp}   속도 {d.Speed}   에너지 {d.EnergyPerTurn}/턴   손패 {d.HandSize}\n" +
-                   $"고유 카드: {string.Join(", ", unique)}";
+                   Texts.T("lobby.28", d.MaxHp, d.Speed, d.EnergyPerTurn, d.HandSize) +
+                   Texts.T("lobby.29", string.Join(", ", unique));
         }
     }
 }

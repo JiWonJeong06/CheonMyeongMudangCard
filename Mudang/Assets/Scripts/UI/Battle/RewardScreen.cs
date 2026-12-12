@@ -1,4 +1,4 @@
-using Mudang.Core.Run;
+﻿using Mudang.Core.Run;
 using Mudang.Run;
 using TMPro;
 using UnityEngine;
@@ -33,7 +33,7 @@ namespace Mudang.UI.Battle
             if (r == null) return;
             gameObject.SetActive(true);
             continueButton.gameObject.SetActive(false);
-            headerText.text = $"성적 {r.Grade}   돈 +{r.Gold}" + (r.GoldStolen > 0 ? $" (도둑맞음 -{r.GoldStolen})" : "") + $"   옥구슬 +{r.Jade}";
+            headerText.text = Texts.T("reward.01", r.Grade, r.Gold) + (r.GoldStolen > 0 ? Texts.T("reward.02", r.GoldStolen) : "") + Texts.T("reward.03", r.Jade);
 
             string key = r.Grade + string.Join("|", r.Options.ConvertAll(o => string.Join(",", o.ConvertAll(x => x.Name))));
             bool rebuild = key != shownKey;

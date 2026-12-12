@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using Mudang.Core.Battle;
 using Mudang.Core.Data;
 using TMPro;
@@ -49,7 +49,7 @@ namespace Mudang.UI.Battle
             frame.color = rarityColors[Mathf.Clamp((int)d.Rarity, 0, rarityColors.Length - 1)];
             costText.text = currentCost.ToString();
             nameText.text = d.Name;
-            typeText.text = $"{TypeName(d.Type)} · {TargetName(d.Target)}" + (d.Exhaust ? " · 소멸" : "");
+            typeText.text = $"{TypeName(d.Type)} · {TargetName(d.Target)}" + (d.Exhaust ? Texts.T("card.01") : "");
             bodyText.text = FillNumbers(d);
             group.alpha = affordable ? 1f : unaffordableAlpha;
             inner.anchoredPosition = new Vector2(0, selected ? selectedLift : 0);
@@ -66,15 +66,15 @@ namespace Mudang.UI.Battle
 
         public static string TypeName(CardType t) => t switch
         {
-            CardType.Attack => "공격", CardType.Skill => "스킬", _ => "지속",
+            CardType.Attack => Texts.T("card.02"), CardType.Skill => Texts.T("card.03"), _ => Texts.T("card.04"),
         };
 
         public static string TargetName(CardTarget t) => t switch
         {
-            CardTarget.Front => "선두", CardTarget.Back => "후방", CardTarget.Chosen => "지정",
-            CardTarget.Random => "무작위", CardTarget.AllEnemies => "전체", CardTarget.Self => "자신",
-            CardTarget.ChosenAlly => "지정 아군", CardTarget.AllAllies => "아군 전체",
-            CardTarget.AllAlliesExceptSelf => "다른 아군 전체", _ => "쓰러진 아군",
+            CardTarget.Front => Texts.T("card.05"), CardTarget.Back => Texts.T("card.06"), CardTarget.Chosen => Texts.T("card.07"),
+            CardTarget.Random => Texts.T("card.08"), CardTarget.AllEnemies => Texts.T("card.09"), CardTarget.Self => Texts.T("card.10"),
+            CardTarget.ChosenAlly => Texts.T("card.11"), CardTarget.AllAllies => Texts.T("card.12"),
+            CardTarget.AllAlliesExceptSelf => Texts.T("card.13"), _ => Texts.T("card.14"),
         };
     }
 }

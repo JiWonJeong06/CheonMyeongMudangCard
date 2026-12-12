@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using Mudang.Core.Data;
 using Mudang.Core.Run;
 using TMPro;
@@ -34,7 +34,7 @@ namespace Mudang.UI.Battle
             {
                 var c = o.Card;
                 titleText.text = $"{c.Name}  ({c.Cost})";
-                kindText.text = $"카드 · {CardView.TypeName(c.Type)} · {CardView.TargetName(c.Target)} · {Korean.Name(c.Rarity)}";
+                kindText.text = Texts.T("rewardoption.01", CardView.TypeName(c.Type), CardView.TargetName(c.Target), Korean.Name(c.Rarity));
                 bodyText.text = CardView.FillNumbers(c);
                 frame.color = rarityColors[Mathf.Clamp((int)c.Rarity, 0, rarityColors.Length - 1)];
             }
@@ -42,7 +42,7 @@ namespace Mudang.UI.Battle
             {
                 var e = o.Equipment;
                 titleText.text = e.Name;
-                kindText.text = $"장비 · {Korean.Name(e.Slot)} · {Korean.Name(e.Grade)}";
+                kindText.text = Texts.T("rewardoption.02", Korean.Name(e.Slot), Korean.Name(e.Grade));
                 var s = e.Text;
                 if (e.N != null) s = s.Replace("N", e.N.Value.ToString());
                 if (e.M != null) s = s.Replace("M", e.M.Value.ToString());

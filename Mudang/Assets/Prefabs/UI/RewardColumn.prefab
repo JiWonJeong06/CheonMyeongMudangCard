@@ -207,6 +207,7 @@ GameObject:
   - component: {fileID: 7488266203421567529}
   - component: {fileID: 1392262285884355285}
   - component: {fileID: 1318742570073390371}
+  - component: {fileID: 5098550659767906016}
   m_Layer: 0
   m_Name: Name
   m_TagString: Untagged
@@ -333,6 +334,19 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &5098550659767906016
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2979285984550209930}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a91f018eec592664f8df2df222bbd878, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Mudang.LocalizedText
+  key: scene_map.10
 --- !u!1 &5795540390897624116
 GameObject:
   m_ObjectHideFlags: 0
@@ -344,6 +358,7 @@ GameObject:
   - component: {fileID: 5043907393534490586}
   - component: {fileID: 5255265024832417439}
   - component: {fileID: 8400849145161440934}
+  - component: {fileID: 3462637350339985692}
   m_Layer: 0
   m_Name: DoneText
   m_TagString: Untagged
@@ -470,6 +485,19 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &3462637350339985692
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5795540390897624116}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a91f018eec592664f8df2df222bbd878, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Mudang.LocalizedText
+  key: rewardcolumn.01
 --- !u!1 &7404751001209072154
 GameObject:
   m_ObjectHideFlags: 0
@@ -543,6 +571,7 @@ GameObject:
   - component: {fileID: 8664698636453886060}
   - component: {fileID: 5995296674538264417}
   - component: {fileID: 2440249293240908738}
+  - component: {fileID: 7031649443938128436}
   m_Layer: 0
   m_Name: Label
   m_TagString: Untagged
@@ -669,6 +698,19 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &7031649443938128436
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7801645217356898344}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a91f018eec592664f8df2df222bbd878, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Mudang.LocalizedText
+  key: scene_battle.08
 --- !u!1 &9139328462843827325
 GameObject:
   m_ObjectHideFlags: 0

@@ -81,7 +81,7 @@ namespace Mudang.Network
         /// <summary>방장: 저장한 판의 캐릭터로 고정하거나 풂.</summary>
         public string Lock(System.Collections.Generic.IList<string> characters)
         {
-            if (!IsServer) return "방장만 할 수 있어요";
+            if (!IsServer) return Texts.T("lobby.30");
             var e = State.Lock(characters);
             if (e == null) Publish();
             return e;

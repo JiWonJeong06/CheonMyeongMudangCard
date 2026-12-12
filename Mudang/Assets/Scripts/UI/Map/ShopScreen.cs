@@ -45,19 +45,19 @@ namespace Mudang.UI.Map
             if (first) messageText.text = "";
             bool cards = run.Shop.IsCardShop;
             titleText.text = cards
-                ? $"카드 상점 — 사기 · 팔기 · 강화 (직업군 공통 카드만, 강화 {run.UpgradePrice})"
-                : "장비 상점 — 사기 · 팔기 (같은 종류는 교체)";
+                ? Texts.T("shop.01", run.UpgradePrice)
+                : Texts.T("shop.02");
             deckList.Bind(run, cards ? DeckListMode.CardShop : DeckListMode.EquipShop);
             Refresh();
         }
 
         void Refresh()
         {
-            moneyText.text = $"돈 {run.Gold}   옥구슬 {run.Jade}";
+            moneyText.text = Texts.T("map.04", run.Gold, run.Jade);
             var votes = RunSession.Coop.LeaveVotes;
             leaveLabel.text = RunSession.IsMulti
-                ? (votes.Contains(RunSession.LocalPlayer) ? "나가기 취소" : "상점 나가기") + RunSession.CountText(votes)
-                : "상점 나가기";
+                ? (votes.Contains(RunSession.LocalPlayer) ? Texts.T("shop.03") : Texts.T("shop.04")) + RunSession.CountText(votes)
+                : Texts.T("shop.04");
             var items = run.Shop.Items;
             while (views.Count < items.Count) views.Add(Instantiate(itemPrefab, itemsArea));
             for (int i = 0; i < views.Count; i++)
@@ -69,8 +69,8 @@ namespace Mudang.UI.Map
                 if (run.Shop.IsCardShop)
                 {
                     bool mine = RunSession.ControlsMember(items[i].MemberIndex);
-                    var buy = mine ? new[] { ("사기", (Action)(() => RunSession.Do(RunCommand.BuyCard(idx)))) } : new (string, Action)[0];
-                    views[i].Bind(run, items[i], "돈", buy);
+                    var buy = mine ? new[] { (Texts.T("shop.05"), (Action)(() => RunSession.Do(RunCommand.BuyCard(idx)))) } : new (string, Action)[0];
+                    views[i].Bind(run, items[i], Texts.T("shop.06"), buy);
                 }
                 else
                 {
@@ -83,7 +83,7 @@ namespace Mudang.UI.Map
                         string swap = run.Party[p].Equipment.TryGetValue(slot, out var old) ? $" (← {old.Name})" : "";
                         buyers.Add(($"{run.Party[p].Def.Name}{swap}", () => RunSession.Do(RunCommand.BuyEquipment(idx, who))));
                     }
-                    views[i].Bind(run, items[i], "옥구슬", buyers.ToArray());
+                    views[i].Bind(run, items[i], Texts.T("shop.07"), buyers.ToArray());
                 }
             }
         }

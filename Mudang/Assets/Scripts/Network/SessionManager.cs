@@ -45,7 +45,7 @@ namespace Mudang.Network
         void Start()
         {
             subscribed = NetworkManager.Singleton;
-            if (subscribed == null) { Say("NetworkManager가 씬에 없음"); return; }
+            if (subscribed == null) { Say(Texts.T("session.01")); return; }
             subscribed.NetworkConfig.ConnectionApproval = true;
             subscribed.ConnectionApprovalCallback = ApproveConnection;
             subscribed.OnClientConnectedCallback += OnClientConnected;
@@ -81,23 +81,23 @@ namespace Mudang.Network
                     .WithNetworkOptions(new NetworkOptions { RelayProtocol = RelayProtocol.DTLS })
                     .WithRelayNetwork();
                 session = await MultiplayerService.Instance.CreateSessionAsync(options);
-                Say($"방을 만들었어요. 초대 코드: {session.Code}");
+                Say(Texts.T("session.02", session.Code));
             }
-            catch (Exception e) { Fail("방 만들기 실패", e); }
+            catch (Exception e) { Fail(Texts.T("session.03"), e); }
             finally { End(); }
         }
 
         public async Task JoinAsync(string code)
         {
             code = (code ?? "").Trim().ToUpperInvariant();
-            if (code.Length == 0) { Say("초대 코드를 입력해 주세요."); return; }
+            if (code.Length == 0) { Say(Texts.T("session.04")); return; }
             if (!await BeginAsync()) return;
             try
             {
                 session = await MultiplayerService.Instance.JoinSessionByCodeAsync(code);
-                Say($"방에 들어가는 중… (코드 {code})");
+                Say(Texts.T("session.05", code));
             }
-            catch (Exception e) { Fail("참가 실패", e); }
+            catch (Exception e) { Fail(Texts.T("session.06"), e); }
             finally { End(); }
         }
 
@@ -111,12 +111,12 @@ namespace Mudang.Network
             }
             if (NetworkManager.Singleton != null && NetworkManager.Singleton.IsListening)
                 NetworkManager.Singleton.Shutdown();
-            Say("방에서 나왔어요.");
+            Say(Texts.T("session.07"));
         }
 
         async Task<bool> BeginAsync()
         {
-            if (IsBusy || session != null) { Say("이미 방에 있거나 처리 중이에요."); return false; }
+            if (IsBusy || session != null) { Say(Texts.T("session.08")); return false; }
             IsBusy = true;
             Changed?.Invoke();
             try
@@ -125,7 +125,7 @@ namespace Mudang.Network
             }
             catch (Exception e)
             {
-                Fail("온라인 서비스 연결 실패 (Project Settings → Services 연결을 확인해 주세요)", e);
+                Fail(Texts.T("session.09"), e);
                 IsBusy = false;
                 return false;
             }
@@ -146,14 +146,14 @@ namespace Mudang.Network
             response.Approved = reason == null;
             response.Reason = reason;
             response.CreatePlayerObject = false;
-            if (reason != null) Say($"접속 거절: {reason}");
+            if (reason != null) Say(Texts.T("session.10", reason));
         }
 
         void OnClientConnected(ulong clientId)
         {
             var nm = NetworkManager.Singleton;
-            if (nm.IsServer) Say(clientId == NetworkManager.ServerClientId ? "방장으로 시작했어요." : $"손님이 들어왔어요. (지금 {nm.ConnectedClientsIds.Count}명)");
-            else if (clientId == nm.LocalClientId) Say("방에 들어왔어요. 버전 확인 통과.");
+            if (nm.IsServer) Say(clientId == NetworkManager.ServerClientId ? Texts.T("session.11") : Texts.T("session.12", nm.ConnectedClientsIds.Count));
+            else if (clientId == nm.LocalClientId) Say(Texts.T("session.13"));
         }
 
         void OnClientDisconnected(ulong clientId)
@@ -161,11 +161,11 @@ namespace Mudang.Network
             var nm = NetworkManager.Singleton;
             if (nm.IsServer)
             {
-                if (clientId != NetworkManager.ServerClientId) Say("손님이 나갔어요.");
+                if (clientId != NetworkManager.ServerClientId) Say(Texts.T("session.14"));
                 return;
             }
             // 손님 쪽: 거절당했거나 방장이 나감
-            string reason = string.IsNullOrEmpty(nm.DisconnectReason) ? "방장과 연결이 끊겼어요." : nm.DisconnectReason;
+            string reason = string.IsNullOrEmpty(nm.DisconnectReason) ? Texts.T("session.15") : nm.DisconnectReason;
             Say(reason);
             _ = LeaveAsync();
         }
@@ -173,7 +173,7 @@ namespace Mudang.Network
         // ================= 끊김 정리 =================
 
         /// <summary>Relay 연결이 끊김 (Netcode가 알아서 멈춤) → 방을 정리해야 다시 만들 수 있음.</summary>
-        void OnTransportFailure() => Say("Relay 서버와 연결이 끊겼어요. 방을 다시 만들어 주세요.");
+        void OnTransportFailure() => Say(Texts.T("session.16"));
 
         /// <summary>Netcode가 멈췄는데 방(세션)이 남아 있으면 정리 (끊김 · 거절 · 방장 나감 모두).</summary>
         void OnStopped(bool wasHost)

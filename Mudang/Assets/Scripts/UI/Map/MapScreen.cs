@@ -73,7 +73,7 @@ namespace Mudang.UI.Map
             NewRunIfNeeded();
             RunSession.Changed += OnChanged;
             RunSession.Message += Show;
-            if (run == null) { Show("방장에게서 판을 받는 중…"); return; }
+            if (run == null) { Show(Texts.T("map.01")); return; }
             Build();
             Refresh();
             ScrollToCurrent();
@@ -105,7 +105,7 @@ namespace Mudang.UI.Map
             if (continueSavedRun && RunSaveStore.Exists)
             {
                 start = RunSaveStore.Load(GameData.Db, out var error);
-                Show(start != null ? "저장한 판을 이어서 해요" : "저장 파일을 쓸 수 없어 새 판을 시작해요: " + error);
+                Show(start != null ? Texts.T("map.02") : Texts.T("map.03") + error);
             }
             start ??= new RunState(GameData.Db, partyIds.Where(id => !string.IsNullOrEmpty(id)).Take(3).ToList(),
                 randomSeedEachTime ? Random.Range(1, int.MaxValue) : seed);
@@ -174,14 +174,14 @@ namespace Mudang.UI.Map
                 line.color = onPath ? pathColor : lineColor;
             }
 
-            moneyText.text = $"돈 {run.Gold}   옥구슬 {run.Jade}";
+            moneyText.text = Texts.T("map.04", run.Gold, run.Jade);
             partyText.text = string.Join("\n", run.Party.Select(m =>
-                $"{m.Def.Name}{(RunSession.IsMulti ? $" ({RunSession.SlotOwnerName(m.Slot)})" : "")}  체력 {m.Hp}/{m.MaxHp}  덱 {m.Deck.Count}장" +
-                (m.Equipment.Count > 0 ? "  장비: " + string.Join(", ", m.Equipment.Values.Select(e => e.Name)) : "")));
+                Texts.T("map.05", m.Def.Name, (RunSession.IsMulti ? $" ({RunSession.SlotOwnerName(m.Slot)})" : ""), m.Hp, m.MaxHp, m.Deck.Count) +
+                (m.Equipment.Count > 0 ? Texts.T("map.06") + string.Join(", ", m.Equipment.Values.Select(e => e.Name)) : "")));
 
             restPanel.SetActive(run.Phase == RunPhase.Rest);
             if (restLabel != null)
-                restLabel.text = (coop.Ready.Contains(RunSession.LocalPlayer) && RunSession.IsMulti ? "준비 취소" : "휴식하기") + RunSession.CountText(coop.Ready);
+                restLabel.text = (coop.Ready.Contains(RunSession.LocalPlayer) && RunSession.IsMulti ? Texts.T("battle.06") : Texts.T("map.07")) + RunSession.CountText(coop.Ready);
             if (run.Phase == RunPhase.Shop) shopScreen.Open(run);
             else if (shopScreen.gameObject.activeSelf) shopScreen.gameObject.SetActive(false);
             if (deckScreen.gameObject.activeSelf) deckScreen.Open(run);
@@ -189,9 +189,9 @@ namespace Mudang.UI.Map
             resultPanel.SetActive(run.Phase == RunPhase.Won || run.Phase == RunPhase.Lost);
             titleButton.gameObject.SetActive(run.CanSave || RunSession.IsMulti);
             if (RunSession.IsMulti && run.Phase == RunPhase.ChooseNode)
-                Show(coop.VotePlayers.Contains(RunSession.LocalPlayer) ? $"투표했어요{RunSession.CountText(coop.VotePlayers)} — 다른 칸을 눌러 바꿀 수 있어요" : "갈 칸에 투표해 주세요 (동률이면 방장)");
-            if (run.Phase == RunPhase.Won) resultText.text = $"억쇠를 봉인했다!\n판 클리어\n돈 {run.Gold} · 옥구슬 {run.Jade}";
-            else if (run.Phase == RunPhase.Lost) resultText.text = $"전멸…\n{run.Current.Floor}층에서 판이 끝났어요";
+                Show(coop.VotePlayers.Contains(RunSession.LocalPlayer) ? Texts.T("map.08", RunSession.CountText(coop.VotePlayers)) : Texts.T("map.09"));
+            if (run.Phase == RunPhase.Won) resultText.text = Texts.T("map.10", run.Gold, run.Jade);
+            else if (run.Phase == RunPhase.Lost) resultText.text = Texts.T("map.11", run.Current.Floor);
         }
 
         void ScrollToCurrent()
