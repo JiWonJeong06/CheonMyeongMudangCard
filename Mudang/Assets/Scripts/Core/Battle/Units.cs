@@ -1,0 +1,109 @@
+using System.Collections.Generic;
+using Mudang.Core.Data;
+
+namespace Mudang.Core.Battle
+{
+    /// <summary>전투 중 카드 한 장. 같은 카드가 덱에 여러 장 있어도 InstanceId로 구분한다.</summary>
+    public sealed class CardInstance
+    {
+        public readonly int InstanceId;
+        public readonly CardDef Def;
+
+        public CardInstance(int instanceId, CardDef def) { InstanceId = instanceId; Def = def; }
+
+        public override string ToString() => $"{Def.Name}#{InstanceId}";
+    }
+
+    /// <summary>아군 · 적 공통.</summary>
+    public abstract class Unit
+    {
+        public readonly int UnitId;
+        public readonly string Name;
+        public readonly int MaxHp;
+        public readonly int Speed;
+        public readonly Resistances Resist;
+
+        public int Hp;
+        public int Block;          // 방어도: 내 다음 차례가 시작될 때 사라짐
+        public int Shield;         // 보호막: 내 다음 차례가 시작될 때 방어도로 바뀜 (그전엔 피해를 막지 않음)
+        public int AttackPower;    // 공격력 (물리 피해에 더함)
+        public int SpellPower;     // 주술력 (마법 피해에 더함)
+        public bool Downed;        // 쓰러짐
+
+        // 「이번 턴」 방어 효과: 내 다음 차례가 시작될 때까지 유지
+        public bool Undying;       // 체력이 1 아래로 떨어지지 않음
+        public int Counter;        // 공격받을 때마다 반격 피해
+        public Unit CoveredBy;     // 나를 노린 공격을 대신 받는 아군
+
+        protected Unit(int unitId, string name, int maxHp, int speed, Resistances resist)
+        {
+            UnitId = unitId; Name = name; MaxHp = maxHp; Hp = maxHp; Speed = speed; Resist = resist;
+        }
+
+        public abstract bool IsAlly { get; }
+        public bool Alive => !Downed;
+
+        public int PowerFor(AttackKind kind) => kind == AttackKind.Physical ? AttackPower : SpellPower;
+
+        public void AddPower(AttackKind kind, int amount)
+        {
+            if (kind == AttackKind.Physical) AttackPower += amount; else SpellPower += amount;
+        }
+
+        public override string ToString() => Name;
+    }
+
+    public sealed class AllyUnit : Unit
+    {
+        public readonly CharacterDef Def;
+        public readonly int Slot; // 진형: 0 = 앞, 1 = 가운데, 2 = 뒤
+
+        public readonly List<CardInstance> DrawPile = new List<CardInstance>();
+        public readonly List<CardInstance> Hand = new List<CardInstance>();
+        public readonly List<CardInstance> DiscardPile = new List<CardInstance>();
+        public readonly List<CardInstance> ExhaustPile = new List<CardInstance>(); // 소멸한 카드
+        public readonly List<CardInstance> PowersInPlay = new List<CardInstance>(); // 낸 지속 카드
+
+        public int Energy;
+        public int KillsThisBattle;
+        public int PendingEnergy;          // 에너지 전달: 다음 차례 시작 때 더함
+        public int Regen;                  // 지속 회복: 자기 차례 시작마다
+        public int PowerOnAttack;          // 지속 「공격 강화」
+        public int ChosenBackBonus;        // 지속 「정밀 조준」
+
+        // 내 차례 동안만 유지
+        public int AttacksPlayedThisTurn;
+        public int NextAttackCostDown;
+        public int NextAttackDamageUp;
+        public readonly HashSet<int> EnemiesAttackedThisTurn = new HashSet<int>();
+
+        public AllyUnit(int unitId, CharacterDef def, int slot, int hp)
+            : base(unitId, def.Name, def.MaxHp, def.Speed, def.Resist)
+        {
+            Def = def; Slot = slot; Hp = hp;
+            if (Hp <= 0) { Hp = 0; Downed = true; }
+        }
+
+        public override bool IsAlly => true;
+        public AttackKind Kind => Def.Kind;
+        public AttackRange Range => Def.Range;
+    }
+
+    public sealed class EnemyUnit : Unit
+    {
+        public readonly EnemyDef Def;
+        public readonly EnemyRow Row;
+        public readonly int Order; // 같은 줄 안에서의 순서
+
+        /// <summary>뒤집힌 카드: 다음에 할 행동. 손님에게는 대상 힌트만 보낸다.</summary>
+        public EnemyIntent Intent;
+
+        public EnemyUnit(int unitId, EnemyDef def, int order)
+            : base(unitId, def.Name, def.MaxHp, def.Speed, def.Resist)
+        {
+            Def = def; Row = def.Row; Order = order;
+        }
+
+        public override bool IsAlly => false;
+    }
+}
