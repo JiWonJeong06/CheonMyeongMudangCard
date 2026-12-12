@@ -19,7 +19,7 @@ namespace Mudang.Core.Data
         public static readonly string[] Files =
         {
             "characters", "cards", "enemies", "starter_decks", "enemy_actions",
-            "equipment", "encounters", "battle_rewards", "run_settings",
+            "equipment", "encounters", "battle_rewards", "run_settings", "card_upgrades", "shop_settings",
         };
 
         /// <summary>read(표 이름) → CSV 글.</summary>
@@ -35,6 +35,8 @@ namespace Mudang.Core.Data
             LoadEncounters(read("encounters"), r);
             LoadBattleRewards(read("battle_rewards"), r);
             LoadSettings(read("run_settings"), r);
+            LoadSettings(read("shop_settings"), r);
+            LoadUpgrades(read("card_upgrades"), r);
             return r;
         }
 
@@ -213,6 +215,36 @@ namespace Mudang.Core.Data
             }
             foreach (var g in new[] { "S", "A", "B", "C" })
                 if (!r.Database.BattleRewards.ContainsKey(g)) r.Errors.Add($"battle_rewards.csv: 성적 {g} 줄이 없음");
+        }
+
+        static void LoadUpgrades(string text, Result r)
+        {
+            var db = r.Database;
+            foreach (var row in Csv.ParseWithHeader(text))
+            {
+                var baseId = row["카드아이디"];
+                var path = row["갈래"];
+                var at = $"card_upgrades.csv {row.LineNumber}번째 줄 ({baseId} {path})";
+                if (!db.Cards.TryGetValue(baseId, out var b)) { r.Errors.Add($"{at}: 카드 「{baseId}」가 cards.csv에 없음"); continue; }
+                if (b.OwnerRole == null) { r.Errors.Add($"{at}: 고유 카드는 강화 없음 (직업군 공통 카드만)"); continue; }
+                if (path != "A" && path != "B") { r.Errors.Add($"{at}: 갈래는 A / B"); continue; }
+                var c = new CardDef
+                {
+                    Id = baseId + "+" + path, Name = b.Name + "+", Owner = b.Owner, OwnerRole = b.OwnerRole,
+                    Type = b.Type, Rarity = b.Rarity, Status = b.Status, Text = row["효과문"], Memo = row["메모"],
+                    EffectScriptText = row["효과식"], BaseId = baseId, UpgradePath = path,
+                };
+                c.Cost = Int(row, "비용", at, r);
+                if (!Korean.TryTarget(row["대상"], out c.Target)) r.Errors.Add($"{at}: 대상 「{row["대상"]}」을 모름");
+                c.N = OptionalInt(row, "N", at, r);
+                c.M = OptionalInt(row, "M", at, r);
+                c.Effects = EffectScript.Parse(c.EffectScriptText, c.N, c.M, r.Errors, at);
+                c.Exhaust = YesNo(row, "소멸", at, r);
+                if (db.UpgradedCards.ContainsKey(c.Id)) { r.Errors.Add($"{at}: 겹침"); continue; }
+                db.UpgradedCards[c.Id] = c;
+                if (!db.Upgrades.TryGetValue(baseId, out var list)) db.Upgrades[baseId] = list = new List<CardDef>();
+                list.Add(c);
+            }
         }
 
         static void LoadSettings(string text, Result r)

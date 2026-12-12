@@ -38,6 +38,10 @@ namespace Mudang.Core.Data
     {
         public string Id, Name, Text, UpgradeA, UpgradeB, Memo;
 
+        /// <summary>강화한 카드면 원래 카드 아이디와 갈래(A · B), 아니면 null.</summary>
+        public string BaseId, UpgradePath;
+        public bool IsUpgraded => BaseId != null;
+
         /// <summary>CSV 「소속」 그대로: 캐릭터 이름 또는 직업군 이름.</summary>
         public string Owner;
 

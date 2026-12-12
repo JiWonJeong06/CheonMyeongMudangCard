@@ -55,6 +55,7 @@ namespace Mudang.Core.Data
                 { "shield_self", (1, 1) },
                 { "share_shield", (0, 0) },           // 내 보호막을 아군에게 방어도로 나눔
                 { "on_kill_block_self", (1, 1) },
+                { "on_kill_energy_self", (1, 1) },    // 이 카드로 쓰러뜨리면 에너지 +N (강화 카드)
                 { "undying_self", (0, 0) },           // 이번 턴 체력이 1 아래로 안 떨어짐
                 { "counter_self", (1, 1) },           // 이번 턴 공격받을 때마다 반격
                 { "cover", (0, 0) },                  // 대상을 노린 공격을 대신 받음
