@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Linq;
 using Mudang.Core.Battle;
 using Mudang.Core.Data;
@@ -135,6 +135,11 @@ namespace Mudang.UI.Battle
         {
             var actor = battle.CurrentActor as AllyUnit;
 
+            // 보스가 원귀를 부르면 적이 바뀜 → 다시 배치
+            if (unitViews.Count != battle.Allies.Count + battle.Enemies.Count
+                || battle.Enemies.Any(e => !unitViews.Exists(v => v.Unit == e)))
+                BuildUnitViews();
+
             foreach (var v in unitViews)
                 v.Refresh(v.Unit == battle.CurrentActor, IsSelectable(v.Unit));
 
@@ -154,7 +159,8 @@ namespace Mudang.UI.Battle
             logText.text = string.Join("\n", battle.Log.Skip(Mathf.Max(0, battle.Log.Count - logLines)));
 
             resultPanel.SetActive(battle.State != BattleState.Running);
-            if (battle.State == BattleState.Won) resultText.text = $"승리!\n{battle.Round}바퀴 · 성적 {battle.Grade}";
+            if (battle.State == BattleState.Won)
+                resultText.text = $"승리!\n{battle.Round}바퀴 · 성적 {battle.Grade}" + (battle.GoldStolen > 0 ? $"\n도둑맞은 돈 {battle.GoldStolen}" : "");
             else if (battle.State == BattleState.Lost) resultText.text = "전멸…\n성적 F";
         }
 

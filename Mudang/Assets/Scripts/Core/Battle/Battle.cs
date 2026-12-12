@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using Mudang.Core.Data;
@@ -29,8 +29,16 @@ namespace Mudang.Core.Battle
         public readonly List<string> Log = new List<string>();
         public readonly Rng Rng;
 
-        /// <summary>적의 다음 행동을 고르는 방법. 지금은 「임시」 행동 (5단계에서 적마다 바꿈).</summary>
-        public Func<EnemyUnit, EnemyIntent> EnemyBrain = TempEnemyBrain.Choose;
+        /// <summary>
+        /// 적의 다음 행동을 고르는 방법. 기본은 enemy_actions.csv대로 (ChooseEnemyAction).
+        /// 테스트에서는 바꿔 끼울 수 있다.
+        /// </summary>
+        public Func<EnemyUnit, EnemyIntent> EnemyBrain;
+
+        /// <summary>이 전투에서 도망친 적이 가져간 돈 (판 진행에서 뺀다).</summary>
+        public int GoldStolen { get; private set; }
+
+        readonly GameDatabase db;
 
         public BattleState State { get; private set; } = BattleState.Running;
 
@@ -49,7 +57,9 @@ namespace Mudang.Core.Battle
 
         public Battle(GameDatabase db, IList<AllySetup> allies, IList<string> enemyIds, int seed)
         {
+            this.db = db;
             Rng = new Rng(seed);
+            EnemyBrain = ChooseEnemyAction;
             foreach (var a in allies.OrderBy(a => a.Slot))
             {
                 var ally = new AllyUnit(nextUnitId++, db.Characters[a.CharacterId], a.Slot, a.Hp);
@@ -59,7 +69,10 @@ namespace Mudang.Core.Battle
             }
             int order = 0;
             foreach (var id in enemyIds) Enemies.Add(new EnemyUnit(nextUnitId++, db.Enemies[id], order++));
+            nextEnemyOrder = order;
         }
+
+        int nextEnemyOrder;
 
         public IEnumerable<Unit> AllUnits => Allies.Cast<Unit>().Concat(Enemies);
         public IReadOnlyList<Unit> TurnOrder => turnOrder;
@@ -72,6 +85,7 @@ namespace Mudang.Core.Battle
         /// <summary>전투 시작: 적의 첫 행동을 정하고, 첫 아군 차례까지 진행한다.</summary>
         public void Start()
         {
+            foreach (var e in Enemies) if (IsMimic(e)) Disguise(e);
             foreach (var e in Enemies) SetNextIntent(e);
             BeginRound();
             AdvanceToNextActor();
@@ -248,8 +262,12 @@ namespace Mudang.Core.Battle
                 StartTurn(actor);
                 if (actor is EnemyUnit enemy)
                 {
-                    EnemyAct(enemy);
-                    CheckBattleEnd();
+                    BeforeEnemyActs(enemy);
+                    for (int i = 0; i < enemy.ActionsPerRound && State == BattleState.Running && enemy.Alive; i++)
+                    {
+                        EnemyAct(enemy);
+                        CheckBattleEnd();
+                    }
                     continue;
                 }
                 return; // 아군 차례: 명령을 기다림
@@ -268,7 +286,7 @@ namespace Mudang.Core.Battle
 
             if (u is AllyUnit ally)
             {
-                ally.Energy = Math.Min(ally.Def.EnergyMax, ally.Energy + ally.Def.EnergyPerTurn + ally.PendingEnergy);
+                ally.Energy = Math.Max(0, Math.Min(ally.Def.EnergyMax, ally.Energy + ally.Def.EnergyPerTurn + ally.PendingEnergy));
                 ally.PendingEnergy = 0;
                 if (ally.Regen > 0) Heal(ally, ally.Regen);
                 Draw(ally, ally.Def.HandSize);
@@ -291,51 +309,6 @@ namespace Mudang.Core.Battle
                 ally.DrawPile.RemoveAt(ally.DrawPile.Count - 1);
                 ally.Hand.Add(card);
             }
-        }
-
-        // ================= 적 =================
-
-        void SetNextIntent(EnemyUnit e)
-        {
-            e.Intent = EnemyBrain(e);
-            e.Intent.Target = PickAllyTarget(e.Intent.TargetType);
-        }
-
-        Unit PickAllyTarget(CardTarget t)
-        {
-            var alive = Allies.Where(a => a.Alive).OrderBy(a => a.Slot).ToList();
-            if (alive.Count == 0) return null;
-            switch (t)
-            {
-                case CardTarget.Front: return alive[0];
-                case CardTarget.Back: return alive[alive.Count - 1];
-                case CardTarget.Chosen:
-                case CardTarget.Random: return Rng.Pick(alive);
-                default: return null;
-            }
-        }
-
-        void EnemyAct(EnemyUnit e)
-        {
-            var intent = e.Intent;
-            if (intent == null) { SetNextIntent(e); return; }
-
-            List<Unit> targets;
-            if (intent.TargetType == CardTarget.AllEnemies)
-                targets = Allies.Where(a => a.Alive).Cast<Unit>().ToList();
-            else
-            {
-                // 노리던 대상이 쓰러졌으면 같은 방식으로 다시 고름
-                if (intent.Target == null || intent.Target.Downed) intent.Target = PickAllyTarget(intent.TargetType);
-                targets = intent.Target == null ? new List<Unit>() : new List<Unit> { intent.Target };
-            }
-
-            Log.Add($"{e.Name}: 「{intent.Name}」");
-            foreach (var t in targets)
-                for (int h = 0; h < intent.Hits; h++)
-                    if (t.Alive) DealDamage(e, t, intent.Damage + e.PowerFor(intent.Kind), intent.Range, intent.Kind);
-
-            SetNextIntent(e);
         }
 
         // ================= 끝 =================

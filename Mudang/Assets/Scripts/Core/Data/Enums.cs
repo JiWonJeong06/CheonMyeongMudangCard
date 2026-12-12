@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 
 namespace Mudang.Core.Data
@@ -37,6 +37,9 @@ namespace Mudang.Core.Data
     public enum EnemyTier { Normal, Elite, Boss }
 
     public enum EnemyRow { Front, Back }
+
+    /// <summary>적 행동의 대상 (적 기준). 아군 쪽: 선두 · 후방 · 무작위 · 전체 · 체력 최저 / 적 쪽: 자신 · 동료 전체.</summary>
+    public enum EnemyTarget { Front, Back, Random, AllParty, LowestHp, Self, AllFoes }
 
     /// <summary>CSV에 적힌 한국어 낱말 ↔ 코드 값.</summary>
     public static class Korean
@@ -85,6 +88,27 @@ namespace Mudang.Core.Data
         {
             { "앞", EnemyRow.Front }, { "뒤", EnemyRow.Back },
         };
+
+        static readonly Dictionary<string, AttackRange> ranges = new Dictionary<string, AttackRange>
+        {
+            { "근거리", AttackRange.Melee }, { "원거리", AttackRange.Ranged },
+        };
+
+        static readonly Dictionary<string, EnemyTarget> enemyTargets = new Dictionary<string, EnemyTarget>
+        {
+            { "선두", EnemyTarget.Front }, { "후방", EnemyTarget.Back }, { "무작위", EnemyTarget.Random },
+            { "전체", EnemyTarget.AllParty }, { "체력 최저", EnemyTarget.LowestHp },
+            { "자신", EnemyTarget.Self }, { "동료 전체", EnemyTarget.AllFoes },
+        };
+
+        public static bool TryRange(string s, out AttackRange v) => ranges.TryGetValue(s, out v);
+        public static bool TryEnemyTarget(string s, out EnemyTarget v) => enemyTargets.TryGetValue(s, out v);
+
+        public static string Name(EnemyTarget t)
+        {
+            foreach (var kv in enemyTargets) if (kv.Value == t) return kv.Key;
+            return t.ToString();
+        }
 
         public static bool TryRole(string s, out ClassRole v) => roles.TryGetValue(s, out v);
         public static bool TryKind(string s, out AttackKind v) => kinds.TryGetValue(s, out v);

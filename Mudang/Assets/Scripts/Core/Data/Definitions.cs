@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 
 namespace Mudang.Core.Data
 {
@@ -65,5 +65,20 @@ namespace Mudang.Core.Data
         public Resistances Resist;
         public EnemyRow Row;
         public bool HasPixelArt;
+    }
+
+    /// <summary>
+    /// 적 행동 하나 (enemy_actions.csv 한 줄). 적은 순서대로 행동하되 가끔 무작위로 다른 행동을 고른다.
+    /// Phase 0 = 모든 단계, 1 · 2 = 보스 단계.
+    /// </summary>
+    public sealed class EnemyActionDef
+    {
+        public string EnemyId, Name, Memo, EffectScriptText;
+        public int Phase, Order;
+        public EnemyTarget Target;
+        public AttackRange Range;
+        public AttackKind Kind;
+        public int? N, M;
+        public List<EffectStep> Effects = new List<EffectStep>();
     }
 }
