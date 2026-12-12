@@ -77,10 +77,20 @@ namespace Mudang.Core.Battle
         public int NextAttackDamageUp;
         public readonly HashSet<int> EnemiesAttackedThisTurn = new HashSet<int>();
 
-        public AllyUnit(int unitId, CharacterDef def, int slot, int hp)
-            : base(unitId, def.Name, def.MaxHp, def.Speed, def.Resist)
+        public readonly List<EquipmentDef> Equipment;
+
+        // 장비: 첫 차례에만
+        public int FirstTurnExtraDraw;
+        public int FirstTurnAttackUp;
+
+        public AllyUnit(int unitId, CharacterDef def, int slot, int hp, List<EquipmentDef> equipment = null)
+            : base(unitId, def.Name,
+                   def.MaxHp + EquipStats.Sum(equipment, "max_hp"),
+                   def.Speed + EquipStats.Sum(equipment, "speed"),
+                   def.Resist.Plus(EquipStats.Sum(equipment, "resist")))
         {
-            Def = def; Slot = slot; Hp = hp;
+            Def = def; Slot = slot; Hp = System.Math.Min(hp, MaxHp);
+            Equipment = equipment ?? new List<EquipmentDef>();
             if (Hp <= 0) { Hp = 0; Downed = true; }
         }
 

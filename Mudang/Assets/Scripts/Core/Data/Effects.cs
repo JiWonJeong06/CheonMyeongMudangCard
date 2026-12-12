@@ -104,6 +104,21 @@ namespace Mudang.Core.Data
                 { "mimic", (0, 0) },            // 손톱 먹은 쥐: 둔갑한 캐릭터의 고유 카드를 따라 씀
             };
 
+        /// <summary>장비(equipment.csv)에 쓰는 조각과 값 개수. 모두 그 장비를 낀 캐릭터에게.</summary>
+        public static readonly IReadOnlyDictionary<string, (int min, int max)> EquipOps =
+            new Dictionary<string, (int, int)>
+            {
+                { "max_hp", (1, 1) },            // 최대 체력 +N (얻을 때 체력도 +N)
+                { "speed", (1, 1) },
+                { "resist", (1, 1) },            // 저항 4종 +N%
+                { "power", (1, 1) },             // 전투 시작에 공격력 · 주술력 +N (캐릭터 공격 유형에 맞춰)
+                { "shield_start", (1, 1) },      // 전투 시작에 보호막 N
+                { "energy_start", (1, 1) },      // 첫 차례 에너지 +N
+                { "draw_start", (1, 1) },        // 첫 차례 N장 더 뽑기
+                { "first_attack_up", (1, 1) },   // 첫 차례 첫 공격 카드 피해 +N
+                { "heal_after_battle", (1, 1) }, // 전투에서 이기면 체력 N 회복
+            };
+
         /// <summary>글자로 된 효과식을 조각 목록으로 바꾼다. 잘못된 곳은 errors에 적는다.</summary>
         public static List<EffectStep> Parse(string script, int? n, int? m, List<string> errors, string where) =>
             Parse(script, n, m, errors, where, KnownOps);

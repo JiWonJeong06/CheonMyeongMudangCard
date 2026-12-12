@@ -15,14 +15,26 @@ namespace Mudang.Core.Data
             public bool Ok => Errors.Count == 0;
         }
 
-        public static Result Load(string charactersCsv, string cardsCsv, string enemiesCsv, string starterDecksCsv, string enemyActionsCsv)
+        /// <summary>읽는 표 이름 (Resources/Data/이름.csv).</summary>
+        public static readonly string[] Files =
+        {
+            "characters", "cards", "enemies", "starter_decks", "enemy_actions",
+            "equipment", "encounters", "battle_rewards", "run_settings",
+        };
+
+        /// <summary>read(표 이름) → CSV 글.</summary>
+        public static Result Load(System.Func<string, string> read)
         {
             var r = new Result { Database = new GameDatabase() };
-            LoadCharacters(charactersCsv, r);
-            LoadCards(cardsCsv, r);
-            LoadEnemies(enemiesCsv, r);
-            LoadStarterDecks(starterDecksCsv, r);
-            LoadEnemyActions(enemyActionsCsv, r);
+            LoadCharacters(read("characters"), r);
+            LoadCards(read("cards"), r);
+            LoadEnemies(read("enemies"), r);
+            LoadStarterDecks(read("starter_decks"), r);
+            LoadEnemyActions(read("enemy_actions"), r);
+            LoadEquipment(read("equipment"), r);
+            LoadEncounters(read("encounters"), r);
+            LoadBattleRewards(read("battle_rewards"), r);
+            LoadSettings(read("run_settings"), r);
             return r;
         }
 
@@ -151,6 +163,61 @@ namespace Mudang.Core.Data
             foreach (var list in db.EnemyActions.Values) list.Sort((x, y) => x.Phase != y.Phase ? x.Phase.CompareTo(y.Phase) : x.Order.CompareTo(y.Order));
             foreach (var e in db.Enemies.Values)
                 if (!db.EnemyActions.ContainsKey(e.Id)) r.Errors.Add($"enemy_actions.csv: 적 「{e.Name}」({e.Id})의 행동이 하나도 없음");
+        }
+
+        static void LoadEquipment(string text, Result r)
+        {
+            foreach (var row in Csv.ParseWithHeader(text))
+            {
+                var at = $"equipment.csv {row.LineNumber}번째 줄 ({row["아이디"]})";
+                var e = new EquipmentDef { Id = row["아이디"], Name = row["이름"], Text = row["효과문"], Memo = row["메모"], EffectScriptText = row["효과식"] };
+                if (!Korean.TrySlot(row["종류"], out e.Slot)) r.Errors.Add($"{at}: 종류 「{row["종류"]}」를 모름 (무기 / 방어구 / 장신구 / 부적)");
+                if (!Korean.TryRarity(row["등급"], out e.Grade) || e.Grade > Rarity.Epic) r.Errors.Add($"{at}: 등급은 일반 / 희귀 / 영웅 중 하나");
+                e.N = OptionalInt(row, "N", at, r);
+                e.M = OptionalInt(row, "M", at, r);
+                e.Effects = EffectScript.Parse(e.EffectScriptText, e.N, e.M, r.Errors, at, EffectScript.EquipOps);
+                AddUnique(r.Database.Equipment, e.Id, e, at, r);
+            }
+        }
+
+        static void LoadEncounters(string text, Result r)
+        {
+            var ids = new HashSet<string>();
+            foreach (var row in Csv.ParseWithHeader(text))
+            {
+                var at = $"encounters.csv {row.LineNumber}번째 줄 ({row["아이디"]})";
+                var e = new EncounterDef { Id = row["아이디"], Memo = row["메모"] };
+                if (!ids.Add(e.Id)) r.Errors.Add($"{at}: 아이디가 겹침");
+                if (!Korean.TryNodeType(row["종류"], out e.Kind) || (e.Kind != NodeType.Battle && e.Kind != NodeType.Elite && e.Kind != NodeType.Boss))
+                    r.Errors.Add($"{at}: 종류는 일반 / 엘리트 / 보스 중 하나");
+                e.MinFloor = Int(row, "층_최소", at, r);
+                e.MaxFloor = Int(row, "층_최대", at, r);
+                e.Weight = Int(row, "가중치", at, r);
+                foreach (var id in row["적"].Split('|'))
+                {
+                    var t = id.Trim();
+                    if (!r.Database.Enemies.ContainsKey(t)) r.Errors.Add($"{at}: 적 「{t}」가 enemies.csv에 없음");
+                    e.EnemyIds.Add(t);
+                }
+                if (e.EnemyIds.Count < 1 || e.EnemyIds.Count > 4) r.Errors.Add($"{at}: 적은 1~4마리");
+                r.Database.Encounters.Add(e);
+            }
+        }
+
+        static void LoadBattleRewards(string text, Result r)
+        {
+            foreach (var row in Csv.ParseWithHeader(text))
+            {
+                var at = $"battle_rewards.csv {row.LineNumber}번째 줄";
+                r.Database.BattleRewards[row["성적"]] = (Int(row, "돈", at, r), Int(row, "옥구슬", at, r));
+            }
+            foreach (var g in new[] { "S", "A", "B", "C" })
+                if (!r.Database.BattleRewards.ContainsKey(g)) r.Errors.Add($"battle_rewards.csv: 성적 {g} 줄이 없음");
+        }
+
+        static void LoadSettings(string text, Result r)
+        {
+            foreach (var row in Csv.ParseWithHeader(text)) r.Database.Settings[row["항목"]] = row["값"];
         }
 
         // ---- 칸 읽기 도우미 ----

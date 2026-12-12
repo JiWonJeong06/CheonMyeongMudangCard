@@ -16,7 +16,7 @@ namespace Mudang.Tests
         {
             string dir = Path.Combine(Application.dataPath, "Resources", "Data");
             string Read(string name) => File.ReadAllText(Path.Combine(dir, name + ".csv"));
-            return GameDataLoader.Load(Read("characters"), Read("cards"), Read("enemies"), Read("starter_decks"), Read("enemy_actions"));
+            return GameDataLoader.Load(Read);
         }
 
         [Test]

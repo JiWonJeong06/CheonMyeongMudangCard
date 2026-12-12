@@ -13,6 +13,9 @@ namespace Mudang.Core.Data
             RangedPhysical = rangedPhysical; RangedMagic = rangedMagic;
         }
 
+        /// <summary>4종 모두 +n (장비).</summary>
+        public Resistances Plus(int n) => new Resistances(MeleePhysical + n, MeleeMagic + n, RangedPhysical + n, RangedMagic + n);
+
         public int Get(AttackRange range, AttackKind kind) =>
             range == AttackRange.Melee
                 ? (kind == AttackKind.Physical ? MeleePhysical : MeleeMagic)
@@ -80,5 +83,38 @@ namespace Mudang.Core.Data
         public AttackKind Kind;
         public int? N, M;
         public List<EffectStep> Effects = new List<EffectStep>();
+    }
+
+    /// <summary>장비 (equipment.csv 한 줄). 등급은 일반 · 희귀 · 영웅 3단계.</summary>
+    public sealed class EquipmentDef
+    {
+        public string Id, Name, Text, Memo, EffectScriptText;
+        public EquipSlot Slot;
+        public Rarity Grade;
+        public int? N, M;
+        public List<EffectStep> Effects = new List<EffectStep>();
+    }
+
+    public static class EquipStats
+    {
+        /// <summary>장비들의 효과 op 값 합계 (예: max_hp).</summary>
+        public static int Sum(IEnumerable<EquipmentDef> equipment, string op)
+        {
+            int total = 0;
+            if (equipment == null) return 0;
+            foreach (var e in equipment)
+                foreach (var s in e.Effects)
+                    if (s.Op == op) total += s.Int(0, e.N, e.M);
+            return total;
+        }
+    }
+
+    /// <summary>전투 구성 (encounters.csv 한 줄): 어느 층에서 어떤 적들이 나오는지.</summary>
+    public sealed class EncounterDef
+    {
+        public string Id, Memo;
+        public NodeType Kind;
+        public int MinFloor, MaxFloor, Weight;
+        public List<string> EnemyIds = new List<string>();
     }
 }

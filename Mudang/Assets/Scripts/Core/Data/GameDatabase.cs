@@ -2,7 +2,7 @@
 
 namespace Mudang.Core.Data
 {
-    /// <summary>CSV 표 5개를 읽어 만든 게임 데이터 묶음.</summary>
+    /// <summary>CSV 표들를 읽어 만든 게임 데이터 묶음.</summary>
     public sealed class GameDatabase
     {
         public readonly Dictionary<string, CharacterDef> Characters = new Dictionary<string, CharacterDef>();
@@ -11,6 +11,20 @@ namespace Mudang.Core.Data
 
         /// <summary>적 아이디 → 행동 목록 (단계 · 순서대로 정렬).</summary>
         public readonly Dictionary<string, List<EnemyActionDef>> EnemyActions = new Dictionary<string, List<EnemyActionDef>>();
+
+        public readonly Dictionary<string, EquipmentDef> Equipment = new Dictionary<string, EquipmentDef>();
+        public readonly List<EncounterDef> Encounters = new List<EncounterDef>();
+
+        /// <summary>성적(S · A · B · C) → (돈, 옥구슬).</summary>
+        public readonly Dictionary<string, (int gold, int jade)> BattleRewards = new Dictionary<string, (int, int)>();
+
+        /// <summary>run_settings.csv: 항목 → 값 (지도 · 보상 「임시」 수치).</summary>
+        public readonly Dictionary<string, string> Settings = new Dictionary<string, string>();
+
+        public int Setting(string key, int fallback)
+        {
+            return Settings.TryGetValue(key, out var s) && int.TryParse(s, out var v) ? v : fallback;
+        }
 
         /// <summary>소속(직업군 이름 또는 캐릭터 이름) → (카드 아이디, 장수) 목록.</summary>
         public readonly Dictionary<string, List<(string cardId, int count)>> StarterEntries =
