@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Text;
 using System.Threading.Tasks;
@@ -121,6 +121,9 @@ namespace Mudang.Network
                 IsBusy = false;
                 return false;
             }
+            // 판 모습(압축)이 한 번에 갈 수 있게 (기본 6KB)
+            var transport = NetworkManager.Singleton.GetComponent<Unity.Netcode.Transports.UTP.UnityTransport>();
+            if (transport != null) transport.MaxPayloadSize = 256 * 1024;
             // 손님 · 방장 모두 내 버전을 실어 보냄
             NetworkManager.Singleton.NetworkConfig.ConnectionData =
                 Encoding.UTF8.GetBytes(NetVersion.BuildPayload(Application.version));

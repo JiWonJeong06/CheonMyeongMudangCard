@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -26,7 +26,21 @@ namespace Mudang.Core.Net
         /// <summary>방에 있는 사람 (0 = 방장). 혼자 하기면 [0].</summary>
         public readonly List<int> Players = new List<int> { 0 };
 
+        /// <summary>저장한 판 이어 하기: 캐릭터는 저장대로 고정, 자리만 고름.</summary>
+        public bool Locked { get; private set; }
+
         readonly IReadOnlyCollection<string> validCharacters;
+
+        /// <summary>저장한 판의 캐릭터로 고정 (방장). null이면 고정 풂.</summary>
+        public string Lock(IList<string> characters)
+        {
+            if (characters == null) { Locked = false; for (int i = 0; i < Slots; i++) Character[i] = null; return null; }
+            if (characters.Count != Slots || characters.Any(c => c == null || !validCharacters.Contains(c)) || characters.Distinct().Count() != Slots)
+                return "저장한 판의 파티가 이상해요";
+            for (int i = 0; i < Slots; i++) Character[i] = characters[i];
+            Locked = true;
+            return null;
+        }
 
         public LobbyState(IReadOnlyCollection<string> validCharacters)
         {
@@ -45,7 +59,7 @@ namespace Mudang.Core.Net
         {
             Players.Remove(player);
             for (int i = 0; i < Slots; i++)
-                if (Owner[i] == player) { Owner[i] = NoPlayer; Character[i] = null; }
+                if (Owner[i] == player) { Owner[i] = NoPlayer; if (!Locked) Character[i] = null; }
         }
 
         /// <summary>빈 자리 맡기. 다른 사람이 자리를 고를 수 있도록, 한 사람이 가질 수 있는 자리 수를 제한한다.</summary>
@@ -66,7 +80,7 @@ namespace Mudang.Core.Net
             if (slot < 0 || slot >= Slots) return "없는 자리";
             if (Owner[slot] != player) return "내 자리가 아니에요";
             Owner[slot] = NoPlayer;
-            Character[slot] = null;
+            if (!Locked) Character[slot] = null;
             return null;
         }
 
@@ -75,6 +89,7 @@ namespace Mudang.Core.Net
         {
             if (slot < 0 || slot >= Slots) return "없는 자리";
             if (Owner[slot] != player) return "내 자리가 아니에요";
+            if (Locked) return "저장한 판을 이어 해서 캐릭터는 바꿀 수 없어요";
             if (characterId == null || !validCharacters.Contains(characterId)) return "없는 캐릭터";
             for (int i = 0; i < Slots; i++)
                 if (i != slot && Character[i] == characterId) return "이미 파티에 있는 캐릭터예요";
@@ -111,6 +126,7 @@ namespace Mudang.Core.Net
             sb.Append(string.Join(",", Players)).Append(';');
             sb.Append(string.Join(",", Owner)).Append(';');
             sb.Append(string.Join(",", Character.Select(c => c ?? "-")));
+            sb.Append(';').Append(Locked ? "L" : "");
             return sb.ToString();
         }
 
@@ -119,7 +135,7 @@ namespace Mudang.Core.Net
         {
             if (string.IsNullOrEmpty(text) || text.Length > 400) return false;
             var parts = text.Split(';');
-            if (parts.Length != 3) return false;
+            if (parts.Length != 4 || (parts[3] != "" && parts[3] != "L")) return false;
             var players = new List<int>();
             foreach (var s in parts[0].Split(','))
             {
@@ -137,6 +153,7 @@ namespace Mudang.Core.Net
             }
             Players.Clear();
             Players.AddRange(players);
+            Locked = parts[3] == "L";
             for (int i = 0; i < Slots; i++)
             {
                 Owner[i] = o[i];

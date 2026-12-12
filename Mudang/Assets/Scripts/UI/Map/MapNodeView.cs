@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using Mudang.Core.Data;
 using Mudang.Core.Run;
 using TMPro;
@@ -15,6 +15,7 @@ namespace Mudang.UI.Map
         [SerializeField] Button button;
         [SerializeField] GameObject availableMark;  // 지금 갈 수 있는 칸 표시
         [SerializeField] GameObject currentMark;    // 지금 있는 칸 표시
+        [SerializeField] TMP_Text voteText;         // 멀티: 이 칸에 투표한 사람
 
         [Header("칸 종류별 색 (일반 · 엘리트 · 보스 · 카드 상점 · 장비 상점 · 휴식)")]
         [SerializeField] Color[] typeColors =
@@ -34,6 +35,15 @@ namespace Mudang.UI.Map
             Node = node;
             onClick = click;
             label.text = Korean.Name(node.Type);
+        }
+
+        /// <summary>손님 PC에서 판 모습이 새로 오면 같은 칸의 새 정보로 바꿈.</summary>
+        public void Rebind(MapNode node) => Node = node;
+
+        public void SetVotes(string who)
+        {
+            voteText.text = who;
+            voteText.gameObject.SetActive(who.Length > 0);
         }
 
         public void Refresh(bool available, bool current, bool visited)

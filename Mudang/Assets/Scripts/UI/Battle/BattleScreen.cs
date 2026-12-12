@@ -1,10 +1,10 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using System.Linq;
 using Mudang.Core.Battle;
 using Mudang.Core.Data;
+using Mudang.Core.Run;
 using Mudang.Data;
 using Mudang.Run;
-using Mudang.Core.Run;
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -14,13 +14,15 @@ using BattleCore = Mudang.Core.Battle.Battle;
 namespace Mudang.UI.Battle
 {
     /// <summary>
-    /// 전투 화면 (싱글). 규칙은 Core.Battle이 계산하고, 이 클래스는 보여 주고 클릭을 명령으로 바꾼다.
-    /// 시험할 파티 · 적 · 씨앗값은 Inspector에서 바꿔서 Play 하면 된다.
+    /// 전투 화면. 규칙은 Core.Battle이 계산하고, 이 클래스는 보여 주고 클릭을 명령으로 바꾼다.
+    /// - 판 진행 중: 전투는 RunSession이 들고 있고 명령은 RunSession.Do()로 보냄 (멀티면 방장이 확인)
+    /// - 이 씬에서 바로 Play: Inspector의 시험 파티 · 적 · 씨앗값으로 혼자 시험 전투
+    /// 멀티: 지금 차례인 캐릭터의 손패와, 그 사람이 집은 카드 · 노리는 대상이 모두에게 보임. 주인만 조작.
     /// 자리(아군 3칸, 적 앞줄 2칸 · 뒷줄 2칸)는 씬의 빈 오브젝트 위치를 옮기면 된다.
     /// </summary>
     public class BattleScreen : MonoBehaviour
     {
-        [Header("시험 전투 설정 (Play 전에 바꾸기)")]
+        [Header("시험 전투 설정 (이 씬에서 바로 Play 할 때)")]
         [Tooltip("앞 · 가운데 · 뒤 순서. characters.csv의 아이디")]
         [SerializeField] string[] partyIds = { "park_gyuhyuk", "ha_young", "sim_yeore" };
         [Tooltip("enemies.csv의 아이디, 1~4마리")]
@@ -52,25 +54,40 @@ namespace Mudang.UI.Battle
         [SerializeField] GameObject resultPanel;
         [SerializeField] TMP_Text resultText;
         [SerializeField] Button restartButton;
-        [Tooltip("판 진행 중일 때 결과 화면에서 보상 · 지도로 넘어가는 버튼")]
+        [Tooltip("판 진행 중일 때 결과 화면에서 보상 · 지도로 넘어가는 버튼 (멀티: 모두 준비하면)")]
         [SerializeField] Button continueButton;
         [SerializeField] RewardScreen rewardScreen;
 
         BattleCore battle;
+        bool inRun;                                       // 판 진행 중 (아니면 이 씬만의 시험 전투)
         readonly List<UnitView> unitViews = new List<UnitView>();
         readonly List<CardView> cardViews = new List<CardView>();
         readonly List<TurnOrderItem> orderItems = new List<TurnOrderItem>();
-        CardInstance selectedCard;                       // 대상을 고르는 중인 카드
+        int selectedCard = -1;                            // 대상을 고르는 중인 카드 (InstanceId)
+        int hoverTarget = -1;
         readonly List<int> discardPicks = new List<int>(); // 손패 버리기로 고른 카드
         string message = "";
+        TMP_Text continueLabel;
 
         void Start()
         {
             endTurnButton.onClick.AddListener(OnEndTurn);
-            restartButton.onClick.AddListener(StartBattle);
-            continueButton.onClick.AddListener(OnContinue);
+            restartButton.onClick.AddListener(StartTestBattle);
+            continueButton.onClick.AddListener(() => RunSession.Do(RunCommand.Ready()));
+            continueLabel = continueButton.GetComponentInChildren<TMP_Text>();
             rewardScreen.gameObject.SetActive(false);
-            StartBattle();
+            RunSession.Changed += OnChanged;
+            RunSession.Message += Show;
+
+            inRun = RunSession.Current != null;
+            if (inRun) OnChanged();
+            else StartTestBattle();
+        }
+
+        void OnDestroy()
+        {
+            RunSession.Changed -= OnChanged;
+            RunSession.Message -= Show;
         }
 
         void Update()
@@ -78,11 +95,13 @@ namespace Mudang.UI.Battle
             // 오른쪽 클릭 또는 Esc: 대상 고르기 취소
             bool cancel = (Mouse.current != null && Mouse.current.rightButton.wasPressedThisFrame)
                           || (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame);
-            if (cancel && selectedCard != null) { selectedCard = null; message = ""; Refresh(); }
+            if (cancel && selectedCard >= 0) { selectedCard = -1; message = ""; SendSelection(); Refresh(); }
         }
 
-        public void StartBattle()
+        /// <summary>이 씬에서 바로 Play: Inspector 설정으로 혼자 시험 전투 (판과 상관없음).</summary>
+        public void StartTestBattle()
         {
+            if (inRun) return;
             var db = GameData.Db;
             var setups = new List<AllySetup>();
             for (int i = 0; i < partyIds.Length && i < 3; i++)
@@ -97,21 +116,38 @@ namespace Mudang.UI.Battle
                 Debug.LogError($"[전투] 적 아이디 「{id}」 없음");
                 enemies.Remove(id);
             }
-
-            // 판 진행 중이면 판의 파티 · 전투 구성으로, 아니면 Inspector의 시험 설정으로
-            var run = RunSession.Current;
-            battle = run != null && run.Phase == RunPhase.Battle
-                ? run.CreateBattle()
-                : new BattleCore(db, setups, enemies, randomSeedEachTime ? Random.Range(1, int.MaxValue) : seed);
-            selectedCard = null;
+            battle = new BattleCore(db, setups, enemies, randomSeedEachTime ? Random.Range(1, int.MaxValue) : seed);
+            battle.Start();
+            selectedCard = -1;
             discardPicks.Clear();
             message = "";
-            BuildUnitViews();
-            battle.Start();
             Refresh();
         }
 
+        void OnChanged()
+        {
+            var run = RunSession.Current;
+            if (run == null) return;
+            if (RunSession.CurrentBattle != null)
+            {
+                if (battle == null || battle.CurrentActor?.UnitId != RunSession.CurrentBattle.CurrentActor?.UnitId) { selectedCard = -1; discardPicks.Clear(); }
+                battle = RunSession.CurrentBattle;
+                Refresh();
+            }
+            if (run.Phase == RunPhase.Reward)
+            {
+                resultPanel.SetActive(false);
+                rewardScreen.Show(run);
+            }
+        }
+
         // ================= 보여 주기 =================
+
+        bool MyTurn(out AllyUnit actor)
+        {
+            actor = battle?.CurrentActor as AllyUnit;
+            return actor != null && battle.State == BattleState.Running && (!inRun || RunSession.ControlsSlot(actor.Slot));
+        }
 
         void BuildUnitViews()
         {
@@ -138,47 +174,59 @@ namespace Mudang.UI.Battle
             var v = Instantiate(unitViewPrefab, slot);
             var rt = (RectTransform)v.transform;
             rt.anchoredPosition = Vector2.zero;
-            v.Bind(u, OnUnitClicked);
+            v.Bind(u, OnUnitClicked, OnUnitHover);
             return v;
         }
 
         void Refresh()
         {
+            if (battle == null) return;
+            bool mine = MyTurn(out var myActor);
             var actor = battle.CurrentActor as AllyUnit;
 
-            // 보스가 원귀를 부르면 적이 바뀜 → 다시 배치
-            if (unitViews.Count != battle.Allies.Count + battle.Enemies.Count
-                || battle.Enemies.Any(e => !unitViews.Exists(v => v.Unit == e)))
-                BuildUnitViews();
+            // 보스가 원귀를 부르면 적이 바뀜 → 다시 배치. 손님 PC는 판 모습이 올 때마다 같은 칸에 새 정보를 넣음
+            var ids = battle.AllUnits.Select(u => u.UnitId).ToList();
+            if (unitViews.Count != ids.Count || unitViews.Any(v => !ids.Contains(v.Unit.UnitId))) BuildUnitViews();
+            foreach (var v in unitViews) v.Bind(battle.FindUnit(v.Unit.UnitId), OnUnitClicked, OnUnitHover);
 
+            // 남의 차례면 그 사람이 집은 카드 · 노리는 대상을 보여 줌
+            var coop = RunSession.Coop;
+            int showCard = mine ? selectedCard : (inRun ? coop.SelectedCard : -1);
+            int showTarget = mine ? -1 : (inRun ? coop.SelectedTarget : -1);
             foreach (var v in unitViews)
-                v.Refresh(v.Unit == battle.CurrentActor, IsSelectable(v.Unit));
+                v.Refresh(v.Unit == battle.CurrentActor, mine ? IsSelectable(v.Unit) : v.Unit.UnitId == showTarget);
 
-            RefreshHand(actor);
+            RefreshHand(actor, mine, showCard);
             RefreshTurnOrder();
 
             roundText.text = $"{battle.Round}번째 바퀴";
-            energyText.text = actor != null ? $"{actor.Name}\n에너지 {actor.Energy} / {actor.Def.EnergyMax}" : "";
-            endTurnButton.interactable = actor != null && battle.PendingDiscard == 0 && battle.State == BattleState.Running;
+            string owner = actor != null && inRun && RunSession.IsMulti ? $" ({RunSession.SlotOwnerName(actor.Slot)})" : "";
+            energyText.text = actor != null ? $"{actor.Name}{owner}\n에너지 {actor.Energy} / {actor.Def.EnergyMax}" : "";
+            endTurnButton.interactable = mine && battle.PendingDiscard == 0;
 
-            if (battle.PendingDiscard > 0)
+            if (!mine && actor != null && battle.State == BattleState.Running)
+                promptText.text = $"{RunSession.SlotOwnerName(actor.Slot)}의 차례 — {actor.Name}" + (message.Length > 0 ? $"\n{message}" : "");
+            else if (battle.PendingDiscard > 0)
                 promptText.text = $"버릴 카드를 {battle.PendingDiscard - discardPicks.Count}장 더 고르세요";
-            else if (selectedCard != null)
-                promptText.text = $"「{selectedCard.Def.Name}」 대상을 고르세요 (오른쪽 클릭 / Esc: 취소)";
+            else if (selectedCard >= 0)
+                promptText.text = $"「{actor?.Hand.FirstOrDefault(c => c.InstanceId == selectedCard)?.Def.Name}」 대상을 고르세요 (오른쪽 클릭 / Esc: 취소)";
             else promptText.text = message;
 
             logText.text = string.Join("\n", battle.Log.Skip(Mathf.Max(0, battle.Log.Count - logLines)));
 
-            resultPanel.SetActive(battle.State != BattleState.Running);
-            bool inRun = RunSession.Current != null && RunSession.Current.Phase == RunPhase.Battle;
+            bool ended = battle.State != BattleState.Running;
+            bool reward = inRun && RunSession.Current != null && RunSession.Current.Phase == RunPhase.Reward;
+            resultPanel.SetActive(ended && !reward);
             restartButton.gameObject.SetActive(!inRun);
             continueButton.gameObject.SetActive(inRun);
+            if (continueLabel != null && inRun)
+                continueLabel.text = (RunSession.IsMulti && coop.Ready.Contains(RunSession.LocalPlayer) ? "준비 취소" : "계속") + RunSession.CountText(coop.Ready);
             if (battle.State == BattleState.Won)
                 resultText.text = $"승리!\n{battle.Round}바퀴 · 성적 {battle.Grade}" + (battle.GoldStolen > 0 ? $"\n도둑맞은 돈 {battle.GoldStolen}" : "");
             else if (battle.State == BattleState.Lost) resultText.text = "전멸…\n성적 F";
         }
 
-        void RefreshHand(AllyUnit actor)
+        void RefreshHand(AllyUnit actor, bool mine, int showCard)
         {
             var hand = actor != null ? actor.Hand : new List<CardInstance>();
             while (cardViews.Count < hand.Count) cardViews.Add(Instantiate(cardViewPrefab, handArea));
@@ -189,8 +237,8 @@ namespace Mudang.UI.Battle
                 if (!on) continue;
                 var c = hand[i];
                 int cost = battle.CostOf(actor, c);
-                bool selected = c == selectedCard || discardPicks.Contains(c.InstanceId);
-                cardViews[i].Bind(c, cost, cost <= actor.Energy || battle.PendingDiscard > 0, selected, OnCardClicked);
+                bool selected = c.InstanceId == showCard || (mine && discardPicks.Contains(c.InstanceId));
+                cardViews[i].Bind(c, cost, mine && (cost <= actor.Energy || battle.PendingDiscard > 0), selected, OnCardClicked);
             }
         }
 
@@ -206,10 +254,13 @@ namespace Mudang.UI.Battle
             }
         }
 
+        CardInstance Selected => (battle.CurrentActor as AllyUnit)?.Hand.FirstOrDefault(c => c.InstanceId == selectedCard);
+
         bool IsSelectable(Unit u)
         {
-            if (selectedCard == null || battle.State != BattleState.Running) return false;
-            switch (selectedCard.Def.Target)
+            var card = Selected;
+            if (card == null || battle.State != BattleState.Running) return false;
+            switch (card.Def.Target)
             {
                 case CardTarget.Chosen: return !u.IsAlly && u.Alive;
                 case CardTarget.ChosenAlly: return u.IsAlly && u.Alive;
@@ -220,10 +271,30 @@ namespace Mudang.UI.Battle
 
         // ================= 클릭 → 명령 =================
 
+        /// <summary>판 진행 중이면 RunSession으로 (멀티면 방장이 확인), 시험 전투면 바로.</summary>
+        void Send(RunCommand c)
+        {
+            if (inRun) { RunSession.Do(c); return; }
+            string error = c.Type switch
+            {
+                RunCommandType.PlayCard => battle.PlayCard(c.A, c.B, c.C >= 0 ? c.C : (int?)null),
+                RunCommandType.EndTurn => battle.EndTurn(c.A),
+                RunCommandType.Discard => battle.Discard(c.A, c.List),
+                _ => null,
+            };
+            Show(error);
+            Refresh();
+        }
+
+        /// <summary>멀티: 내가 집은 카드 · 노리는 대상을 동료에게 보여 줌.</summary>
+        void SendSelection()
+        {
+            if (inRun && RunSession.IsMulti) RunSession.Do(RunCommand.Select(selectedCard, selectedCard >= 0 ? hoverTarget : -1));
+        }
+
         void OnCardClicked(CardView view)
         {
-            var actor = battle.CurrentActor as AllyUnit;
-            if (actor == null) return;
+            if (!MyTurn(out var actor)) return;
             var card = view.Card;
 
             if (battle.PendingDiscard > 0)
@@ -232,58 +303,58 @@ namespace Mudang.UI.Battle
                 else discardPicks.Add(card.InstanceId);
                 if (discardPicks.Count == battle.PendingDiscard)
                 {
-                    Show(battle.Discard(actor.UnitId, discardPicks.ToList()));
+                    var picks = discardPicks.ToList();
                     discardPicks.Clear();
+                    Send(RunCommand.Discard(actor.UnitId, picks));
                 }
                 Refresh();
                 return;
             }
 
-            if (selectedCard == card) { selectedCard = null; Refresh(); return; }
+            if (selectedCard == card.InstanceId) { selectedCard = -1; SendSelection(); Refresh(); return; }
 
             var t = card.Def.Target;
             if (t == CardTarget.Chosen || t == CardTarget.ChosenAlly || t == CardTarget.DownedAlly)
             {
-                selectedCard = card;
+                selectedCard = card.InstanceId;
                 message = "";
+                SendSelection();
                 Refresh();
                 return;
             }
-            Show(battle.PlayCard(actor.UnitId, card.InstanceId));
-            Refresh();
+            selectedCard = -1;
+            Send(RunCommand.PlayCard(actor.UnitId, card.InstanceId, -1));
         }
 
         void OnUnitClicked(UnitView view)
         {
-            var actor = battle.CurrentActor as AllyUnit;
-            if (actor == null || selectedCard == null) return;
-            var card = selectedCard;
-            selectedCard = null;
-            Show(battle.PlayCard(actor.UnitId, card.InstanceId, view.Unit.UnitId));
-            Refresh();
+            if (!MyTurn(out var actor) || selectedCard < 0) return;
+            int card = selectedCard;
+            selectedCard = -1;
+            Send(RunCommand.PlayCard(actor.UnitId, card, view.Unit.UnitId));
+        }
+
+        void OnUnitHover(UnitView view, bool enter)
+        {
+            if (selectedCard < 0 || !MyTurn(out _)) return;
+            int target = enter && IsSelectable(view.Unit) ? view.Unit.UnitId : -1;
+            if (target == hoverTarget) return;
+            hoverTarget = target;
+            SendSelection();
         }
 
         void OnEndTurn()
         {
-            var actor = battle.CurrentActor as AllyUnit;
-            if (actor == null) return;
-            selectedCard = null;
-            Show(battle.EndTurn(actor.UnitId));
-            Refresh();
-        }
-
-        /// <summary>판 진행: 결과를 판에 반영 → 보상 화면 → 지도.</summary>
-        void OnContinue()
-        {
-            var run = RunSession.Current;
-            if (run == null) return;
-            Show(run.FinishBattle(battle));
-            resultPanel.SetActive(false);
-            if (run.Phase == RunPhase.Reward) rewardScreen.Show(run, RunSession.GoToMap);
-            else RunSession.GoToMap(); // 전멸 · 보스 처치는 지도 화면에서 판 결과를 보여 줌
+            if (!MyTurn(out var actor)) return;
+            selectedCard = -1;
+            Send(RunCommand.EndTurn(actor.UnitId));
         }
 
         /// <summary>명령이 거절되면 이유를 보여 준다.</summary>
-        void Show(string error) => message = error ?? "";
+        void Show(string error)
+        {
+            message = error ?? "";
+            if (battle != null && promptText != null) Refresh();
+        }
     }
 }

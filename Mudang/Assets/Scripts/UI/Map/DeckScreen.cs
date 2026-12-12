@@ -1,4 +1,4 @@
-using Mudang.Core.Run;
+﻿using Mudang.Core.Run;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -15,7 +15,7 @@ namespace Mudang.UI.Map
         public void Open(RunState run)
         {
             gameObject.SetActive(true);
-            deckList.Bind(run, DeckListMode.View, null);
+            deckList.Bind(run, DeckListMode.View);
         }
     }
 }

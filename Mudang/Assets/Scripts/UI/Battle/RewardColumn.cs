@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using Mudang.Core.Run;
 using TMPro;
@@ -36,11 +36,13 @@ namespace Mudang.UI.Battle
             }
         }
 
-        public void SetDone(bool done)
+        /// <summary>done: 골랐음. mine: 내가 고를 캐릭터 (아니면 다른 사람이 고르는 중).</summary>
+        public void SetState(bool done, bool mine, string ownerName)
         {
-            group.interactable = !done;
-            group.alpha = done ? 0.4f : 1f;
-            doneText.gameObject.SetActive(done);
+            group.interactable = !done && mine;
+            group.alpha = done || !mine ? 0.4f : 1f;
+            doneText.gameObject.SetActive(done || !mine);
+            doneText.text = done ? "골랐어요" : $"{ownerName} 고르는 중";
         }
     }
 }

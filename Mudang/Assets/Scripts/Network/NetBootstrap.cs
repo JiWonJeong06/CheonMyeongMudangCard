@@ -1,4 +1,4 @@
-using Unity.Netcode;
+﻿using Unity.Netcode;
 using UnityEngine;
 
 namespace Mudang.Network
@@ -12,13 +12,18 @@ namespace Mudang.Network
     public class NetBootstrap : MonoBehaviour
     {
         [SerializeField] GameObject netSystemsPrefab;
+        [Tooltip("멀티 판 주고받기 (방장이 판을 시작할 때 만듦)")]
+        [SerializeField] GameObject runNetPrefab;
 
         void Awake()
         {
+            RunNet.Prefab = runNetPrefab;
             if (NetworkManager.Singleton != null) return;
             var go = Instantiate(netSystemsPrefab);
             go.name = netSystemsPrefab.name;
             DontDestroyOnLoad(go);
+            // 방장 · 손님 모두 같은 프리팹을 연결 전에 등록해야 함
+            go.GetComponent<NetworkManager>().AddNetworkPrefab(runNetPrefab);
         }
     }
 }

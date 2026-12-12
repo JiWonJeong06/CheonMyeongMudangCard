@@ -1,0 +1,177 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using Mudang.Core.Data;
+
+namespace Mudang.Core.Battle
+{
+    // 방장 → 손님: 전투 화면에 그릴 것. 손님 PC는 이걸로 「보기용 전투」를 다시 만든다 (계산은 방장만).
+    // 적의 뒤집힌 카드 내용은 넣지 않고 대상 힌트(대상 종류 · 대상)만 넣는다. 뽑을 더미는 순서를 숨긴다.
+
+    [Serializable]
+    public sealed class CardSnap
+    {
+        public int Id;
+        public string Card;
+    }
+
+    [Serializable]
+    public sealed class UnitSnap
+    {
+        public int Id, Hp, Block, Shield, AttackPower, SpellPower, Counter, CoveredBy;
+        public bool Downed, Undying;
+
+        // 아군
+        public string Character;
+        public int Slot, Energy, KillsThisBattle, PendingEnergy, Regen, PowerOnAttack, ChosenBackBonus;
+        public int AttacksPlayedThisTurn, NextAttackCostDown, NextAttackDamageUp, FirstTurnExtraDraw, FirstTurnAttackUp;
+        public List<int> EnemiesAttackedThisTurn = new List<int>();
+        public List<string> Equipment = new List<string>();
+        public List<CardSnap> Draw = new List<CardSnap>(), Hand = new List<CardSnap>(), Discard = new List<CardSnap>(),
+                              Exhaust = new List<CardSnap>(), Powers = new List<CardSnap>();
+
+        // 적
+        public string Enemy;
+        public int Order, Phase, ActionsPerRound, SummonedBy, StolenGold;
+        public bool Fled, Redisguised, HasIntent;
+        public string Disguise;
+        public int IntentTargetType, IntentTarget;
+    }
+
+    [Serializable]
+    public sealed class BattleSnapshot
+    {
+        public int State, Round, CurrentActor, PendingDiscard, TurnIndex, GoldStolen;
+        public List<int> TurnOrder = new List<int>();
+        public List<UnitSnap> Allies = new List<UnitSnap>();
+        public List<UnitSnap> Enemies = new List<UnitSnap>();
+        public List<string> Log = new List<string>();
+    }
+
+    public sealed partial class Battle
+    {
+        public const int SnapshotLogLines = 30;
+
+        public BattleSnapshot Snapshot()
+        {
+            var s = new BattleSnapshot
+            {
+                State = (int)State, Round = Round, CurrentActor = CurrentActor?.UnitId ?? 0, PendingDiscard = PendingDiscard,
+                TurnIndex = turnIndex, GoldStolen = GoldStolen,
+                TurnOrder = turnOrder.Select(u => u.UnitId).ToList(),
+                Log = Log.Skip(Math.Max(0, Log.Count - SnapshotLogLines)).ToList(),
+            };
+            foreach (var a in Allies)
+            {
+                var u = Common(a);
+                u.Character = a.Def.Id; u.Slot = a.Slot; u.Energy = a.Energy; u.KillsThisBattle = a.KillsThisBattle;
+                u.PendingEnergy = a.PendingEnergy; u.Regen = a.Regen; u.PowerOnAttack = a.PowerOnAttack; u.ChosenBackBonus = a.ChosenBackBonus;
+                u.AttacksPlayedThisTurn = a.AttacksPlayedThisTurn; u.NextAttackCostDown = a.NextAttackCostDown;
+                u.NextAttackDamageUp = a.NextAttackDamageUp; u.FirstTurnExtraDraw = a.FirstTurnExtraDraw; u.FirstTurnAttackUp = a.FirstTurnAttackUp;
+                u.EnemiesAttackedThisTurn = a.EnemiesAttackedThisTurn.ToList();
+                u.Equipment = a.Equipment.Select(e => e.Id).ToList();
+                u.Draw = Cards(a.DrawPile.OrderBy(c => c.InstanceId)); // 뽑는 순서는 숨김
+                u.Hand = Cards(a.Hand); u.Discard = Cards(a.DiscardPile); u.Exhaust = Cards(a.ExhaustPile); u.Powers = Cards(a.PowersInPlay);
+                s.Allies.Add(u);
+            }
+            foreach (var e in Enemies)
+            {
+                var u = Common(e);
+                u.Enemy = e.Def.Id; u.Order = e.Order; u.Phase = e.Phase; u.ActionsPerRound = e.ActionsPerRound;
+                u.SummonedBy = e.SummonedBy?.UnitId ?? 0; u.StolenGold = e.StolenGold; u.Fled = e.Fled;
+                u.Redisguised = e.Redisguised; u.Disguise = e.Disguise?.Id ?? "";
+                u.HasIntent = e.Intent != null;
+                if (e.Intent != null)
+                {
+                    u.IntentTargetType = (int)e.Intent.TargetType;
+                    u.IntentTarget = e.Intent.Target?.UnitId ?? 0;
+                }
+                s.Enemies.Add(u);
+            }
+            return s;
+        }
+
+        static UnitSnap Common(Unit x) => new UnitSnap
+        {
+            Id = x.UnitId, Hp = x.Hp, Block = x.Block, Shield = x.Shield, AttackPower = x.AttackPower, SpellPower = x.SpellPower,
+            Counter = x.Counter, CoveredBy = x.CoveredBy?.UnitId ?? 0, Downed = x.Downed, Undying = x.Undying,
+        };
+
+        static List<CardSnap> Cards(IEnumerable<CardInstance> cards) =>
+            cards.Select(c => new CardSnap { Id = c.InstanceId, Card = c.Def.Id }).ToList();
+
+        /// <summary>보기용 전투 (손님 PC). 명령은 넣지 말 것: 계산은 방장만 한다. 모양이 이상하면 예외.</summary>
+        public static Battle FromSnapshot(GameDatabase db, BattleSnapshot s) => new Battle(db, s);
+
+        Battle(GameDatabase db, BattleSnapshot s)
+        {
+            this.db = db;
+            Rng = new Rng(1);
+            EnemyBrain = _ => null;
+            IsMirror = true;
+            foreach (var u in s.Allies)
+            {
+                var equipment = u.Equipment.Select(id => db.Equipment[id]).ToList();
+                var a = new AllyUnit(u.Id, db.Characters[u.Character], u.Slot, Math.Max(1, u.Hp), equipment);
+                Fill(a, u);
+                a.Energy = u.Energy; a.KillsThisBattle = u.KillsThisBattle; a.PendingEnergy = u.PendingEnergy; a.Regen = u.Regen;
+                a.PowerOnAttack = u.PowerOnAttack; a.ChosenBackBonus = u.ChosenBackBonus; a.AttacksPlayedThisTurn = u.AttacksPlayedThisTurn;
+                a.NextAttackCostDown = u.NextAttackCostDown; a.NextAttackDamageUp = u.NextAttackDamageUp;
+                a.FirstTurnExtraDraw = u.FirstTurnExtraDraw; a.FirstTurnAttackUp = u.FirstTurnAttackUp;
+                foreach (var id in u.EnemiesAttackedThisTurn) a.EnemiesAttackedThisTurn.Add(id);
+                AddCards(db, a.DrawPile, u.Draw); AddCards(db, a.Hand, u.Hand); AddCards(db, a.DiscardPile, u.Discard);
+                AddCards(db, a.ExhaustPile, u.Exhaust); AddCards(db, a.PowersInPlay, u.Powers);
+                Allies.Add(a);
+            }
+            foreach (var u in s.Enemies)
+            {
+                var e = new EnemyUnit(u.Id, db.Enemies[u.Enemy], u.Order);
+                Fill(e, u);
+                e.Phase = u.Phase; e.ActionsPerRound = u.ActionsPerRound; e.StolenGold = u.StolenGold; e.Fled = u.Fled;
+                e.Redisguised = u.Redisguised;
+                e.Disguise = string.IsNullOrEmpty(u.Disguise) ? null : db.Characters[u.Disguise];
+                Enemies.Add(e);
+            }
+            // 서로 가리키는 것은 다 만든 뒤에 잇기
+            foreach (var u in s.Allies.Concat(s.Enemies))
+            {
+                var x = FindUnit(u.Id);
+                x.CoveredBy = u.CoveredBy != 0 ? FindUnit(u.CoveredBy) : null;
+                if (x is EnemyUnit e)
+                {
+                    e.SummonedBy = u.SummonedBy != 0 ? FindUnit(u.SummonedBy) as EnemyUnit : null;
+                    if (u.HasIntent)
+                    {
+                        // 내용은 모름: 이름 「?」 + 대상 힌트만
+                        e.Intent = new EnemyIntent(new EnemyActionDef { Name = "?", Target = (EnemyTarget)u.IntentTargetType, Effects = new List<EffectStep>() })
+                        {
+                            Target = u.IntentTarget != 0 ? FindUnit(u.IntentTarget) : null,
+                        };
+                    }
+                }
+            }
+            State = (BattleState)s.State;
+            Round = s.Round;
+            CurrentActor = s.CurrentActor != 0 ? FindUnit(s.CurrentActor) : null;
+            PendingDiscard = s.PendingDiscard;
+            turnOrder = s.TurnOrder.Select(FindUnit).Where(u => u != null).ToList();
+            turnIndex = s.TurnIndex;
+            GoldStolen = s.GoldStolen;
+            Log.AddRange(s.Log);
+        }
+
+        /// <summary>손님 PC의 보기용 전투면 true (명령을 넣으면 안 됨).</summary>
+        public bool IsMirror { get; }
+
+        static void Fill(Unit x, UnitSnap u)
+        {
+            x.Hp = u.Hp; x.Block = u.Block; x.Shield = u.Shield; x.AttackPower = u.AttackPower; x.SpellPower = u.SpellPower;
+            x.Counter = u.Counter; x.Downed = u.Downed; x.Undying = u.Undying;
+        }
+
+        static void AddCards(GameDatabase db, List<CardInstance> list, List<CardSnap> cards)
+        {
+            foreach (var c in cards) list.Add(new CardInstance(c.Id, db.GetCard(c.Card) ?? throw new ArgumentException("없는 카드 " + c.Card)));
+        }
+    }
+}

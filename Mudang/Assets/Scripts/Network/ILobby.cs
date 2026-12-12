@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using Mudang.Core.Net;
 
 namespace Mudang.Network
@@ -20,6 +20,9 @@ namespace Mudang.Network
         void Take(int slot);
         void Release(int slot);
         void Pick(int slot, string characterId);
+
+        /// <summary>방장: 저장한 판의 캐릭터로 고정 (null = 풂). 거절되면 이유.</summary>
+        string Lock(System.Collections.Generic.IList<string> characters);
     }
 
     /// <summary>혼자 하기: 처음부터 세 자리를 모두 맡음.</summary>
@@ -41,6 +44,7 @@ namespace Mudang.Network
         public void Take(int slot) => Do(State.Take(0, slot));
         public void Release(int slot) => Do(State.Release(0, slot));
         public void Pick(int slot, string characterId) => Do(State.Pick(0, slot, characterId));
+        public string Lock(System.Collections.Generic.IList<string> characters) { var e = State.Lock(characters); Changed?.Invoke(); return e; }
 
         void Do(string error)
         {

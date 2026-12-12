@@ -1,8 +1,9 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using Mudang.Core.Data;
 using Mudang.Core.Run;
+using Mudang.Run;
 using Mudang.UI.Battle;
 using TMPro;
 using UnityEngine;
@@ -29,7 +30,6 @@ namespace Mudang.UI.Map
         RunState run;
         DeckListMode mode;
         int member;
-        Action<string> onResult; // 명령 결과(오류 글 또는 null)
         readonly List<DeckRowView> rows = new List<DeckRowView>();
 
         void Awake()
@@ -41,11 +41,10 @@ namespace Mudang.UI.Map
             }
         }
 
-        public void Bind(RunState run, DeckListMode mode, Action<string> onResult)
+        public void Bind(RunState run, DeckListMode mode)
         {
             this.run = run;
             this.mode = mode;
-            this.onResult = onResult;
             member = Mathf.Clamp(member, 0, run.Party.Count - 1);
             Refresh();
         }
@@ -63,14 +62,17 @@ namespace Mudang.UI.Map
             }
 
             var m = run.Party[member];
-            headerText.text = $"{m.Def.Name}  체력 {m.Hp}/{m.MaxHp}  덱 {m.Deck.Count}장";
+            bool mine = RunSession.ControlsMember(member);
+            headerText.text = $"{m.Def.Name}  체력 {m.Hp}/{m.MaxHp}  덱 {m.Deck.Count}장"
+                              + (RunSession.IsMulti ? $"  ({RunSession.SlotOwnerName(m.Slot)}{(mine ? " · 나" : "")})" : "");
+            int mi = member;
 
             var lines = new List<(string name, string detail, (string, Action)[] acts)>();
             foreach (EquipSlot slot in Enum.GetValues(typeof(EquipSlot)))
             {
                 if (!m.Equipment.TryGetValue(slot, out var e)) { lines.Add(($"[{Korean.Name(slot)}] 없음", "", new (string, Action)[0])); continue; }
-                var acts = mode == DeckListMode.EquipShop
-                    ? new (string, Action)[] { ($"팔기 +{run.EquipSellPrice(e)}", () => Do(run.SellEquipment(member, slot))) }
+                var acts = mode == DeckListMode.EquipShop && mine
+                    ? new (string, Action)[] { ($"팔기 +{run.EquipSellPrice(e)}", () => RunSession.Do(RunCommand.SellEquipment(mi, (int)slot))) }
                     : new (string, Action)[0];
                 lines.Add(($"[{Korean.Name(slot)}] {e.Name} ({Korean.Name(e.Grade)})", Fill(e.Text, e.N, e.M), acts));
             }
@@ -79,13 +81,13 @@ namespace Mudang.UI.Map
                 int idx = i;
                 var c = run.Db.GetCard(m.Deck[i]);
                 var acts = new List<(string, Action)>();
-                if (mode == DeckListMode.CardShop)
+                if (mode == DeckListMode.CardShop && mine)
                 {
-                    acts.Add(($"팔기 +{run.CardSellPrice}", () => Do(run.SellCard(member, idx))));
+                    acts.Add(($"팔기 +{run.CardSellPrice}", () => RunSession.Do(RunCommand.SellCard(mi, idx))));
                     foreach (var up in run.UpgradeChoices(c.Id))
                     {
-                        var path = up.UpgradePath;
-                        acts.Add(($"강화 {path} -{run.UpgradePrice}", () => Do(run.UpgradeCard(member, idx, path))));
+                        int path = up.UpgradePath == "A" ? 0 : 1;
+                        acts.Add(($"강화 {up.UpgradePath} -{run.UpgradePrice}", () => RunSession.Do(RunCommand.UpgradeCard(mi, idx, path))));
                     }
                 }
                 var detail = $"{c.Cost} · {CardView.TypeName(c.Type)} · {CardView.TargetName(c.Target)} — {CardView.FillNumbers(c)}";
@@ -102,12 +104,6 @@ namespace Mudang.UI.Map
                 rows[i].gameObject.SetActive(on);
                 if (on) rows[i].Set(lines[i].name, lines[i].detail, lines[i].acts);
             }
-        }
-
-        void Do(string error)
-        {
-            onResult?.Invoke(error);
-            Refresh();
         }
 
         static string Fill(string s, int? n, int? m)
