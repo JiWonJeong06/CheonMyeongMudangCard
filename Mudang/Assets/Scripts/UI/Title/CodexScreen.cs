@@ -123,7 +123,8 @@ namespace Mudang.UI.Title
             var lines = string.IsNullOrEmpty(info.Profile) ? $"<b>{info.Title}</b>" : Texts.T("codex.info", info.Title, info.Profile);
             if (!string.IsNullOrEmpty(info.Quote)) lines += "\n\n" + Texts.T("codex.quote", info.Quote);
             lines += "\n\n" + info.Story;
-            if (db.Characters.TryGetValue(info.Id, out var def)) lines += "\n\n" + Texts.T("codex.play", def.Description);
+            var play = db.Characters.TryGetValue(info.Id, out var def) ? def.Description : info.Play;
+            if (!string.IsNullOrEmpty(play)) lines += "\n\n" + Texts.T("codex.play", play);
             infoText.text = lines;
 
             sinnaerimTitle.text = Texts.T("codex.sinnaerim");

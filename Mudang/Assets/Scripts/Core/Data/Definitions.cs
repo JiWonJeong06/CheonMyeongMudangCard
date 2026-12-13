@@ -111,6 +111,8 @@ namespace Mudang.Core.Data
     public sealed class HeroInfo
     {
         public string Id, Name, Title, Profile, Quote, Story;
+        /// <summary>도감 「전투:」 한 줄. characters.csv에 없는 캐릭터(준비 중)만 씀, 있으면 그쪽 설명.</summary>
+        public string Play;
         public ClassRole Role;
         /// <summary>물리 · 마법. 비어 있으면 아직 미정 (이름 미정 캐릭터).</summary>
         public AttackKind? Kind;

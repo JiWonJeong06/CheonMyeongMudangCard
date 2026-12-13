@@ -51,7 +51,7 @@ namespace Mudang.Core.Data
                 var c = new HeroInfo
                 {
                     Id = row["아이디"], Name = row["이름"], Title = row["별칭"], Profile = row["정보"],
-                    Quote = row["대사"], Story = row["소개"],
+                    Quote = row["대사"], Story = row["소개"], Play = row["전투"],
                 };
                 if (!ids.Add(c.Id)) r.Errors.Add($"{at}: 아이디가 겹침");
                 c.Group = row["소속"];
