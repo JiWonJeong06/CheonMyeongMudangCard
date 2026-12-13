@@ -1,0 +1,1286 @@
+fileFormatVersion: 2
+guid: bb627b2ceb71b7249a3b10c8ecd15adf
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 4018152396020924624
+    second: HaYoung-Sheet_0
+  - first:
+      213: -6219733455735413342
+    second: HaYoung-Sheet_1
+  - first:
+      213: 8397554457423728146
+    second: HaYoung-Sheet_2
+  - first:
+      213: -6769273966132898599
+    second: HaYoung-Sheet_3
+  - first:
+      213: -815106989885346003
+    second: HaYoung-Sheet_4
+  - first:
+      213: -1802826145568281767
+    second: HaYoung-Sheet_5
+  - first:
+      213: 5597523010413690452
+    second: HaYoung-Sheet_6
+  - first:
+      213: -6357676976775677525
+    second: HaYoung-Sheet_7
+  - first:
+      213: -9042492629135914980
+    second: HaYoung-Sheet_8
+  - first:
+      213: 8501905433654157592
+    second: HaYoung-Sheet_9
+  - first:
+      213: 3419195246129983674
+    second: HaYoung-Sheet_10
+  - first:
+      213: 8492585852659169117
+    second: HaYoung-Sheet_11
+  - first:
+      213: -5076024938777301285
+    second: HaYoung-Sheet_12
+  - first:
+      213: 1702098308069736350
+    second: HaYoung-Sheet_13
+  - first:
+      213: -124127724135567703
+    second: HaYoung-Sheet_14
+  - first:
+      213: -3611474673892140290
+    second: HaYoung-Sheet_15
+  - first:
+      213: -5943026338135721377
+    second: HaYoung-Sheet_16
+  - first:
+      213: 6647068503710460915
+    second: HaYoung-Sheet_17
+  - first:
+      213: -3207443538333578849
+    second: HaYoung-Sheet_18
+  - first:
+      213: 5763499555392702137
+    second: HaYoung-Sheet_19
+  - first:
+      213: 8173008840580300615
+    second: HaYoung-Sheet_20
+  - first:
+      213: -1845241405348028250
+    second: HaYoung-Sheet_21
+  - first:
+      213: -1733632795940356416
+    second: HaYoung-Sheet_22
+  - first:
+      213: -8219398287020211922
+    second: HaYoung-Sheet_23
+  - first:
+      213: -2129105952032978250
+    second: HaYoung-Sheet_24
+  - first:
+      213: -5894213669012042075
+    second: HaYoung-Sheet_25
+  - first:
+      213: 4231073583256874412
+    second: HaYoung-Sheet_26
+  - first:
+      213: 5503623287088893569
+    second: HaYoung-Sheet_27
+  - first:
+      213: 8657251150663934887
+    second: HaYoung-Sheet_28
+  - first:
+      213: 6326182155855178692
+    second: HaYoung-Sheet_29
+  - first:
+      213: 963619691598204744
+    second: HaYoung-Sheet_30
+  - first:
+      213: -5738945914963777806
+    second: HaYoung-Sheet_31
+  - first:
+      213: -5815660332811363116
+    second: HaYoung-Sheet_32
+  - first:
+      213: -6259095442864899723
+    second: HaYoung-Sheet_33
+  - first:
+      213: 8059144427610356060
+    second: HaYoung-Sheet_34
+  - first:
+      213: 7382160975786410645
+    second: HaYoung-Sheet_35
+  - first:
+      213: 4605427815289721983
+    second: HaYoung-Sheet_36
+  - first:
+      213: -7140904005990735878
+    second: HaYoung-Sheet_37
+  - first:
+      213: 3348415580463325937
+    second: HaYoung-Sheet_38
+  - first:
+      213: -4421670409367523169
+    second: HaYoung-Sheet_39
+  - first:
+      213: -8137586705102157849
+    second: HaYoung-Sheet_40
+  - first:
+      213: 3778265263215059862
+    second: HaYoung-Sheet_41
+  - first:
+      213: -880520075689935752
+    second: HaYoung-Sheet_42
+  - first:
+      213: 7083657325477105011
+    second: HaYoung-Sheet_43
+  - first:
+      213: 1731616272765873854
+    second: HaYoung-Sheet_44
+  - first:
+      213: 4749475063578253555
+    second: HaYoung-Sheet_45
+  - first:
+      213: 4782357238913755489
+    second: HaYoung-Sheet_46
+  - first:
+      213: 2430675111177280238
+    second: HaYoung-Sheet_47
+  - first:
+      213: -870015916028062435
+    second: HaYoung-Sheet_48
+  - first:
+      213: 5039423065512556741
+    second: HaYoung-Sheet_49
+  - first:
+      213: -797980265450266468
+    second: HaYoung-Sheet_50
+  - first:
+      213: 8655960291696902376
+    second: HaYoung-Sheet_51
+  - first:
+      213: -7838263499482251939
+    second: HaYoung-Sheet_52
+  - first:
+      213: -6699641565130914198
+    second: HaYoung-Sheet_53
+  - first:
+      213: -4993059279476458308
+    second: HaYoung-Sheet_54
+  - first:
+      213: 8307383361940533312
+    second: HaYoung-Sheet_55
+  - first:
+      213: 1780423429058493235
+    second: HaYoung-Sheet_56
+  - first:
+      213: 2108301094374359716
+    second: HaYoung-Sheet_57
+  - first:
+      213: -877923384665947795
+    second: HaYoung-Sheet_58
+  - first:
+      213: -6478091613468430829
+    second: HaYoung-Sheet_59
+  - first:
+      213: 257479935940097066
+    second: HaYoung-Sheet_60
+  - first:
+      213: 9218556742441837252
+    second: HaYoung-Sheet_61
+  - first:
+      213: 8153216157800624957
+    second: HaYoung-Sheet_62
+  - first:
+      213: -1823210574427994420
+    second: HaYoung-Sheet_63
+  - first:
+      213: 1926047811623589489
+    second: HaYoung-Sheet_64
+  - first:
+      213: -3507123918752821159
+    second: HaYoung-Sheet_65
+  - first:
+      213: 4995899952273346220
+    second: HaYoung-Sheet_66
+  - first:
+      213: 5387831418058000661
+    second: HaYoung-Sheet_67
+  - first:
+      213: 3409356301158113760
+    second: HaYoung_Idle_0
+  - first:
+      213: -5195267965952942206
+    second: HaYoung_Idle_1
+  - first:
+      213: 1694408585387689347
+    second: HaYoung_Idle_2
+  - first:
+      213: 1265694694874055841
+    second: HaYoung_Idle_3
+  - first:
+      213: -7064062393764838538
+    second: HaYoung_Idle_4
+  - first:
+      213: 5263310837375262555
+    second: HaYoung_Idle_5
+  - first:
+      213: -8607265172556770078
+    second: HaYoung_Idle_6
+  - first:
+      213: -5486795154777224262
+    second: HaYoung_Walk_0
+  - first:
+      213: -2380576566099130029
+    second: HaYoung_Walk_1
+  - first:
+      213: 9109264256522331922
+    second: HaYoung_Walk_2
+  - first:
+      213: -4094194014447866023
+    second: HaYoung_Walk_3
+  - first:
+      213: 12929983389947763
+    second: HaYoung_Walk_4
+  - first:
+      213: 3574095754470677494
+    second: HaYoung_Walk_5
+  - first:
+      213: -7179908298320344873
+    second: HaYoung_Walk_6
+  - first:
+      213: -7350875555610696283
+    second: HaYoung_Atk_0
+  - first:
+      213: 9204014729416937727
+    second: HaYoung_Atk_1
+  - first:
+      213: -1371356628810215218
+    second: HaYoung_Atk_2
+  - first:
+      213: 8884371203593173844
+    second: HaYoung_Atk_3
+  - first:
+      213: 8491514412814878216
+    second: HaYoung_Atk_4
+  - first:
+      213: -442971440909922796
+    second: HaYoung_Atk_5
+  - first:
+      213: -1125184166865340099
+    second: HaYoung_Atk_6
+  - first:
+      213: -4145182809449493518
+    second: HaYoung_Atk_7
+  - first:
+      213: -4758861567845907152
+    second: HaYoung_Atk_8
+  - first:
+      213: -5245688895111506897
+    second: HaYoung_Die_0
+  - first:
+      213: 4844387313284755523
+    second: HaYoung_Die_1
+  - first:
+      213: 9014512422947713534
+    second: HaYoung_Effect_0
+  - first:
+      213: 5975484962770682309
+    second: HaYoung_Effect_1
+  - first:
+      213: 385591539246869307
+    second: HaYoung_Effect_2
+  - first:
+      213: 6563518359060677476
+    second: HaYoung_Effect_3
+  - first:
+      213: 5220778288811073231
+    second: HaYoung_Effect_4
+  - first:
+      213: -7606340663041176139
+    second: HaYoung_Effect_5
+  - first:
+      213: 7838835800848826387
+    second: HaYoung_Effect_6
+  - first:
+      213: -8765241989730560331
+    second: HaYoung_Effect_7
+  - first:
+      213: -6634340132364240959
+    second: HaYoung_Effect_8
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: HaYoung_Idle_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0e1e44b0e77705f20800000000000000
+      internalID: 3409356301158113760
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HaYoung_Idle_1
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 28f98688f43b6e7b0800000000000000
+      internalID: -5195267965952942206
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HaYoung_Idle_2
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 385c76c81afb38710800000000000000
+      internalID: 1694408585387689347
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HaYoung_Idle_3
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a4801a7e96a09110800000000000000
+      internalID: 1265694694874055841
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HaYoung_Idle_4
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 673837c0ea867fd90800000000000000
+      internalID: -7064062393764838538
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HaYoung_Idle_5
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b5f573402590b0940800000000000000
+      internalID: 5263310837375262555
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HaYoung_Idle_6
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e49926cde9dc8880800000000000000
+      internalID: -8607265172556770078
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HaYoung_Walk_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: abb4b2480ecfad3b0800000000000000
+      internalID: -5486795154777224262
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HaYoung_Walk_1
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 359ca09d93e76fed0800000000000000
+      internalID: -2380576566099130029
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HaYoung_Walk_2
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2172d2f049b9a6e70800000000000000
+      internalID: 9109264256522331922
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HaYoung_Walk_3
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 95fed4f5c308e27c0800000000000000
+      internalID: -4094194014447866023
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HaYoung_Walk_4
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 377d8ea50cfed2000800000000000000
+      internalID: 12929983389947763
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HaYoung_Walk_5
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6fbd47ef62db99130800000000000000
+      internalID: 3574095754470677494
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HaYoung_Walk_6
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d88cb68177db5c90800000000000000
+      internalID: -7179908298320344873
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HaYoung_Atk_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a5e8b7f0a17cf990800000000000000
+      internalID: -7350875555610696283
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HaYoung_Atk_1
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff01c56a1aa3bbf70800000000000000
+      internalID: 9204014729416937727
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HaYoung_Atk_2
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec0d36f6966f7fce0800000000000000
+      internalID: -1371356628810215218
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HaYoung_Atk_3
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 45b71eac980ab4b70800000000000000
+      internalID: 8884371203593173844
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HaYoung_Atk_4
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 806c0f45e5be7d570800000000000000
+      internalID: 8491514412814878216
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HaYoung_Atk_5
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 41ecbea42df3ad9f0800000000000000
+      internalID: -442971440909922796
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HaYoung_Atk_6
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d39f81336fa8260f0800000000000000
+      internalID: -1125184166865340099
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HaYoung_Atk_7
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2fb05b9623a5976c0800000000000000
+      internalID: -4145182809449493518
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HaYoung_Atk_8
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 03549491e9025fdb0800000000000000
+      internalID: -4758861567845907152
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HaYoung_Die_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f24daa42eb19337b0800000000000000
+      internalID: -5245688895111506897
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HaYoung_Die_1
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3403fb24898ba3340800000000000000
+      internalID: 4844387313284755523
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HaYoung_Effect_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef1f429a94bf91d70800000000000000
+      internalID: 9014512422947713534
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HaYoung_Effect_1
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 0
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c182a60aef2de250800000000000000
+      internalID: 5975484962770682309
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HaYoung_Effect_2
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 0
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b3ba4354675e95500800000000000000
+      internalID: 385591539246869307
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HaYoung_Effect_3
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 0
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 463019c2c2d461b50800000000000000
+      internalID: 6563518359060677476
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HaYoung_Effect_4
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fced7ab513ee37840800000000000000
+      internalID: 5220778288811073231
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HaYoung_Effect_5
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 0
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5bd42d29779d07690800000000000000
+      internalID: -7606340663041176139
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HaYoung_Effect_6
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 0
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 310853201a329cc60800000000000000
+      internalID: 7838835800848826387
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HaYoung_Effect_7
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 0
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b695cfb9da9b5680800000000000000
+      internalID: -8765241989730560331
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HaYoung_Effect_8
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 0
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1c7bf43ccc61ee3a0800000000000000
+      internalID: -6634340132364240959
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      HaYoung-Sheet_0: 4018152396020924624
+      HaYoung-Sheet_1: -6219733455735413342
+      HaYoung-Sheet_10: 3419195246129983674
+      HaYoung-Sheet_11: 8492585852659169117
+      HaYoung-Sheet_12: -5076024938777301285
+      HaYoung-Sheet_13: 1702098308069736350
+      HaYoung-Sheet_14: -124127724135567703
+      HaYoung-Sheet_15: -3611474673892140290
+      HaYoung-Sheet_16: -5943026338135721377
+      HaYoung-Sheet_17: 6647068503710460915
+      HaYoung-Sheet_18: -3207443538333578849
+      HaYoung-Sheet_19: 5763499555392702137
+      HaYoung-Sheet_2: 8397554457423728146
+      HaYoung-Sheet_20: 8173008840580300615
+      HaYoung-Sheet_21: -1845241405348028250
+      HaYoung-Sheet_22: -1733632795940356416
+      HaYoung-Sheet_23: -8219398287020211922
+      HaYoung-Sheet_24: -2129105952032978250
+      HaYoung-Sheet_25: -5894213669012042075
+      HaYoung-Sheet_26: 4231073583256874412
+      HaYoung-Sheet_27: 5503623287088893569
+      HaYoung-Sheet_28: 8657251150663934887
+      HaYoung-Sheet_29: 6326182155855178692
+      HaYoung-Sheet_3: -6769273966132898599
+      HaYoung-Sheet_30: 963619691598204744
+      HaYoung-Sheet_31: -5738945914963777806
+      HaYoung-Sheet_32: -5815660332811363116
+      HaYoung-Sheet_33: -6259095442864899723
+      HaYoung-Sheet_34: 8059144427610356060
+      HaYoung-Sheet_35: 7382160975786410645
+      HaYoung-Sheet_36: 4605427815289721983
+      HaYoung-Sheet_37: -7140904005990735878
+      HaYoung-Sheet_38: 3348415580463325937
+      HaYoung-Sheet_39: -4421670409367523169
+      HaYoung-Sheet_4: -815106989885346003
+      HaYoung-Sheet_40: -8137586705102157849
+      HaYoung-Sheet_41: 3778265263215059862
+      HaYoung-Sheet_42: -880520075689935752
+      HaYoung-Sheet_43: 7083657325477105011
+      HaYoung-Sheet_44: 1731616272765873854
+      HaYoung-Sheet_45: 4749475063578253555
+      HaYoung-Sheet_46: 4782357238913755489
+      HaYoung-Sheet_47: 2430675111177280238
+      HaYoung-Sheet_48: -870015916028062435
+      HaYoung-Sheet_49: 5039423065512556741
+      HaYoung-Sheet_5: -1802826145568281767
+      HaYoung-Sheet_50: -797980265450266468
+      HaYoung-Sheet_51: 8655960291696902376
+      HaYoung-Sheet_52: -7838263499482251939
+      HaYoung-Sheet_53: -6699641565130914198
+      HaYoung-Sheet_54: -4993059279476458308
+      HaYoung-Sheet_55: 8307383361940533312
+      HaYoung-Sheet_56: 1780423429058493235
+      HaYoung-Sheet_57: 2108301094374359716
+      HaYoung-Sheet_58: -877923384665947795
+      HaYoung-Sheet_59: -6478091613468430829
+      HaYoung-Sheet_6: 5597523010413690452
+      HaYoung-Sheet_60: 257479935940097066
+      HaYoung-Sheet_61: 9218556742441837252
+      HaYoung-Sheet_62: 8153216157800624957
+      HaYoung-Sheet_63: -1823210574427994420
+      HaYoung-Sheet_64: 1926047811623589489
+      HaYoung-Sheet_65: -3507123918752821159
+      HaYoung-Sheet_66: 4995899952273346220
+      HaYoung-Sheet_67: 5387831418058000661
+      HaYoung-Sheet_7: -6357676976775677525
+      HaYoung-Sheet_8: -9042492629135914980
+      HaYoung-Sheet_9: 8501905433654157592
+      HaYoung_Atk_0: -7350875555610696283
+      HaYoung_Atk_1: 9204014729416937727
+      HaYoung_Atk_2: -1371356628810215218
+      HaYoung_Atk_3: 8884371203593173844
+      HaYoung_Atk_4: 8491514412814878216
+      HaYoung_Atk_5: -442971440909922796
+      HaYoung_Atk_6: -1125184166865340099
+      HaYoung_Atk_7: -4145182809449493518
+      HaYoung_Atk_8: -4758861567845907152
+      HaYoung_Die_0: -5245688895111506897
+      HaYoung_Die_1: 4844387313284755523
+      HaYoung_Effect_0: 9014512422947713534
+      HaYoung_Effect_1: 5975484962770682309
+      HaYoung_Effect_2: 385591539246869307
+      HaYoung_Effect_3: 6563518359060677476
+      HaYoung_Effect_4: 5220778288811073231
+      HaYoung_Effect_5: -7606340663041176139
+      HaYoung_Effect_6: 7838835800848826387
+      HaYoung_Effect_7: -8765241989730560331
+      HaYoung_Effect_8: -6634340132364240959
+      HaYoung_Idle_0: 3409356301158113760
+      HaYoung_Idle_1: -5195267965952942206
+      HaYoung_Idle_2: 1694408585387689347
+      HaYoung_Idle_3: 1265694694874055841
+      HaYoung_Idle_4: -7064062393764838538
+      HaYoung_Idle_5: 5263310837375262555
+      HaYoung_Idle_6: -8607265172556770078
+      HaYoung_Walk_0: -5486795154777224262
+      HaYoung_Walk_1: -2380576566099130029
+      HaYoung_Walk_2: 9109264256522331922
+      HaYoung_Walk_3: -4094194014447866023
+      HaYoung_Walk_4: 12929983389947763
+      HaYoung_Walk_5: 3574095754470677494
+      HaYoung_Walk_6: -7179908298320344873
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

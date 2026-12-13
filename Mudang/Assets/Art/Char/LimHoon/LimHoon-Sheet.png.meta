@@ -1,0 +1,1196 @@
+fileFormatVersion: 2
+guid: 1d4ea22afa37e414da8b95a301d35a2b
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -8752135711704184932
+    second: LimHoon-Sheet_0
+  - first:
+      213: 8509538754517194732
+    second: LimHoon-Sheet_1
+  - first:
+      213: -4104965549554177562
+    second: LimHoon-Sheet_2
+  - first:
+      213: 6141865930594457709
+    second: LimHoon-Sheet_3
+  - first:
+      213: 5278340506808614238
+    second: LimHoon-Sheet_4
+  - first:
+      213: 2801510690369177113
+    second: LimHoon-Sheet_5
+  - first:
+      213: -2069568337346708289
+    second: LimHoon-Sheet_6
+  - first:
+      213: 162767093511627921
+    second: LimHoon-Sheet_7
+  - first:
+      213: -8404252739552856858
+    second: LimHoon-Sheet_8
+  - first:
+      213: 1403040004994606072
+    second: LimHoon-Sheet_9
+  - first:
+      213: -4306042056573123413
+    second: LimHoon-Sheet_10
+  - first:
+      213: -8314688766914396386
+    second: LimHoon-Sheet_11
+  - first:
+      213: -9143012891578024633
+    second: LimHoon-Sheet_12
+  - first:
+      213: 5762656832344749738
+    second: LimHoon-Sheet_13
+  - first:
+      213: 4971053132155556136
+    second: LimHoon-Sheet_14
+  - first:
+      213: -3630869523386335380
+    second: LimHoon-Sheet_15
+  - first:
+      213: 4351601659671082507
+    second: LimHoon-Sheet_16
+  - first:
+      213: 1249075596910814597
+    second: LimHoon-Sheet_17
+  - first:
+      213: -1017997369231030974
+    second: LimHoon-Sheet_18
+  - first:
+      213: 8280084567198113710
+    second: LimHoon-Sheet_19
+  - first:
+      213: -6980414303515091460
+    second: LimHoon-Sheet_20
+  - first:
+      213: -4161977932742179173
+    second: LimHoon-Sheet_21
+  - first:
+      213: 5311684117474175350
+    second: LimHoon-Sheet_22
+  - first:
+      213: 4994682753299154710
+    second: LimHoon-Sheet_23
+  - first:
+      213: -7039578240200208777
+    second: LimHoon-Sheet_24
+  - first:
+      213: 3093160319026653299
+    second: LimHoon-Sheet_25
+  - first:
+      213: 3071862969615292091
+    second: LimHoon-Sheet_26
+  - first:
+      213: 3935726829279747734
+    second: LimHoon-Sheet_27
+  - first:
+      213: -5250445311475065759
+    second: LimHoon-Sheet_28
+  - first:
+      213: 5946021837828514075
+    second: LimHoon-Sheet_29
+  - first:
+      213: -318045193908612529
+    second: LimHoon-Sheet_30
+  - first:
+      213: -6907039247792073902
+    second: LimHoon-Sheet_31
+  - first:
+      213: -1964740245360907823
+    second: LimHoon-Sheet_32
+  - first:
+      213: 9167336119485690887
+    second: LimHoon-Sheet_33
+  - first:
+      213: -3868831372497133604
+    second: LimHoon-Sheet_34
+  - first:
+      213: -5335676692216816631
+    second: LimHoon-Sheet_35
+  - first:
+      213: 2630632116303472588
+    second: LimHoon-Sheet_36
+  - first:
+      213: 5938684779400881998
+    second: LimHoon-Sheet_37
+  - first:
+      213: -4206908165706370243
+    second: LimHoon-Sheet_38
+  - first:
+      213: -7313075709337149497
+    second: LimHoon_Idle_0
+  - first:
+      213: -7460504008210712437
+    second: LimHoon_Idle_1
+  - first:
+      213: -1217509617216595579
+    second: LimHoon_Idle_2
+  - first:
+      213: 55556529196709204
+    second: LimHoon_Idle_3
+  - first:
+      213: 5632049428981513532
+    second: LimHoon_Walk_0
+  - first:
+      213: 9010369369092984661
+    second: LimHoon_Walk_1
+  - first:
+      213: 1483031873527301267
+    second: LimHoon_Walk_2
+  - first:
+      213: -8326613040596768030
+    second: LimHoon_Walk_3
+  - first:
+      213: 1449812430497721690
+    second: LimHoon_Walk_4
+  - first:
+      213: 1636869239268902106
+    second: LimHoon_Walk_5
+  - first:
+      213: 523645703405194862
+    second: LimHoon_Walk_6
+  - first:
+      213: 2860115647568791003
+    second: LimHoon_Walk_7
+  - first:
+      213: 8284859800780062852
+    second: LimHoon_Walk_8
+  - first:
+      213: 1924693884290311854
+    second: LimHoon_Atk_0
+  - first:
+      213: 2383875382304263000
+    second: LimHoon_Atk_1
+  - first:
+      213: -2011641676159122853
+    second: LimHoon_Atk_2
+  - first:
+      213: -477708846821120465
+    second: LimHoon_Atk_3
+  - first:
+      213: -7127184562160495080
+    second: LimHoon_Atk_4
+  - first:
+      213: 6991136634183401138
+    second: LimHoon_Atk_5
+  - first:
+      213: -4164999088775671514
+    second: LimHoon_Atk_6
+  - first:
+      213: -5321945067874096582
+    second: LimHoon_Atk_7
+  - first:
+      213: 6021896450416360545
+    second: LimHoon_Atk_8
+  - first:
+      213: 7406132641006140316
+    second: LimHoon_Atk_9
+  - first:
+      213: -8844253828455453231
+    second: LimHoon_Atk_10
+  - first:
+      213: 8791145357008962767
+    second: LimHoon_Atk_11
+  - first:
+      213: 4942596455913551323
+    second: LimHoon_Atk_12
+  - first:
+      213: -946273322469447885
+    second: LimHoon_Die_0
+  - first:
+      213: 8418954492125574273
+    second: LimHoon_Die_1
+  - first:
+      213: -1231814901429783316
+    second: LimHoon_Effect_0
+  - first:
+      213: 1037144492170853387
+    second: LimHoon_Effect_1
+  - first:
+      213: 1965094848341554253
+    second: LimHoon_Effect_2
+  - first:
+      213: 926212274402985761
+    second: LimHoon_Effect_3
+  - first:
+      213: -5003197072638450346
+    second: LimHoon_Effect_4
+  - first:
+      213: -1413630091447993479
+    second: LimHoon_Effect_5
+  - first:
+      213: -6165846408489173874
+    second: LimHoon_Effect_6
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: LimHoon_Idle_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7cfdb61836cb28a90800000000000000
+      internalID: -7313075709337149497
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LimHoon_Idle_1
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b88f839c127f67890800000000000000
+      internalID: -7460504008210712437
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LimHoon_Idle_2
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 589de2b24798a1fe0800000000000000
+      internalID: -1217509617216595579
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LimHoon_Idle_3
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 45539b37e5065c000800000000000000
+      internalID: 55556529196709204
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LimHoon_Walk_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c3d72e3ad1f092e40800000000000000
+      internalID: 5632049428981513532
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LimHoon_Walk_1
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 55f09d3c3334b0d70800000000000000
+      internalID: 9010369369092984661
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LimHoon_Walk_2
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3944d2ca1a9c49410800000000000000
+      internalID: 1483031873527301267
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LimHoon_Walk_3
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ea281d4e8de17c80800000000000000
+      internalID: -8326613040596768030
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LimHoon_Walk_4
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a5d23ce59b4ce1410800000000000000
+      internalID: 1449812430497721690
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LimHoon_Walk_5
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ad4036e86e357b610800000000000000
+      internalID: 1636869239268902106
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LimHoon_Walk_6
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e6e40ab2efc544700800000000000000
+      internalID: 523645703405194862
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LimHoon_Walk_7
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd5cfd5270c21b720800000000000000
+      internalID: 2860115647568791003
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LimHoon_Walk_8
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 480c86ff71cb9f270800000000000000
+      internalID: 8284859800780062852
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LimHoon_Atk_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea6ad7ae3e2e5ba10800000000000000
+      internalID: 1924693884290311854
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LimHoon_Atk_1
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 85b4b07a70a351120800000000000000
+      internalID: 2383875382304263000
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LimHoon_Atk_2
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b520a2dbd863514e0800000000000000
+      internalID: -2011641676159122853
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LimHoon_Atk_3
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f266a27b556de59f0800000000000000
+      internalID: -477708846821120465
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LimHoon_Atk_4
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 81696c3f667271d90800000000000000
+      internalID: -7127184562160495080
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LimHoon_Atk_5
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2beb8b86ab1850160800000000000000
+      internalID: 6991136634183401138
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LimHoon_Atk_6
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 62153b75563f236c0800000000000000
+      internalID: -4164999088775671514
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LimHoon_Atk_7
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a3ae83b5827a426b0800000000000000
+      internalID: -5321945067874096582
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LimHoon_Atk_8
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 16cb0419ae2129350800000000000000
+      internalID: 6021896450416360545
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LimHoon_Atk_9
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c9bb89ac56ed7c660800000000000000
+      internalID: 7406132641006140316
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LimHoon_Atk_10
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1dd268b7006e24580800000000000000
+      internalID: -8844253828455453231
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LimHoon_Atk_11
+      rect:
+        serializedVersion: 2
+        x: 1408
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc4085def1c600a70800000000000000
+      internalID: 8791145357008962767
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LimHoon_Atk_12
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd5f4d62a41a79440800000000000000
+      internalID: 4942596455913551323
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LimHoon_Die_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 337a7c14d692ed2f0800000000000000
+      internalID: -946273322469447885
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LimHoon_Die_1
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 184f25b418226d470800000000000000
+      internalID: 8418954492125574273
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LimHoon_Effect_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce4be33afd6b7eee0800000000000000
+      internalID: -1231814901429783316
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LimHoon_Effect_1
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 0
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b0cb89cab6da46e00800000000000000
+      internalID: 1037144492170853387
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LimHoon_Effect_2
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 0
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d4439516a5b654b10800000000000000
+      internalID: 1965094848341554253
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LimHoon_Effect_3
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 0
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 127856208219adc00800000000000000
+      internalID: 926212274402985761
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LimHoon_Effect_4
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6556c1045c2119ab0800000000000000
+      internalID: -5003197072638450346
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LimHoon_Effect_5
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 0
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 97b707bebe6c16ce0800000000000000
+      internalID: -1413630091447993479
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LimHoon_Effect_6
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 0
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e8c726a0c538e6aa0800000000000000
+      internalID: -6165846408489173874
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      LimHoon-Sheet_0: -8752135711704184932
+      LimHoon-Sheet_1: 8509538754517194732
+      LimHoon-Sheet_10: -4306042056573123413
+      LimHoon-Sheet_11: -8314688766914396386
+      LimHoon-Sheet_12: -9143012891578024633
+      LimHoon-Sheet_13: 5762656832344749738
+      LimHoon-Sheet_14: 4971053132155556136
+      LimHoon-Sheet_15: -3630869523386335380
+      LimHoon-Sheet_16: 4351601659671082507
+      LimHoon-Sheet_17: 1249075596910814597
+      LimHoon-Sheet_18: -1017997369231030974
+      LimHoon-Sheet_19: 8280084567198113710
+      LimHoon-Sheet_2: -4104965549554177562
+      LimHoon-Sheet_20: -6980414303515091460
+      LimHoon-Sheet_21: -4161977932742179173
+      LimHoon-Sheet_22: 5311684117474175350
+      LimHoon-Sheet_23: 4994682753299154710
+      LimHoon-Sheet_24: -7039578240200208777
+      LimHoon-Sheet_25: 3093160319026653299
+      LimHoon-Sheet_26: 3071862969615292091
+      LimHoon-Sheet_27: 3935726829279747734
+      LimHoon-Sheet_28: -5250445311475065759
+      LimHoon-Sheet_29: 5946021837828514075
+      LimHoon-Sheet_3: 6141865930594457709
+      LimHoon-Sheet_30: -318045193908612529
+      LimHoon-Sheet_31: -6907039247792073902
+      LimHoon-Sheet_32: -1964740245360907823
+      LimHoon-Sheet_33: 9167336119485690887
+      LimHoon-Sheet_34: -3868831372497133604
+      LimHoon-Sheet_35: -5335676692216816631
+      LimHoon-Sheet_36: 2630632116303472588
+      LimHoon-Sheet_37: 5938684779400881998
+      LimHoon-Sheet_38: -4206908165706370243
+      LimHoon-Sheet_4: 5278340506808614238
+      LimHoon-Sheet_5: 2801510690369177113
+      LimHoon-Sheet_6: -2069568337346708289
+      LimHoon-Sheet_7: 162767093511627921
+      LimHoon-Sheet_8: -8404252739552856858
+      LimHoon-Sheet_9: 1403040004994606072
+      LimHoon_Atk_0: 1924693884290311854
+      LimHoon_Atk_1: 2383875382304263000
+      LimHoon_Atk_10: -8844253828455453231
+      LimHoon_Atk_11: 8791145357008962767
+      LimHoon_Atk_12: 4942596455913551323
+      LimHoon_Atk_2: -2011641676159122853
+      LimHoon_Atk_3: -477708846821120465
+      LimHoon_Atk_4: -7127184562160495080
+      LimHoon_Atk_5: 6991136634183401138
+      LimHoon_Atk_6: -4164999088775671514
+      LimHoon_Atk_7: -5321945067874096582
+      LimHoon_Atk_8: 6021896450416360545
+      LimHoon_Atk_9: 7406132641006140316
+      LimHoon_Die_0: -946273322469447885
+      LimHoon_Die_1: 8418954492125574273
+      LimHoon_Effect_0: -1231814901429783316
+      LimHoon_Effect_1: 1037144492170853387
+      LimHoon_Effect_2: 1965094848341554253
+      LimHoon_Effect_3: 926212274402985761
+      LimHoon_Effect_4: -5003197072638450346
+      LimHoon_Effect_5: -1413630091447993479
+      LimHoon_Effect_6: -6165846408489173874
+      LimHoon_Idle_0: -7313075709337149497
+      LimHoon_Idle_1: -7460504008210712437
+      LimHoon_Idle_2: -1217509617216595579
+      LimHoon_Idle_3: 55556529196709204
+      LimHoon_Walk_0: 5632049428981513532
+      LimHoon_Walk_1: 9010369369092984661
+      LimHoon_Walk_2: 1483031873527301267
+      LimHoon_Walk_3: -8326613040596768030
+      LimHoon_Walk_4: 1449812430497721690
+      LimHoon_Walk_5: 1636869239268902106
+      LimHoon_Walk_6: 523645703405194862
+      LimHoon_Walk_7: 2860115647568791003
+      LimHoon_Walk_8: 8284859800780062852
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

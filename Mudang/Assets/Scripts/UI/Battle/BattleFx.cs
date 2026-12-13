@@ -108,8 +108,8 @@ namespace Mudang.UI.Battle
             {
                 // 공격이 아닌 카드 · 행동: 제자리 동작, 동작 중간에 대상이 빛남
                 bool done = false;
-                var anim = actor.Anim("atk");
-                int impact = anim != null ? anim.Length / 2 : -1;
+                int frames = actor.AnimFrames("atk");
+                int impact = frames > 0 ? frames / 2 : -1;
                 var now = rest.ToList();
                 rest.Clear();
                 bool shown = false;
@@ -147,8 +147,8 @@ namespace Mudang.UI.Battle
         /// <summary>공격 동작 한 번, 맞는 순간에 피해를 차례대로 보임.</summary>
         IEnumerator Strike(UnitView actor, List<BattleEvent> hits)
         {
-            var anim = actor.Anim("atk");
-            int impact = anim != null ? Mathf.Max(0, (int)(anim.Length * 0.6f)) : -1;
+            int frames = actor.AnimFrames("atk");
+            int impact = frames > 0 ? Mathf.Max(0, (int)(frames * 0.6f)) : -1;
             bool hitShown = false, animDone = false;
             StartCoroutine(Run(actor.PlayAnim("atk", attackFps, f =>
             {
@@ -166,6 +166,18 @@ namespace Mudang.UI.Battle
         /// <summary>근거리 공격 이펙트 (뱀서 EFFECT · 보스 ATK_FX). 대상 몸 위에 공격 방향으로 한 번.</summary>
         void SlashEffect(UnitView actor, UnitView target)
         {
+            if (actor.EffectPrefab != null && target != null && fxLayer != null)
+            {
+                // 캐릭터 이펙트 프리팹 (애니메이터가 한 번 재생, 끝나면 지움). 크기는 몸과 같은 128 칸 비율
+                var fx = Instantiate(actor.EffectPrefab, fxLayer);
+                var frt = (RectTransform)fx.transform;
+                frt.sizeDelta = Vector2.one * fx.cell * actor.PixelSize;
+                frt.position = target.Body.position;
+                frt.localScale = new Vector3(actor.Facing > 0 ? -1 : 1, 1, 1); // 도트는 왼쪽을 보고 그려짐
+                fx.Play("effect");
+                Destroy(fx.gameObject, fx.Seconds("effect") + 0.05f);
+                return;
+            }
             var frames = actor.Anim("effect");
             if (frames == null || target == null || fxLayer == null) return;
             var go = new GameObject("Slash", typeof(RectTransform), typeof(Image));
@@ -213,8 +225,8 @@ namespace Mudang.UI.Battle
 
         IEnumerator Ranged(UnitView actor, List<BattleEvent> hits)
         {
-            var anim = actor.Anim("atk");
-            int release = anim != null ? Mathf.Max(0, (int)(anim.Length * 0.65f)) : -1;
+            int frames = actor.AnimFrames("atk");
+            int release = frames > 0 ? Mathf.Max(0, (int)(frames * 0.65f)) : -1;
             bool fired = false, animDone = false;
             int flying = 0;
             StartCoroutine(Run(actor.PlayAnim("atk", attackFps, f =>
@@ -243,8 +255,8 @@ namespace Mudang.UI.Battle
             var rt = (RectTransform)go.transform;
             rt.SetParent(fxLayer, false);
             var img = go.GetComponent<Image>();
-            var own = actor.Anim("projectile");
-            img.sprite = own != null ? own[0] : orbSprite;
+            var own = actor.ProjectileSprite;
+            img.sprite = own != null ? own : orbSprite;
             img.raycastTarget = false;
             img.preserveAspect = true;
             float size = own != null ? 96f : 40f;

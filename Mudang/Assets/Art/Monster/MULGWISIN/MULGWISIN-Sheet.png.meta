@@ -1,0 +1,1256 @@
+fileFormatVersion: 2
+guid: 1311be1ae9929094bb241bebe2cff9c4
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -968658761180114707
+    second: MULGWISIN-Sheet_0
+  - first:
+      213: -9075635139479989646
+    second: MULGWISIN-Sheet_1
+  - first:
+      213: 6216172615323168462
+    second: MULGWISIN-Sheet_2
+  - first:
+      213: -6566332807617248474
+    second: MULGWISIN-Sheet_3
+  - first:
+      213: 6437950820380655212
+    second: MULGWISIN-Sheet_4
+  - first:
+      213: -3175703552411580843
+    second: MULGWISIN-Sheet_5
+  - first:
+      213: 2078318659069315316
+    second: MULGWISIN-Sheet_6
+  - first:
+      213: 7095763084756744433
+    second: MULGWISIN-Sheet_7
+  - first:
+      213: -3669996569326819435
+    second: MULGWISIN-Sheet_8
+  - first:
+      213: -8257821966469539507
+    second: MULGWISIN-Sheet_9
+  - first:
+      213: 484370073625312360
+    second: MULGWISIN-Sheet_10
+  - first:
+      213: 1964332081374369817
+    second: MULGWISIN-Sheet_11
+  - first:
+      213: -3422111680888960683
+    second: MULGWISIN-Sheet_12
+  - first:
+      213: 5920712948029896382
+    second: MULGWISIN-Sheet_13
+  - first:
+      213: -4611238003865150862
+    second: MULGWISIN-Sheet_14
+  - first:
+      213: 2260607528602866007
+    second: MULGWISIN-Sheet_15
+  - first:
+      213: -218058301976941427
+    second: MULGWISIN-Sheet_16
+  - first:
+      213: -4871395121384858433
+    second: MULGWISIN-Sheet_17
+  - first:
+      213: -6403328058880382156
+    second: MULGWISIN-Sheet_18
+  - first:
+      213: -2655902243141573553
+    second: MULGWISIN-Sheet_19
+  - first:
+      213: -5926987977498036149
+    second: MULGWISIN-Sheet_20
+  - first:
+      213: -186921280402576344
+    second: MULGWISIN-Sheet_21
+  - first:
+      213: 2188611973991313903
+    second: MULGWISIN-Sheet_22
+  - first:
+      213: -9089637746773754980
+    second: MULGWISIN-Sheet_23
+  - first:
+      213: 1705614561529780376
+    second: MULGWISIN-Sheet_24
+  - first:
+      213: -3845054299121786158
+    second: MULGWISIN-Sheet_25
+  - first:
+      213: 525629654184284850
+    second: MULGWISIN-Sheet_26
+  - first:
+      213: -6300405159165196452
+    second: MULGWISIN-Sheet_27
+  - first:
+      213: 355700395622918532
+    second: MULGWISIN-Sheet_28
+  - first:
+      213: -958941869474417243
+    second: MULGWISIN-Sheet_29
+  - first:
+      213: -6133841049046757034
+    second: MULGWISIN-Sheet_30
+  - first:
+      213: 4445885085074823951
+    second: MULGWISIN-Sheet_31
+  - first:
+      213: -143929151822179263
+    second: MULGWISIN-Sheet_32
+  - first:
+      213: -6244124911252770263
+    second: MULGWISIN-Sheet_33
+  - first:
+      213: -2987599388920740175
+    second: MULGWISIN-Sheet_34
+  - first:
+      213: 3572503110330475915
+    second: MULGWISIN-Sheet_35
+  - first:
+      213: 6063650024726053794
+    second: MULGWISIN-Sheet_36
+  - first:
+      213: -767421566841196205
+    second: MULGWISIN-Sheet_37
+  - first:
+      213: 5103381733728454123
+    second: MULGWISIN-Sheet_38
+  - first:
+      213: 6765185708904483574
+    second: MULGWISIN-Sheet_39
+  - first:
+      213: 414777140860727972
+    second: MULGWISIN-Sheet_40
+  - first:
+      213: -2253442624264104501
+    second: MULGWISIN_Swim_0
+  - first:
+      213: -4704376724082232597
+    second: MULGWISIN_Swim_1
+  - first:
+      213: -777265216623629558
+    second: MULGWISIN_Swim_2
+  - first:
+      213: -7398697013175240121
+    second: MULGWISIN_Swim_3
+  - first:
+      213: 8855002305309757283
+    second: MULGWISIN_Swim_4
+  - first:
+      213: 2917450169016778578
+    second: MULGWISIN_Swim_5
+  - first:
+      213: -8693198439724255847
+    second: MULGWISIN_Swim_6
+  - first:
+      213: -279583752856104716
+    second: MULGWISIN_Rise_0
+  - first:
+      213: 5129739877819016307
+    second: MULGWISIN_Rise_1
+  - first:
+      213: 2586865729169071236
+    second: MULGWISIN_Rise_2
+  - first:
+      213: -260547612251807451
+    second: MULGWISIN_Rise_3
+  - first:
+      213: -6745765852387345185
+    second: MULGWISIN_Rise_4
+  - first:
+      213: -4923445921352631872
+    second: MULGWISIN_Rise_5
+  - first:
+      213: 763916220397171580
+    second: MULGWISIN_Rise_6
+  - first:
+      213: -8050110358737479074
+    second: MULGWISIN_Walk_0
+  - first:
+      213: -6199135463126881153
+    second: MULGWISIN_Walk_1
+  - first:
+      213: 7558989810666427182
+    second: MULGWISIN_Walk_2
+  - first:
+      213: -881072453997792907
+    second: MULGWISIN_Walk_3
+  - first:
+      213: 8080388194069325130
+    second: MULGWISIN_Walk_4
+  - first:
+      213: 7021503604633593030
+    second: MULGWISIN_Walk_5
+  - first:
+      213: -9010147908794851906
+    second: MULGWISIN_Walk_6
+  - first:
+      213: -1863981578225614721
+    second: MULGWISIN_Atk_0
+  - first:
+      213: 1183370508746038860
+    second: MULGWISIN_Atk_1
+  - first:
+      213: -16515007223418719
+    second: MULGWISIN_Atk_2
+  - first:
+      213: 3987664677868809030
+    second: MULGWISIN_Atk_3
+  - first:
+      213: 4857351978850667526
+    second: MULGWISIN_Atk_4
+  - first:
+      213: -6859841289972209633
+    second: MULGWISIN_Atk_5
+  - first:
+      213: 7488631919074620941
+    second: MULGWISIN_Atk_6
+  - first:
+      213: -589355321523793145
+    second: MULGWISIN_Atk_7
+  - first:
+      213: 8036956406270941629
+    second: MULGWISIN_Die_0
+  - first:
+      213: 5303044895753819837
+    second: MULGWISIN_Die_1
+  - first:
+      213: -2428071992581116337
+    second: MULGWISIN_Die_2
+  - first:
+      213: 6322798138430618663
+    second: MULGWISIN_Die_3
+  - first:
+      213: -3067554830110249287
+    second: MULGWISIN_Die_4
+  - first:
+      213: 8340919476907989386
+    second: MULGWISIN_Die_5
+  - first:
+      213: 8558985745988903650
+    second: MULGWISIN_Die_6
+  - first:
+      213: -8791664288347905430
+    second: MULGWISIN_Die_7
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: MULGWISIN_Swim_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 256
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc5930b5fd92ab0e0800000000000000
+      internalID: -2253442624264104501
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MULGWISIN_Swim_1
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 256
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be276775b42b6beb0800000000000000
+      internalID: -4704376724082232597
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MULGWISIN_Swim_2
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 256
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a0ba1e257699635f0800000000000000
+      internalID: -777265216623629558
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MULGWISIN_Swim_3
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 256
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 74a32f8344c825990800000000000000
+      internalID: -7398697013175240121
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MULGWISIN_Swim_4
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 256
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 36fc04d4ea943ea70800000000000000
+      internalID: 8855002305309757283
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MULGWISIN_Swim_5
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 256
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 25ff52ea87ddc7820800000000000000
+      internalID: 2917450169016778578
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MULGWISIN_Swim_6
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 256
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 995714ed31e8b5780800000000000000
+      internalID: -8693198439724255847
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MULGWISIN_Rise_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 192
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f09a0ede08be1cf0800000000000000
+      internalID: -279583752856104716
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MULGWISIN_Rise_1
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 192
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 374ee878d3f703740800000000000000
+      internalID: 5129739877819016307
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MULGWISIN_Rise_2
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 192
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 48c11c4cca466e320800000000000000
+      internalID: 2586865729169071236
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MULGWISIN_Rise_3
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 192
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 521a7acb359526cf0800000000000000
+      internalID: -260547612251807451
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MULGWISIN_Rise_4
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 192
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fdcfd76a2b93262a0800000000000000
+      internalID: -6745765852387345185
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MULGWISIN_Rise_5
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 192
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c93ee225086cabb0800000000000000
+      internalID: -4923445921352631872
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MULGWISIN_Rise_6
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 192
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c73beea41c9f99a00800000000000000
+      internalID: 763916220397171580
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MULGWISIN_Walk_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 128
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e5a92c0b743484090800000000000000
+      internalID: -8050110358737479074
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MULGWISIN_Walk_1
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 128
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f7cabc5042f38f9a0800000000000000
+      internalID: -6199135463126881153
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MULGWISIN_Walk_2
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 128
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e23d19dfe2de6e860800000000000000
+      internalID: 7558989810666427182
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MULGWISIN_Walk_3
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 128
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 571741e654dc5c3f0800000000000000
+      internalID: -881072453997792907
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MULGWISIN_Walk_4
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 128
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a4523c2304e432070800000000000000
+      internalID: 8080388194069325130
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MULGWISIN_Walk_5
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 128
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c46f4fa354617160800000000000000
+      internalID: 7021503604633593030
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MULGWISIN_Walk_6
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 128
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ebddd8af63685f280800000000000000
+      internalID: -9010147908794851906
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MULGWISIN_Atk_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 64
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f708df161aec126e0800000000000000
+      internalID: -1863981578225614721
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MULGWISIN_Atk_1
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 64
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c4e1b7b353d2c6010800000000000000
+      internalID: 1183370508746038860
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MULGWISIN_Atk_2
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 64
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a03cfc30b355cff0800000000000000
+      internalID: -16515007223418719
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MULGWISIN_Atk_3
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 64
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 64b2ebf95e7075730800000000000000
+      internalID: 3987664677868809030
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MULGWISIN_Atk_4
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 64
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 60c4f60b3e7c86340800000000000000
+      internalID: 4857351978850667526
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MULGWISIN_Atk_5
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 64
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f1826a711b2fcc0a0800000000000000
+      internalID: -6859841289972209633
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MULGWISIN_Atk_6
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 64
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d06381ecd07fce760800000000000000
+      internalID: 7488631919074620941
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MULGWISIN_Atk_7
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 64
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7039616257032d7f0800000000000000
+      internalID: -589355321523793145
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MULGWISIN_Die_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db954171541098f60800000000000000
+      internalID: 8036956406270941629
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MULGWISIN_Die_1
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db6da576c33389940800000000000000
+      internalID: 5303044895753819837
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MULGWISIN_Die_2
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f4ea0212361cd4ed0800000000000000
+      internalID: -2428071992581116337
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MULGWISIN_Die_3
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 72c78a348671fb750800000000000000
+      internalID: 6322798138430618663
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MULGWISIN_Die_4
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9beae36722bdd65d0800000000000000
+      internalID: -3067554830110249287
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MULGWISIN_Die_5
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a89dc397216e0c370800000000000000
+      internalID: 8340919476907989386
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MULGWISIN_Die_6
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e2ec434030a7c670800000000000000
+      internalID: 8558985745988903650
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MULGWISIN_Die_7
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a622984f8ebbdf580800000000000000
+      internalID: -8791664288347905430
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      MULGWISIN-Sheet_0: -968658761180114707
+      MULGWISIN-Sheet_1: -9075635139479989646
+      MULGWISIN-Sheet_10: 484370073625312360
+      MULGWISIN-Sheet_11: 1964332081374369817
+      MULGWISIN-Sheet_12: -3422111680888960683
+      MULGWISIN-Sheet_13: 5920712948029896382
+      MULGWISIN-Sheet_14: -4611238003865150862
+      MULGWISIN-Sheet_15: 2260607528602866007
+      MULGWISIN-Sheet_16: -218058301976941427
+      MULGWISIN-Sheet_17: -4871395121384858433
+      MULGWISIN-Sheet_18: -6403328058880382156
+      MULGWISIN-Sheet_19: -2655902243141573553
+      MULGWISIN-Sheet_2: 6216172615323168462
+      MULGWISIN-Sheet_20: -5926987977498036149
+      MULGWISIN-Sheet_21: -186921280402576344
+      MULGWISIN-Sheet_22: 2188611973991313903
+      MULGWISIN-Sheet_23: -9089637746773754980
+      MULGWISIN-Sheet_24: 1705614561529780376
+      MULGWISIN-Sheet_25: -3845054299121786158
+      MULGWISIN-Sheet_26: 525629654184284850
+      MULGWISIN-Sheet_27: -6300405159165196452
+      MULGWISIN-Sheet_28: 355700395622918532
+      MULGWISIN-Sheet_29: -958941869474417243
+      MULGWISIN-Sheet_3: -6566332807617248474
+      MULGWISIN-Sheet_30: -6133841049046757034
+      MULGWISIN-Sheet_31: 4445885085074823951
+      MULGWISIN-Sheet_32: -143929151822179263
+      MULGWISIN-Sheet_33: -6244124911252770263
+      MULGWISIN-Sheet_34: -2987599388920740175
+      MULGWISIN-Sheet_35: 3572503110330475915
+      MULGWISIN-Sheet_36: 6063650024726053794
+      MULGWISIN-Sheet_37: -767421566841196205
+      MULGWISIN-Sheet_38: 5103381733728454123
+      MULGWISIN-Sheet_39: 6765185708904483574
+      MULGWISIN-Sheet_4: 6437950820380655212
+      MULGWISIN-Sheet_40: 414777140860727972
+      MULGWISIN-Sheet_5: -3175703552411580843
+      MULGWISIN-Sheet_6: 2078318659069315316
+      MULGWISIN-Sheet_7: 7095763084756744433
+      MULGWISIN-Sheet_8: -3669996569326819435
+      MULGWISIN-Sheet_9: -8257821966469539507
+      MULGWISIN_Atk_0: -1863981578225614721
+      MULGWISIN_Atk_1: 1183370508746038860
+      MULGWISIN_Atk_2: -16515007223418719
+      MULGWISIN_Atk_3: 3987664677868809030
+      MULGWISIN_Atk_4: 4857351978850667526
+      MULGWISIN_Atk_5: -6859841289972209633
+      MULGWISIN_Atk_6: 7488631919074620941
+      MULGWISIN_Atk_7: -589355321523793145
+      MULGWISIN_Die_0: 8036956406270941629
+      MULGWISIN_Die_1: 5303044895753819837
+      MULGWISIN_Die_2: -2428071992581116337
+      MULGWISIN_Die_3: 6322798138430618663
+      MULGWISIN_Die_4: -3067554830110249287
+      MULGWISIN_Die_5: 8340919476907989386
+      MULGWISIN_Die_6: 8558985745988903650
+      MULGWISIN_Die_7: -8791664288347905430
+      MULGWISIN_Rise_0: -279583752856104716
+      MULGWISIN_Rise_1: 5129739877819016307
+      MULGWISIN_Rise_2: 2586865729169071236
+      MULGWISIN_Rise_3: -260547612251807451
+      MULGWISIN_Rise_4: -6745765852387345185
+      MULGWISIN_Rise_5: -4923445921352631872
+      MULGWISIN_Rise_6: 763916220397171580
+      MULGWISIN_Swim_0: -2253442624264104501
+      MULGWISIN_Swim_1: -4704376724082232597
+      MULGWISIN_Swim_2: -777265216623629558
+      MULGWISIN_Swim_3: -7398697013175240121
+      MULGWISIN_Swim_4: 8855002305309757283
+      MULGWISIN_Swim_5: 2917450169016778578
+      MULGWISIN_Swim_6: -8693198439724255847
+      MULGWISIN_Walk_0: -8050110358737479074
+      MULGWISIN_Walk_1: -6199135463126881153
+      MULGWISIN_Walk_2: 7558989810666427182
+      MULGWISIN_Walk_3: -881072453997792907
+      MULGWISIN_Walk_4: 8080388194069325130
+      MULGWISIN_Walk_5: 7021503604633593030
+      MULGWISIN_Walk_6: -9010147908794851906
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -1,0 +1,750 @@
+fileFormatVersion: 2
+guid: 3e096f8a1b673264c9070641a2970857
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 2960674614196495773
+    second: AGWI-Sheet_0
+  - first:
+      213: -4899392506127636887
+    second: AGWI-Sheet_1
+  - first:
+      213: -1928717691878965287
+    second: AGWI-Sheet_2
+  - first:
+      213: 148688955620094528
+    second: AGWI-Sheet_3
+  - first:
+      213: -7964833204572117850
+    second: AGWI-Sheet_4
+  - first:
+      213: -2082598693637908923
+    second: AGWI-Sheet_5
+  - first:
+      213: 1370284927219203238
+    second: AGWI-Sheet_6
+  - first:
+      213: 7662632493550116559
+    second: AGWI-Sheet_7
+  - first:
+      213: -8426132530404655060
+    second: AGWI-Sheet_8
+  - first:
+      213: -6055785868018213961
+    second: AGWI-Sheet_9
+  - first:
+      213: -6959425813056439181
+    second: AGWI-Sheet_10
+  - first:
+      213: -3905672500315973511
+    second: AGWI-Sheet_11
+  - first:
+      213: -1589767721758141152
+    second: AGWI-Sheet_12
+  - first:
+      213: 3958318633262038020
+    second: AGWI-Sheet_13
+  - first:
+      213: -7404817501025328377
+    second: AGWI-Sheet_14
+  - first:
+      213: 5397128698608697764
+    second: AGWI-Sheet_15
+  - first:
+      213: -2155049137966173965
+    second: AGWI-Sheet_16
+  - first:
+      213: -931585526654856806
+    second: AGWI-Sheet_17
+  - first:
+      213: -3819423475623192254
+    second: AGWI-Sheet_18
+  - first:
+      213: 5231505616664105975
+    second: AGWI-Sheet_19
+  - first:
+      213: 8446873255886180344
+    second: AGWI-Sheet_20
+  - first:
+      213: -8093873150821163762
+    second: AGWI-Sheet_21
+  - first:
+      213: -4450420028073923111
+    second: AGWI-Sheet_22
+  - first:
+      213: -8835016580504571259
+    second: AGWI-Sheet_23
+  - first:
+      213: -8621004859758085707
+    second: AGWI-Sheet_24
+  - first:
+      213: 1744425925258345594
+    second: AGWI_Walk_0
+  - first:
+      213: 2019905282829021292
+    second: AGWI_Walk_1
+  - first:
+      213: 3080333267257870207
+    second: AGWI_Walk_2
+  - first:
+      213: -7992942748021525933
+    second: AGWI_Walk_3
+  - first:
+      213: 7599467038074011399
+    second: AGWI_Walk_4
+  - first:
+      213: 2906404612860609144
+    second: AGWI_Walk_5
+  - first:
+      213: -486201248465193846
+    second: AGWI_Walk_6
+  - first:
+      213: 6008901603884108680
+    second: AGWI_Atk_0
+  - first:
+      213: -3685545627961286167
+    second: AGWI_Atk_1
+  - first:
+      213: 6698588738301646948
+    second: AGWI_Atk_2
+  - first:
+      213: -2879221300576045655
+    second: AGWI_Atk_3
+  - first:
+      213: 4487406558984245232
+    second: AGWI_Atk_4
+  - first:
+      213: -8206630703546284125
+    second: AGWI_Atk_5
+  - first:
+      213: 6647970750139305069
+    second: AGWI_Die_0
+  - first:
+      213: -5550514797565431089
+    second: AGWI_Die_1
+  - first:
+      213: 2646984939008896021
+    second: AGWI_Die_2
+  - first:
+      213: -6004789758717054639
+    second: AGWI_Die_3
+  - first:
+      213: -7613490442960183649
+    second: AGWI_Die_4
+  - first:
+      213: 4861818434424241967
+    second: AGWI_Die_5
+  - first:
+      213: -6929686319518492518
+    second: AGWI_Die_6
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: AGWI_Walk_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 128
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a7c710cf222753810800000000000000
+      internalID: 1744425925258345594
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AGWI_Walk_1
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 128
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c6075fe1725280c10800000000000000
+      internalID: 2019905282829021292
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AGWI_Walk_2
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 128
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f7749b849ca8fba20800000000000000
+      internalID: 3080333267257870207
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AGWI_Walk_3
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 128
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 352742a4bec531190800000000000000
+      internalID: -7992942748021525933
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AGWI_Walk_4
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 128
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 70ff0b6e10bb67960800000000000000
+      internalID: 7599467038074011399
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AGWI_Walk_5
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 128
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8720d1bb89f955820800000000000000
+      internalID: 2906404612860609144
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AGWI_Walk_6
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 128
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a8471ef5a8aa049f0800000000000000
+      internalID: -486201248465193846
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AGWI_Atk_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 64
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 88b89c51c28e36350800000000000000
+      internalID: 6008901603884108680
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AGWI_Atk_1
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 64
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e1afd937cf4adcc0800000000000000
+      internalID: -3685545627961286167
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AGWI_Atk_2
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 64
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 468d6e287fa26fc50800000000000000
+      internalID: 6698588738301646948
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AGWI_Atk_3
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 64
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a53d6d5b73fa08d0800000000000000
+      internalID: -2879221300576045655
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AGWI_Atk_4
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 64
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ff83077d78764e30800000000000000
+      internalID: 4487406558984245232
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AGWI_Atk_5
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 64
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a74f401bd03c1e80800000000000000
+      internalID: -8206630703546284125
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AGWI_Die_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d6c8d3fbc26524c50800000000000000
+      internalID: 6647970750139305069
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AGWI_Die_1
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc23092133c98f2b0800000000000000
+      internalID: -5550514797565431089
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AGWI_Die_2
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 51c2f6717cafbb420800000000000000
+      internalID: 2646984939008896021
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AGWI_Die_3
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 15134c87783baaca0800000000000000
+      internalID: -6004789758717054639
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AGWI_Die_4
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f9ed686b7c2775690800000000000000
+      internalID: -7613490442960183649
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AGWI_Die_5
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f2f7d4a6b16a87340800000000000000
+      internalID: 4861818434424241967
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AGWI_Die_6
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a985738e10fc4df90800000000000000
+      internalID: -6929686319518492518
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      AGWI-Sheet_0: 2960674614196495773
+      AGWI-Sheet_1: -4899392506127636887
+      AGWI-Sheet_10: -6959425813056439181
+      AGWI-Sheet_11: -3905672500315973511
+      AGWI-Sheet_12: -1589767721758141152
+      AGWI-Sheet_13: 3958318633262038020
+      AGWI-Sheet_14: -7404817501025328377
+      AGWI-Sheet_15: 5397128698608697764
+      AGWI-Sheet_16: -2155049137966173965
+      AGWI-Sheet_17: -931585526654856806
+      AGWI-Sheet_18: -3819423475623192254
+      AGWI-Sheet_19: 5231505616664105975
+      AGWI-Sheet_2: -1928717691878965287
+      AGWI-Sheet_20: 8446873255886180344
+      AGWI-Sheet_21: -8093873150821163762
+      AGWI-Sheet_22: -4450420028073923111
+      AGWI-Sheet_23: -8835016580504571259
+      AGWI-Sheet_24: -8621004859758085707
+      AGWI-Sheet_3: 148688955620094528
+      AGWI-Sheet_4: -7964833204572117850
+      AGWI-Sheet_5: -2082598693637908923
+      AGWI-Sheet_6: 1370284927219203238
+      AGWI-Sheet_7: 7662632493550116559
+      AGWI-Sheet_8: -8426132530404655060
+      AGWI-Sheet_9: -6055785868018213961
+      AGWI_Atk_0: 6008901603884108680
+      AGWI_Atk_1: -3685545627961286167
+      AGWI_Atk_2: 6698588738301646948
+      AGWI_Atk_3: -2879221300576045655
+      AGWI_Atk_4: 4487406558984245232
+      AGWI_Atk_5: -8206630703546284125
+      AGWI_Die_0: 6647970750139305069
+      AGWI_Die_1: -5550514797565431089
+      AGWI_Die_2: 2646984939008896021
+      AGWI_Die_3: -6004789758717054639
+      AGWI_Die_4: -7613490442960183649
+      AGWI_Die_5: 4861818434424241967
+      AGWI_Die_6: -6929686319518492518
+      AGWI_Walk_0: 1744425925258345594
+      AGWI_Walk_1: 2019905282829021292
+      AGWI_Walk_2: 3080333267257870207
+      AGWI_Walk_3: -7992942748021525933
+      AGWI_Walk_4: 7599467038074011399
+      AGWI_Walk_5: 2906404612860609144
+      AGWI_Walk_6: -486201248465193846
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

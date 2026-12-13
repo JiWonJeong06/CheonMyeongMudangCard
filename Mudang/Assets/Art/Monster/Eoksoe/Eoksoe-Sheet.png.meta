@@ -1,0 +1,2378 @@
+fileFormatVersion: 2
+guid: 7a6b06edb0f226d40ab4f81e1c0b35b9
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 3815737637976792470
+    second: Eoksoe-Sheet_0
+  - first:
+      213: 8908150656309915677
+    second: Eoksoe-Sheet_1
+  - first:
+      213: -7108423556261859597
+    second: Eoksoe-Sheet_2
+  - first:
+      213: -9166443921575437122
+    second: Eoksoe-Sheet_3
+  - first:
+      213: 8849369572309334027
+    second: Eoksoe-Sheet_4
+  - first:
+      213: 9037143034741063761
+    second: Eoksoe-Sheet_5
+  - first:
+      213: -8883381431707219595
+    second: Eoksoe-Sheet_6
+  - first:
+      213: -7791157307329624737
+    second: Eoksoe-Sheet_7
+  - first:
+      213: 8174850634201850399
+    second: Eoksoe-Sheet_8
+  - first:
+      213: 9167240216646697777
+    second: Eoksoe-Sheet_9
+  - first:
+      213: -1841017553185811873
+    second: Eoksoe-Sheet_10
+  - first:
+      213: -3550268255416740127
+    second: Eoksoe-Sheet_11
+  - first:
+      213: -2854140726854121222
+    second: Eoksoe-Sheet_12
+  - first:
+      213: 1498662732140669666
+    second: Eoksoe-Sheet_13
+  - first:
+      213: 803308256324077822
+    second: Eoksoe-Sheet_14
+  - first:
+      213: -3783917444059581091
+    second: Eoksoe-Sheet_15
+  - first:
+      213: -8402563076158694560
+    second: Eoksoe-Sheet_16
+  - first:
+      213: 7317383748278060682
+    second: Eoksoe-Sheet_17
+  - first:
+      213: 7309528993854122107
+    second: Eoksoe-Sheet_18
+  - first:
+      213: -7852057603436514330
+    second: Eoksoe-Sheet_19
+  - first:
+      213: -6027818518405595581
+    second: Eoksoe-Sheet_20
+  - first:
+      213: -630297293651854073
+    second: Eoksoe-Sheet_21
+  - first:
+      213: -3919306172865388517
+    second: Eoksoe-Sheet_22
+  - first:
+      213: -5926665923196916703
+    second: Eoksoe-Sheet_23
+  - first:
+      213: -152466771357882036
+    second: Eoksoe-Sheet_24
+  - first:
+      213: -3070637744313424511
+    second: Eoksoe-Sheet_25
+  - first:
+      213: 7735056277950780796
+    second: Eoksoe-Sheet_26
+  - first:
+      213: 3656833003368591123
+    second: Eoksoe-Sheet_27
+  - first:
+      213: -5244233026935302783
+    second: Eoksoe-Sheet_28
+  - first:
+      213: 6593488917845380949
+    second: Eoksoe-Sheet_29
+  - first:
+      213: 7562956307578866011
+    second: Eoksoe-Sheet_30
+  - first:
+      213: 18247766719529913
+    second: Eoksoe-Sheet_31
+  - first:
+      213: 7120422263181381055
+    second: Eoksoe-Sheet_32
+  - first:
+      213: 366403660574641882
+    second: Eoksoe-Sheet_33
+  - first:
+      213: 9068460527238391857
+    second: Eoksoe-Sheet_34
+  - first:
+      213: 8494557702207199667
+    second: Eoksoe-Sheet_35
+  - first:
+      213: -524749572191415877
+    second: Eoksoe-Sheet_36
+  - first:
+      213: -3800849180662321415
+    second: Eoksoe-Sheet_37
+  - first:
+      213: -500769974375565789
+    second: Eoksoe-Sheet_38
+  - first:
+      213: 6081830626314877189
+    second: Eoksoe-Sheet_39
+  - first:
+      213: -2482579330431607686
+    second: Eoksoe-Sheet_40
+  - first:
+      213: 8361603375148976574
+    second: Eoksoe-Sheet_41
+  - first:
+      213: 7443590448506768234
+    second: Eoksoe-Sheet_42
+  - first:
+      213: -4149994340689344017
+    second: Eoksoe-Sheet_43
+  - first:
+      213: -5529004846037350383
+    second: Eoksoe-Sheet_44
+  - first:
+      213: 7559857463714616745
+    second: Eoksoe-Sheet_45
+  - first:
+      213: 8095615363984106154
+    second: Eoksoe-Sheet_46
+  - first:
+      213: 1713114242586261178
+    second: Eoksoe-Sheet_47
+  - first:
+      213: -2795198450647791656
+    second: Eoksoe-Sheet_48
+  - first:
+      213: -6449283716519612013
+    second: Eoksoe-Sheet_49
+  - first:
+      213: -2036366047634559281
+    second: Eoksoe-Sheet_50
+  - first:
+      213: -5411196102044471522
+    second: Eoksoe-Sheet_51
+  - first:
+      213: 7164038810882287253
+    second: Eoksoe-Sheet_52
+  - first:
+      213: 5451362367304074550
+    second: Eoksoe-Sheet_53
+  - first:
+      213: -786097383183239303
+    second: Eoksoe-Sheet_54
+  - first:
+      213: 1084717201161669824
+    second: Eoksoe-Sheet_55
+  - first:
+      213: 3943264525364867300
+    second: Eoksoe-Sheet_56
+  - first:
+      213: -2279479515249072444
+    second: Eoksoe-Sheet_57
+  - first:
+      213: 3710678458254052301
+    second: Eoksoe-Sheet_58
+  - first:
+      213: -4829451392622958328
+    second: Eoksoe-Sheet_59
+  - first:
+      213: -264915750839353001
+    second: Eoksoe-Sheet_60
+  - first:
+      213: -58471267113245600
+    second: Eoksoe-Sheet_61
+  - first:
+      213: 130301549400972131
+    second: Eoksoe-Sheet_62
+  - first:
+      213: -8861791576111558342
+    second: Eoksoe-Sheet_63
+  - first:
+      213: 2891667409593218085
+    second: Eoksoe-Sheet_64
+  - first:
+      213: 5122472258540450553
+    second: Eoksoe-Sheet_65
+  - first:
+      213: -4081642229956381602
+    second: Eoksoe-Sheet_66
+  - first:
+      213: -1868990267197198025
+    second: Eoksoe-Sheet_67
+  - first:
+      213: 2589650939860878441
+    second: Eoksoe-Sheet_68
+  - first:
+      213: 5487676513444325615
+    second: Eoksoe-Sheet_69
+  - first:
+      213: 4654903425736856603
+    second: Eoksoe-Sheet_70
+  - first:
+      213: 7318604589231665385
+    second: Eoksoe-Sheet_71
+  - first:
+      213: -428846997055416248
+    second: Eoksoe-Sheet_72
+  - first:
+      213: 2844487649564219190
+    second: Eoksoe-Sheet_73
+  - first:
+      213: -8614206431408338077
+    second: Eoksoe-Sheet_74
+  - first:
+      213: 6790970468212068545
+    second: Eoksoe-Sheet_75
+  - first:
+      213: -7283166551127163409
+    second: Eoksoe-Sheet_76
+  - first:
+      213: 3144282749235346104
+    second: Eoksoe-Sheet_77
+  - first:
+      213: 3512300197284623867
+    second: Eoksoe-Sheet_78
+  - first:
+      213: 5638859417152075277
+    second: Eoksoe-Sheet_79
+  - first:
+      213: 4120171735220523044
+    second: Eoksoe-Sheet_80
+  - first:
+      213: 5076256189010245372
+    second: Eoksoe_Idle_0
+  - first:
+      213: -6428937018126353853
+    second: Eoksoe_Idle_1
+  - first:
+      213: -503332411590373100
+    second: Eoksoe_Idle_2
+  - first:
+      213: -4084359294242371794
+    second: Eoksoe_Idle_3
+  - first:
+      213: -7964813110438137452
+    second: Eoksoe_Idle_4
+  - first:
+      213: 6204437229914914207
+    second: Eoksoe_Idle_5
+  - first:
+      213: -1568258639132501326
+    second: Eoksoe_Idle_6
+  - first:
+      213: 3316631818845208727
+    second: Eoksoe_Walk_0
+  - first:
+      213: -1932096445587581747
+    second: Eoksoe_Walk_1
+  - first:
+      213: -5953594098725697733
+    second: Eoksoe_Walk_2
+  - first:
+      213: -3559540760359658601
+    second: Eoksoe_Walk_3
+  - first:
+      213: 4299566390609130642
+    second: Eoksoe_Walk_4
+  - first:
+      213: -340698777134281123
+    second: Eoksoe_Summon_0
+  - first:
+      213: -2828086288334410960
+    second: Eoksoe_Summon_1
+  - first:
+      213: -8521880242982350066
+    second: Eoksoe_Summon_2
+  - first:
+      213: -4481434169364005552
+    second: Eoksoe_Summon_3
+  - first:
+      213: 1737886001379733360
+    second: Eoksoe_Summon_4
+  - first:
+      213: 109498848321982668
+    second: Eoksoe_Summon_5
+  - first:
+      213: 2462128741304599217
+    second: Eoksoe_Summon_6
+  - first:
+      213: -487868205717408699
+    second: Eoksoe_Atk_0
+  - first:
+      213: 8447926635586443720
+    second: Eoksoe_Atk_1
+  - first:
+      213: 6836022810605302587
+    second: Eoksoe_Atk_2
+  - first:
+      213: -153877642444461723
+    second: Eoksoe_Atk_3
+  - first:
+      213: 500324765824874002
+    second: Eoksoe_Atk_4
+  - first:
+      213: -2126817118725362674
+    second: Eoksoe_Mental_0
+  - first:
+      213: 4564620655000216382
+    second: Eoksoe_Mental_1
+  - first:
+      213: 8039577054271917912
+    second: Eoksoe_Mental_2
+  - first:
+      213: 8866561553894298386
+    second: Eoksoe_Mental_3
+  - first:
+      213: -2096393825699332042
+    second: Eoksoe_Mental_4
+  - first:
+      213: -6744030423111667239
+    second: Eoksoe_Mental_5
+  - first:
+      213: -5715890160413557184
+    second: Eoksoe_Mental_6
+  - first:
+      213: -4531384709694652136
+    second: Eoksoe_MentalIdle_0
+  - first:
+      213: 8151175006275985044
+    second: Eoksoe_MentalIdle_1
+  - first:
+      213: -3941068067716068355
+    second: Eoksoe_MentalIdle_2
+  - first:
+      213: -4322130419537919380
+    second: Eoksoe_MentalIdle_3
+  - first:
+      213: 6375536385498923253
+    second: Eoksoe_MentalIdle_4
+  - first:
+      213: 5189256909172170365
+    second: Eoksoe_MentalIdle_5
+  - first:
+      213: 5755527334946794887
+    second: Eoksoe_Grab_0
+  - first:
+      213: 1737790308062167827
+    second: Eoksoe_Grab_1
+  - first:
+      213: -5421557977730870961
+    second: Eoksoe_Grab_2
+  - first:
+      213: 2389969620812117206
+    second: Eoksoe_Grab_3
+  - first:
+      213: -2880209788791092479
+    second: Eoksoe_Grab_4
+  - first:
+      213: -1175911448259288803
+    second: Eoksoe_Grab_5
+  - first:
+      213: 8169607470463858424
+    second: Eoksoe_Grab_6
+  - first:
+      213: -4780644192937608022
+    second: Eoksoe_Grab_7
+  - first:
+      213: 8704070001693650979
+    second: Eoksoe_Grab_8
+  - first:
+      213: -2913596813953123093
+    second: Eoksoe_Hold_0
+  - first:
+      213: -4678235049219471794
+    second: Eoksoe_Hold_1
+  - first:
+      213: 2812782191486286742
+    second: Eoksoe_Hold_2
+  - first:
+      213: 4684638847013893038
+    second: Eoksoe_Hold_3
+  - first:
+      213: 6407628329775879664
+    second: Eoksoe_Slam_0
+  - first:
+      213: -3078349685510658674
+    second: Eoksoe_Slam_1
+  - first:
+      213: 9221739834237013835
+    second: Eoksoe_Slam_2
+  - first:
+      213: 2940447060923185677
+    second: Eoksoe_Slam_3
+  - first:
+      213: 3816071672868836076
+    second: Eoksoe_Slam_4
+  - first:
+      213: 8386574657066057880
+    second: Eoksoe_Slam_5
+  - first:
+      213: -5673501664539346321
+    second: Eoksoe_Die_0
+  - first:
+      213: 2930118348374189511
+    second: Eoksoe_Die_1
+  - first:
+      213: -6026474448556388453
+    second: Eoksoe_Die_2
+  - first:
+      213: 5740107151267232917
+    second: Eoksoe_Die_3
+  - first:
+      213: 4456534448920244997
+    second: Eoksoe_Die_4
+  - first:
+      213: 7559281444289384459
+    second: Eoksoe_Die_5
+  - first:
+      213: -6477525333246048400
+    second: Eoksoe_Die_6
+  - first:
+      213: -5074803796702658037
+    second: Eoksoe_Die_7
+  - first:
+      213: 7731832151979228357
+    second: Eoksoe_Die_8
+  - first:
+      213: 3330838714711561386
+    second: Eoksoe_Quake_0
+  - first:
+      213: 9080790751201624287
+    second: Eoksoe_Quake_1
+  - first:
+      213: -4790768434705174842
+    second: Eoksoe_Quake_2
+  - first:
+      213: -4957079012252077011
+    second: Eoksoe_Quake_3
+  - first:
+      213: -1048770615137351262
+    second: Eoksoe_Quake_4
+  - first:
+      213: -3362902952630241496
+    second: Eoksoe_Quake_5
+  - first:
+      213: 1227289044915722528
+    second: Eoksoe_Quake_6
+  - first:
+      213: 8612202938262756566
+    second: Eoksoe_Quake_7
+  - first:
+      213: 8788423122969107276
+    second: Eoksoe_Quake_8
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Eoksoe_Idle_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 2560
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf675d6db1c727640800000000000000
+      internalID: 5076256189010245372
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Eoksoe_Idle_1
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 2560
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 34a383f08d3d7c6a0800000000000000
+      internalID: -6428937018126353853
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Eoksoe_Idle_2
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 2560
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4111733a6ddc309f0800000000000000
+      internalID: -503332411590373100
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Eoksoe_Idle_3
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 2560
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e274e9b9cd07157c0800000000000000
+      internalID: -4084359294242371794
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Eoksoe_Idle_4
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 2560
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 491f5f9ecac477190800000000000000
+      internalID: -7964813110438137452
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Eoksoe_Idle_5
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 2560
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f9d7940c9c69a1650800000000000000
+      internalID: 6204437229914914207
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Eoksoe_Idle_6
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 2560
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2bad192a31d6c3ae0800000000000000
+      internalID: -1568258639132501326
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Eoksoe_Walk_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 2304
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 790c605211b070e20800000000000000
+      internalID: 3316631818845208727
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Eoksoe_Walk_1
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 2304
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc415f8f480df25e0800000000000000
+      internalID: -1932096445587581747
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Eoksoe_Walk_2
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 2304
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b37c790f5b5906da0800000000000000
+      internalID: -5953594098725697733
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Eoksoe_Walk_3
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 2304
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 79b1d37a988f99ec0800000000000000
+      internalID: -3559540760359658601
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Eoksoe_Walk_4
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 2304
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 29437782ad02bab30800000000000000
+      internalID: 4299566390609130642
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Eoksoe_Summon_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 2048
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d5e408d6448954bf0800000000000000
+      internalID: -340698777134281123
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Eoksoe_Summon_1
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 2048
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 03bacad218e90c8d0800000000000000
+      internalID: -2828086288334410960
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Eoksoe_Summon_2
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 2048
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e031e92e1133cb980800000000000000
+      internalID: -8521880242982350066
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Eoksoe_Summon_3
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 2048
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 05db2cadd5fbec1c0800000000000000
+      internalID: -4481434169364005552
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Eoksoe_Summon_4
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 2048
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 07fec5c4c163e1810800000000000000
+      internalID: 1737886001379733360
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Eoksoe_Summon_5
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 2048
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc0db855f94058100800000000000000
+      internalID: 109498848321982668
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Eoksoe_Summon_6
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 2048
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1b28db89b0d3b2220800000000000000
+      internalID: 2462128741304599217
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Eoksoe_Atk_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1792
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 544b105a37eba39f0800000000000000
+      internalID: -487868205717408699
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Eoksoe_Atk_1
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 1792
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c9d0ba14801d3570800000000000000
+      internalID: 8447926635586443720
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Eoksoe_Atk_2
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1792
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b33b896078e6ede50800000000000000
+      internalID: 6836022810605302587
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Eoksoe_Atk_3
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 1792
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 569293779115dddf0800000000000000
+      internalID: -153877642444461723
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Eoksoe_Atk_4
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1792
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 216725349b281f600800000000000000
+      internalID: 500324765824874002
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Eoksoe_Mental_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1536
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e0ca72059170c72e0800000000000000
+      internalID: -2126817118725362674
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Eoksoe_Mental_1
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 1536
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e33e2b32d4ac85f30800000000000000
+      internalID: 4564620655000216382
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Eoksoe_Mental_2
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1536
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 85f42404cb0529f60800000000000000
+      internalID: 8039577054271917912
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Eoksoe_Mental_3
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 1536
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 213510791ca5c0b70800000000000000
+      internalID: 8866561553894298386
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Eoksoe_Mental_4
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1536
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6308ed53cec18e2e0800000000000000
+      internalID: -2096393825699332042
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Eoksoe_Mental_5
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 1536
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d17004cf046862a0800000000000000
+      internalID: -6744030423111667239
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Eoksoe_Mental_6
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1536
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 04e3665ee241da0b0800000000000000
+      internalID: -5715890160413557184
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Eoksoe_MentalIdle_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1280
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 81183066d994d11c0800000000000000
+      internalID: -4531384709694652136
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Eoksoe_MentalIdle_1
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 1280
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 49e5f1f3b7ace1170800000000000000
+      internalID: 8151175006275985044
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Eoksoe_MentalIdle_2
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1280
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dfb062c19738e49c0800000000000000
+      internalID: -3941068067716068355
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Eoksoe_MentalIdle_3
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 1280
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c6248867845b404c0800000000000000
+      internalID: -4322130419537919380
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Eoksoe_MentalIdle_4
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1280
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f0cd3640947a7850800000000000000
+      internalID: 6375536385498923253
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Eoksoe_MentalIdle_5
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 1280
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d7ed27f3aa1f30840800000000000000
+      internalID: 5189256909172170365
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Eoksoe_Grab_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1024
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 78ded86fd9dbfdf40800000000000000
+      internalID: 5755527334946794887
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Eoksoe_Grab_1
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 1024
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3138926f31fdd1810800000000000000
+      internalID: 1737790308062167827
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Eoksoe_Grab_2
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1024
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f419a207eb1c2c4b0800000000000000
+      internalID: -5421557977730870961
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Eoksoe_Grab_3
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 1024
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d43b7025b0ea2120800000000000000
+      internalID: 2389969620812117206
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Eoksoe_Grab_4
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1024
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 10b018405707708d0800000000000000
+      internalID: -2880209788791092479
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Eoksoe_Grab_5
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 1024
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d11a03f94c25eafe0800000000000000
+      internalID: -1175911448259288803
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Eoksoe_Grab_6
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1024
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f6306fb5b6406170800000000000000
+      internalID: 8169607470463858424
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Eoksoe_Grab_7
+      rect:
+        serializedVersion: 2
+        x: 1792
+        y: 1024
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aac7b6a7f6db7adb0800000000000000
+      internalID: -4780644192937608022
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Eoksoe_Grab_8
+      rect:
+        serializedVersion: 2
+        x: 2048
+        y: 1024
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3207517ec811bc870800000000000000
+      internalID: 8704070001693650979
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Eoksoe_Hold_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 768
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bec3d957223d097d0800000000000000
+      internalID: -2913596813953123093
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Eoksoe_Hold_1
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 768
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e46cd735202931fb0800000000000000
+      internalID: -4678235049219471794
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Eoksoe_Hold_2
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 768
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69bb51a1082090720800000000000000
+      internalID: 2812782191486286742
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Eoksoe_Hold_3
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 768
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea33249063e230140800000000000000
+      internalID: 4684638847013893038
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Eoksoe_Slam_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f5550154087ce850800000000000000
+      internalID: 6407628329775879664
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Eoksoe_Slam_1
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 512
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e85a3b455418745d0800000000000000
+      internalID: -3078349685510658674
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Eoksoe_Slam_2
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 512
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b4f44c635833aff70800000000000000
+      internalID: 9221739834237013835
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Eoksoe_Slam_3
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 512
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d0afa23d5019ec820800000000000000
+      internalID: 2940447060923185677
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Eoksoe_Slam_4
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 512
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce217c2d7f865f430800000000000000
+      internalID: 3816071672868836076
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Eoksoe_Slam_5
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 512
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 89047b47739136470800000000000000
+      internalID: 8386574657066057880
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Eoksoe_Die_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 256
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f6a7b8cab4ca341b0800000000000000
+      internalID: -5673501664539346321
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Eoksoe_Die_1
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 256
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c5a2b80d1fd9a820800000000000000
+      internalID: 2930118348374189511
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Eoksoe_Die_2
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 256
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b9f04dd2b69ad5ca0800000000000000
+      internalID: -6026474448556388453
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Eoksoe_Die_3
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 256
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 59c76fbaa05f8af40800000000000000
+      internalID: 5740107151267232917
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Eoksoe_Die_4
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 256
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 503be25387ac8dd30800000000000000
+      internalID: 4456534448920244997
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Eoksoe_Die_5
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 256
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b00121c3c66f7e860800000000000000
+      internalID: 7559281444289384459
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Eoksoe_Die_6
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 256
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 077864067053b16a0800000000000000
+      internalID: -6477525333246048400
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Eoksoe_Die_7
+      rect:
+        serializedVersion: 2
+        x: 1792
+        y: 256
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b020cb895dca299b0800000000000000
+      internalID: -5074803796702658037
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Eoksoe_Die_8
+      rect:
+        serializedVersion: 2
+        x: 2048
+        y: 256
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5cc7aa1906cfc4b60800000000000000
+      internalID: 7731832151979228357
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Eoksoe_Quake_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa4508ad924893e20800000000000000
+      internalID: 3330838714711561386
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Eoksoe_Quake_1
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 0
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd0860d7313750e70800000000000000
+      internalID: 9080790751201624287
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Eoksoe_Quake_2
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ce6e30cd75c38db0800000000000000
+      internalID: -4790768434705174842
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Eoksoe_Quake_3
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 0
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d24bb2fe6eae43bb0800000000000000
+      internalID: -4957079012252077011
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Eoksoe_Quake_4
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 0
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a9ced1aea40271f0800000000000000
+      internalID: -1048770615137351262
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Eoksoe_Quake_5
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 0
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 827bc5ef4919451d0800000000000000
+      internalID: -3362902952630241496
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Eoksoe_Quake_6
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 0
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0291ee642e4380110800000000000000
+      internalID: 1227289044915722528
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Eoksoe_Quake_7
+      rect:
+        serializedVersion: 2
+        x: 1792
+        y: 0
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6dc1ab461f0b48770800000000000000
+      internalID: 8612202938262756566
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Eoksoe_Quake_8
+      rect:
+        serializedVersion: 2
+        x: 2048
+        y: 0
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c4b176c6440c6f970800000000000000
+      internalID: 8788423122969107276
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Eoksoe-Sheet_0: 3815737637976792470
+      Eoksoe-Sheet_1: 8908150656309915677
+      Eoksoe-Sheet_10: -1841017553185811873
+      Eoksoe-Sheet_11: -3550268255416740127
+      Eoksoe-Sheet_12: -2854140726854121222
+      Eoksoe-Sheet_13: 1498662732140669666
+      Eoksoe-Sheet_14: 803308256324077822
+      Eoksoe-Sheet_15: -3783917444059581091
+      Eoksoe-Sheet_16: -8402563076158694560
+      Eoksoe-Sheet_17: 7317383748278060682
+      Eoksoe-Sheet_18: 7309528993854122107
+      Eoksoe-Sheet_19: -7852057603436514330
+      Eoksoe-Sheet_2: -7108423556261859597
+      Eoksoe-Sheet_20: -6027818518405595581
+      Eoksoe-Sheet_21: -630297293651854073
+      Eoksoe-Sheet_22: -3919306172865388517
+      Eoksoe-Sheet_23: -5926665923196916703
+      Eoksoe-Sheet_24: -152466771357882036
+      Eoksoe-Sheet_25: -3070637744313424511
+      Eoksoe-Sheet_26: 7735056277950780796
+      Eoksoe-Sheet_27: 3656833003368591123
+      Eoksoe-Sheet_28: -5244233026935302783
+      Eoksoe-Sheet_29: 6593488917845380949
+      Eoksoe-Sheet_3: -9166443921575437122
+      Eoksoe-Sheet_30: 7562956307578866011
+      Eoksoe-Sheet_31: 18247766719529913
+      Eoksoe-Sheet_32: 7120422263181381055
+      Eoksoe-Sheet_33: 366403660574641882
+      Eoksoe-Sheet_34: 9068460527238391857
+      Eoksoe-Sheet_35: 8494557702207199667
+      Eoksoe-Sheet_36: -524749572191415877
+      Eoksoe-Sheet_37: -3800849180662321415
+      Eoksoe-Sheet_38: -500769974375565789
+      Eoksoe-Sheet_39: 6081830626314877189
+      Eoksoe-Sheet_4: 8849369572309334027
+      Eoksoe-Sheet_40: -2482579330431607686
+      Eoksoe-Sheet_41: 8361603375148976574
+      Eoksoe-Sheet_42: 7443590448506768234
+      Eoksoe-Sheet_43: -4149994340689344017
+      Eoksoe-Sheet_44: -5529004846037350383
+      Eoksoe-Sheet_45: 7559857463714616745
+      Eoksoe-Sheet_46: 8095615363984106154
+      Eoksoe-Sheet_47: 1713114242586261178
+      Eoksoe-Sheet_48: -2795198450647791656
+      Eoksoe-Sheet_49: -6449283716519612013
+      Eoksoe-Sheet_5: 9037143034741063761
+      Eoksoe-Sheet_50: -2036366047634559281
+      Eoksoe-Sheet_51: -5411196102044471522
+      Eoksoe-Sheet_52: 7164038810882287253
+      Eoksoe-Sheet_53: 5451362367304074550
+      Eoksoe-Sheet_54: -786097383183239303
+      Eoksoe-Sheet_55: 1084717201161669824
+      Eoksoe-Sheet_56: 3943264525364867300
+      Eoksoe-Sheet_57: -2279479515249072444
+      Eoksoe-Sheet_58: 3710678458254052301
+      Eoksoe-Sheet_59: -4829451392622958328
+      Eoksoe-Sheet_6: -8883381431707219595
+      Eoksoe-Sheet_60: -264915750839353001
+      Eoksoe-Sheet_61: -58471267113245600
+      Eoksoe-Sheet_62: 130301549400972131
+      Eoksoe-Sheet_63: -8861791576111558342
+      Eoksoe-Sheet_64: 2891667409593218085
+      Eoksoe-Sheet_65: 5122472258540450553
+      Eoksoe-Sheet_66: -4081642229956381602
+      Eoksoe-Sheet_67: -1868990267197198025
+      Eoksoe-Sheet_68: 2589650939860878441
+      Eoksoe-Sheet_69: 5487676513444325615
+      Eoksoe-Sheet_7: -7791157307329624737
+      Eoksoe-Sheet_70: 4654903425736856603
+      Eoksoe-Sheet_71: 7318604589231665385
+      Eoksoe-Sheet_72: -428846997055416248
+      Eoksoe-Sheet_73: 2844487649564219190
+      Eoksoe-Sheet_74: -8614206431408338077
+      Eoksoe-Sheet_75: 6790970468212068545
+      Eoksoe-Sheet_76: -7283166551127163409
+      Eoksoe-Sheet_77: 3144282749235346104
+      Eoksoe-Sheet_78: 3512300197284623867
+      Eoksoe-Sheet_79: 5638859417152075277
+      Eoksoe-Sheet_8: 8174850634201850399
+      Eoksoe-Sheet_80: 4120171735220523044
+      Eoksoe-Sheet_9: 9167240216646697777
+      Eoksoe_Atk_0: -487868205717408699
+      Eoksoe_Atk_1: 8447926635586443720
+      Eoksoe_Atk_2: 6836022810605302587
+      Eoksoe_Atk_3: -153877642444461723
+      Eoksoe_Atk_4: 500324765824874002
+      Eoksoe_Die_0: -5673501664539346321
+      Eoksoe_Die_1: 2930118348374189511
+      Eoksoe_Die_2: -6026474448556388453
+      Eoksoe_Die_3: 5740107151267232917
+      Eoksoe_Die_4: 4456534448920244997
+      Eoksoe_Die_5: 7559281444289384459
+      Eoksoe_Die_6: -6477525333246048400
+      Eoksoe_Die_7: -5074803796702658037
+      Eoksoe_Die_8: 7731832151979228357
+      Eoksoe_Grab_0: 5755527334946794887
+      Eoksoe_Grab_1: 1737790308062167827
+      Eoksoe_Grab_2: -5421557977730870961
+      Eoksoe_Grab_3: 2389969620812117206
+      Eoksoe_Grab_4: -2880209788791092479
+      Eoksoe_Grab_5: -1175911448259288803
+      Eoksoe_Grab_6: 8169607470463858424
+      Eoksoe_Grab_7: -4780644192937608022
+      Eoksoe_Grab_8: 8704070001693650979
+      Eoksoe_Hold_0: -2913596813953123093
+      Eoksoe_Hold_1: -4678235049219471794
+      Eoksoe_Hold_2: 2812782191486286742
+      Eoksoe_Hold_3: 4684638847013893038
+      Eoksoe_Idle_0: 5076256189010245372
+      Eoksoe_Idle_1: -6428937018126353853
+      Eoksoe_Idle_2: -503332411590373100
+      Eoksoe_Idle_3: -4084359294242371794
+      Eoksoe_Idle_4: -7964813110438137452
+      Eoksoe_Idle_5: 6204437229914914207
+      Eoksoe_Idle_6: -1568258639132501326
+      Eoksoe_MentalIdle_0: -4531384709694652136
+      Eoksoe_MentalIdle_1: 8151175006275985044
+      Eoksoe_MentalIdle_2: -3941068067716068355
+      Eoksoe_MentalIdle_3: -4322130419537919380
+      Eoksoe_MentalIdle_4: 6375536385498923253
+      Eoksoe_MentalIdle_5: 5189256909172170365
+      Eoksoe_Mental_0: -2126817118725362674
+      Eoksoe_Mental_1: 4564620655000216382
+      Eoksoe_Mental_2: 8039577054271917912
+      Eoksoe_Mental_3: 8866561553894298386
+      Eoksoe_Mental_4: -2096393825699332042
+      Eoksoe_Mental_5: -6744030423111667239
+      Eoksoe_Mental_6: -5715890160413557184
+      Eoksoe_Quake_0: 3330838714711561386
+      Eoksoe_Quake_1: 9080790751201624287
+      Eoksoe_Quake_2: -4790768434705174842
+      Eoksoe_Quake_3: -4957079012252077011
+      Eoksoe_Quake_4: -1048770615137351262
+      Eoksoe_Quake_5: -3362902952630241496
+      Eoksoe_Quake_6: 1227289044915722528
+      Eoksoe_Quake_7: 8612202938262756566
+      Eoksoe_Quake_8: 8788423122969107276
+      Eoksoe_Slam_0: 6407628329775879664
+      Eoksoe_Slam_1: -3078349685510658674
+      Eoksoe_Slam_2: 9221739834237013835
+      Eoksoe_Slam_3: 2940447060923185677
+      Eoksoe_Slam_4: 3816071672868836076
+      Eoksoe_Slam_5: 8386574657066057880
+      Eoksoe_Summon_0: -340698777134281123
+      Eoksoe_Summon_1: -2828086288334410960
+      Eoksoe_Summon_2: -8521880242982350066
+      Eoksoe_Summon_3: -4481434169364005552
+      Eoksoe_Summon_4: 1737886001379733360
+      Eoksoe_Summon_5: 109498848321982668
+      Eoksoe_Summon_6: 2462128741304599217
+      Eoksoe_Walk_0: 3316631818845208727
+      Eoksoe_Walk_1: -1932096445587581747
+      Eoksoe_Walk_2: -5953594098725697733
+      Eoksoe_Walk_3: -3559540760359658601
+      Eoksoe_Walk_4: 4299566390609130642
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -1,0 +1,934 @@
+fileFormatVersion: 2
+guid: ea1311a5a35aaab4187facbaffdee28b
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 6288998461804627442
+    second: HanJuwon-Sheet_0
+  - first:
+      213: -3372068222541135798
+    second: HanJuwon-Sheet_1
+  - first:
+      213: -581054392138001214
+    second: HanJuwon-Sheet_2
+  - first:
+      213: 5234756570516740381
+    second: HanJuwon-Sheet_3
+  - first:
+      213: 6786025114091016135
+    second: HanJuwon-Sheet_4
+  - first:
+      213: 5938291173768799800
+    second: HanJuwon-Sheet_5
+  - first:
+      213: -7377706548263133297
+    second: HanJuwon-Sheet_6
+  - first:
+      213: -1708019408604133413
+    second: HanJuwon-Sheet_7
+  - first:
+      213: 784211601906674362
+    second: HanJuwon-Sheet_8
+  - first:
+      213: 913732052113893808
+    second: HanJuwon-Sheet_9
+  - first:
+      213: 5052156039354357778
+    second: HanJuwon-Sheet_10
+  - first:
+      213: 8400888725552694009
+    second: HanJuwon-Sheet_11
+  - first:
+      213: -5062017982878608645
+    second: HanJuwon-Sheet_12
+  - first:
+      213: 1456703375750058109
+    second: HanJuwon-Sheet_13
+  - first:
+      213: 3069938480019296356
+    second: HanJuwon-Sheet_14
+  - first:
+      213: -3571425859947363876
+    second: HanJuwon-Sheet_15
+  - first:
+      213: 8153552081766365298
+    second: HanJuwon-Sheet_16
+  - first:
+      213: -5551224003508470579
+    second: HanJuwon-Sheet_17
+  - first:
+      213: -8279616268626561735
+    second: HanJuwon-Sheet_18
+  - first:
+      213: 4962872612425778345
+    second: HanJuwon-Sheet_19
+  - first:
+      213: 8492256299628619937
+    second: HanJuwon-Sheet_20
+  - first:
+      213: 3730335361324444092
+    second: HanJuwon-Sheet_21
+  - first:
+      213: 6043599974779594211
+    second: HanJuwon-Sheet_22
+  - first:
+      213: -7371523230742468041
+    second: HanJuwon-Sheet_23
+  - first:
+      213: -5006894932672141878
+    second: HanJuwon-Sheet_24
+  - first:
+      213: -1792399331237058252
+    second: HanJuwon-Sheet_25
+  - first:
+      213: -6743663978149927544
+    second: HanJuwon-Sheet_26
+  - first:
+      213: 7783953908415019975
+    second: HanJuwon-Sheet_27
+  - first:
+      213: 3978014513237202102
+    second: HanJuwon-Sheet_28
+  - first:
+      213: -7688637381372431706
+    second: HanJuwon-Sheet_29
+  - first:
+      213: -1963887635092209503
+    second: HanJuwon-Sheet_30
+  - first:
+      213: 4025714317219387212
+    second: HanJuwon-Sheet_31
+  - first:
+      213: -151550886716520576
+    second: HanJuwon_Idle_0
+  - first:
+      213: -9030996323440971267
+    second: HanJuwon_Idle_1
+  - first:
+      213: 6795203626348934630
+    second: HanJuwon_Idle_2
+  - first:
+      213: 841972147160921266
+    second: HanJuwon_Idle_3
+  - first:
+      213: 2609396433419135624
+    second: HanJuwon_Walk_0
+  - first:
+      213: 4212724608823384957
+    second: HanJuwon_Walk_1
+  - first:
+      213: -8454714117637486678
+    second: HanJuwon_Walk_2
+  - first:
+      213: 3828399494585050723
+    second: HanJuwon_Walk_3
+  - first:
+      213: -5277988209731500870
+    second: HanJuwon_Walk_4
+  - first:
+      213: -2221769918659594186
+    second: HanJuwon_Walk_5
+  - first:
+      213: -396853468917829699
+    second: HanJuwon_Walk_6
+  - first:
+      213: 6118715903630010147
+    second: HanJuwon_Walk_7
+  - first:
+      213: -623449923874218062
+    second: HanJuwon_Walk_8
+  - first:
+      213: -3412463517296198699
+    second: HanJuwon_Atk_0
+  - first:
+      213: 5999611960997878501
+    second: HanJuwon_Atk_1
+  - first:
+      213: 1191509508948028561
+    second: HanJuwon_Atk_2
+  - first:
+      213: 6941769697119671168
+    second: HanJuwon_Atk_3
+  - first:
+      213: -8537181458111720697
+    second: HanJuwon_Atk_4
+  - first:
+      213: 4354189847507589678
+    second: HanJuwon_Atk_5
+  - first:
+      213: 5753759878703418641
+    second: HanJuwon_Atk_6
+  - first:
+      213: -2259583499030882388
+    second: HanJuwon_Atk_7
+  - first:
+      213: -8603489405355868412
+    second: HanJuwon_Atk_8
+  - first:
+      213: -8233902450604964207
+    second: HanJuwon_Atk_9
+  - first:
+      213: 3083932991209003350
+    second: HanJuwon_Die_0
+  - first:
+      213: -6829454353572624911
+    second: HanJuwon_Die_1
+  - first:
+      213: -7949705073490258998
+    second: HanJuwon_Projectile_0
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: HanJuwon_Idle_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 087cddf754595edf0800000000000000
+      internalID: -151550886716520576
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HanJuwon_Idle_1
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df1317d21b47ba280800000000000000
+      internalID: -9030996323440971267
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HanJuwon_Idle_2
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e579f412b96d4e50800000000000000
+      internalID: 6795203626348934630
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HanJuwon_Idle_3
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b4bc46f4394fab00800000000000000
+      internalID: 841972147160921266
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HanJuwon_Walk_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 88a6e142b30763420800000000000000
+      internalID: 2609396433419135624
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HanJuwon_Walk_1
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d7bd67536ba967a30800000000000000
+      internalID: 4212724608823384957
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HanJuwon_Walk_2
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa7ccb41e42daaa80800000000000000
+      internalID: -8454714117637486678
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HanJuwon_Walk_3
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 366e60d7e05312530800000000000000
+      internalID: 3828399494585050723
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HanJuwon_Walk_4
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab4014eefa1d0c6b0800000000000000
+      internalID: -5277988209731500870
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HanJuwon_Walk_5
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 63875a9c700ba21e0800000000000000
+      internalID: -2221769918659594186
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HanJuwon_Walk_6
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dbf65456fd71e7af0800000000000000
+      internalID: -396853468917829699
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HanJuwon_Walk_7
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 327666d22bb0ae450800000000000000
+      internalID: 6118715903630010147
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HanJuwon_Walk_8
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2bf9b30f89f0957f0800000000000000
+      internalID: -623449923874218062
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HanJuwon_Atk_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5db7492d28e74a0d0800000000000000
+      internalID: -3412463517296198699
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HanJuwon_Atk_1
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ea967d8a47e24350800000000000000
+      internalID: 5999611960997878501
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HanJuwon_Atk_2
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 19ce853e597198010800000000000000
+      internalID: 1191509508948028561
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HanJuwon_Atk_3
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 083936da2ce165060800000000000000
+      internalID: 6941769697119671168
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HanJuwon_Atk_4
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 703133e12b6d58980800000000000000
+      internalID: -8537181458111720697
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HanJuwon_Atk_5
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e2a5d49c8903d6c30800000000000000
+      internalID: 4354189847507589678
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HanJuwon_Atk_6
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 11d030dff1679df40800000000000000
+      internalID: 5753759878703418641
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HanJuwon_Atk_7
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca71ee787c854a0e0800000000000000
+      internalID: -2259583499030882388
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HanJuwon_Atk_8
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 40f3de418f34a9880800000000000000
+      internalID: -8603489405355868412
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HanJuwon_Atk_9
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1960974a85d4bbd80800000000000000
+      internalID: -8233902450604964207
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HanJuwon_Die_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 659de1457b45cca20800000000000000
+      internalID: 3083932991209003350
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HanJuwon_Die_1
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f50f8d0377e831a0800000000000000
+      internalID: -6829454353572624911
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HanJuwon_Projectile_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac31e71ea59fca190800000000000000
+      internalID: -7949705073490258998
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      HanJuwon-Sheet_0: 6288998461804627442
+      HanJuwon-Sheet_1: -3372068222541135798
+      HanJuwon-Sheet_10: 5052156039354357778
+      HanJuwon-Sheet_11: 8400888725552694009
+      HanJuwon-Sheet_12: -5062017982878608645
+      HanJuwon-Sheet_13: 1456703375750058109
+      HanJuwon-Sheet_14: 3069938480019296356
+      HanJuwon-Sheet_15: -3571425859947363876
+      HanJuwon-Sheet_16: 8153552081766365298
+      HanJuwon-Sheet_17: -5551224003508470579
+      HanJuwon-Sheet_18: -8279616268626561735
+      HanJuwon-Sheet_19: 4962872612425778345
+      HanJuwon-Sheet_2: -581054392138001214
+      HanJuwon-Sheet_20: 8492256299628619937
+      HanJuwon-Sheet_21: 3730335361324444092
+      HanJuwon-Sheet_22: 6043599974779594211
+      HanJuwon-Sheet_23: -7371523230742468041
+      HanJuwon-Sheet_24: -5006894932672141878
+      HanJuwon-Sheet_25: -1792399331237058252
+      HanJuwon-Sheet_26: -6743663978149927544
+      HanJuwon-Sheet_27: 7783953908415019975
+      HanJuwon-Sheet_28: 3978014513237202102
+      HanJuwon-Sheet_29: -7688637381372431706
+      HanJuwon-Sheet_3: 5234756570516740381
+      HanJuwon-Sheet_30: -1963887635092209503
+      HanJuwon-Sheet_31: 4025714317219387212
+      HanJuwon-Sheet_4: 6786025114091016135
+      HanJuwon-Sheet_5: 5938291173768799800
+      HanJuwon-Sheet_6: -7377706548263133297
+      HanJuwon-Sheet_7: -1708019408604133413
+      HanJuwon-Sheet_8: 784211601906674362
+      HanJuwon-Sheet_9: 913732052113893808
+      HanJuwon_Atk_0: -3412463517296198699
+      HanJuwon_Atk_1: 5999611960997878501
+      HanJuwon_Atk_2: 1191509508948028561
+      HanJuwon_Atk_3: 6941769697119671168
+      HanJuwon_Atk_4: -8537181458111720697
+      HanJuwon_Atk_5: 4354189847507589678
+      HanJuwon_Atk_6: 5753759878703418641
+      HanJuwon_Atk_7: -2259583499030882388
+      HanJuwon_Atk_8: -8603489405355868412
+      HanJuwon_Atk_9: -8233902450604964207
+      HanJuwon_Die_0: 3083932991209003350
+      HanJuwon_Die_1: -6829454353572624911
+      HanJuwon_Idle_0: -151550886716520576
+      HanJuwon_Idle_1: -9030996323440971267
+      HanJuwon_Idle_2: 6795203626348934630
+      HanJuwon_Idle_3: 841972147160921266
+      HanJuwon_Projectile_0: -7949705073490258998
+      HanJuwon_Walk_0: 2609396433419135624
+      HanJuwon_Walk_1: 4212724608823384957
+      HanJuwon_Walk_2: -8454714117637486678
+      HanJuwon_Walk_3: 3828399494585050723
+      HanJuwon_Walk_4: -5277988209731500870
+      HanJuwon_Walk_5: -2221769918659594186
+      HanJuwon_Walk_6: -396853468917829699
+      HanJuwon_Walk_7: 6118715903630010147
+      HanJuwon_Walk_8: -623449923874218062
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

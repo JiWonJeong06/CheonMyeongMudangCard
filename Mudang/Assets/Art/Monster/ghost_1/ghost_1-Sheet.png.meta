@@ -1,0 +1,772 @@
+fileFormatVersion: 2
+guid: 9fb6a8fb9960d264d9b8ed7a2ec91b28
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 64553804031658777
+    second: ghost_1-Sheet_0
+  - first:
+      213: -650357416430425297
+    second: ghost_1-Sheet_1
+  - first:
+      213: -3407113746550067506
+    second: ghost_1-Sheet_2
+  - first:
+      213: 6031405763618058373
+    second: ghost_1-Sheet_3
+  - first:
+      213: 6886273805335610713
+    second: ghost_1-Sheet_4
+  - first:
+      213: 1374227153709010345
+    second: ghost_1-Sheet_5
+  - first:
+      213: 899286925972380213
+    second: ghost_1-Sheet_6
+  - first:
+      213: -6573765759801734625
+    second: ghost_1-Sheet_7
+  - first:
+      213: -4354432893254992595
+    second: ghost_1-Sheet_8
+  - first:
+      213: -4130754369869989273
+    second: ghost_1-Sheet_9
+  - first:
+      213: 3497467021945530249
+    second: ghost_1-Sheet_10
+  - first:
+      213: 2598843197003482887
+    second: ghost_1-Sheet_11
+  - first:
+      213: -6740191746197041129
+    second: ghost_1-Sheet_12
+  - first:
+      213: -4262343740982399966
+    second: ghost_1-Sheet_13
+  - first:
+      213: 5826079197059684975
+    second: ghost_1-Sheet_14
+  - first:
+      213: -713078595302582676
+    second: ghost_1-Sheet_15
+  - first:
+      213: -5209829859865078130
+    second: ghost_1-Sheet_16
+  - first:
+      213: 8033146958318062390
+    second: ghost_1-Sheet_17
+  - first:
+      213: -8244979318969755157
+    second: ghost_1-Sheet_18
+  - first:
+      213: -2373585660458839374
+    second: ghost_1-Sheet_19
+  - first:
+      213: 4643026422451896641
+    second: ghost_1-Sheet_20
+  - first:
+      213: 2285649881294951167
+    second: ghost_1-Sheet_21
+  - first:
+      213: -5047398266097687839
+    second: ghost_1-Sheet_22
+  - first:
+      213: -6096037899672734704
+    second: ghost_1-Sheet_23
+  - first:
+      213: -8302981767745735357
+    second: ghost_1_Walk_0
+  - first:
+      213: 3415584199192882929
+    second: ghost_1_Walk_1
+  - first:
+      213: 4551019406480878524
+    second: ghost_1_Walk_2
+  - first:
+      213: 1362493929546641652
+    second: ghost_1_Walk_3
+  - first:
+      213: -1566295856467976297
+    second: ghost_1_Walk_4
+  - first:
+      213: 8606521268124557038
+    second: ghost_1_Atk_0
+  - first:
+      213: -8170613629156581399
+    second: ghost_1_Atk_1
+  - first:
+      213: 4299631660885750534
+    second: ghost_1_Atk_2
+  - first:
+      213: -402259361915648397
+    second: ghost_1_Atk_3
+  - first:
+      213: 8026008039151696277
+    second: ghost_1_Atk_4
+  - first:
+      213: 699146704414326873
+    second: ghost_1_Atk_5
+  - first:
+      213: -8079944113958660375
+    second: ghost_1_Die_0
+  - first:
+      213: -3294903744370448501
+    second: ghost_1_Die_1
+  - first:
+      213: 5732235462051653492
+    second: ghost_1_Die_2
+  - first:
+      213: 999921109973443593
+    second: ghost_1_Die_3
+  - first:
+      213: 5868675638935276213
+    second: ghost_1_Die_4
+  - first:
+      213: -2657498615846722295
+    second: ghost_1_Die_5
+  - first:
+      213: 7251004620014112368
+    second: ghost_1_Die_6
+  - first:
+      213: -5867075394620260665
+    second: ghost_1_Die_7
+  - first:
+      213: 2932039494141829358
+    second: ghost_1_Die_8
+  - first:
+      213: -833297056954910872
+    second: ghost_1_Die_9
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: ghost_1_Walk_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 128
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 34578f4c212e5cc80800000000000000
+      internalID: -8302981767745735357
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ghost_1_Walk_1
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 128
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1fe245d8bb7966f20800000000000000
+      internalID: 3415584199192882929
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ghost_1_Walk_2
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 128
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cbba331b908782f30800000000000000
+      internalID: 4551019406480878524
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ghost_1_Walk_3
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 128
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f0f047920d88e210800000000000000
+      internalID: 1362493929546641652
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ghost_1_Walk_4
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 128
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 79f5f069736634ae0800000000000000
+      internalID: -1566295856467976297
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ghost_1_Atk_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 64
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eee986a7e71807770800000000000000
+      internalID: 8606521268124557038
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ghost_1_Atk_1
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 64
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ef182da1362c9e80800000000000000
+      internalID: -8170613629156581399
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ghost_1_Atk_2
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 64
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6033e14173c5bab30800000000000000
+      internalID: 4299631660885750534
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ghost_1_Atk_3
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 64
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3764179dd33ea6af0800000000000000
+      internalID: -402259361915648397
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ghost_1_Atk_4
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 64
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 599f01ab9cb126f60800000000000000
+      internalID: 8026008039151696277
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ghost_1_Atk_5
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 64
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9504082393ed3b900800000000000000
+      internalID: 699146704414326873
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ghost_1_Die_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e65c7243a54edf80800000000000000
+      internalID: -8079944113958660375
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ghost_1_Die_1
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b87e1bb60862642d0800000000000000
+      internalID: -3294903744370448501
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ghost_1_Die_2
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4776c7438cdfc8f40800000000000000
+      internalID: 5732235462051653492
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ghost_1_Die_3
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 904a163a3fe60ed00800000000000000
+      internalID: 999921109973443593
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ghost_1_Die_4
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5bac9b86669b17150800000000000000
+      internalID: 5868675638935276213
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ghost_1_Die_5
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9052d53c61bae1bd0800000000000000
+      internalID: -2657498615846722295
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ghost_1_Die_6
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 07e48a0d84eb0a460800000000000000
+      internalID: 7251004620014112368
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ghost_1_Die_7
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ce79318306f39ea0800000000000000
+      internalID: -5867075394620260665
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ghost_1_Die_8
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee06db3a262b0b820800000000000000
+      internalID: 2932039494141829358
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ghost_1_Die_9
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 867f2dfddb88f64f0800000000000000
+      internalID: -833297056954910872
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      ghost_1-Sheet_0: 64553804031658777
+      ghost_1-Sheet_1: -650357416430425297
+      ghost_1-Sheet_10: 3497467021945530249
+      ghost_1-Sheet_11: 2598843197003482887
+      ghost_1-Sheet_12: -6740191746197041129
+      ghost_1-Sheet_13: -4262343740982399966
+      ghost_1-Sheet_14: 5826079197059684975
+      ghost_1-Sheet_15: -713078595302582676
+      ghost_1-Sheet_16: -5209829859865078130
+      ghost_1-Sheet_17: 8033146958318062390
+      ghost_1-Sheet_18: -8244979318969755157
+      ghost_1-Sheet_19: -2373585660458839374
+      ghost_1-Sheet_2: -3407113746550067506
+      ghost_1-Sheet_20: 4643026422451896641
+      ghost_1-Sheet_21: 2285649881294951167
+      ghost_1-Sheet_22: -5047398266097687839
+      ghost_1-Sheet_23: -6096037899672734704
+      ghost_1-Sheet_3: 6031405763618058373
+      ghost_1-Sheet_4: 6886273805335610713
+      ghost_1-Sheet_5: 1374227153709010345
+      ghost_1-Sheet_6: 899286925972380213
+      ghost_1-Sheet_7: -6573765759801734625
+      ghost_1-Sheet_8: -4354432893254992595
+      ghost_1-Sheet_9: -4130754369869989273
+      ghost_1_Atk_0: 8606521268124557038
+      ghost_1_Atk_1: -8170613629156581399
+      ghost_1_Atk_2: 4299631660885750534
+      ghost_1_Atk_3: -402259361915648397
+      ghost_1_Atk_4: 8026008039151696277
+      ghost_1_Atk_5: 699146704414326873
+      ghost_1_Die_0: -8079944113958660375
+      ghost_1_Die_1: -3294903744370448501
+      ghost_1_Die_2: 5732235462051653492
+      ghost_1_Die_3: 999921109973443593
+      ghost_1_Die_4: 5868675638935276213
+      ghost_1_Die_5: -2657498615846722295
+      ghost_1_Die_6: 7251004620014112368
+      ghost_1_Die_7: -5867075394620260665
+      ghost_1_Die_8: 2932039494141829358
+      ghost_1_Die_9: -833297056954910872
+      ghost_1_Walk_0: -8302981767745735357
+      ghost_1_Walk_1: 3415584199192882929
+      ghost_1_Walk_2: 4551019406480878524
+      ghost_1_Walk_3: 1362493929546641652
+      ghost_1_Walk_4: -1566295856467976297
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -1,0 +1,850 @@
+fileFormatVersion: 2
+guid: b2db9eee1142e5643bea34cae1a6f3f2
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -4280665369013890249
+    second: LeeAra-Sheet_0
+  - first:
+      213: 5938163022218902449
+    second: LeeAra-Sheet_1
+  - first:
+      213: -7905080270191618012
+    second: LeeAra-Sheet_2
+  - first:
+      213: 7736651953657044292
+    second: LeeAra-Sheet_3
+  - first:
+      213: -8432646636413797977
+    second: LeeAra-Sheet_4
+  - first:
+      213: 5998228762359619356
+    second: LeeAra-Sheet_5
+  - first:
+      213: 3207250540700585403
+    second: LeeAra-Sheet_6
+  - first:
+      213: 4616811853117141225
+    second: LeeAra-Sheet_7
+  - first:
+      213: 7470523174791340338
+    second: LeeAra-Sheet_8
+  - first:
+      213: 6151376383167187121
+    second: LeeAra-Sheet_9
+  - first:
+      213: 1793313204282707688
+    second: LeeAra-Sheet_10
+  - first:
+      213: 6621342102735442346
+    second: LeeAra-Sheet_11
+  - first:
+      213: 6191130875894323211
+    second: LeeAra-Sheet_12
+  - first:
+      213: -7597972186026856152
+    second: LeeAra-Sheet_13
+  - first:
+      213: 5439646343660543828
+    second: LeeAra-Sheet_14
+  - first:
+      213: 6764065816081304765
+    second: LeeAra-Sheet_15
+  - first:
+      213: -2660633666021670690
+    second: LeeAra-Sheet_16
+  - first:
+      213: 5177139913607026977
+    second: LeeAra-Sheet_17
+  - first:
+      213: -4479500567354686375
+    second: LeeAra-Sheet_18
+  - first:
+      213: -7333142569039685384
+    second: LeeAra-Sheet_19
+  - first:
+      213: -5895263874687104308
+    second: LeeAra-Sheet_20
+  - first:
+      213: -8535206981452275805
+    second: LeeAra-Sheet_21
+  - first:
+      213: 8643757109434881164
+    second: LeeAra-Sheet_22
+  - first:
+      213: 7250353411789329156
+    second: LeeAra-Sheet_23
+  - first:
+      213: -1882571648653719280
+    second: LeeAra_Idle_0
+  - first:
+      213: -3900080470867080639
+    second: LeeAra_Idle_1
+  - first:
+      213: -1087971443285609523
+    second: LeeAra_Idle_2
+  - first:
+      213: 4023041296534101064
+    second: LeeAra_Idle_3
+  - first:
+      213: -7193797073230785469
+    second: LeeAra_Idle_4
+  - first:
+      213: 5288507028342721613
+    second: LeeAra_Walk_0
+  - first:
+      213: 8636510946185575845
+    second: LeeAra_Walk_1
+  - first:
+      213: 4440663715198695188
+    second: LeeAra_Walk_2
+  - first:
+      213: 958356654135342048
+    second: LeeAra_Walk_3
+  - first:
+      213: -6756429814733744141
+    second: LeeAra_Walk_4
+  - first:
+      213: -6558503926826458966
+    second: LeeAra_Walk_5
+  - first:
+      213: 8038424445065077272
+    second: LeeAra_Walk_6
+  - first:
+      213: -3568072594503580925
+    second: LeeAra_Atk_0
+  - first:
+      213: -3037826681804573821
+    second: LeeAra_Atk_1
+  - first:
+      213: -498685535179099587
+    second: LeeAra_Atk_2
+  - first:
+      213: -7143307338576178332
+    second: LeeAra_Atk_3
+  - first:
+      213: -2406951377085067810
+    second: LeeAra_Atk_4
+  - first:
+      213: -8666570958095207966
+    second: LeeAra_Atk_5
+  - first:
+      213: 1968612849765054755
+    second: LeeAra_Atk_6
+  - first:
+      213: 563993485726032272
+    second: LeeAra_Atk_7
+  - first:
+      213: -533121660531866202
+    second: LeeAra_Atk_8
+  - first:
+      213: -7110194751377890713
+    second: LeeAra_Die_0
+  - first:
+      213: 6711145129350248683
+    second: LeeAra_Die_1
+  - first:
+      213: -6675777006436262267
+    second: LeeAra_Projectile_0
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: LeeAra_Idle_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 01906c15f03cfd5e0800000000000000
+      internalID: -1882571648653719280
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LeeAra_Idle_1
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 14a878aa97120e9c0800000000000000
+      internalID: -3900080470867080639
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LeeAra_Idle_2
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc331359cbfb6e0f0800000000000000
+      internalID: -1087971443285609523
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LeeAra_Idle_3
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 84c54a48eb6b4d730800000000000000
+      internalID: 4023041296534101064
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LeeAra_Idle_4
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 34495df1daf7a2c90800000000000000
+      internalID: -7193797073230785469
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LeeAra_Walk_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d4c46806f1d846940800000000000000
+      internalID: 5288507028342721613
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LeeAra_Walk_1
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5adf92682fc0bd770800000000000000
+      internalID: 8636510946185575845
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LeeAra_Walk_2
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 417726f0f1860ad30800000000000000
+      internalID: 4440663715198695188
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LeeAra_Walk_3
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0e37ed1ac44cc4d00800000000000000
+      internalID: 958356654135342048
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LeeAra_Walk_4
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f7dfee61e65c32a0800000000000000
+      internalID: -6756429814733744141
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LeeAra_Walk_5
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa0218f4d638bf4a0800000000000000
+      internalID: -6558503926826458966
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LeeAra_Walk_6
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 812abe181783e8f60800000000000000
+      internalID: 8038424445065077272
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LeeAra_Atk_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 303cec731e8ab7ec0800000000000000
+      internalID: -3568072594503580925
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LeeAra_Atk_1
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 383b5dd5ab877d5d0800000000000000
+      internalID: -3037826681804573821
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LeeAra_Atk_2
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d32360dd5205419f0800000000000000
+      internalID: -498685535179099587
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LeeAra_Atk_3
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 463d9ba82dfdddc90800000000000000
+      internalID: -7143307338576178332
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LeeAra_Atk_4
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: edd0531a97ac89ed0800000000000000
+      internalID: -2406951377085067810
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LeeAra_Atk_5
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e1b40e81a72ab780800000000000000
+      internalID: -8666570958095207966
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LeeAra_Atk_6
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 329f38ae4fae15b10800000000000000
+      internalID: 1968612849765054755
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LeeAra_Atk_7
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 091a55c4615b3d700800000000000000
+      internalID: 563993485726032272
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LeeAra_Atk_8
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a58ee1aca8f998f0800000000000000
+      internalID: -533121660531866202
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LeeAra_Die_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 76226488b83835d90800000000000000
+      internalID: -7110194751377890713
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LeeAra_Die_1
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be8b30f10f6c22d50800000000000000
+      internalID: 6711145129350248683
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LeeAra_Projectile_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 58e55a3be20ea53a0800000000000000
+      internalID: -6675777006436262267
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      LeeAra-Sheet_0: -4280665369013890249
+      LeeAra-Sheet_1: 5938163022218902449
+      LeeAra-Sheet_10: 1793313204282707688
+      LeeAra-Sheet_11: 6621342102735442346
+      LeeAra-Sheet_12: 6191130875894323211
+      LeeAra-Sheet_13: -7597972186026856152
+      LeeAra-Sheet_14: 5439646343660543828
+      LeeAra-Sheet_15: 6764065816081304765
+      LeeAra-Sheet_16: -2660633666021670690
+      LeeAra-Sheet_17: 5177139913607026977
+      LeeAra-Sheet_18: -4479500567354686375
+      LeeAra-Sheet_19: -7333142569039685384
+      LeeAra-Sheet_2: -7905080270191618012
+      LeeAra-Sheet_20: -5895263874687104308
+      LeeAra-Sheet_21: -8535206981452275805
+      LeeAra-Sheet_22: 8643757109434881164
+      LeeAra-Sheet_23: 7250353411789329156
+      LeeAra-Sheet_3: 7736651953657044292
+      LeeAra-Sheet_4: -8432646636413797977
+      LeeAra-Sheet_5: 5998228762359619356
+      LeeAra-Sheet_6: 3207250540700585403
+      LeeAra-Sheet_7: 4616811853117141225
+      LeeAra-Sheet_8: 7470523174791340338
+      LeeAra-Sheet_9: 6151376383167187121
+      LeeAra_Atk_0: -3568072594503580925
+      LeeAra_Atk_1: -3037826681804573821
+      LeeAra_Atk_2: -498685535179099587
+      LeeAra_Atk_3: -7143307338576178332
+      LeeAra_Atk_4: -2406951377085067810
+      LeeAra_Atk_5: -8666570958095207966
+      LeeAra_Atk_6: 1968612849765054755
+      LeeAra_Atk_7: 563993485726032272
+      LeeAra_Atk_8: -533121660531866202
+      LeeAra_Die_0: -7110194751377890713
+      LeeAra_Die_1: 6711145129350248683
+      LeeAra_Idle_0: -1882571648653719280
+      LeeAra_Idle_1: -3900080470867080639
+      LeeAra_Idle_2: -1087971443285609523
+      LeeAra_Idle_3: 4023041296534101064
+      LeeAra_Idle_4: -7193797073230785469
+      LeeAra_Projectile_0: -6675777006436262267
+      LeeAra_Walk_0: 5288507028342721613
+      LeeAra_Walk_1: 8636510946185575845
+      LeeAra_Walk_2: 4440663715198695188
+      LeeAra_Walk_3: 958356654135342048
+      LeeAra_Walk_4: -6756429814733744141
+      LeeAra_Walk_5: -6558503926826458966
+      LeeAra_Walk_6: 8038424445065077272
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -1,0 +1,2080 @@
+fileFormatVersion: 2
+guid: ba73afbe92d4e6648961855b8b29a2c6
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 8858914539855438582
+    second: EORIN_EOKSOE-Sheet_0
+  - first:
+      213: -3002929177454124087
+    second: EORIN_EOKSOE-Sheet_1
+  - first:
+      213: 6221864231447122754
+    second: EORIN_EOKSOE-Sheet_2
+  - first:
+      213: 8775404172519130901
+    second: EORIN_EOKSOE-Sheet_3
+  - first:
+      213: 1817337778271017032
+    second: EORIN_EOKSOE-Sheet_4
+  - first:
+      213: 1847222936259826598
+    second: EORIN_EOKSOE-Sheet_5
+  - first:
+      213: -2497558986477335803
+    second: EORIN_EOKSOE-Sheet_6
+  - first:
+      213: -289152103540636959
+    second: EORIN_EOKSOE-Sheet_7
+  - first:
+      213: 8755011265928991203
+    second: EORIN_EOKSOE-Sheet_8
+  - first:
+      213: -5698136073558356591
+    second: EORIN_EOKSOE-Sheet_9
+  - first:
+      213: -1191173777520821934
+    second: EORIN_EOKSOE-Sheet_10
+  - first:
+      213: -1571313881741174493
+    second: EORIN_EOKSOE-Sheet_11
+  - first:
+      213: 7263271333911980807
+    second: EORIN_EOKSOE-Sheet_12
+  - first:
+      213: 9127952234109057458
+    second: EORIN_EOKSOE-Sheet_13
+  - first:
+      213: 1935142434524785499
+    second: EORIN_EOKSOE-Sheet_14
+  - first:
+      213: 6551165660443287638
+    second: EORIN_EOKSOE-Sheet_15
+  - first:
+      213: 2500274156678968552
+    second: EORIN_EOKSOE-Sheet_16
+  - first:
+      213: 4596587099030695929
+    second: EORIN_EOKSOE-Sheet_17
+  - first:
+      213: 4946901625328110049
+    second: EORIN_EOKSOE-Sheet_18
+  - first:
+      213: 1934495223152509798
+    second: EORIN_EOKSOE-Sheet_19
+  - first:
+      213: -3998578023742396012
+    second: EORIN_EOKSOE-Sheet_20
+  - first:
+      213: -5601711581931159183
+    second: EORIN_EOKSOE-Sheet_21
+  - first:
+      213: -4639543486439972702
+    second: EORIN_EOKSOE-Sheet_22
+  - first:
+      213: -5340537923394316793
+    second: EORIN_EOKSOE-Sheet_23
+  - first:
+      213: -6745242815343117572
+    second: EORIN_EOKSOE-Sheet_24
+  - first:
+      213: 139164251657352702
+    second: EORIN_EOKSOE-Sheet_25
+  - first:
+      213: -4120260215537838224
+    second: EORIN_EOKSOE-Sheet_26
+  - first:
+      213: 2719155025302600591
+    second: EORIN_EOKSOE-Sheet_27
+  - first:
+      213: 6253199277167178593
+    second: EORIN_EOKSOE-Sheet_28
+  - first:
+      213: 1994514718441981225
+    second: EORIN_EOKSOE-Sheet_29
+  - first:
+      213: 3931454618002887789
+    second: EORIN_EOKSOE-Sheet_30
+  - first:
+      213: -8493685477581155899
+    second: EORIN_EOKSOE-Sheet_31
+  - first:
+      213: 3057853824838627159
+    second: EORIN_EOKSOE-Sheet_32
+  - first:
+      213: -5044849844655691181
+    second: EORIN_EOKSOE-Sheet_33
+  - first:
+      213: 4374042225567095055
+    second: EORIN_EOKSOE-Sheet_34
+  - first:
+      213: -4747215793062118202
+    second: EORIN_EOKSOE-Sheet_35
+  - first:
+      213: 3233138252208171814
+    second: EORIN_EOKSOE-Sheet_36
+  - first:
+      213: 6411373257620185210
+    second: EORIN_EOKSOE-Sheet_37
+  - first:
+      213: 3943369081966566849
+    second: EORIN_EOKSOE-Sheet_38
+  - first:
+      213: -4771300626804100334
+    second: EORIN_EOKSOE-Sheet_39
+  - first:
+      213: -995953760880438026
+    second: EORIN_EOKSOE-Sheet_40
+  - first:
+      213: 5755706353964399791
+    second: EORIN_EOKSOE-Sheet_41
+  - first:
+      213: -4300399234755538864
+    second: EORIN_EOKSOE-Sheet_42
+  - first:
+      213: -8854329247791300379
+    second: EORIN_EOKSOE-Sheet_43
+  - first:
+      213: 4274338761839825940
+    second: EORIN_EOKSOE-Sheet_44
+  - first:
+      213: -7601896029836462257
+    second: EORIN_EOKSOE-Sheet_45
+  - first:
+      213: -1470634040751130642
+    second: EORIN_EOKSOE-Sheet_46
+  - first:
+      213: -5747182712800112896
+    second: EORIN_EOKSOE-Sheet_47
+  - first:
+      213: 4211064337086629329
+    second: EORIN_EOKSOE-Sheet_48
+  - first:
+      213: 6497992529977297898
+    second: EORIN_EOKSOE-Sheet_49
+  - first:
+      213: 9179770725738778144
+    second: EORIN_EOKSOE-Sheet_50
+  - first:
+      213: -7605408128426576737
+    second: EORIN_EOKSOE-Sheet_51
+  - first:
+      213: 3731551567149590107
+    second: EORIN_EOKSOE-Sheet_52
+  - first:
+      213: -3290492895168661679
+    second: EORIN_EOKSOE-Sheet_53
+  - first:
+      213: 1804661682863259115
+    second: EORIN_EOKSOE-Sheet_54
+  - first:
+      213: -871590854917551620
+    second: EORIN_EOKSOE-Sheet_55
+  - first:
+      213: 7582759664524888252
+    second: EORIN_EOKSOE-Sheet_56
+  - first:
+      213: 2931518109377555250
+    second: EORIN_EOKSOE-Sheet_57
+  - first:
+      213: -4571862043805430928
+    second: EORIN_EOKSOE-Sheet_58
+  - first:
+      213: 6116857519779088710
+    second: EORIN_EOKSOE-Sheet_59
+  - first:
+      213: -3520950274653587548
+    second: EORIN_EOKSOE-Sheet_60
+  - first:
+      213: 6260076374643122048
+    second: EORIN_EOKSOE-Sheet_61
+  - first:
+      213: 3977654663608287300
+    second: EORIN_EOKSOE-Sheet_62
+  - first:
+      213: 2151821443686637363
+    second: EORIN_EOKSOE-Sheet_63
+  - first:
+      213: 7216726918623222158
+    second: EORIN_EOKSOE-Sheet_64
+  - first:
+      213: -2435355156949821999
+    second: EORIN_EOKSOE-Sheet_65
+  - first:
+      213: 8361904745685879851
+    second: EORIN_EOKSOE-Sheet_66
+  - first:
+      213: -8404683037604809771
+    second: EORIN_EOKSOE-Sheet_67
+  - first:
+      213: 2426125277669693909
+    second: EORIN_EOKSOE-Sheet_68
+  - first:
+      213: -8327072156944458781
+    second: EORIN_EOKSOE-Sheet_69
+  - first:
+      213: 5735415667050712289
+    second: EORIN_EOKSOE-Sheet_70
+  - first:
+      213: 3885344693388565114
+    second: EORIN_EOKSOE-Sheet_71
+  - first:
+      213: 3055818017828841479
+    second: EORIN_EOKSOE-Sheet_72
+  - first:
+      213: -4162125061752859778
+    second: EORIN_EOKSOE-Sheet_73
+  - first:
+      213: 5907147017160758679
+    second: EORIN_EOKSOE-Sheet_74
+  - first:
+      213: -3686794015937381413
+    second: EORIN_EOKSOE-Sheet_75
+  - first:
+      213: 3761090029342034382
+    second: EORIN_EOKSOE-Sheet_76
+  - first:
+      213: -1090644928362833091
+    second: EORIN_EOKSOE-Sheet_77
+  - first:
+      213: 1078286474487713362
+    second: EORIN_EOKSOE-Sheet_78
+  - first:
+      213: -623145417679185916
+    second: EORIN_EOKSOE-Sheet_79
+  - first:
+      213: -4912719598399838005
+    second: EORIN_EOKSOE-Sheet_80
+  - first:
+      213: -4052264630403755074
+    second: EORIN_EOKSOE-Sheet_81
+  - first:
+      213: 5695366613890241040
+    second: EORIN_EOKSOE-Sheet_82
+  - first:
+      213: 1746582072466373747
+    second: EORIN_EOKSOE-Sheet_83
+  - first:
+      213: 2300584388380108800
+    second: EORIN_EOKSOE-Sheet_84
+  - first:
+      213: 252929911588770340
+    second: EORIN_EOKSOE-Sheet_85
+  - first:
+      213: -3840622151395895689
+    second: EORIN_EOKSOE-Sheet_86
+  - first:
+      213: -3687094547890328056
+    second: EORIN_EOKSOE-Sheet_87
+  - first:
+      213: 229266058859533082
+    second: EORIN_EOKSOE-Sheet_88
+  - first:
+      213: -3570098940008144900
+    second: EORIN_EOKSOE-Sheet_89
+  - first:
+      213: -5599533782613876871
+    second: EORIN_EOKSOE-Sheet_90
+  - first:
+      213: -4478731222325370635
+    second: EORIN_EOKSOE_Idle_0
+  - first:
+      213: 4286709371978542470
+    second: EORIN_EOKSOE_Idle_1
+  - first:
+      213: 5592788894341670039
+    second: EORIN_EOKSOE_Idle_2
+  - first:
+      213: 5722254846511574190
+    second: EORIN_EOKSOE_Idle_3
+  - first:
+      213: -8439019601100593596
+    second: EORIN_EOKSOE_Idle_4
+  - first:
+      213: 7977360094333570005
+    second: EORIN_EOKSOE_Idle_5
+  - first:
+      213: -1424109486345321300
+    second: EORIN_EOKSOE_Idle_6
+  - first:
+      213: 141824717509409299
+    second: EORIN_EOKSOE_Walk_0
+  - first:
+      213: -4022613670557190803
+    second: EORIN_EOKSOE_Walk_1
+  - first:
+      213: 2524510938548665130
+    second: EORIN_EOKSOE_Walk_2
+  - first:
+      213: 6550318134392327219
+    second: EORIN_EOKSOE_Walk_3
+  - first:
+      213: -3758543483408352299
+    second: EORIN_EOKSOE_Walk_4
+  - first:
+      213: -6399713413262349017
+    second: EORIN_EOKSOE_Walk_5
+  - first:
+      213: 1434571100428613767
+    second: EORIN_EOKSOE_Walk_6
+  - first:
+      213: -6104717726498872324
+    second: EORIN_EOKSOE_Atk_0
+  - first:
+      213: -3682449706538047332
+    second: EORIN_EOKSOE_Atk_1
+  - first:
+      213: -2864263230179905623
+    second: EORIN_EOKSOE_Atk_2
+  - first:
+      213: 6387302720261055914
+    second: EORIN_EOKSOE_Atk_3
+  - first:
+      213: 6018776712887677618
+    second: EORIN_EOKSOE_Atk_4
+  - first:
+      213: -3765969372303902022
+    second: EORIN_EOKSOE_Atk_5
+  - first:
+      213: -7851563008439793177
+    second: EORIN_EOKSOE_Grab_0
+  - first:
+      213: -7577243865882695895
+    second: EORIN_EOKSOE_Grab_1
+  - first:
+      213: -6608181158810676019
+    second: EORIN_EOKSOE_Grab_2
+  - first:
+      213: 5950116249947750903
+    second: EORIN_EOKSOE_Grab_3
+  - first:
+      213: -3614870923401622372
+    second: EORIN_EOKSOE_Grab_4
+  - first:
+      213: 6108558400878275586
+    second: EORIN_EOKSOE_Grab_5
+  - first:
+      213: -3625563606768961982
+    second: EORIN_EOKSOE_Grab_6
+  - first:
+      213: 1727540778569460644
+    second: EORIN_EOKSOE_Hold_0
+  - first:
+      213: -1983133351088420109
+    second: EORIN_EOKSOE_Hold_1
+  - first:
+      213: 5873882901413286884
+    second: EORIN_EOKSOE_Hold_2
+  - first:
+      213: -950397787902724038
+    second: EORIN_EOKSOE_Hold_3
+  - first:
+      213: 1168156101213301613
+    second: EORIN_EOKSOE_Slam_0
+  - first:
+      213: 7827553309989964396
+    second: EORIN_EOKSOE_Slam_1
+  - first:
+      213: 3591758937651153537
+    second: EORIN_EOKSOE_Slam_2
+  - first:
+      213: 8026396271731919563
+    second: EORIN_EOKSOE_Slam_3
+  - first:
+      213: -7094667963351146231
+    second: EORIN_EOKSOE_Slam_4
+  - first:
+      213: -9036268154428673848
+    second: EORIN_EOKSOE_Slam_5
+  - first:
+      213: -9205772432531950491
+    second: EORIN_EOKSOE_Fly_0
+  - first:
+      213: -8519128720702087943
+    second: EORIN_EOKSOE_Fly_1
+  - first:
+      213: 553467787621653551
+    second: EORIN_EOKSOE_Fly_2
+  - first:
+      213: -983084493554173323
+    second: EORIN_EOKSOE_Fly_3
+  - first:
+      213: -7697685004400007414
+    second: EORIN_EOKSOE_Fly_4
+  - first:
+      213: -2461773569064983690
+    second: EORIN_EOKSOE_Fly_5
+  - first:
+      213: -6023890844726142686
+    second: EORIN_EOKSOE_Ride_0
+  - first:
+      213: -8376423694247774134
+    second: EORIN_EOKSOE_Spin_0
+  - first:
+      213: -4871944147990028737
+    second: EORIN_EOKSOE_Spin_1
+  - first:
+      213: 2267676272592311122
+    second: EORIN_EOKSOE_Spin_2
+  - first:
+      213: -8785311369538669449
+    second: EORIN_EOKSOE_Spin_3
+  - first:
+      213: 6430010965696573706
+    second: EORIN_EOKSOE_Spin_4
+  - first:
+      213: 3514084595449597990
+    second: EORIN_EOKSOE_Spin_5
+  - first:
+      213: -8126281106331598511
+    second: EORIN_EOKSOE_Die_0
+  - first:
+      213: -473359525788419915
+    second: EORIN_EOKSOE_Die_1
+  - first:
+      213: 34346323865524793
+    second: EORIN_EOKSOE_Die_2
+  - first:
+      213: 1636571223763018088
+    second: EORIN_EOKSOE_Die_3
+  - first:
+      213: 5199035104772738178
+    second: EORIN_EOKSOE_Die_4
+  - first:
+      213: 7361164861939158430
+    second: EORIN_EOKSOE_Die_5
+  - first:
+      213: -5690876820016288977
+    second: EORIN_EOKSOE_Die_6
+  - first:
+      213: 2761501735557704814
+    second: EORIN_EOKSOE_Die_7
+  - first:
+      213: -7924588549209452866
+    second: EORIN_EOKSOE_Die_8
+  - first:
+      213: 6820984703199111546
+    second: EORIN_EOKSOE_Die_9
+  - first:
+      213: 7414113243255870181
+    second: EORIN_EOKSOE_Die_10
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: EORIN_EOKSOE_Idle_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1152
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f068d0cea958d1c0800000000000000
+      internalID: -4478731222325370635
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EORIN_EOKSOE_Idle_1
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 1152
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 68d6e1c36737d7b30800000000000000
+      internalID: 4286709371978542470
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EORIN_EOKSOE_Idle_2
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 1152
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7942cf61ed39d9d40800000000000000
+      internalID: 5592788894341670039
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EORIN_EOKSOE_Idle_3
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 1152
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eac64901778896f40800000000000000
+      internalID: 5722254846511574190
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EORIN_EOKSOE_Idle_4
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1152
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 44627d7726492ea80800000000000000
+      internalID: -8439019601100593596
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EORIN_EOKSOE_Idle_5
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 1152
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5db012c6db645be60800000000000000
+      internalID: 7977360094333570005
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EORIN_EOKSOE_Idle_6
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 1152
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca48f19a7fb8c3ce0800000000000000
+      internalID: -1424109486345321300
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EORIN_EOKSOE_Walk_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1024
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 31ab48344dcd7f100800000000000000
+      internalID: 141824717509409299
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EORIN_EOKSOE_Walk_1
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 1024
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d65fec9ed2ecc28c0800000000000000
+      internalID: -4022613670557190803
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EORIN_EOKSOE_Walk_2
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 1024
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a2bf7cbb25dd80320800000000000000
+      internalID: 2524510938548665130
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EORIN_EOKSOE_Walk_3
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 1024
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 33c014e53a767ea50800000000000000
+      internalID: 6550318134392327219
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EORIN_EOKSOE_Walk_4
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1024
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5dbf59e8d98f6dbc0800000000000000
+      internalID: -3758543483408352299
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EORIN_EOKSOE_Walk_5
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 1024
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 72de13ace86af27a0800000000000000
+      internalID: -6399713413262349017
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EORIN_EOKSOE_Walk_6
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 1024
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 788b61ea0de98e310800000000000000
+      internalID: 1434571100428613767
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EORIN_EOKSOE_Atk_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf3210a629fa74ba0800000000000000
+      internalID: -6104717726498872324
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EORIN_EOKSOE_Atk_1
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c98ee8a908f45ecc0800000000000000
+      internalID: -3682449706538047332
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EORIN_EOKSOE_Atk_2
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9afe9e584c71048d0800000000000000
+      internalID: -2864263230179905623
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EORIN_EOKSOE_Atk_3
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa5eb029bf144a850800000000000000
+      internalID: 6387302720261055914
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EORIN_EOKSOE_Atk_4
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b23012188df68350800000000000000
+      internalID: 6018776712887677618
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EORIN_EOKSOE_Atk_5
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aba33d01fc69cbbc0800000000000000
+      internalID: -3765969372303902022
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EORIN_EOKSOE_Grab_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e9495e0b05a90390800000000000000
+      internalID: -7851563008439793177
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EORIN_EOKSOE_Grab_1
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 927ed8599d838d690800000000000000
+      internalID: -7577243865882695895
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EORIN_EOKSOE_Grab_2
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc419a96f360b44a0800000000000000
+      internalID: -6608181158810676019
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EORIN_EOKSOE_Grab_3
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f14a6a443f039250800000000000000
+      internalID: 5950116249947750903
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EORIN_EOKSOE_Grab_4
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c9c02cd2c0665ddc0800000000000000
+      internalID: -3614870923401622372
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EORIN_EOKSOE_Grab_5
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 20ce3164085f5c450800000000000000
+      internalID: 6108558400878275586
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EORIN_EOKSOE_Grab_6
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 246b3f3db196fadc0800000000000000
+      internalID: -3625563606768961982
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EORIN_EOKSOE_Hold_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ab62a96f2579f710800000000000000
+      internalID: 1727540778569460644
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EORIN_EOKSOE_Hold_1
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3fa052a69be7a74e0800000000000000
+      internalID: -1983133351088420109
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EORIN_EOKSOE_Hold_2
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e3dafea069348150800000000000000
+      internalID: 5873882901413286884
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EORIN_EOKSOE_Hold_3
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a38bdb05f328fc2f0800000000000000
+      internalID: -950397787902724038
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EORIN_EOKSOE_Slam_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d6b260fe8cf163010800000000000000
+      internalID: 1168156101213301613
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EORIN_EOKSOE_Slam_1
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c6a8266634e01ac60800000000000000
+      internalID: 7827553309989964396
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EORIN_EOKSOE_Slam_2
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 18a088d49bd78d130800000000000000
+      internalID: 3591758937651153537
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EORIN_EOKSOE_Slam_3
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bcac91b22ec736f60800000000000000
+      internalID: 8026396271731919563
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EORIN_EOKSOE_Slam_4
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9016c15931daa8d90800000000000000
+      internalID: -7094667963351146231
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EORIN_EOKSOE_Slam_5
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c0ba106df9b89280800000000000000
+      internalID: -9036268154428673848
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EORIN_EOKSOE_Fly_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 56479d33fb68e3080800000000000000
+      internalID: -9205772432531950491
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EORIN_EOKSOE_Fly_1
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9fc59b69099f5c980800000000000000
+      internalID: -8519128720702087943
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EORIN_EOKSOE_Fly_2
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f2c5fcb35005ea700800000000000000
+      internalID: 553467787621653551
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EORIN_EOKSOE_Fly_3
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 57a32899cd16b52f0800000000000000
+      internalID: -983084493554173323
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EORIN_EOKSOE_Fly_4
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a07e2e7c5445c2590800000000000000
+      internalID: -7697685004400007414
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EORIN_EOKSOE_Fly_5
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 673af626bf506ddd0800000000000000
+      internalID: -2461773569064983690
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EORIN_EOKSOE_Ride_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 229de525137d66ca0800000000000000
+      internalID: -6023890844726142686
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EORIN_EOKSOE_Spin_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a483230c707f0cb80800000000000000
+      internalID: -8376423694247774134
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EORIN_EOKSOE_Spin_1
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3ed28d2c90636cb0800000000000000
+      internalID: -4871944147990028737
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EORIN_EOKSOE_Spin_2
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 25352752e87687f10800000000000000
+      internalID: 2267676272592311122
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EORIN_EOKSOE_Spin_3
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77472712bdd441680800000000000000
+      internalID: -8785311369538669449
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EORIN_EOKSOE_Spin_4
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a01f538d7ecfb3950800000000000000
+      internalID: 6430010965696573706
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EORIN_EOKSOE_Spin_5
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6201276325984c030800000000000000
+      internalID: 3514084595449597990
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EORIN_EOKSOE_Die_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 15103208366a93f80800000000000000
+      internalID: -8126281106331598511
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EORIN_EOKSOE_Die_1
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 0
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b8755ee40a4e69f0800000000000000
+      internalID: -473359525788419915
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EORIN_EOKSOE_Die_2
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 0
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 93a5851bcc50a7000800000000000000
+      internalID: 34346323865524793
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EORIN_EOKSOE_Die_3
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 0
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 861650a6bd446b610800000000000000
+      internalID: 1636571223763018088
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EORIN_EOKSOE_Die_4
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 28cc3c2d1eea62840800000000000000
+      internalID: 5199035104772738178
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EORIN_EOKSOE_Die_5
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 0
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e9d88f8d07c182660800000000000000
+      internalID: 7361164861939158430
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EORIN_EOKSOE_Die_6
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 0
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f2bac6a0fa1f501b0800000000000000
+      internalID: -5690876820016288977
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EORIN_EOKSOE_Die_7
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 0
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e6caa8a8233d25620800000000000000
+      internalID: 2761501735557704814
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EORIN_EOKSOE_Die_8
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 0
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ebe0e3563b4360290800000000000000
+      internalID: -7924588549209452866
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EORIN_EOKSOE_Die_9
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 0
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a796e8cc27109ae50800000000000000
+      internalID: 6820984703199111546
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EORIN_EOKSOE_Die_10
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 0
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e219cc86b834e660800000000000000
+      internalID: 7414113243255870181
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      EORIN_EOKSOE-Sheet_0: 8858914539855438582
+      EORIN_EOKSOE-Sheet_1: -3002929177454124087
+      EORIN_EOKSOE-Sheet_10: -1191173777520821934
+      EORIN_EOKSOE-Sheet_11: -1571313881741174493
+      EORIN_EOKSOE-Sheet_12: 7263271333911980807
+      EORIN_EOKSOE-Sheet_13: 9127952234109057458
+      EORIN_EOKSOE-Sheet_14: 1935142434524785499
+      EORIN_EOKSOE-Sheet_15: 6551165660443287638
+      EORIN_EOKSOE-Sheet_16: 2500274156678968552
+      EORIN_EOKSOE-Sheet_17: 4596587099030695929
+      EORIN_EOKSOE-Sheet_18: 4946901625328110049
+      EORIN_EOKSOE-Sheet_19: 1934495223152509798
+      EORIN_EOKSOE-Sheet_2: 6221864231447122754
+      EORIN_EOKSOE-Sheet_20: -3998578023742396012
+      EORIN_EOKSOE-Sheet_21: -5601711581931159183
+      EORIN_EOKSOE-Sheet_22: -4639543486439972702
+      EORIN_EOKSOE-Sheet_23: -5340537923394316793
+      EORIN_EOKSOE-Sheet_24: -6745242815343117572
+      EORIN_EOKSOE-Sheet_25: 139164251657352702
+      EORIN_EOKSOE-Sheet_26: -4120260215537838224
+      EORIN_EOKSOE-Sheet_27: 2719155025302600591
+      EORIN_EOKSOE-Sheet_28: 6253199277167178593
+      EORIN_EOKSOE-Sheet_29: 1994514718441981225
+      EORIN_EOKSOE-Sheet_3: 8775404172519130901
+      EORIN_EOKSOE-Sheet_30: 3931454618002887789
+      EORIN_EOKSOE-Sheet_31: -8493685477581155899
+      EORIN_EOKSOE-Sheet_32: 3057853824838627159
+      EORIN_EOKSOE-Sheet_33: -5044849844655691181
+      EORIN_EOKSOE-Sheet_34: 4374042225567095055
+      EORIN_EOKSOE-Sheet_35: -4747215793062118202
+      EORIN_EOKSOE-Sheet_36: 3233138252208171814
+      EORIN_EOKSOE-Sheet_37: 6411373257620185210
+      EORIN_EOKSOE-Sheet_38: 3943369081966566849
+      EORIN_EOKSOE-Sheet_39: -4771300626804100334
+      EORIN_EOKSOE-Sheet_4: 1817337778271017032
+      EORIN_EOKSOE-Sheet_40: -995953760880438026
+      EORIN_EOKSOE-Sheet_41: 5755706353964399791
+      EORIN_EOKSOE-Sheet_42: -4300399234755538864
+      EORIN_EOKSOE-Sheet_43: -8854329247791300379
+      EORIN_EOKSOE-Sheet_44: 4274338761839825940
+      EORIN_EOKSOE-Sheet_45: -7601896029836462257
+      EORIN_EOKSOE-Sheet_46: -1470634040751130642
+      EORIN_EOKSOE-Sheet_47: -5747182712800112896
+      EORIN_EOKSOE-Sheet_48: 4211064337086629329
+      EORIN_EOKSOE-Sheet_49: 6497992529977297898
+      EORIN_EOKSOE-Sheet_5: 1847222936259826598
+      EORIN_EOKSOE-Sheet_50: 9179770725738778144
+      EORIN_EOKSOE-Sheet_51: -7605408128426576737
+      EORIN_EOKSOE-Sheet_52: 3731551567149590107
+      EORIN_EOKSOE-Sheet_53: -3290492895168661679
+      EORIN_EOKSOE-Sheet_54: 1804661682863259115
+      EORIN_EOKSOE-Sheet_55: -871590854917551620
+      EORIN_EOKSOE-Sheet_56: 7582759664524888252
+      EORIN_EOKSOE-Sheet_57: 2931518109377555250
+      EORIN_EOKSOE-Sheet_58: -4571862043805430928
+      EORIN_EOKSOE-Sheet_59: 6116857519779088710
+      EORIN_EOKSOE-Sheet_6: -2497558986477335803
+      EORIN_EOKSOE-Sheet_60: -3520950274653587548
+      EORIN_EOKSOE-Sheet_61: 6260076374643122048
+      EORIN_EOKSOE-Sheet_62: 3977654663608287300
+      EORIN_EOKSOE-Sheet_63: 2151821443686637363
+      EORIN_EOKSOE-Sheet_64: 7216726918623222158
+      EORIN_EOKSOE-Sheet_65: -2435355156949821999
+      EORIN_EOKSOE-Sheet_66: 8361904745685879851
+      EORIN_EOKSOE-Sheet_67: -8404683037604809771
+      EORIN_EOKSOE-Sheet_68: 2426125277669693909
+      EORIN_EOKSOE-Sheet_69: -8327072156944458781
+      EORIN_EOKSOE-Sheet_7: -289152103540636959
+      EORIN_EOKSOE-Sheet_70: 5735415667050712289
+      EORIN_EOKSOE-Sheet_71: 3885344693388565114
+      EORIN_EOKSOE-Sheet_72: 3055818017828841479
+      EORIN_EOKSOE-Sheet_73: -4162125061752859778
+      EORIN_EOKSOE-Sheet_74: 5907147017160758679
+      EORIN_EOKSOE-Sheet_75: -3686794015937381413
+      EORIN_EOKSOE-Sheet_76: 3761090029342034382
+      EORIN_EOKSOE-Sheet_77: -1090644928362833091
+      EORIN_EOKSOE-Sheet_78: 1078286474487713362
+      EORIN_EOKSOE-Sheet_79: -623145417679185916
+      EORIN_EOKSOE-Sheet_8: 8755011265928991203
+      EORIN_EOKSOE-Sheet_80: -4912719598399838005
+      EORIN_EOKSOE-Sheet_81: -4052264630403755074
+      EORIN_EOKSOE-Sheet_82: 5695366613890241040
+      EORIN_EOKSOE-Sheet_83: 1746582072466373747
+      EORIN_EOKSOE-Sheet_84: 2300584388380108800
+      EORIN_EOKSOE-Sheet_85: 252929911588770340
+      EORIN_EOKSOE-Sheet_86: -3840622151395895689
+      EORIN_EOKSOE-Sheet_87: -3687094547890328056
+      EORIN_EOKSOE-Sheet_88: 229266058859533082
+      EORIN_EOKSOE-Sheet_89: -3570098940008144900
+      EORIN_EOKSOE-Sheet_9: -5698136073558356591
+      EORIN_EOKSOE-Sheet_90: -5599533782613876871
+      EORIN_EOKSOE_Atk_0: -6104717726498872324
+      EORIN_EOKSOE_Atk_1: -3682449706538047332
+      EORIN_EOKSOE_Atk_2: -2864263230179905623
+      EORIN_EOKSOE_Atk_3: 6387302720261055914
+      EORIN_EOKSOE_Atk_4: 6018776712887677618
+      EORIN_EOKSOE_Atk_5: -3765969372303902022
+      EORIN_EOKSOE_Die_0: -8126281106331598511
+      EORIN_EOKSOE_Die_1: -473359525788419915
+      EORIN_EOKSOE_Die_10: 7414113243255870181
+      EORIN_EOKSOE_Die_2: 34346323865524793
+      EORIN_EOKSOE_Die_3: 1636571223763018088
+      EORIN_EOKSOE_Die_4: 5199035104772738178
+      EORIN_EOKSOE_Die_5: 7361164861939158430
+      EORIN_EOKSOE_Die_6: -5690876820016288977
+      EORIN_EOKSOE_Die_7: 2761501735557704814
+      EORIN_EOKSOE_Die_8: -7924588549209452866
+      EORIN_EOKSOE_Die_9: 6820984703199111546
+      EORIN_EOKSOE_Fly_0: -9205772432531950491
+      EORIN_EOKSOE_Fly_1: -8519128720702087943
+      EORIN_EOKSOE_Fly_2: 553467787621653551
+      EORIN_EOKSOE_Fly_3: -983084493554173323
+      EORIN_EOKSOE_Fly_4: -7697685004400007414
+      EORIN_EOKSOE_Fly_5: -2461773569064983690
+      EORIN_EOKSOE_Grab_0: -7851563008439793177
+      EORIN_EOKSOE_Grab_1: -7577243865882695895
+      EORIN_EOKSOE_Grab_2: -6608181158810676019
+      EORIN_EOKSOE_Grab_3: 5950116249947750903
+      EORIN_EOKSOE_Grab_4: -3614870923401622372
+      EORIN_EOKSOE_Grab_5: 6108558400878275586
+      EORIN_EOKSOE_Grab_6: -3625563606768961982
+      EORIN_EOKSOE_Hold_0: 1727540778569460644
+      EORIN_EOKSOE_Hold_1: -1983133351088420109
+      EORIN_EOKSOE_Hold_2: 5873882901413286884
+      EORIN_EOKSOE_Hold_3: -950397787902724038
+      EORIN_EOKSOE_Idle_0: -4478731222325370635
+      EORIN_EOKSOE_Idle_1: 4286709371978542470
+      EORIN_EOKSOE_Idle_2: 5592788894341670039
+      EORIN_EOKSOE_Idle_3: 5722254846511574190
+      EORIN_EOKSOE_Idle_4: -8439019601100593596
+      EORIN_EOKSOE_Idle_5: 7977360094333570005
+      EORIN_EOKSOE_Idle_6: -1424109486345321300
+      EORIN_EOKSOE_Ride_0: -6023890844726142686
+      EORIN_EOKSOE_Slam_0: 1168156101213301613
+      EORIN_EOKSOE_Slam_1: 7827553309989964396
+      EORIN_EOKSOE_Slam_2: 3591758937651153537
+      EORIN_EOKSOE_Slam_3: 8026396271731919563
+      EORIN_EOKSOE_Slam_4: -7094667963351146231
+      EORIN_EOKSOE_Slam_5: -9036268154428673848
+      EORIN_EOKSOE_Spin_0: -8376423694247774134
+      EORIN_EOKSOE_Spin_1: -4871944147990028737
+      EORIN_EOKSOE_Spin_2: 2267676272592311122
+      EORIN_EOKSOE_Spin_3: -8785311369538669449
+      EORIN_EOKSOE_Spin_4: 6430010965696573706
+      EORIN_EOKSOE_Spin_5: 3514084595449597990
+      EORIN_EOKSOE_Walk_0: 141824717509409299
+      EORIN_EOKSOE_Walk_1: -4022613670557190803
+      EORIN_EOKSOE_Walk_2: 2524510938548665130
+      EORIN_EOKSOE_Walk_3: 6550318134392327219
+      EORIN_EOKSOE_Walk_4: -3758543483408352299
+      EORIN_EOKSOE_Walk_5: -6399713413262349017
+      EORIN_EOKSOE_Walk_6: 1434571100428613767
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

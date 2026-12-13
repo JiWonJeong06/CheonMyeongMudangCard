@@ -1,0 +1,472 @@
+fileFormatVersion: 2
+guid: 56fe534ea3939d64590542bf45064e36
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -3069759783653852767
+    second: Eoksoe_FX-Sheet_0
+  - first:
+      213: 5809625361503360337
+    second: Eoksoe_FX-Sheet_1
+  - first:
+      213: 708412886543831720
+    second: Eoksoe_FX-Sheet_2
+  - first:
+      213: 2524082378049566794
+    second: Eoksoe_FX-Sheet_3
+  - first:
+      213: 1927376849508050841
+    second: Eoksoe_FX-Sheet_4
+  - first:
+      213: -7028415845970589979
+    second: Eoksoe_FX-Sheet_5
+  - first:
+      213: 1550380404163436155
+    second: Eoksoe_FX-Sheet_6
+  - first:
+      213: -369121324492214071
+    second: Eoksoe_FX-Sheet_7
+  - first:
+      213: -5727141899253217639
+    second: Eoksoe_FX-Sheet_8
+  - first:
+      213: 4734679945089195184
+    second: Eoksoe_FX-Sheet_9
+  - first:
+      213: 6686360143808273329
+    second: Eoksoe_FX-Sheet_10
+  - first:
+      213: -5029078053555540256
+    second: Eoksoe_FX-Sheet_11
+  - first:
+      213: -7143158552156106604
+    second: Eoksoe_FX-Sheet_12
+  - first:
+      213: 7128621568611817145
+    second: Eoksoe_FX-Sheet_13
+  - first:
+      213: -3285535013516811937
+    second: Eoksoe_FX_AtkFx_0
+  - first:
+      213: -5939628283486777737
+    second: Eoksoe_FX_AtkFx_1
+  - first:
+      213: 6230739284381872321
+    second: Eoksoe_FX_AtkFx_2
+  - first:
+      213: 6467343835685833885
+    second: Eoksoe_FX_AtkFx_3
+  - first:
+      213: -7115727986794127262
+    second: Eoksoe_FX_AtkFx_4
+  - first:
+      213: 2133040493250492764
+    second: Eoksoe_FX_AtkFx_5
+  - first:
+      213: 5431499729659618585
+    second: Eoksoe_FX_SlamFx_0
+  - first:
+      213: 2455284242141797439
+    second: Eoksoe_FX_SlamFx_1
+  - first:
+      213: 3238998278544020557
+    second: Eoksoe_FX_SlamFx_2
+  - first:
+      213: -220684659903090608
+    second: Eoksoe_FX_SlamFx_3
+  - first:
+      213: -1640064000592404362
+    second: Eoksoe_FX_QuakePit_0
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Eoksoe_FX_AtkFx_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f51e83e005f6762d0800000000000000
+      internalID: -3285535013516811937
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Eoksoe_FX_AtkFx_1
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77e48e0bb83329da0800000000000000
+      internalID: -5939628283486777737
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Eoksoe_FX_AtkFx_2
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1c037a50e58087650800000000000000
+      internalID: 6230739284381872321
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Eoksoe_FX_AtkFx_3
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d9ccd5ef3fe90c950800000000000000
+      internalID: 6467343835685833885
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Eoksoe_FX_AtkFx_4
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 260a4d4c81bdf3d90800000000000000
+      internalID: -7115727986794127262
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Eoksoe_FX_AtkFx_5
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5938bbf6051a9d10800000000000000
+      internalID: 2133040493250492764
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Eoksoe_FX_SlamFx_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 915edff0a30906b40800000000000000
+      internalID: 5431499729659618585
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Eoksoe_FX_SlamFx_1
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3cd973720ce21220800000000000000
+      internalID: 2455284242141797439
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Eoksoe_FX_SlamFx_2
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d44d7bcf5cb33fc20800000000000000
+      internalID: 3238998278544020557
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Eoksoe_FX_SlamFx_3
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 05039179878ffecf0800000000000000
+      internalID: -220684659903090608
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Eoksoe_FX_QuakePit_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 670a8cb1b725d39e0800000000000000
+      internalID: -1640064000592404362
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Eoksoe_FX-Sheet_0: -3069759783653852767
+      Eoksoe_FX-Sheet_1: 5809625361503360337
+      Eoksoe_FX-Sheet_10: 6686360143808273329
+      Eoksoe_FX-Sheet_11: -5029078053555540256
+      Eoksoe_FX-Sheet_12: -7143158552156106604
+      Eoksoe_FX-Sheet_13: 7128621568611817145
+      Eoksoe_FX-Sheet_2: 708412886543831720
+      Eoksoe_FX-Sheet_3: 2524082378049566794
+      Eoksoe_FX-Sheet_4: 1927376849508050841
+      Eoksoe_FX-Sheet_5: -7028415845970589979
+      Eoksoe_FX-Sheet_6: 1550380404163436155
+      Eoksoe_FX-Sheet_7: -369121324492214071
+      Eoksoe_FX-Sheet_8: -5727141899253217639
+      Eoksoe_FX-Sheet_9: 4734679945089195184
+      Eoksoe_FX_AtkFx_0: -3285535013516811937
+      Eoksoe_FX_AtkFx_1: -5939628283486777737
+      Eoksoe_FX_AtkFx_2: 6230739284381872321
+      Eoksoe_FX_AtkFx_3: 6467343835685833885
+      Eoksoe_FX_AtkFx_4: -7115727986794127262
+      Eoksoe_FX_AtkFx_5: 2133040493250492764
+      Eoksoe_FX_QuakePit_0: -1640064000592404362
+      Eoksoe_FX_SlamFx_0: 5431499729659618585
+      Eoksoe_FX_SlamFx_1: 2455284242141797439
+      Eoksoe_FX_SlamFx_2: 3238998278544020557
+      Eoksoe_FX_SlamFx_3: -220684659903090608
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

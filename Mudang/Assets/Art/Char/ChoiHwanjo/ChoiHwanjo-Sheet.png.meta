@@ -1,0 +1,910 @@
+fileFormatVersion: 2
+guid: 74dfc8a48c9d73442b6160cb1482042d
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 966393181985573629
+    second: ChoiHwanjo-Sheet_0
+  - first:
+      213: -2410722979358253708
+    second: ChoiHwanjo-Sheet_1
+  - first:
+      213: -4030773944060996628
+    second: ChoiHwanjo-Sheet_2
+  - first:
+      213: 2449064978774695360
+    second: ChoiHwanjo-Sheet_3
+  - first:
+      213: 1083767341601099778
+    second: ChoiHwanjo-Sheet_4
+  - first:
+      213: 5423656290083840063
+    second: ChoiHwanjo-Sheet_5
+  - first:
+      213: -7334296452152932979
+    second: ChoiHwanjo-Sheet_6
+  - first:
+      213: -1767441456450625148
+    second: ChoiHwanjo-Sheet_7
+  - first:
+      213: 4628156978072455945
+    second: ChoiHwanjo-Sheet_8
+  - first:
+      213: -3099090676922786158
+    second: ChoiHwanjo-Sheet_9
+  - first:
+      213: 6532205382013573342
+    second: ChoiHwanjo-Sheet_10
+  - first:
+      213: 3032900932207611082
+    second: ChoiHwanjo-Sheet_11
+  - first:
+      213: -8996569160976242335
+    second: ChoiHwanjo-Sheet_12
+  - first:
+      213: 7119878242548413907
+    second: ChoiHwanjo-Sheet_13
+  - first:
+      213: 5370926259982138124
+    second: ChoiHwanjo-Sheet_14
+  - first:
+      213: 5551257028402217731
+    second: ChoiHwanjo-Sheet_15
+  - first:
+      213: -6971923890092198668
+    second: ChoiHwanjo-Sheet_16
+  - first:
+      213: 6740432407592768366
+    second: ChoiHwanjo-Sheet_17
+  - first:
+      213: -8620396541722378993
+    second: ChoiHwanjo-Sheet_18
+  - first:
+      213: -1389594447633981455
+    second: ChoiHwanjo-Sheet_19
+  - first:
+      213: 6326252239376142915
+    second: ChoiHwanjo-Sheet_20
+  - first:
+      213: -5278946000807920187
+    second: ChoiHwanjo-Sheet_21
+  - first:
+      213: -6327191628697865820
+    second: ChoiHwanjo-Sheet_22
+  - first:
+      213: -8359761033203231236
+    second: ChoiHwanjo-Sheet_23
+  - first:
+      213: -3784231220158479392
+    second: ChoiHwanjo-Sheet_24
+  - first:
+      213: -6363100368391883577
+    second: ChoiHwanjo-Sheet_25
+  - first:
+      213: 350580395735954904
+    second: ChoiHwanjo_Idle_0
+  - first:
+      213: 6073784770500133651
+    second: ChoiHwanjo_Idle_1
+  - first:
+      213: 4534982220482173531
+    second: ChoiHwanjo_Idle_2
+  - first:
+      213: 3607756072354628701
+    second: ChoiHwanjo_Idle_3
+  - first:
+      213: -3832173395777672589
+    second: ChoiHwanjo_Idle_4
+  - first:
+      213: -8213582793137405032
+    second: ChoiHwanjo_Idle_5
+  - first:
+      213: -1650821493785160952
+    second: ChoiHwanjo_Walk_0
+  - first:
+      213: 3112228441459261233
+    second: ChoiHwanjo_Walk_1
+  - first:
+      213: 3635885529217480956
+    second: ChoiHwanjo_Walk_2
+  - first:
+      213: -6384755394054146503
+    second: ChoiHwanjo_Walk_3
+  - first:
+      213: 9190896576768395254
+    second: ChoiHwanjo_Walk_4
+  - first:
+      213: 723342613529812891
+    second: ChoiHwanjo_Walk_5
+  - first:
+      213: -3645268086428345076
+    second: ChoiHwanjo_Walk_6
+  - first:
+      213: 6533953573186024926
+    second: ChoiHwanjo_Walk_7
+  - first:
+      213: 5848786156074528253
+    second: ChoiHwanjo_Atk_0
+  - first:
+      213: 2670351228910442322
+    second: ChoiHwanjo_Atk_1
+  - first:
+      213: 5753941920947355419
+    second: ChoiHwanjo_Atk_2
+  - first:
+      213: -8562135746085551726
+    second: ChoiHwanjo_Atk_3
+  - first:
+      213: 1540347764133882665
+    second: ChoiHwanjo_Atk_4
+  - first:
+      213: -7411078102154521263
+    second: ChoiHwanjo_Atk_5
+  - first:
+      213: 8111281762819175430
+    second: ChoiHwanjo_Atk_6
+  - first:
+      213: -4973557428647072753
+    second: ChoiHwanjo_Atk_7
+  - first:
+      213: -1068191391435653858
+    second: ChoiHwanjo_Atk_8
+  - first:
+      213: 900760055298561533
+    second: ChoiHwanjo_Die_0
+  - first:
+      213: -6828654167653797497
+    second: ChoiHwanjo_Die_1
+  - first:
+      213: 7873072148804557911
+    second: ChoiHwanjo_Projectile_0
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: ChoiHwanjo_Idle_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d5be0133038dd400800000000000000
+      internalID: 350580395735954904
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ChoiHwanjo_Idle_1
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 31386d7811b6a4450800000000000000
+      internalID: 6073784770500133651
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ChoiHwanjo_Idle_2
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b5a5d8a5d4e7fee30800000000000000
+      internalID: 4534982220482173531
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ChoiHwanjo_Idle_3
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d54c4f87803511230800000000000000
+      internalID: 3607756072354628701
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ChoiHwanjo_Idle_4
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 37a28faa99261dac0800000000000000
+      internalID: -3832173395777672589
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ChoiHwanjo_Idle_5
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 893c8c197fd730e80800000000000000
+      internalID: -8213582793137405032
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ChoiHwanjo_Walk_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8031b5b099a1719e0800000000000000
+      internalID: -1650821493785160952
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ChoiHwanjo_Walk_1
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 13ffb09374bd03b20800000000000000
+      internalID: 3112228441459261233
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ChoiHwanjo_Walk_2
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf8bdf400a2457230800000000000000
+      internalID: 3635885529217480956
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ChoiHwanjo_Walk_3
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 936b4a70ccac467a0800000000000000
+      internalID: -6384755394054146503
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ChoiHwanjo_Walk_4
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f742a9bdbf9c8f70800000000000000
+      internalID: 9190896576768395254
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ChoiHwanjo_Walk_5
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b9fd85a4644d90a00800000000000000
+      internalID: 723342613529812891
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ChoiHwanjo_Walk_6
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c0dde552df7696dc0800000000000000
+      internalID: -3645268086428345076
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ChoiHwanjo_Walk_7
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed5b5ac08244daa50800000000000000
+      internalID: 6533953573186024926
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ChoiHwanjo_Atk_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dfd6b0055001b2150800000000000000
+      internalID: 5848786156074528253
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ChoiHwanjo_Atk_1
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2571cb86b4efe0520800000000000000
+      internalID: 2670351228910442322
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ChoiHwanjo_Atk_2
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b1fbb4001bb1adf40800000000000000
+      internalID: 5753941920947355419
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ChoiHwanjo_Atk_3
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 29185ef27ee2d2980800000000000000
+      internalID: -8562135746085551726
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ChoiHwanjo_Atk_4
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 92b64cf512a606510800000000000000
+      internalID: 1540347764133882665
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ChoiHwanjo_Atk_5
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 155576e4bbf862990800000000000000
+      internalID: -7411078102154521263
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ChoiHwanjo_Atk_6
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 604f0f1b9cf019070800000000000000
+      internalID: 8111281762819175430
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ChoiHwanjo_Atk_7
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f0c6c73aedf5afab0800000000000000
+      internalID: -4973557428647072753
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ChoiHwanjo_Atk_8
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e1df859c6950d21f0800000000000000
+      internalID: -1068191391435653858
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ChoiHwanjo_Die_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df59ee37f74208c00800000000000000
+      internalID: 900760055298561533
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ChoiHwanjo_Die_1
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 781310bd63fbb31a0800000000000000
+      internalID: -6828654167653797497
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ChoiHwanjo_Projectile_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 75c5480f765c24d60800000000000000
+      internalID: 7873072148804557911
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      ChoiHwanjo-Sheet_0: 966393181985573629
+      ChoiHwanjo-Sheet_1: -2410722979358253708
+      ChoiHwanjo-Sheet_10: 6532205382013573342
+      ChoiHwanjo-Sheet_11: 3032900932207611082
+      ChoiHwanjo-Sheet_12: -8996569160976242335
+      ChoiHwanjo-Sheet_13: 7119878242548413907
+      ChoiHwanjo-Sheet_14: 5370926259982138124
+      ChoiHwanjo-Sheet_15: 5551257028402217731
+      ChoiHwanjo-Sheet_16: -6971923890092198668
+      ChoiHwanjo-Sheet_17: 6740432407592768366
+      ChoiHwanjo-Sheet_18: -8620396541722378993
+      ChoiHwanjo-Sheet_19: -1389594447633981455
+      ChoiHwanjo-Sheet_2: -4030773944060996628
+      ChoiHwanjo-Sheet_20: 6326252239376142915
+      ChoiHwanjo-Sheet_21: -5278946000807920187
+      ChoiHwanjo-Sheet_22: -6327191628697865820
+      ChoiHwanjo-Sheet_23: -8359761033203231236
+      ChoiHwanjo-Sheet_24: -3784231220158479392
+      ChoiHwanjo-Sheet_25: -6363100368391883577
+      ChoiHwanjo-Sheet_3: 2449064978774695360
+      ChoiHwanjo-Sheet_4: 1083767341601099778
+      ChoiHwanjo-Sheet_5: 5423656290083840063
+      ChoiHwanjo-Sheet_6: -7334296452152932979
+      ChoiHwanjo-Sheet_7: -1767441456450625148
+      ChoiHwanjo-Sheet_8: 4628156978072455945
+      ChoiHwanjo-Sheet_9: -3099090676922786158
+      ChoiHwanjo_Atk_0: 5848786156074528253
+      ChoiHwanjo_Atk_1: 2670351228910442322
+      ChoiHwanjo_Atk_2: 5753941920947355419
+      ChoiHwanjo_Atk_3: -8562135746085551726
+      ChoiHwanjo_Atk_4: 1540347764133882665
+      ChoiHwanjo_Atk_5: -7411078102154521263
+      ChoiHwanjo_Atk_6: 8111281762819175430
+      ChoiHwanjo_Atk_7: -4973557428647072753
+      ChoiHwanjo_Atk_8: -1068191391435653858
+      ChoiHwanjo_Die_0: 900760055298561533
+      ChoiHwanjo_Die_1: -6828654167653797497
+      ChoiHwanjo_Idle_0: 350580395735954904
+      ChoiHwanjo_Idle_1: 6073784770500133651
+      ChoiHwanjo_Idle_2: 4534982220482173531
+      ChoiHwanjo_Idle_3: 3607756072354628701
+      ChoiHwanjo_Idle_4: -3832173395777672589
+      ChoiHwanjo_Idle_5: -8213582793137405032
+      ChoiHwanjo_Projectile_0: 7873072148804557911
+      ChoiHwanjo_Walk_0: -1650821493785160952
+      ChoiHwanjo_Walk_1: 3112228441459261233
+      ChoiHwanjo_Walk_2: 3635885529217480956
+      ChoiHwanjo_Walk_3: -6384755394054146503
+      ChoiHwanjo_Walk_4: 9190896576768395254
+      ChoiHwanjo_Walk_5: 723342613529812891
+      ChoiHwanjo_Walk_6: -3645268086428345076
+      ChoiHwanjo_Walk_7: 6533953573186024926
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

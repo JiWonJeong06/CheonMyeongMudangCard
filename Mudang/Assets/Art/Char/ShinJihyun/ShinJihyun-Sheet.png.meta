@@ -1,0 +1,1244 @@
+fileFormatVersion: 2
+guid: 84662cff14456ea41a9123389ec67eb8
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -2423037374173847376
+    second: ShinJihyun-Sheet_0
+  - first:
+      213: -6522584982968391492
+    second: ShinJihyun-Sheet_1
+  - first:
+      213: 3561996418520853631
+    second: ShinJihyun-Sheet_2
+  - first:
+      213: 8572657942284258610
+    second: ShinJihyun-Sheet_3
+  - first:
+      213: 4744898029685664152
+    second: ShinJihyun-Sheet_4
+  - first:
+      213: -1485257930347302964
+    second: ShinJihyun-Sheet_5
+  - first:
+      213: 825582776773365143
+    second: ShinJihyun-Sheet_6
+  - first:
+      213: -475209128734059062
+    second: ShinJihyun-Sheet_7
+  - first:
+      213: -7646170990550894196
+    second: ShinJihyun-Sheet_8
+  - first:
+      213: -7058374187576317708
+    second: ShinJihyun-Sheet_9
+  - first:
+      213: -2079505580036865543
+    second: ShinJihyun-Sheet_10
+  - first:
+      213: 6368064917949141865
+    second: ShinJihyun-Sheet_11
+  - first:
+      213: -3680257324896962363
+    second: ShinJihyun-Sheet_12
+  - first:
+      213: 2134638512952834681
+    second: ShinJihyun-Sheet_13
+  - first:
+      213: -4003967089062821867
+    second: ShinJihyun-Sheet_14
+  - first:
+      213: -6329043053150928827
+    second: ShinJihyun-Sheet_15
+  - first:
+      213: 410921457033762268
+    second: ShinJihyun-Sheet_16
+  - first:
+      213: -1404631582126190996
+    second: ShinJihyun-Sheet_17
+  - first:
+      213: -7852136143834894930
+    second: ShinJihyun-Sheet_18
+  - first:
+      213: -8593441801223198426
+    second: ShinJihyun-Sheet_19
+  - first:
+      213: 4842746735471839941
+    second: ShinJihyun-Sheet_20
+  - first:
+      213: -8161630476800115299
+    second: ShinJihyun-Sheet_21
+  - first:
+      213: 6724817629892620528
+    second: ShinJihyun-Sheet_22
+  - first:
+      213: -1678424320312695706
+    second: ShinJihyun-Sheet_23
+  - first:
+      213: 3631663846868839681
+    second: ShinJihyun-Sheet_24
+  - first:
+      213: -6152045589509794365
+    second: ShinJihyun-Sheet_25
+  - first:
+      213: 485399340010984664
+    second: ShinJihyun-Sheet_26
+  - first:
+      213: -4312260895369919539
+    second: ShinJihyun-Sheet_27
+  - first:
+      213: -9031283687172208551
+    second: ShinJihyun-Sheet_28
+  - first:
+      213: 6639687560937938779
+    second: ShinJihyun-Sheet_29
+  - first:
+      213: 8624714194482596319
+    second: ShinJihyun-Sheet_30
+  - first:
+      213: 3921869886908180612
+    second: ShinJihyun-Sheet_31
+  - first:
+      213: -1900549524221673249
+    second: ShinJihyun-Sheet_32
+  - first:
+      213: -3351254348606379506
+    second: ShinJihyun-Sheet_33
+  - first:
+      213: -9143871825837700534
+    second: ShinJihyun-Sheet_34
+  - first:
+      213: 5940189804650747518
+    second: ShinJihyun-Sheet_35
+  - first:
+      213: 6885581087869841510
+    second: ShinJihyun-Sheet_36
+  - first:
+      213: 957903138296270704
+    second: ShinJihyun-Sheet_37
+  - first:
+      213: -2230665816591022376
+    second: ShinJihyun-Sheet_38
+  - first:
+      213: -3445989235781633859
+    second: ShinJihyun-Sheet_39
+  - first:
+      213: -8331676749936214039
+    second: ShinJihyun-Sheet_40
+  - first:
+      213: 6797657292026700316
+    second: ShinJihyun-Sheet_41
+  - first:
+      213: -4715262451287127334
+    second: ShinJihyun-Sheet_42
+  - first:
+      213: 7467719154205129615
+    second: ShinJihyun-Sheet_43
+  - first:
+      213: -2422134295639776178
+    second: ShinJihyun-Sheet_44
+  - first:
+      213: -6230560056422488308
+    second: ShinJihyun-Sheet_45
+  - first:
+      213: -5680954265627963233
+    second: ShinJihyun-Sheet_46
+  - first:
+      213: 3401755879485930849
+    second: ShinJihyun-Sheet_47
+  - first:
+      213: 2318671216179077990
+    second: ShinJihyun-Sheet_48
+  - first:
+      213: 7207344932253971281
+    second: ShinJihyun-Sheet_49
+  - first:
+      213: -1043375964088188272
+    second: ShinJihyun-Sheet_50
+  - first:
+      213: 212399584830158773
+    second: ShinJihyun_Idle_0
+  - first:
+      213: 2505681934782480710
+    second: ShinJihyun_Idle_1
+  - first:
+      213: 5600157712832460284
+    second: ShinJihyun_Idle_2
+  - first:
+      213: -9182011889940804990
+    second: ShinJihyun_Idle_3
+  - first:
+      213: -6945982921865885253
+    second: ShinJihyun_Idle_4
+  - first:
+      213: 5900007618201774477
+    second: ShinJihyun_Idle_5
+  - first:
+      213: -4205337300958385788
+    second: ShinJihyun_Walk_0
+  - first:
+      213: 3794901155302898075
+    second: ShinJihyun_Walk_1
+  - first:
+      213: -6627960597968471417
+    second: ShinJihyun_Walk_2
+  - first:
+      213: 1139026840610533110
+    second: ShinJihyun_Walk_3
+  - first:
+      213: -521269456717258951
+    second: ShinJihyun_Walk_4
+  - first:
+      213: -3300676883819050658
+    second: ShinJihyun_Walk_5
+  - first:
+      213: -2076424867144751281
+    second: ShinJihyun_Walk_6
+  - first:
+      213: -88922964592942290
+    second: ShinJihyun_Walk_7
+  - first:
+      213: -7170474714881903155
+    second: ShinJihyun_Atk_0
+  - first:
+      213: -3484007663282154039
+    second: ShinJihyun_Atk_1
+  - first:
+      213: 6241609924190725279
+    second: ShinJihyun_Atk_2
+  - first:
+      213: 7227773846560046322
+    second: ShinJihyun_Atk_3
+  - first:
+      213: -1423973061797066495
+    second: ShinJihyun_Atk_4
+  - first:
+      213: 2074628979380657731
+    second: ShinJihyun_Atk_5
+  - first:
+      213: 4357376433129065846
+    second: ShinJihyun_Atk_6
+  - first:
+      213: 6179234084200041084
+    second: ShinJihyun_Atk_7
+  - first:
+      213: -5306760678047741388
+    second: ShinJihyun_Atk_8
+  - first:
+      213: 1497176332869523575
+    second: ShinJihyun_Atk_9
+  - first:
+      213: -5746127495101737676
+    second: ShinJihyun_Die_0
+  - first:
+      213: -1797358616570855135
+    second: ShinJihyun_Die_1
+  - first:
+      213: 8844581512727706918
+    second: ShinJihyun_Effect_0
+  - first:
+      213: 2915395838437487561
+    second: ShinJihyun_Effect_1
+  - first:
+      213: -1307846536179215109
+    second: ShinJihyun_Effect_2
+  - first:
+      213: 4646546946140240337
+    second: ShinJihyun_Effect_3
+  - first:
+      213: 3438518885148929795
+    second: ShinJihyun_Effect_4
+  - first:
+      213: 1996594379129634979
+    second: ShinJihyun_Effect_5
+  - first:
+      213: 2427194277608558081
+    second: ShinJihyun_Effect_6
+  - first:
+      213: -6828775183575692854
+    second: ShinJihyun_Effect_7
+  - first:
+      213: 8311114980844702453
+    second: ShinJihyun_Effect_8
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: ShinJihyun_Idle_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b7fd3c0c4892f200800000000000000
+      internalID: 212399584830158773
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShinJihyun_Idle_1
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 641c2daa178f5c220800000000000000
+      internalID: 2505681934782480710
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShinJihyun_Idle_2
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf5fa87d4c1c7bd40800000000000000
+      internalID: 5600157712832460284
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShinJihyun_Idle_3
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 28a4aa0a5d0f29080800000000000000
+      internalID: -9182011889940804990
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShinJihyun_Idle_4
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb9014e7559ea9f90800000000000000
+      internalID: -6945982921865885253
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShinJihyun_Idle_5
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d89e30f4ba901e150800000000000000
+      internalID: 5900007618201774477
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShinJihyun_Walk_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 489ecaf6104a3a5c0800000000000000
+      internalID: -4205337300958385788
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShinJihyun_Walk_1
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b997c879e723aa430800000000000000
+      internalID: 3794901155302898075
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShinJihyun_Walk_2
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 78abdccd3f0c404a0800000000000000
+      internalID: -6627960597968471417
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShinJihyun_Walk_3
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6fee93070e2aecf00800000000000000
+      internalID: 1139026840610533110
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShinJihyun_Walk_4
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 93f5b10e03414c8f0800000000000000
+      internalID: -521269456717258951
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShinJihyun_Walk_5
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e594f95acd3a132d0800000000000000
+      internalID: -3300676883819050658
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShinJihyun_Walk_6
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f47ac0fa59e0f23e0800000000000000
+      internalID: -2076424867144751281
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShinJihyun_Walk_7
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e23201be80514cef0800000000000000
+      internalID: -88922964592942290
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShinJihyun_Atk_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc53b84dc3b5d7c90800000000000000
+      internalID: -7170474714881903155
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShinJihyun_Atk_1
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c514534d7156afc0800000000000000
+      internalID: -3484007663282154039
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShinJihyun_Atk_2
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f94e0f51827ae9650800000000000000
+      internalID: 6241609924190725279
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShinJihyun_Atk_3
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2fcf111e4063e4460800000000000000
+      internalID: 7227773846560046322
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShinJihyun_Atk_4
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1094cd97b080d3ce0800000000000000
+      internalID: -1423973061797066495
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShinJihyun_Atk_5
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 34e17bc90109acc10800000000000000
+      internalID: 2074628979380657731
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShinJihyun_Atk_6
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 67d015197c2887c30800000000000000
+      internalID: 4357376433129065846
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShinJihyun_Atk_7
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c7acabc19ac01c550800000000000000
+      internalID: 6179234084200041084
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShinJihyun_Atk_8
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 43a04fc97499a56b0800000000000000
+      internalID: -5306760678047741388
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShinJihyun_Atk_9
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7785fce31f907c410800000000000000
+      internalID: 1497176332869523575
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShinJihyun_Die_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4351b5ccc77a140b0800000000000000
+      internalID: -5746127495101737676
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShinJihyun_Die_1
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1218e4d6cdf7e07e0800000000000000
+      internalID: -1797358616570855135
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShinJihyun_Effect_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 62d3f1576044eba70800000000000000
+      internalID: 8844581512727706918
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShinJihyun_Effect_1
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 0
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c3f7b19111957820800000000000000
+      internalID: 2915395838437487561
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShinJihyun_Effect_2
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 0
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf4105e218899dde0800000000000000
+      internalID: -1307846536179215109
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShinJihyun_Effect_3
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 0
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d97ddc34d9db7040800000000000000
+      internalID: 4646546946140240337
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShinJihyun_Effect_4
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 30f26ce35b218bf20800000000000000
+      internalID: 3438518885148929795
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShinJihyun_Effect_5
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 0
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a04098620455bb10800000000000000
+      internalID: 1996594379129634979
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShinJihyun_Effect_6
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 0
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 10e08bde5502fa120800000000000000
+      internalID: 2427194277608558081
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShinJihyun_Effect_7
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 0
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac9c7f3a6215b31a0800000000000000
+      internalID: -6828775183575692854
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShinJihyun_Effect_8
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 0
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5fa0da87a03075370800000000000000
+      internalID: 8311114980844702453
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      ShinJihyun-Sheet_0: -2423037374173847376
+      ShinJihyun-Sheet_1: -6522584982968391492
+      ShinJihyun-Sheet_10: -2079505580036865543
+      ShinJihyun-Sheet_11: 6368064917949141865
+      ShinJihyun-Sheet_12: -3680257324896962363
+      ShinJihyun-Sheet_13: 2134638512952834681
+      ShinJihyun-Sheet_14: -4003967089062821867
+      ShinJihyun-Sheet_15: -6329043053150928827
+      ShinJihyun-Sheet_16: 410921457033762268
+      ShinJihyun-Sheet_17: -1404631582126190996
+      ShinJihyun-Sheet_18: -7852136143834894930
+      ShinJihyun-Sheet_19: -8593441801223198426
+      ShinJihyun-Sheet_2: 3561996418520853631
+      ShinJihyun-Sheet_20: 4842746735471839941
+      ShinJihyun-Sheet_21: -8161630476800115299
+      ShinJihyun-Sheet_22: 6724817629892620528
+      ShinJihyun-Sheet_23: -1678424320312695706
+      ShinJihyun-Sheet_24: 3631663846868839681
+      ShinJihyun-Sheet_25: -6152045589509794365
+      ShinJihyun-Sheet_26: 485399340010984664
+      ShinJihyun-Sheet_27: -4312260895369919539
+      ShinJihyun-Sheet_28: -9031283687172208551
+      ShinJihyun-Sheet_29: 6639687560937938779
+      ShinJihyun-Sheet_3: 8572657942284258610
+      ShinJihyun-Sheet_30: 8624714194482596319
+      ShinJihyun-Sheet_31: 3921869886908180612
+      ShinJihyun-Sheet_32: -1900549524221673249
+      ShinJihyun-Sheet_33: -3351254348606379506
+      ShinJihyun-Sheet_34: -9143871825837700534
+      ShinJihyun-Sheet_35: 5940189804650747518
+      ShinJihyun-Sheet_36: 6885581087869841510
+      ShinJihyun-Sheet_37: 957903138296270704
+      ShinJihyun-Sheet_38: -2230665816591022376
+      ShinJihyun-Sheet_39: -3445989235781633859
+      ShinJihyun-Sheet_4: 4744898029685664152
+      ShinJihyun-Sheet_40: -8331676749936214039
+      ShinJihyun-Sheet_41: 6797657292026700316
+      ShinJihyun-Sheet_42: -4715262451287127334
+      ShinJihyun-Sheet_43: 7467719154205129615
+      ShinJihyun-Sheet_44: -2422134295639776178
+      ShinJihyun-Sheet_45: -6230560056422488308
+      ShinJihyun-Sheet_46: -5680954265627963233
+      ShinJihyun-Sheet_47: 3401755879485930849
+      ShinJihyun-Sheet_48: 2318671216179077990
+      ShinJihyun-Sheet_49: 7207344932253971281
+      ShinJihyun-Sheet_5: -1485257930347302964
+      ShinJihyun-Sheet_50: -1043375964088188272
+      ShinJihyun-Sheet_6: 825582776773365143
+      ShinJihyun-Sheet_7: -475209128734059062
+      ShinJihyun-Sheet_8: -7646170990550894196
+      ShinJihyun-Sheet_9: -7058374187576317708
+      ShinJihyun_Atk_0: -7170474714881903155
+      ShinJihyun_Atk_1: -3484007663282154039
+      ShinJihyun_Atk_2: 6241609924190725279
+      ShinJihyun_Atk_3: 7227773846560046322
+      ShinJihyun_Atk_4: -1423973061797066495
+      ShinJihyun_Atk_5: 2074628979380657731
+      ShinJihyun_Atk_6: 4357376433129065846
+      ShinJihyun_Atk_7: 6179234084200041084
+      ShinJihyun_Atk_8: -5306760678047741388
+      ShinJihyun_Atk_9: 1497176332869523575
+      ShinJihyun_Die_0: -5746127495101737676
+      ShinJihyun_Die_1: -1797358616570855135
+      ShinJihyun_Effect_0: 8844581512727706918
+      ShinJihyun_Effect_1: 2915395838437487561
+      ShinJihyun_Effect_2: -1307846536179215109
+      ShinJihyun_Effect_3: 4646546946140240337
+      ShinJihyun_Effect_4: 3438518885148929795
+      ShinJihyun_Effect_5: 1996594379129634979
+      ShinJihyun_Effect_6: 2427194277608558081
+      ShinJihyun_Effect_7: -6828775183575692854
+      ShinJihyun_Effect_8: 8311114980844702453
+      ShinJihyun_Idle_0: 212399584830158773
+      ShinJihyun_Idle_1: 2505681934782480710
+      ShinJihyun_Idle_2: 5600157712832460284
+      ShinJihyun_Idle_3: -9182011889940804990
+      ShinJihyun_Idle_4: -6945982921865885253
+      ShinJihyun_Idle_5: 5900007618201774477
+      ShinJihyun_Walk_0: -4205337300958385788
+      ShinJihyun_Walk_1: 3794901155302898075
+      ShinJihyun_Walk_2: -6627960597968471417
+      ShinJihyun_Walk_3: 1139026840610533110
+      ShinJihyun_Walk_4: -521269456717258951
+      ShinJihyun_Walk_5: -3300676883819050658
+      ShinJihyun_Walk_6: -2076424867144751281
+      ShinJihyun_Walk_7: -88922964592942290
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

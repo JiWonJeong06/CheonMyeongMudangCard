@@ -12,7 +12,8 @@ namespace Mudang.UI.Battle
 {
     /// <summary>
     /// 아군 · 적 한 명. 프리팹(Assets/Prefabs/UI/UnitView)에서 모양을 고친다.
-    /// 몸(body)에는 Resources/Dot/아이디 도트가 들어가고, 없으면 색 네모 + 이름으로 보인다.
+    /// 몸(body): Resources/Units/아이디 프리팹(캐릭터 시트 + 애니메이터, UnitAnim)이 있으면 그것을 몸 안에 넣고,
+    /// 없으면(적) Resources/Dot · DotIdle · DotAnim 그림을 장면마다 바꿔 보인다. 둘 다 없으면 색 네모 + 이름.
     /// </summary>
     public class UnitView : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
     {
@@ -74,6 +75,8 @@ namespace Mudang.UI.Battle
         Material bodyMat;      // 번쩍임 (Resources/FX/UIFlash)
         Coroutine flashing;
         CanvasGroup group;     // 적이 쓰러지면 칸째로 사라지게
+        UnitAnim rig;          // 캐릭터 프리팹 (있으면 애니메이터로 움직임)
+        Image Img => rig != null ? rig.image : body;
 
         void Awake()
         {
@@ -108,6 +111,26 @@ namespace Mudang.UI.Battle
                 var src = Resources.Load<Material>("FX/UIFlash");
                 if (src != null) { bodyMat = new Material(src); body.material = bodyMat; }
             }
+            if (rig != null) { Destroy(rig.gameObject); rig = null; }
+            body.enabled = true;
+            var prefab = id != null ? Resources.Load<UnitAnim>("Units/" + id) : null;
+            if (prefab != null)
+            {
+                // 캐릭터 프리팹: 몸 칸을 꽉 채움. 몸 칸은 움직임 · 크기 · 뒤집기만 맡고 그림은 프리팹이 그림
+                // 도트 픽셀 크기를 모두 같게 (2026-12-14 정지원): 칸 128 = 아군 몸 크기, 64칸 몬스터는 절반, 억쇠(256)는 두 배. 발밑(아래)을 맞춤
+                rig = Instantiate(prefab, rt);
+                var prt = (RectTransform)rig.transform;
+                prt.anchorMin = Vector2.zero; prt.anchorMax = Vector2.one;
+                prt.pivot = new Vector2(0.5f, 0f);
+                prt.offsetMin = prt.offsetMax = Vector2.zero;
+                float k = rig.cell / 128f * allyBodyScale / s;
+                prt.localScale = new Vector3(k, k, 1f);
+                body.enabled = false;
+                if (bodyMat != null) rig.image.material = bodyMat;
+                rig.Play("idle", UnityEngine.Random.value); // 모두 똑같이 움직이지 않게
+                idleFrames = null;
+                return;
+            }
             var dot = id != null ? Resources.Load<Sprite>("Dot/" + id) : null;
             body.sprite = dot != null ? dot : defaultSprite;
             body.preserveAspect = dot != null;
@@ -141,11 +164,11 @@ namespace Mudang.UI.Battle
         {
             var u = Unit;
             nameText.text = u.Name;
-            if (body.sprite == defaultSprite)
+            if (rig == null && body.sprite == defaultSprite)
                 body.color = u.Downed ? downedColor : (u.IsAlly ? allyColor : enemyColor);
             else if (u.Downed) { if (motions == 0) ShowDownPose(); }
             else if (showingDown) StandUp();
-            else body.color = Color.white;
+            else Img.color = Color.white;
             shownDowned = u.Downed;
             hpFill.fillAmount = u.MaxHp == 0 ? 0 : (float)u.Hp / u.MaxHp;
             hpText.text = u.Downed ? Texts.T("unit.01") : $"{u.Hp} / {u.MaxHp}";
@@ -231,9 +254,21 @@ namespace Mudang.UI.Battle
         /// <summary>적 쪽을 보는 방향: 아군 +1 (오른쪽), 적 -1.</summary>
         public float Facing => Unit != null && Unit.IsAlly ? 1f : -1f;
 
+        /// <summary>동작 장면 수 (없으면 0). 연출이 맞는 순간을 잡는 데 씀.</summary>
+        public int AnimFrames(string key) => rig != null ? rig.Frames(key) : Anim(key)?.Length ?? 0;
+
+        /// <summary>도트 한 픽셀이 화면에서 차지하는 크기 (몸 칸 기준). 이펙트도 같은 픽셀 크기로.</summary>
+        public float PixelSize => body.rectTransform.rect.width * allyBodyScale / 128f;
+
+        /// <summary>근거리 공격 이펙트 프리팹 (캐릭터 프리팹에만).</summary>
+        public UnitAnim EffectPrefab => rig != null ? rig.effectPrefab : null;
+
+        /// <summary>투사체 그림: 캐릭터 프리팹 → DotAnim/아이디/projectile 순.</summary>
+        public Sprite ProjectileSprite => rig != null ? rig.projectile : Anim("projectile")?[0];
+
         public Sprite[] Anim(string key)
         {
-            if (dotId == null) return null;
+            if (dotId == null || rig != null) return null;
             if (!anims.TryGetValue(key, out var f))
             {
                 f = Resources.LoadAll<Sprite>($"DotAnim/{dotId}/{key}");
@@ -246,6 +281,7 @@ namespace Mudang.UI.Battle
         /// <summary>동작 한 번 재생. onFrame(번호)로 맞는 순간을 알려 줌. 그림이 없으면 바로 끝.</summary>
         public IEnumerator PlayAnim(string key, float fps, Action<int> onFrame = null, bool hold = false)
         {
+            if (rig != null) { yield return RigAnim(key, onFrame, hold); yield break; }
             var f = Anim(key);
             if (f == null) { onFrame?.Invoke(-1); yield break; }
             motions++;
@@ -262,6 +298,29 @@ namespace Mudang.UI.Battle
             if (!hold && idleFrames != null && motions == 0) body.sprite = idleFrames[0];
         }
 
+        /// <summary>프리팹 애니메이터로 한 번 재생. 장면 번호는 클립 빠르기로 셈 (애니메이터와 같은 시간).</summary>
+        IEnumerator RigAnim(string key, Action<int> onFrame, bool hold)
+        {
+            int n = rig.Frames(key);
+            if (n == 0) { onFrame?.Invoke(-1); yield break; }
+            float fps = rig.Fps(key);
+            motions++;
+            try
+            {
+                rig.Play(key);
+                int last = -1;
+                for (float t = 0; ; t += Time.deltaTime)
+                {
+                    int f = Mathf.Min(n - 1, (int)(t * fps));
+                    if (f != last) { last = f; onFrame?.Invoke(f); }
+                    if (t >= n / fps) break;
+                    yield return null;
+                }
+            }
+            finally { motions--; }
+            if (!hold && motions == 0) rig.Play("idle");
+        }
+
         /// <summary>몸을 걸어서 옮김 (걷기 그림을 되풀이). back이면 뒤돌아서 감.</summary>
         public IEnumerator WalkBody(Vector3 worldTo, float seconds, bool back)
         {
@@ -270,6 +329,7 @@ namespace Mudang.UI.Battle
             var s = rt.localScale;
             if (back) rt.localScale = new Vector3(-s.x, s.y, s.z);
             var walk = Anim("walk");
+            if (rig != null) rig.Play("walk");
             Vector3 from = rt.position;
             for (float t = 0; t < seconds; t += Time.deltaTime)
             {
@@ -281,6 +341,7 @@ namespace Mudang.UI.Battle
             rt.position = worldTo;
             rt.localScale = s;
             motions--;
+            if (rig != null && motions == 0) rig.Play("idle");
         }
 
         public void ReturnHome() => body.rectTransform.anchoredPosition = bodyHome;
@@ -353,6 +414,13 @@ namespace Mudang.UI.Battle
                 showingDown = true;
                 return;
             }
+            if (rig != null)
+            {
+                rig.Play("die", 0.999f); // 마지막 장면에 멈춤 (되풀이 안 하는 클립)
+                rig.image.color = new Color(0.75f, 0.75f, 0.75f, 1f);
+                showingDown = true;
+                return;
+            }
             var f = Anim("die");
             if (f != null) body.sprite = f[f.Length - 1];
             body.color = f != null ? new Color(0.75f, 0.75f, 0.75f, 1f) : new Color(0.35f, 0.35f, 0.35f, 0.6f);
@@ -366,6 +434,7 @@ namespace Mudang.UI.Battle
             group.blocksRaycasts = true;
             showingDown = false;
             body.color = Color.white;
+            if (rig != null) { rig.image.color = Color.white; rig.Play("idle"); }
             if (idleFrames != null) body.sprite = idleFrames[0];
         }
 

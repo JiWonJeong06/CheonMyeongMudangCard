@@ -1,0 +1,982 @@
+fileFormatVersion: 2
+guid: 90124178abaac654aa69e579b9cdff9a
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 7825658654964359434
+    second: ShimYeore-Sheet_0
+  - first:
+      213: 582640442055670395
+    second: ShimYeore-Sheet_1
+  - first:
+      213: 1140147739845618172
+    second: ShimYeore-Sheet_2
+  - first:
+      213: -3417283107330446429
+    second: ShimYeore-Sheet_3
+  - first:
+      213: -8812612843592567668
+    second: ShimYeore-Sheet_4
+  - first:
+      213: 3840352918244396913
+    second: ShimYeore-Sheet_5
+  - first:
+      213: 2531611886078165984
+    second: ShimYeore-Sheet_6
+  - first:
+      213: -5122958037288146749
+    second: ShimYeore-Sheet_7
+  - first:
+      213: 296118632963115629
+    second: ShimYeore-Sheet_8
+  - first:
+      213: 325611231237465869
+    second: ShimYeore-Sheet_9
+  - first:
+      213: -4303995486718780201
+    second: ShimYeore-Sheet_10
+  - first:
+      213: 6390604601321365398
+    second: ShimYeore-Sheet_11
+  - first:
+      213: 7043348826944166453
+    second: ShimYeore-Sheet_12
+  - first:
+      213: 4948055459861079961
+    second: ShimYeore-Sheet_13
+  - first:
+      213: 1555198131331562290
+    second: ShimYeore-Sheet_14
+  - first:
+      213: 3770659699796537540
+    second: ShimYeore-Sheet_15
+  - first:
+      213: 5886879774097454984
+    second: ShimYeore-Sheet_16
+  - first:
+      213: 7982617039847634177
+    second: ShimYeore-Sheet_17
+  - first:
+      213: -4047877502704067512
+    second: ShimYeore-Sheet_18
+  - first:
+      213: 5561313961590917668
+    second: ShimYeore-Sheet_19
+  - first:
+      213: -7390668822552084837
+    second: ShimYeore-Sheet_20
+  - first:
+      213: 8809505640753736843
+    second: ShimYeore-Sheet_21
+  - first:
+      213: -8038492563059848778
+    second: ShimYeore-Sheet_22
+  - first:
+      213: -123644426435053775
+    second: ShimYeore-Sheet_23
+  - first:
+      213: -6842010610734551312
+    second: ShimYeore-Sheet_24
+  - first:
+      213: -4548622768141639899
+    second: ShimYeore-Sheet_25
+  - first:
+      213: 7992654121701871363
+    second: ShimYeore-Sheet_26
+  - first:
+      213: 9103544863510359969
+    second: ShimYeore-Sheet_27
+  - first:
+      213: -5403687317976207896
+    second: ShimYeore-Sheet_28
+  - first:
+      213: 1723779314960270828
+    second: ShimYeore-Sheet_29
+  - first:
+      213: -8725636145543787545
+    second: ShimYeore-Sheet_30
+  - first:
+      213: 2945928909325433893
+    second: ShimYeore_Idle_0
+  - first:
+      213: 113736086739733100
+    second: ShimYeore_Idle_1
+  - first:
+      213: -2338008518853977008
+    second: ShimYeore_Idle_2
+  - first:
+      213: -8219202390646804078
+    second: ShimYeore_Idle_3
+  - first:
+      213: 9031450997355136952
+    second: ShimYeore_Idle_4
+  - first:
+      213: 3317598356416341701
+    second: ShimYeore_Walk_0
+  - first:
+      213: 2758657711995029333
+    second: ShimYeore_Walk_1
+  - first:
+      213: 5774350140437720572
+    second: ShimYeore_Walk_2
+  - first:
+      213: 68526291226576440
+    second: ShimYeore_Walk_3
+  - first:
+      213: -3336322520385403017
+    second: ShimYeore_Walk_4
+  - first:
+      213: 915592642276680395
+    second: ShimYeore_Walk_5
+  - first:
+      213: 3792745767029116618
+    second: ShimYeore_Walk_6
+  - first:
+      213: 1803463775872940413
+    second: ShimYeore_Walk_7
+  - first:
+      213: -7540959246987016534
+    second: ShimYeore_Walk_8
+  - first:
+      213: 2278557079374925962
+    second: ShimYeore_Atk_0
+  - first:
+      213: 6781809734688655009
+    second: ShimYeore_Atk_1
+  - first:
+      213: 1402207626187578451
+    second: ShimYeore_Atk_2
+  - first:
+      213: -8259905417915536977
+    second: ShimYeore_Atk_3
+  - first:
+      213: 7750496364479365694
+    second: ShimYeore_Atk_4
+  - first:
+      213: -2483844414466086920
+    second: ShimYeore_Atk_5
+  - first:
+      213: 1469843711760482871
+    second: ShimYeore_Atk_6
+  - first:
+      213: 8792147583245532353
+    second: ShimYeore_Atk_7
+  - first:
+      213: 5331723806050524502
+    second: ShimYeore_Atk_8
+  - first:
+      213: 5450016876261701907
+    second: ShimYeore_Atk_9
+  - first:
+      213: -717761917775153434
+    second: ShimYeore_Atk_10
+  - first:
+      213: 2291269478525671925
+    second: ShimYeore_Die_0
+  - first:
+      213: -2897706810537424171
+    second: ShimYeore_Die_1
+  - first:
+      213: -6897362264102723848
+    second: ShimYeore_Projectile_0
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: ShimYeore_Idle_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 52c75ed1cba02e820800000000000000
+      internalID: 2945928909325433893
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShimYeore_Idle_1
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c6ac3484e52149100800000000000000
+      internalID: 113736086739733100
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShimYeore_Idle_2
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 05c1fdfa3a9bd8fd0800000000000000
+      internalID: -2338008518853977008
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShimYeore_Idle_3
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 291b47019f68fed80800000000000000
+      internalID: -8219202390646804078
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShimYeore_Idle_4
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b743b7d4d8265d70800000000000000
+      internalID: 9031450997355136952
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShimYeore_Walk_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c6ad95b02a7a0e20800000000000000
+      internalID: 3317598356416341701
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShimYeore_Walk_1
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5570b54b298b84620800000000000000
+      internalID: 2758657711995029333
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShimYeore_Walk_2
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cfd6481ebdc922050800000000000000
+      internalID: 5774350140437720572
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShimYeore_Walk_3
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 836c55e7c4473f000800000000000000
+      internalID: 68526291226576440
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShimYeore_Walk_4
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 777ca44285003b1d0800000000000000
+      internalID: -3336322520385403017
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShimYeore_Walk_5
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc2ecd938a6d4bc00800000000000000
+      internalID: 915592642276680395
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShimYeore_Walk_6
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ace03272e2a82a430800000000000000
+      internalID: 3792745767029116618
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShimYeore_Walk_7
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d79f03ebfb0370910800000000000000
+      internalID: 1803463775872940413
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShimYeore_Walk_8
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa644a1c481295790800000000000000
+      internalID: -7540959246987016534
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShimYeore_Atk_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a801894679f0f9f10800000000000000
+      internalID: 2278557079374925962
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShimYeore_Atk_1
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a6476aa504dd1e50800000000000000
+      internalID: 6781809734688655009
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShimYeore_Atk_2
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 35c11442864a57310800000000000000
+      internalID: 1402207626187578451
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShimYeore_Atk_3
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa9e1d609cbee5d80800000000000000
+      internalID: -8259905417915536977
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShimYeore_Atk_4
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e32cfbd216b4f8b60800000000000000
+      internalID: 7750496364479365694
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShimYeore_Atk_5
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f7296e3aac978dd0800000000000000
+      internalID: -2483844414466086920
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShimYeore_Atk_6
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 73243da711fe56410800000000000000
+      internalID: 1469843711760482871
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShimYeore_Atk_7
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ccb828e4abf30a70800000000000000
+      internalID: 8792147583245532353
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShimYeore_Atk_8
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 65d922c8d861ef940800000000000000
+      internalID: 5331723806050524502
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShimYeore_Atk_9
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3197679397952ab40800000000000000
+      internalID: 5450016876261701907
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShimYeore_Atk_10
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e675b1b65ff906f0800000000000000
+      internalID: -717761917775153434
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShimYeore_Die_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f9973873793ccf10800000000000000
+      internalID: 2291269478525671925
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShimYeore_Die_1
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5dacfae220749c7d0800000000000000
+      internalID: -2897706810537424171
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShimYeore_Projectile_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8fe19f88095a740a0800000000000000
+      internalID: -6897362264102723848
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      ShimYeore-Sheet_0: 7825658654964359434
+      ShimYeore-Sheet_1: 582640442055670395
+      ShimYeore-Sheet_10: -4303995486718780201
+      ShimYeore-Sheet_11: 6390604601321365398
+      ShimYeore-Sheet_12: 7043348826944166453
+      ShimYeore-Sheet_13: 4948055459861079961
+      ShimYeore-Sheet_14: 1555198131331562290
+      ShimYeore-Sheet_15: 3770659699796537540
+      ShimYeore-Sheet_16: 5886879774097454984
+      ShimYeore-Sheet_17: 7982617039847634177
+      ShimYeore-Sheet_18: -4047877502704067512
+      ShimYeore-Sheet_19: 5561313961590917668
+      ShimYeore-Sheet_2: 1140147739845618172
+      ShimYeore-Sheet_20: -7390668822552084837
+      ShimYeore-Sheet_21: 8809505640753736843
+      ShimYeore-Sheet_22: -8038492563059848778
+      ShimYeore-Sheet_23: -123644426435053775
+      ShimYeore-Sheet_24: -6842010610734551312
+      ShimYeore-Sheet_25: -4548622768141639899
+      ShimYeore-Sheet_26: 7992654121701871363
+      ShimYeore-Sheet_27: 9103544863510359969
+      ShimYeore-Sheet_28: -5403687317976207896
+      ShimYeore-Sheet_29: 1723779314960270828
+      ShimYeore-Sheet_3: -3417283107330446429
+      ShimYeore-Sheet_30: -8725636145543787545
+      ShimYeore-Sheet_4: -8812612843592567668
+      ShimYeore-Sheet_5: 3840352918244396913
+      ShimYeore-Sheet_6: 2531611886078165984
+      ShimYeore-Sheet_7: -5122958037288146749
+      ShimYeore-Sheet_8: 296118632963115629
+      ShimYeore-Sheet_9: 325611231237465869
+      ShimYeore_Atk_0: 2278557079374925962
+      ShimYeore_Atk_1: 6781809734688655009
+      ShimYeore_Atk_10: -717761917775153434
+      ShimYeore_Atk_2: 1402207626187578451
+      ShimYeore_Atk_3: -8259905417915536977
+      ShimYeore_Atk_4: 7750496364479365694
+      ShimYeore_Atk_5: -2483844414466086920
+      ShimYeore_Atk_6: 1469843711760482871
+      ShimYeore_Atk_7: 8792147583245532353
+      ShimYeore_Atk_8: 5331723806050524502
+      ShimYeore_Atk_9: 5450016876261701907
+      ShimYeore_Die_0: 2291269478525671925
+      ShimYeore_Die_1: -2897706810537424171
+      ShimYeore_Idle_0: 2945928909325433893
+      ShimYeore_Idle_1: 113736086739733100
+      ShimYeore_Idle_2: -2338008518853977008
+      ShimYeore_Idle_3: -8219202390646804078
+      ShimYeore_Idle_4: 9031450997355136952
+      ShimYeore_Projectile_0: -6897362264102723848
+      ShimYeore_Walk_0: 3317598356416341701
+      ShimYeore_Walk_1: 2758657711995029333
+      ShimYeore_Walk_2: 5774350140437720572
+      ShimYeore_Walk_3: 68526291226576440
+      ShimYeore_Walk_4: -3336322520385403017
+      ShimYeore_Walk_5: 915592642276680395
+      ShimYeore_Walk_6: 3792745767029116618
+      ShimYeore_Walk_7: 1803463775872940413
+      ShimYeore_Walk_8: -7540959246987016534
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
