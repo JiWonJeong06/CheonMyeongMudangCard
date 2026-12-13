@@ -111,7 +111,7 @@ namespace Mudang.Run
             End();
             TitleMessage = message;
             if (multi && SessionManager.Instance != null) await SessionManager.Instance.LeaveAsync();
-            SceneManager.LoadScene(TitleScene);
+            Mudang.UI.SceneFade.Go(TitleScene, () => SceneManager.LoadScene(TitleScene));
         }
 
         /// <summary>멀티 연결이 끊김 (일부러 나간 게 아닐 때). 방장 PC의 저장은 마지막으로 마친 칸까지 남아 있음.</summary>
@@ -194,12 +194,16 @@ namespace Mudang.Run
             string want = Current.Phase == RunPhase.Battle || Current.Phase == RunPhase.Reward ? BattleScene : MapScene;
             if (SceneManager.GetActiveScene().name == want || loading == want) return;
             loading = want;
-            var nm = NetworkManager.Singleton;
-            if (IsMulti && nm != null && nm.IsServer && nm.SceneManager != null)
-                nm.SceneManager.LoadScene(want, LoadSceneMode.Single);
-            else SceneManager.LoadScene(want);
+            // 어두워진 뒤 씬을 바꿈 (큰 전환은 로딩 화면, SceneFade)
+            Mudang.UI.SceneFade.Go(want, () =>
+            {
+                var nm = NetworkManager.Singleton;
+                if (IsMulti && nm != null && nm.IsServer && nm.SceneManager != null)
+                    nm.SceneManager.LoadScene(want, LoadSceneMode.Single);
+                else SceneManager.LoadScene(want);
+            });
         }
 
-        public static void GoToTitle() => SceneManager.LoadScene(TitleScene);
+        public static void GoToTitle() => Mudang.UI.SceneFade.Go(TitleScene, () => SceneManager.LoadScene(TitleScene));
     }
 }

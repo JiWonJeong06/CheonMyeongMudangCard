@@ -8,7 +8,8 @@ namespace Mudang.UI.Title
 {
     /// <summary>
     /// 캐릭터 카드 (2026-12-14 정지원): 일러스트 + 이름 / 직업군. 대기실 아래 작은 카드와 위 자리 카드가 같은 모양.
-    /// 테두리 = 직업군 색 (수호 파랑 · 공격 빨강 · 지원 초록). 자리 카드는 위에 자리 이름(전방 · 중앙 · 후방)과 주인.
+    /// 테두리 = 직업군 색 (수호 파랑 · 공격 빨강 · 지원 초록), 안쪽 바탕 하양.
+    /// 자리 카드는 일러스트 위 검은 반투명 판에 「전방 - 닉네임」 (혼자 하기 · 빈 자리는 자리 이름만).
     /// 일러스트는 Resources/IllustCard/캐릭터아이디 (상반신).
     /// </summary>
     public class CharacterCardView : MonoBehaviour
@@ -18,8 +19,7 @@ namespace Mudang.UI.Title
         [SerializeField] TMP_Text nameText;
         [SerializeField] TMP_Text roleText;
         [SerializeField] TMP_Text markText;    // 그림이 없을 때 가운데 글 (「?」 · 「비어 있음」)
-        [SerializeField] TMP_Text headerText;  // 자리 카드만: 전방 · 중앙 · 후방
-        [SerializeField] TMP_Text ownerText;   // 자리 카드만 (멀티): 맡은 사람
+        [SerializeField] TMP_Text headerText;  // 자리 카드만: 전방 · 중앙 · 후방 (- 닉네임)
         [SerializeField] Outline glow;         // 고른 카드 · 자리에 놓인 캐릭터
         [SerializeField] Color emptyColor = new Color(0.32f, 0.32f, 0.36f);
 
@@ -67,8 +67,7 @@ namespace Mudang.UI.Title
 
         public void SetHeader(string header, string owner)
         {
-            if (headerText != null) headerText.text = header;
-            if (ownerText != null) { ownerText.text = owner ?? ""; ownerText.gameObject.SetActive(!string.IsNullOrEmpty(owner)); }
+            if (headerText != null) headerText.text = string.IsNullOrEmpty(owner) ? header : Texts.T("lobby.slot_owner", header, owner);
         }
 
         public void SetGlow(bool on, Color color)

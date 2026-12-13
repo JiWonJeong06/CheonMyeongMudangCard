@@ -244,7 +244,7 @@ namespace Mudang.UI.Title
 
             for (int i = 0; i < LobbyState.Slots; i++)
             {
-                string who = s.Owner[i] == LobbyState.NoPlayer ? Texts.T("lobby.10") : PlayerName(s, s.Owner[i]) + (s.Owner[i] == me ? Texts.T("lobby.11") : "");
+                string who = s.Owner[i] == LobbyState.NoPlayer ? null : PlayerName(s, s.Owner[i]) + (s.Owner[i] == me ? Texts.T("lobby.11") : "");
                 var card = slotCards[i];
                 if (s.Character[i] != null) card.Show(db.Characters[s.Character[i]]);
                 else card.ShowEmpty(Texts.T("lobby.09"));

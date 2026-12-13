@@ -25,6 +25,11 @@ namespace Mudang.UI.Battle
         [Tooltip("흔들 대상 (캐릭터 · 적 자리의 부모)")]
         [SerializeField] RectTransform shakeRoot;
         [SerializeField] TMP_FontAsset numberFont;   // 제목용 글꼴 (함렛)
+        [Header("전투 시작 글자")]
+        [SerializeField] float introSeconds = 1.3f;
+        [SerializeField] float introPause = 0.3f;     // 글자가 사라진 뒤 첫 행동까지
+        [SerializeField] float introSize = 96f;
+        [SerializeField] Color introColor = new Color(1f, 0.92f, 0.75f);
         [SerializeField] Sprite orbSprite;            // 투사체 그림이 없는 원거리 공격
 
         [Header("빠르기 (초)")]
@@ -342,6 +347,35 @@ namespace Mudang.UI.Battle
             }
             shakeRoot.anchoredPosition = shakeHome;
             shaking = null;
+        }
+
+        /// <summary>
+        /// 전투 시작 글자 (2026-12-14 정지원: 들어오자마자 적이 때리지 않게). 가운데 큰 글자가 띠와 함께 나타났다 사라짐.
+        /// </summary>
+        public IEnumerator Intro(string text)
+        {
+            if (fxLayer == null) yield break;
+            var go = new GameObject("FxIntro", typeof(RectTransform), typeof(UnityEngine.UI.Image));
+            var rt = (RectTransform)go.transform;
+            rt.SetParent(fxLayer, false);
+            rt.anchorMin = new Vector2(0, 0.5f); rt.anchorMax = new Vector2(1, 0.5f);
+            rt.sizeDelta = new Vector2(0, 150); rt.anchoredPosition = new Vector2(0, 60);
+            var band = go.GetComponent<UnityEngine.UI.Image>();
+            band.raycastTarget = false;
+            var shadow = MakeText(rt, text, new Color(0, 0, 0, 0.85f), introSize, new Vector2(5, -5));
+            var main = MakeText(rt, text, introColor, introSize, Vector2.zero);
+            for (float t = 0; t < introSeconds; t += Time.deltaTime)
+            {
+                float k = t / introSeconds;
+                float a = k < 0.15f ? k / 0.15f : k > 0.8f ? 1f - (k - 0.8f) / 0.2f : 1f;
+                band.color = new Color(0, 0, 0, 0.55f * a);
+                main.alpha = a; shadow.alpha = a * 0.85f;
+                float s = k < 0.15f ? Mathf.Lerp(1.3f, 1f, k / 0.15f) : 1f;
+                main.rectTransform.localScale = shadow.rectTransform.localScale = new Vector3(s, s, 1);
+                yield return null;
+            }
+            Destroy(go);
+            yield return new WaitForSeconds(introPause);
         }
 
         /// <summary>떠오르는 숫자 · 글. big이면 크게 튀어 올랐다 작아짐.</summary>

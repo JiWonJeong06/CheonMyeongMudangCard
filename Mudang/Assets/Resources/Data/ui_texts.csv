@@ -30,7 +30,7 @@ rewardoption.02,장비 · {0} · {1},RewardOptionView.cs
 reward.01,성적 {0}   돈 +{1},RewardScreen.cs
 reward.02, (도둑맞음 -{0}),RewardScreen.cs
 reward.03,   옥구슬 +{0},RewardScreen.cs
-turnorderitem.01,{0}\n속도 {1},TurnOrderItem.cs
+turnorderitem.speed,속도 {0},TurnOrderItem.cs 순서 카드 아래
 unit.01,쓰러짐,UnitView.cs
 unit.10,앞줄,UnitView.cs
 unit.11,뒷줄,UnitView.cs
@@ -90,8 +90,8 @@ lobby.06,저장한 판을 이어 해요. 자리만 골라 주세요,LobbyScreen.
 lobby.07,먼저 내 자리를 골라 주세요,LobbyScreen.cs
 lobby.08,저장한 판을 못 읽었어요,LobbyScreen.cs
 lobby.09,비어 있음,LobbyScreen.cs
-lobby.10,누르면 맡기,LobbyScreen.cs
 lobby.11, (나),LobbyScreen.cs
+lobby.slot_owner,{0} - {1},CharacterCardView.cs 자리 카드 위 판 (자리 - 닉네임)
 lobby.tab_all,전체,LobbyScreen.cs 캐릭터 카드 탭
 lobby.13,{0}\n<size=40%>(일러스트 자리)</size>,LobbyScreen.cs
 lobby.14,"[선택]으로 자리에 앉고, 내 자리 카드를 누른 뒤 아래 캐릭터 카드를 눌러 놓아요.\n전방이 맨 앞(선두), 후방이 맨 뒤예요. 한 판 동안 바뀌지 않아요.",LobbyScreen.cs
@@ -199,3 +199,13 @@ prefab_shopitemview.01,종류,Prefabs\UI\ShopItemView.prefab · Kind
 prefab_shopitemview.02,돈 150,Prefabs\UI\ShopItemView.prefab · Price
 prefab_shopitemview.03,팔림,Prefabs\UI\ShopItemView.prefab · SoldMark
 prefab_unitview.01,▼ 차례,Prefabs\UI\UnitView.prefab · TurnMarker
+loading.01,불러오는 중…,SceneFade.cs 로딩 화면
+loading.tip.1,대상 카드는 들고 가서 대상 위에 놓아야 발동해요.,SceneFade.cs 로딩 도움말 (Claude 초안 「임시」)
+loading.tip.2,"선두 · 전체 · 무작위 카드는 손패 위로 더 꺼내야 발동해요.",SceneFade.cs 로딩 도움말
+loading.tip.3,효과 아이콘에 마우스를 올리면 설명이 나와요.,SceneFade.cs 로딩 도움말
+loading.tip.4,에너지 칸의 노란색은 다음 차례에 더 받는 에너지예요.,SceneFade.cs 로딩 도움말
+loading.tip.5,속도가 같으면 아군이 먼저 움직여요.,SceneFade.cs 로딩 도움말
+loading.tip.6,쓰러진 아군은 부활 카드로 다시 일으킬 수 있어요.,SceneFade.cs 로딩 도움말
+fx.intro.battle,전투 시작,BattleFx.cs 전투 시작 글자 (일반)
+fx.intro.elite,엘리트 전투,BattleFx.cs 전투 시작 글자
+fx.intro.boss,보스 전투,BattleFx.cs 전투 시작 글자

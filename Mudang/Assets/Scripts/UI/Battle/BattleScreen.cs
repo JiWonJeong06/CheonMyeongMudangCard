@@ -88,6 +88,7 @@ namespace Mudang.UI.Battle
         bool playing;                                      // 사건 연출 중 (조작 막음)
         readonly List<BattleEvent> fxQueue = new List<BattleEvent>();
         int fxNonce, fxSeq;
+        bool introPending;                                 // 새 전투: 전환이 끝나면 「전투 시작」 글자 뒤에 연출 시작
 
         // 손패 잡기
         int hoveredCard = -1;                              // 마우스를 올린 카드 (InstanceId)
@@ -224,6 +225,12 @@ namespace Mudang.UI.Battle
             if (!playing || fresh) // 막 만든 칸은 연출 중이어도 이름 · 체력을 한 번 채움
                 foreach (var v in unitViews)
                     v.Refresh(v.Unit == battle.CurrentActor, mine ? IsSelectable(v.Unit) : v.Unit.UnitId == showTarget);
+            if (fresh && playing) // 막 만든 칸: 아직 연출 안 한 피해 · 회복 전 체력으로 (전투 시작 글자 동안 깎인 체력이 먼저 보이지 않게)
+                foreach (var v in unitViews)
+                {
+                    var first = fxQueue.FirstOrDefault(e => e.Target == v.Unit.UnitId && (e.Kind == BattleEventType.Hit || e.Kind == BattleEventType.Heal));
+                    if (first != null) v.ShowHp(first.HpAfter + (first.Kind == BattleEventType.Hit ? first.Amount : -first.Amount), false);
+                }
 
             RefreshHand(actor, mine, showCard);
             RefreshTurnOrder();
@@ -476,12 +483,12 @@ namespace Mudang.UI.Battle
         void Present()
         {
             if (battle == null) return;
-            if (battle.Nonce != fxNonce) { fxNonce = battle.Nonce; fxSeq = 0; fxQueue.Clear(); }
+            if (battle.Nonce != fxNonce) { fxNonce = battle.Nonce; fxSeq = 0; fxQueue.Clear(); introPending = fx != null; }
             var news = battle.Events.Where(e => e.Seq > fxSeq).ToList();
             if (news.Count > 0) fxSeq = news[news.Count - 1].Seq;
             if (fx != null) fxQueue.AddRange(news);
             // 연출할 게 있으면 먼저 「연출 중」으로: 칸이 결과(쓰러짐 · 체력)를 미리 보이지 않게
-            bool start = fx != null && fxQueue.Count > 0 && !playing;
+            bool start = fx != null && (fxQueue.Count > 0 || introPending) && !playing;
             if (start) playing = true;
             Refresh();
             if (start) StartCoroutine(PlayQueue());
@@ -491,6 +498,12 @@ namespace Mudang.UI.Battle
         {
             playing = true;
             Refresh();
+            if (introPending)
+            {
+                while (Mudang.UI.SceneFade.Busy) yield return null;
+                introPending = false;
+                yield return fx.Intro(Texts.T(IntroKey()));
+            }
             while (fxQueue.Count > 0)
             {
                 var batch = fxQueue.ToList();
@@ -499,6 +512,13 @@ namespace Mudang.UI.Battle
             }
             playing = false;
             Refresh();
+        }
+
+        static string IntroKey()
+        {
+            var node = RunSession.Current?.Current;
+            if (node == null) return "fx.intro.battle";
+            return node.Type == NodeType.Boss ? "fx.intro.boss" : node.Type == NodeType.Elite ? "fx.intro.elite" : "fx.intro.battle";
         }
 
         /// <summary>명령이 거절되면 이유를 보여 준다.</summary>
