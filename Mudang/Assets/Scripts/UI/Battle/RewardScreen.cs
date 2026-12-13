@@ -33,7 +33,7 @@ namespace Mudang.UI.Battle
             if (r == null) return;
             gameObject.SetActive(true);
             continueButton.gameObject.SetActive(false);
-            headerText.text = Texts.T("reward.01", r.Grade, r.Gold) + (r.GoldStolen > 0 ? Texts.T("reward.02", r.GoldStolen) : "") + Texts.T("reward.03", r.Jade);
+            headerText.text = Texts.T("reward.01", r.Grade, r.Jade) + (r.JadeStolen > 0 ? Texts.T("reward.02", r.JadeStolen) : "") + Texts.T("reward.03", r.Cloth, r.Coins);
 
             string key = r.Grade + string.Join("|", r.Options.ConvertAll(o => string.Join(",", o.ConvertAll(x => x.Name))));
             bool rebuild = key != shownKey;

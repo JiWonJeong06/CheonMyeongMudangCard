@@ -19,7 +19,7 @@ namespace Mudang.Core.Data
         public static readonly string[] Files =
         {
             "characters", "cards", "enemies", "starter_decks", "enemy_actions",
-            "equipment", "encounters", "battle_rewards", "run_settings", "card_upgrades", "shop_settings",
+            "equipment", "encounters", "battle_rewards", "run_settings", "card_upgrades", "shop_settings", "character_info",
         };
 
         /// <summary>read(표 이름) → CSV 글.</summary>
@@ -37,7 +37,40 @@ namespace Mudang.Core.Data
             LoadSettings(read("run_settings"), r);
             LoadSettings(read("shop_settings"), r);
             LoadUpgrades(read("card_upgrades"), r);
+            LoadCharacterInfo(read("character_info"), r);
             return r;
+        }
+
+        static void LoadCharacterInfo(string text, Result r)
+        {
+            var db = r.Database;
+            var ids = new HashSet<string>();
+            foreach (var row in Csv.ParseWithHeader(text))
+            {
+                var at = $"character_info.csv {row.LineNumber}번째 줄 ({row["아이디"]})";
+                var c = new HeroInfo
+                {
+                    Id = row["아이디"], Name = row["이름"], Title = row["별칭"], Profile = row["정보"],
+                    Quote = row["대사"], Story = row["소개"],
+                };
+                if (!ids.Add(c.Id)) r.Errors.Add($"{at}: 아이디가 겹침");
+                c.Group = row["소속"];
+                if (System.Array.IndexOf(HeroInfo.Groups, c.Group) < 0) r.Errors.Add($"{at}: 소속은 천명 / 호연파 / 지명 / 인명 중 하나");
+                if (!Korean.TryRole(row["직업군"], out c.Role)) r.Errors.Add($"{at}: 직업군 「{row["직업군"]}」을 모름");
+                var price = row["해금"].Trim();
+                if (price == "기본") c.Price = 0;
+                else if (price == "준비 중") c.Price = -1;
+                else if (!int.TryParse(price, out c.Price) || c.Price <= 0) r.Errors.Add($"{at}: 해금은 기본 / 준비 중 / 엽전 값(1 이상)");
+                if (db.Characters.TryGetValue(c.Id, out var def))
+                {
+                    if (c.Upcoming) r.Errors.Add($"{at}: 이미 있는 캐릭터는 준비 중일 수 없음");
+                    if (def.Role != c.Role || def.Name != c.Name) r.Errors.Add($"{at}: 이름 · 직업군이 characters.csv와 다름");
+                }
+                else if (!c.Upcoming) r.Errors.Add($"{at}: characters.csv에 없는 캐릭터는 「준비 중」이어야 함");
+                db.HeroInfos.Add(c);
+            }
+            foreach (var id in db.Characters.Keys)
+                if (!ids.Contains(id)) r.Errors.Add($"character_info.csv: 「{id}」 줄이 없음");
         }
 
         static void LoadCharacters(string text, Result r)
@@ -180,7 +213,27 @@ namespace Mudang.Core.Data
                 e.N = OptionalInt(row, "N", at, r);
                 e.M = OptionalInt(row, "M", at, r);
                 e.Effects = EffectScript.Parse(e.EffectScriptText, e.N, e.M, r.Errors, at, EffectScript.EquipOps);
+                e.BaseId = e.Id;
                 AddUnique(r.Database.Equipment, e.Id, e, at, r);
+                // 등급 올리기 (2026-12-14 정지원): 일반 → 희귀 → 영웅, 수치는 그 등급 칸 값 (오색천)
+                var cur = e;
+                foreach (var (g, col) in new[] { (Rarity.Rare, "희귀"), (Rarity.Epic, "영웅") })
+                {
+                    if (cur.Grade >= g) continue;
+                    var n = OptionalInt(row, col + "N", at, r);
+                    if (n == null) break;
+                    var m = OptionalInt(row, col + "M", at, r) ?? cur.M;
+                    var u = new EquipmentDef
+                    {
+                        Id = cur.Id + "+", Name = cur.Name.TrimEnd('+') + new string('+', cur.Id.Length - e.Id.Length + 1),
+                        Text = e.Text, Memo = e.Memo, EffectScriptText = e.EffectScriptText, Slot = e.Slot, Grade = g,
+                        N = n, M = m, BaseId = e.Id,
+                    };
+                    u.Effects = EffectScript.Parse(u.EffectScriptText, u.N, u.M, r.Errors, at, EffectScript.EquipOps);
+                    r.Database.UpgradedEquipment[u.Id] = u;
+                    cur.Next = u;
+                    cur = u;
+                }
             }
         }
 
@@ -213,7 +266,7 @@ namespace Mudang.Core.Data
             foreach (var row in Csv.ParseWithHeader(text))
             {
                 var at = $"battle_rewards.csv {row.LineNumber}번째 줄";
-                r.Database.BattleRewards[row["성적"]] = (Int(row, "돈", at, r), Int(row, "옥구슬", at, r));
+                r.Database.BattleRewards[row["성적"]] = (Int(row, "옥구슬", at, r), Int(row, "오색천", at, r), Int(row, "엽전", at, r));
             }
             foreach (var g in new[] { "S", "A", "B", "C" })
                 if (!r.Database.BattleRewards.ContainsKey(g)) r.Errors.Add($"battle_rewards.csv: 성적 {g} 줄이 없음");

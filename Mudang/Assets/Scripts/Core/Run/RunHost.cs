@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using Mudang.Core.Battle;
@@ -10,6 +10,7 @@ namespace Mudang.Core.Run
     {
         VoteNode, Ready, VoteLeaveShop,
         BuyCard, SellCard, UpgradeCard, BuyEquipment, SellEquipment,
+        UpgradeEquipment,
         TakeReward,
         PlayCard, EndTurn, Discard, Select,
     }
@@ -33,6 +34,7 @@ namespace Mudang.Core.Run
         public static RunCommand UpgradeCard(int member, int deckIndex, int path) => new RunCommand { Type = RunCommandType.UpgradeCard, A = member, B = deckIndex, C = path };
         public static RunCommand BuyEquipment(int item, int member) => new RunCommand { Type = RunCommandType.BuyEquipment, A = item, B = member };
         public static RunCommand SellEquipment(int member, int slot) => new RunCommand { Type = RunCommandType.SellEquipment, A = member, B = slot };
+        public static RunCommand UpgradeEquipment(int member, int slot) => new RunCommand { Type = RunCommandType.UpgradeEquipment, A = member, B = slot };
         public static RunCommand TakeReward(int member, int option) => new RunCommand { Type = RunCommandType.TakeReward, A = member, B = option };
         public static RunCommand PlayCard(int actor, int card, int target) => new RunCommand { Type = RunCommandType.PlayCard, A = actor, B = card, C = target };
         public static RunCommand EndTurn(int actor) => new RunCommand { Type = RunCommandType.EndTurn, A = actor };
@@ -195,6 +197,10 @@ namespace Mudang.Core.Run
                     if (!ControlsMember(p, c.A)) return "내 캐릭터가 아님";
                     if (!Enum.IsDefined(typeof(Data.EquipSlot), c.B)) return "없는 장비 칸";
                     return run.SellEquipment(c.A, (Data.EquipSlot)c.B);
+                case RunCommandType.UpgradeEquipment:
+                    if (!ControlsMember(p, c.A)) return "내 캐릭터가 아님";
+                    if (!Enum.IsDefined(typeof(Data.EquipSlot), c.B)) return "없는 장비 칸";
+                    return run.UpgradeEquipment(c.A, (Data.EquipSlot)c.B);
 
                 case RunCommandType.TakeReward:
                     if (!ControlsMember(p, c.A)) return "내 캐릭터가 아님";

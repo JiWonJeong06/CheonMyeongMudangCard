@@ -22,11 +22,21 @@ namespace Mudang.Core.Data
         public CardDef GetCard(string id) =>
             Cards.TryGetValue(id, out var c) ? c : UpgradedCards.TryGetValue(id, out var u) ? u : null;
 
+        /// <summary>원래 장비 (상점 · 보상에 나오는 것). 강화한 장비는 UpgradedEquipment.</summary>
         public readonly Dictionary<string, EquipmentDef> Equipment = new Dictionary<string, EquipmentDef>();
+
+        /// <summary>등급을 올린 장비 (아이디 = 원래아이디+ 또는 ++).</summary>
+        public readonly Dictionary<string, EquipmentDef> UpgradedEquipment = new Dictionary<string, EquipmentDef>();
+
+        public EquipmentDef GetEquipment(string id) =>
+            id == null ? null : Equipment.TryGetValue(id, out var e) ? e : UpgradedEquipment.TryGetValue(id, out var u) ? u : null;
+
+        /// <summary>캐릭터 소개 · 해금 (character_info.csv). 나올 캐릭터(준비 중)도 들어 있음.</summary>
+        public readonly List<HeroInfo> HeroInfos = new List<HeroInfo>();
         public readonly List<EncounterDef> Encounters = new List<EncounterDef>();
 
-        /// <summary>성적(S · A · B · C) → (돈, 옥구슬).</summary>
-        public readonly Dictionary<string, (int gold, int jade)> BattleRewards = new Dictionary<string, (int, int)>();
+        /// <summary>성적(S · A · B · C) → (옥구슬, 오색천, 엽전).</summary>
+        public readonly Dictionary<string, (int jade, int cloth, int coins)> BattleRewards = new Dictionary<string, (int, int, int)>();
 
         /// <summary>run_settings.csv: 항목 → 값 (지도 · 보상 「임시」 수치).</summary>
         public readonly Dictionary<string, string> Settings = new Dictionary<string, string>();

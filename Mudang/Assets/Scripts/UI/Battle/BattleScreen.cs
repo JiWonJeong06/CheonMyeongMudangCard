@@ -48,7 +48,12 @@ namespace Mudang.UI.Battle
         [Header("글 · 버튼")]
         [SerializeField] TMP_Text roundText;
         [SerializeField] float roundGap = 24f;             // 「N번째 바퀴」와 첫 순서 카드 사이
+        [Tooltip("차례 끝 버튼 안 동그라미: 남은 에너지 숫자만 (2026-12-14 정지원)")]
         [SerializeField] TMP_Text energyText;
+        [Tooltip("왼쪽 아래 뒤집힌 카드: 남은 덱 장 수")]
+        [SerializeField] TMP_Text drawPileText;
+        [Tooltip("오른쪽 아래 장비 4칸 (무기 · 방어구 · 장신구 · 부적), 지금 차례 캐릭터 것")]
+        [SerializeField] EquipSlotView[] equipSlots = new EquipSlotView[4];
         [SerializeField] TMP_Text promptText;
         [SerializeField] TMP_Text logText;
         [SerializeField] int logLines = 14;
@@ -237,8 +242,16 @@ namespace Mudang.UI.Battle
             RefreshTurnOrder();
 
             roundText.text = Texts.T("battle.01", battle.Round);
-            string owner = actor != null && inRun && RunSession.IsMulti ? $" ({RunSession.SlotOwnerName(actor.Slot)})" : "";
-            energyText.text = actor != null ? Texts.T("battle.02", actor.Name, owner, actor.Energy, actor.Def.EnergyMax) : "";
+            energyText.text = actor != null ? actor.Energy.ToString() : "";
+            if (drawPileText != null) drawPileText.text = actor != null ? actor.DrawPile.Count.ToString() : "";
+            for (int i = 0; i < equipSlots.Length; i++)
+            {
+                if (equipSlots[i] == null) continue;
+                equipSlots[i].gameObject.SetActive(actor != null);
+                if (actor == null) continue;
+                var slot = (EquipSlot)i;
+                equipSlots[i].Bind(slot, actor.Equipment.FirstOrDefault(e => e.Slot == slot));
+            }
             endTurnButton.interactable = mine && !playing && battle.PendingDiscard == 0;
 
             if (!mine && actor != null && battle.State == BattleState.Running)
@@ -259,7 +272,7 @@ namespace Mudang.UI.Battle
             if (continueLabel != null && inRun)
                 continueLabel.text = (RunSession.IsMulti && coop.Ready.Contains(RunSession.LocalPlayer) ? Texts.T("battle.06") : Texts.T("battle.07")) + RunSession.CountText(coop.Ready);
             if (battle.State == BattleState.Won)
-                resultText.text = Texts.T("battle.08", battle.Round, battle.Grade) + (battle.GoldStolen > 0 ? Texts.T("battle.09", battle.GoldStolen) : "");
+                resultText.text = Texts.T("battle.08", battle.Round, battle.Grade) + (battle.JadeStolen > 0 ? Texts.T("battle.09", battle.JadeStolen) : "");
             else if (battle.State == BattleState.Lost) resultText.text = Texts.T("battle.10");
         }
 

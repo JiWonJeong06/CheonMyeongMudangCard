@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using Mudang.Core.Battle;
@@ -13,7 +13,7 @@ namespace Mudang.Core.Run
     public sealed class RewardSnap
     {
         public string Grade = "";
-        public int Gold, Jade, GoldStolen;
+        public int Jade, Cloth, Coins, JadeStolen;
         public List<OptionList> Options = new List<OptionList>();
         public List<bool> Done = new List<bool>();
     }
@@ -76,7 +76,7 @@ namespace Mudang.Core.Run
             if (Reward != null)
             {
                 v.HasReward = true;
-                v.Reward = new RewardSnap { Grade = Reward.Grade, Gold = Reward.Gold, Jade = Reward.Jade, GoldStolen = Reward.GoldStolen, Done = Reward.Done.ToList() };
+                v.Reward = new RewardSnap { Grade = Reward.Grade, Jade = Reward.Jade, Cloth = Reward.Cloth, Coins = Reward.Coins, JadeStolen = Reward.JadeStolen, Done = Reward.Done.ToList() };
                 foreach (var list in Reward.Options)
                     v.Reward.Options.Add(new OptionList
                     {
@@ -105,7 +105,7 @@ namespace Mudang.Core.Run
         {
             var d = new RunSaveData
             {
-                NextSeed = 0, Gold = Gold, Jade = Jade, CurrentNode = Current?.Id ?? -1, Visited = Visited.ToList(),
+                NextSeed = 0, Jade = Jade, Cloth = Cloth, Coins = Coins, RunId = RunId, CurrentNode = Current?.Id ?? -1, Visited = Visited.ToList(),
                 UsedElites = new List<string>(), LastEncounter = "", Floors = Map.Floors,
             };
             foreach (var m in Party)
@@ -138,11 +138,11 @@ namespace Mudang.Core.Run
                 if (!string.IsNullOrEmpty(v.Encounter)) run.CurrentEncounter = db.Encounters.FirstOrDefault(e => e.Id == v.Encounter);
                 if (v.HasReward)
                 {
-                    var r = new BattleReward { Grade = v.Reward.Grade, Gold = v.Reward.Gold, Jade = v.Reward.Jade, GoldStolen = v.Reward.GoldStolen };
+                    var r = new BattleReward { Grade = v.Reward.Grade, Jade = v.Reward.Jade, Cloth = v.Reward.Cloth, Coins = v.Reward.Coins, JadeStolen = v.Reward.JadeStolen };
                     foreach (var o in v.Reward.Options)
                         r.Options.Add(o.Cards.Select((c, i) => c != ""
                             ? new RewardOption { Card = db.GetCard(c) ?? throw new ArgumentException(c) }
-                            : new RewardOption { Equipment = db.Equipment[o.Equipment[i]] }).ToList());
+                            : new RewardOption { Equipment = db.GetEquipment(o.Equipment[i]) ?? throw new ArgumentException(o.Equipment[i]) }).ToList());
                     r.Done.AddRange(v.Reward.Done);
                     if (r.Options.Count != run.Party.Count || r.Done.Count != run.Party.Count) throw new ArgumentException("보상 수");
                     run.Reward = r;
@@ -154,7 +154,7 @@ namespace Mudang.Core.Run
                         s.Items.Add(new ShopItem
                         {
                             Card = v.Shop.Cards[i] != "" ? db.GetCard(v.Shop.Cards[i]) ?? throw new ArgumentException(v.Shop.Cards[i]) : null,
-                            Equipment = v.Shop.Equipment[i] != "" ? db.Equipment[v.Shop.Equipment[i]] : null,
+                            Equipment = v.Shop.Equipment[i] != "" ? db.GetEquipment(v.Shop.Equipment[i]) ?? throw new ArgumentException(v.Shop.Equipment[i]) : null,
                             MemberIndex = v.Shop.Members[i], Price = v.Shop.Prices[i], Sold = v.Shop.Sold[i],
                         });
                     run.Shop = s;

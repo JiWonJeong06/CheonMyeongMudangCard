@@ -11,7 +11,7 @@ namespace Mudang.UI.Map
 {
     /// <summary>
     /// 카드 상점 · 장비 상점 화면 (지도 씬 안의 덮개). 왼쪽 = 파는 물건, 오른쪽 = 덱 · 장비.
-    /// 멀티: 각자 자기 캐릭터 것만 사고팔기 · 강화 (공용 돈은 먼저 쓰는 사람이), 나가기는 투표.
+    /// 멀티: 각자 자기 캐릭터 것만 사고팔기 · 강화 (공용 옥구슬 · 오색천은 먼저 쓰는 사람이), 나가기는 투표.
     /// </summary>
     public class ShopScreen : MonoBehaviour
     {
@@ -53,7 +53,7 @@ namespace Mudang.UI.Map
 
         void Refresh()
         {
-            moneyText.text = Texts.T("map.04", run.Gold, run.Jade);
+            moneyText.text = Texts.T("map.04", run.Jade, run.Cloth, run.Coins);
             var votes = RunSession.Coop.LeaveVotes;
             leaveLabel.text = RunSession.IsMulti
                 ? (votes.Contains(RunSession.LocalPlayer) ? Texts.T("shop.03") : Texts.T("shop.04")) + RunSession.CountText(votes)

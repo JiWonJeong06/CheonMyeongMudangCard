@@ -14,7 +14,8 @@ namespace Mudang.UI.Title
     /// <summary>
     /// 대기실 + 캐릭터 선택 (정지원 스케치: 자리 1 · 2 · 3, 설명 칸, 캐릭터 카드 줄, 큰 일러스트, 오른쪽 위 게임 시작).
     /// 캐릭터 카드 (2026-12-14 정지원): 위 자리 카드 · 아래 작은 카드 모두 일러스트 + 이름 / 직업군.
-    /// 아래 줄은 [전체 · 수호 · 공격 · 지원] 탭, 순서는 수호 → 공격 → 지원, 그 안에서 가나다. 「?」는 나올 캐릭터(수호 · 공격, 각 직업군 끝).
+    /// 아래 줄은 [전체 · 수호 · 공격 · 지원] 탭, 순서는 직업군(수호 → 공격 → 지원) → 해금한 캐릭터 → 잠긴 캐릭터 → 준비 중, 그 안에서 가나다.
+    /// 잠긴 캐릭터는 어둡게 「잠김 · 엽전」, 누르면 도감에서 해금하라고 알려 줌 (각자 자기 PC 해금, 2026-12-14 정지원).
     /// 자리 아래 [선택] = 그 자리에 앉기(내 자리가 됨), [선택 취소] = 자리 비우기(캐릭터도 빠짐).
     /// 큰 자리 칸(카드) = 캐릭터를 바꿀 내 자리 고르기 → 얼굴을 누르면 놓기 · 내 자리끼리 옮기기 · 바꾸기.
     /// 혼자 하기는 처음부터 세 자리 모두 내 자리.
@@ -41,8 +42,6 @@ namespace Mudang.UI.Title
         [SerializeField] TMP_Text[] tabLabels = new TMP_Text[4];
         [SerializeField] Color tabOn = new Color(0.85f, 0.65f, 0.3f);
         [SerializeField] Color tabOff = new Color(0.27f, 0.25f, 0.33f);
-        [Tooltip("아직 없는 캐릭터 「?」 카드의 직업군 (2026-12-14 정지원: 수호 1 · 딜러(공격) 1)")]
-        [SerializeField] string[] upcomingRoles = { "수호", "공격" };
 
         [Header("설명 · 큰 일러스트")]
         [SerializeField] TMP_Text illustrationText;
@@ -65,8 +64,7 @@ namespace Mudang.UI.Title
         Action onBack;
         int selectedSlot;
         string previewCharacter;
-        string[] characterIds;      // 지금 탭에 보이는 카드 순서 (null = 「?」)
-        ClassRole?[] upcoming;      // 「?」 카드 직업군
+        HeroInfo[] order;      // 지금 탭에 보이는 카드 순서 (character_info.csv)
         int tab;                    // 0 전체, 1 수호, 2 공격, 3 지원
 
         Material breeze; // 일러스트 산들바람 · 숨쉬기 (Resources/IllustBreeze.mat, 값은 재질에서 조절)
@@ -186,26 +184,27 @@ namespace Mudang.UI.Title
             Refresh();
         }
 
-        /// <summary>수호 → 공격 → 지원, 같은 직업군은 가나다(「?」는 그 직업군 끝). 탭이 고른 직업군만.</summary>
-        void BuildOrder()
-        {
-            var list = GameData.Db.Characters.Values.Select(d => (role: d.Role, name: d.Name, id: d.Id))
-                .Concat((upcomingRoles ?? new string[0]).Select(r => Korean.TryRole(r, out var cr) ? cr : ClassRole.Attack)
-                    .Select(cr => (role: cr, name: "\uffff", id: (string)null)))
-                .Where(e => tab == 0 || (int)e.role == tab - 1)
-                .OrderBy(e => (int)e.role).ThenBy(e => e.name, StringComparer.Ordinal)
-                .ToList();
-            characterIds = list.Select(e => e.id).ToArray();
-            upcoming = list.Select(e => e.id == null ? (ClassRole?)e.role : null).ToArray();
-        }
+        /// <summary>직업군 → 해금 → 잠김 → 준비 중 → 가나다 (2026-12-14 정지원). 탭이 고른 직업군만.</summary>
+        void BuildOrder() => order = Order(GameData.Db, tab);
+
+        /// <summary>도감과 같은 순서. tab 0 = 전체, 1~3 = 수호 · 공격 · 지원, 4~7 = 소속(천명 · 호연파 · 지명 · 인명, 도감만).
+        /// 대기실(lobby)에는 이름이 아직 없는 캐릭터(「???」)를 뺌.</summary>
+        public static HeroInfo[] Order(GameDatabase db, int tab, bool lobby = true) =>
+            db.HeroInfos.Where(c => !(lobby && c.Unnamed))
+                .Where(c => tab == 0 || (tab <= 3 ? (int)c.Role == tab - 1 : c.Group == HeroInfo.Groups[tab - 4]))
+                .OrderBy(c => (int)c.Role)
+                .ThenBy(c => c.Upcoming ? 2 : MetaStore.IsUnlocked(c.Id) ? 0 : 1)
+                .ThenBy(c => c.Name, StringComparer.Ordinal)
+                .ToArray();
 
         void OnFace(int index)
         {
-            if (index >= characterIds.Length || characterIds[index] == null) return;
-            var id = characterIds[index];
+            if (index >= order.Length || order[index].Upcoming) return;
+            var id = order[index].Id;
             previewCharacter = id;
             messageText.text = "";
-            if (selectedSlot < 0) ShowMessage(Array.IndexOf(lobby.State.Owner, lobby.LocalPlayer) >= 0 ? Texts.T("lobby.select_first") : Texts.T("lobby.sit_first"));
+            if (!MetaStore.IsUnlocked(id)) ShowMessage(Texts.T("lobby.locked", order[index].Name, order[index].Price, MetaStore.Coins));
+            else if (selectedSlot < 0) ShowMessage(Array.IndexOf(lobby.State.Owner, lobby.LocalPlayer) >= 0 ? Texts.T("lobby.select_first") : Texts.T("lobby.sit_first"));
             else if (lobby.State.Owner[selectedSlot] == lobby.LocalPlayer) lobby.Pick(selectedSlot, id);
             else ShowMessage(Texts.T("lobby.07"));
             Refresh();
@@ -263,21 +262,21 @@ namespace Mudang.UI.Title
 
             for (int i = 0; i < faceButtons.Length; i++)
             {
-                bool has = i < characterIds.Length;
+                bool has = i < order.Length;
                 faceButtons[i].gameObject.SetActive(has);
                 if (!has) continue;
                 var card = faceCards[i];
-                if (characterIds[i] == null)
+                faceButtons[i].interactable = true; // 준비 중도 켜 둠: 누르면 아무 일 없음 (꺼 두면 버튼이 회색으로 덮음)
+                if (order[i].Upcoming)
                 {
-                    faceButtons[i].interactable = true; // 누르면 아무 일 없음 (꺼 두면 버튼이 회색으로 덮음)
-                    card.ShowUnknown(upcoming[i] ?? ClassRole.Attack);
+                    card.ShowUnknown(order[i].Role, order[i].Name);
                     card.SetGlow(false, default);
                     continue;
                 }
-                faceButtons[i].interactable = true;
-                var c = db.Characters[characterIds[i]];
+                var c = db.Characters[order[i].Id];
                 int inSlot = Array.IndexOf(s.Character, c.Id);
-                card.Show(c);
+                if (MetaStore.IsUnlocked(c.Id)) card.Show(c);
+                else card.ShowLocked(c, order[i].Price);
                 card.SetGlow(inSlot >= 0, inSlot == selectedSlot ? selectedColor : inPartyColor);
             }
             for (int i = 0; i < tabButtons.Length; i++)

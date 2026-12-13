@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using Mudang.Core.Data;
@@ -24,8 +24,8 @@ namespace Mudang.Core.Run
     }
 
     /// <summary>
-    /// 카드 상점 (돈): 카드 사기 · 덱에서 팔기 · 직업군 공통 카드 강화.
-    /// 장비 상점 (옥구슬): 장비 사기 · 팔기 (강화 없음).
+    /// 카드 상점 (옥구슬): 카드 사기 · 덱에서 팔기 · 직업군 공통 카드 강화.
+    /// 장비 상점 (오색천): 장비 사기 · 팔기 · 등급 올리기 (2026-12-14 정지원).
     /// 가격 · 진열 수는 shop_settings.csv (「임시」).
     /// </summary>
     public sealed partial class RunState
@@ -49,8 +49,8 @@ namespace Mudang.Core.Run
             else
             {
                 int count = Db.Setting("장비_상점_개수", 4);
-                var owned = new HashSet<EquipmentDef>(Party.SelectMany(m => m.Equipment.Values));
-                var pool = Db.Equipment.Values.Where(e => !owned.Contains(e)).ToList();
+                var owned = new HashSet<string>(Party.SelectMany(m => m.Equipment.Values).Select(e => e.BaseId));
+                var pool = Db.Equipment.Values.Where(e => !owned.Contains(e.BaseId)).ToList();
                 Rng.Shuffle(pool);
                 foreach (var e in pool.Take(count).OrderBy(e => e.Slot).ThenBy(e => e.Grade))
                     Shop.Items.Add(new ShopItem { Equipment = e, Price = EquipPrice(e) });
@@ -63,6 +63,8 @@ namespace Mudang.Core.Run
         public int UpgradePrice => Db.Setting("카드_강화", 100);
         public int EquipSellPrice(EquipmentDef e) => EquipPrice(e) * Db.Setting("장비_판매_비율", 50) / 100;
         public int MinDeck => Db.Setting("덱_최소", 5);
+        /// <summary>장비 등급 올리기 값 (오색천). 더 못 올리면 0.</summary>
+        public int EquipUpgradePrice(EquipmentDef e) => e?.Next == null ? 0 : Db.Setting("장비_강화_" + Korean.Name(e.Next.Grade), 200);
 
         // ---------- 카드 상점 ----------
 
@@ -72,11 +74,11 @@ namespace Mudang.Core.Run
             if (itemIndex < 0 || itemIndex >= Shop.Items.Count) return "없는 물건";
             var item = Shop.Items[itemIndex];
             if (item.Sold) return "이미 팔림";
-            if (Gold < item.Price) return $"돈이 모자람 (필요 {item.Price}, 있음 {Gold})";
-            Gold -= item.Price;
+            if (Jade < item.Price) return $"옥구슬이 모자람 (필요 {item.Price}, 있음 {Jade})";
+            Jade -= item.Price;
             item.Sold = true;
             Party[item.MemberIndex].Deck.Add(item.Card.Id);
-            Log.Add($"{Party[item.MemberIndex].Def.Name}: 「{item.Card.Name}」 삼 (-{item.Price})");
+            Log.Add($"{Party[item.MemberIndex].Def.Name}: 「{item.Card.Name}」 삼 (옥구슬 -{item.Price})");
             return null;
         }
 
@@ -87,8 +89,8 @@ namespace Mudang.Core.Run
             if (m.Deck.Count <= MinDeck) return $"덱은 {MinDeck}장보다 적어질 수 없음";
             var name = Db.GetCard(m.Deck[deckIndex]).Name;
             m.Deck.RemoveAt(deckIndex);
-            Gold += CardSellPrice;
-            Log.Add($"{m.Def.Name}: 「{name}」 팖 (+{CardSellPrice})");
+            Jade += CardSellPrice;
+            Log.Add($"{m.Def.Name}: 「{name}」 팖 (옥구슬 +{CardSellPrice})");
             return null;
         }
 
@@ -102,10 +104,10 @@ namespace Mudang.Core.Run
             if (!ValidDeckIndex(memberIndex, deckIndex, out var m)) return "없는 카드";
             var choice = UpgradeChoices(m.Deck[deckIndex]).FirstOrDefault(c => c.UpgradePath == path);
             if (choice == null) return "강화할 수 없는 카드 (고유 카드 · 이미 강화한 카드 · 없는 갈래)";
-            if (Gold < UpgradePrice) return $"돈이 모자람 (필요 {UpgradePrice}, 있음 {Gold})";
-            Gold -= UpgradePrice;
+            if (Jade < UpgradePrice) return $"옥구슬이 모자람 (필요 {UpgradePrice}, 있음 {Jade})";
+            Jade -= UpgradePrice;
             m.Deck[deckIndex] = choice.Id;
-            Log.Add($"{m.Def.Name}: 「{choice.Name}」({path})로 강화 (-{UpgradePrice})");
+            Log.Add($"{m.Def.Name}: 「{choice.Name}」({path})로 강화 (옥구슬 -{UpgradePrice})");
             return null;
         }
 
@@ -124,11 +126,11 @@ namespace Mudang.Core.Run
             if (memberIndex < 0 || memberIndex >= Party.Count) return "없는 캐릭터";
             var item = Shop.Items[itemIndex];
             if (item.Sold) return "이미 팔림";
-            if (Jade < item.Price) return $"옥구슬이 모자람 (필요 {item.Price}, 있음 {Jade})";
-            Jade -= item.Price;
+            if (Cloth < item.Price) return $"오색천이 모자람 (필요 {item.Price}, 있음 {Cloth})";
+            Cloth -= item.Price;
             item.Sold = true;
             Equip(Party[memberIndex], item.Equipment);
-            Log.Add($"{Party[memberIndex].Def.Name}: 「{item.Name}」 삼 (옥구슬 -{item.Price})");
+            Log.Add($"{Party[memberIndex].Def.Name}: 「{item.Name}」 삼 (오색천 -{item.Price})");
             return null;
         }
 
@@ -141,8 +143,24 @@ namespace Mudang.Core.Run
             m.Equipment.Remove(slot);
             m.Hp = Math.Max(1, Math.Min(m.Hp, m.MaxHp));
             int price = EquipSellPrice(e);
-            Jade += price;
-            Log.Add($"{m.Def.Name}: 「{e.Name}」 팖 (옥구슬 +{price})");
+            Cloth += price;
+            Log.Add($"{m.Def.Name}: 「{e.Name}」 팖 (오색천 +{price})");
+            return null;
+        }
+
+        /// <summary>낀 장비 등급 올리기 (장비 상점, 오색천).</summary>
+        public string UpgradeEquipment(int memberIndex, EquipSlot slot)
+        {
+            if (Shop == null || Shop.IsCardShop) return "장비 상점이 아님";
+            if (memberIndex < 0 || memberIndex >= Party.Count) return "없는 캐릭터";
+            var m = Party[memberIndex];
+            if (!m.Equipment.TryGetValue(slot, out var e)) return "그 칸에 장비가 없음";
+            if (e.Next == null) return "더 올릴 수 없는 장비";
+            int price = EquipUpgradePrice(e);
+            if (Cloth < price) return $"오색천이 모자람 (필요 {price}, 있음 {Cloth})";
+            Cloth -= price;
+            Equip(m, e.Next);
+            Log.Add($"{m.Def.Name}: 「{e.Next.Name}」({Korean.Name(e.Next.Grade)})로 강화 (오색천 -{price})");
             return null;
         }
 

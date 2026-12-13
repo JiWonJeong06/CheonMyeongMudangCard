@@ -195,7 +195,7 @@ namespace Mudang.UI.Battle
                 if (energyRoot != null) energyRoot.SetActive(false);
                 infoText.text = (e.Row == Core.Data.EnemyRow.Front ? Texts.T("unit.10") : Texts.T("unit.11"))
                                 + (e.Disguise != null ? Texts.T("unit.12", e.Disguise.Name) : "")
-                                + (e.StolenGold > 0 ? Texts.T("unit.13", e.StolenGold) : "")
+                                + (e.StolenJade > 0 ? Texts.T("unit.13", e.StolenJade) : "")
                                 + (e.Phase == 2 ? Texts.T("unit.14") : "");
                 if (e.Fled) hpText.text = Texts.T("unit.15");
                 intentRoot.SetActive(!e.Downed && e.Intent != null);

@@ -35,6 +35,7 @@ namespace Mudang.UI.Title
             var sp = Resources.Load<Sprite>("IllustCard/" + d.Id);
             art.sprite = sp;
             art.enabled = sp != null;
+            art.color = Color.white;
             frame.color = RoleColor(d.Role);
             Plate(true);
             nameText.text = d.Name;
@@ -42,15 +43,24 @@ namespace Mudang.UI.Title
             markText.text = sp != null ? "" : d.Name;
         }
 
-        /// <summary>나중에 나올 캐릭터 자리.</summary>
-        public void ShowUnknown(ClassRole role)
+        /// <summary>나중에 나올 캐릭터 (준비 중): 그림 대신 「?」, 이름은 보여 줌.</summary>
+        public void ShowUnknown(ClassRole role, string name = "?")
         {
             art.enabled = false;
+            art.color = Color.white;
             frame.color = RoleColor(role);
             Plate(true);
-            nameText.text = "?";
+            nameText.text = name;
             roleText.text = Korean.Name(role);
             markText.text = "?";
+        }
+
+        /// <summary>잠긴 캐릭터 (2026-12-14 정지원): 그림을 어둡게, 가운데 「잠김 · 엽전 값」.</summary>
+        public void ShowLocked(CharacterDef d, int price)
+        {
+            Show(d);
+            art.color = new Color(0.3f, 0.3f, 0.34f);
+            markText.text = Texts.T("card.locked", price);
         }
 
         public void ShowEmpty(string text)

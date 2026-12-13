@@ -71,9 +71,14 @@ namespace Mudang.UI.Map
             foreach (EquipSlot slot in Enum.GetValues(typeof(EquipSlot)))
             {
                 if (!m.Equipment.TryGetValue(slot, out var e)) { lines.Add((Texts.T("decklist.03", Korean.Name(slot)), "", new (string, Action)[0])); continue; }
-                var acts = mode == DeckListMode.EquipShop && mine
-                    ? new (string, Action)[] { (Texts.T("decklist.04", run.EquipSellPrice(e)), () => RunSession.Do(RunCommand.SellEquipment(mi, (int)slot))) }
-                    : new (string, Action)[0];
+                var eacts = new List<(string, Action)>();
+                if (mode == DeckListMode.EquipShop && mine)
+                {
+                    eacts.Add((Texts.T("decklist.04", run.EquipSellPrice(e)), () => RunSession.Do(RunCommand.SellEquipment(mi, (int)slot))));
+                    if (e.Next != null)
+                        eacts.Add((Texts.T("decklist.06", Korean.Name(e.Next.Grade), run.EquipUpgradePrice(e)), () => RunSession.Do(RunCommand.UpgradeEquipment(mi, (int)slot))));
+                }
+                var acts = eacts.ToArray();
                 lines.Add(($"[{Korean.Name(slot)}] {e.Name} ({Korean.Name(e.Grade)})", Fill(e.Text, e.N, e.M), acts));
             }
             for (int i = 0; i < m.Deck.Count; i++)
@@ -106,7 +111,7 @@ namespace Mudang.UI.Map
             }
         }
 
-        static string Fill(string s, int? n, int? m)
+        public static string Fill(string s, int? n, int? m)
         {
             if (n != null) s = s.Replace("N", n.Value.ToString());
             if (m != null) s = s.Replace("M", m.Value.ToString());

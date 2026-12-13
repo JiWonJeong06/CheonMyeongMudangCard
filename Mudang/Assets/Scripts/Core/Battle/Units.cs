@@ -112,7 +112,7 @@ namespace Mudang.Core.Battle
         public int Phase = 1;            // 보스 단계 (체력 50% 아래면 2)
         public int ActionsPerRound = 1;  // 한 바퀴에 행동하는 횟수
         public EnemyUnit SummonedBy;     // 보스가 부른 졸개면 그 보스
-        public int StolenGold;           // 야광귀가 훔친 돈
+        public int StolenJade;           // 야광귀가 훔친 옥구슬
         public bool Fled;                // 도망침 (쓰러진 것으로 셈, 훔친 돈은 잃음)
 
         // 손톱 먹은 쥐: 둔갑

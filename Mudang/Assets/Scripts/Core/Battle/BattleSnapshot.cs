@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using Mudang.Core.Data;
@@ -32,7 +32,7 @@ namespace Mudang.Core.Battle
 
         // 적
         public string Enemy;
-        public int Order, Phase, ActionsPerRound, SummonedBy, StolenGold;
+        public int Order, Phase, ActionsPerRound, SummonedBy, StolenJade;
         public bool Fled, Redisguised, HasIntent;
         public string Disguise;
         public int IntentTargetType, IntentTarget;
@@ -41,7 +41,7 @@ namespace Mudang.Core.Battle
     [Serializable]
     public sealed class BattleSnapshot
     {
-        public int State, Round, CurrentActor, PendingDiscard, TurnIndex, GoldStolen;
+        public int State, Round, CurrentActor, PendingDiscard, TurnIndex, JadeStolen;
         public List<int> TurnOrder = new List<int>();
         public List<UnitSnap> Allies = new List<UnitSnap>();
         public List<UnitSnap> Enemies = new List<UnitSnap>();
@@ -59,7 +59,7 @@ namespace Mudang.Core.Battle
             var s = new BattleSnapshot
             {
                 State = (int)State, Round = Round, CurrentActor = CurrentActor?.UnitId ?? 0, PendingDiscard = PendingDiscard,
-                TurnIndex = turnIndex, GoldStolen = GoldStolen,
+                TurnIndex = turnIndex, JadeStolen = JadeStolen,
                 TurnOrder = turnOrder.Select(u => u.UnitId).ToList(),
                 Log = Log.Skip(Math.Max(0, Log.Count - SnapshotLogLines)).ToList(),
                 Nonce = Nonce,
@@ -82,7 +82,7 @@ namespace Mudang.Core.Battle
             {
                 var u = Common(e);
                 u.Enemy = e.Def.Id; u.Order = e.Order; u.Phase = e.Phase; u.ActionsPerRound = e.ActionsPerRound;
-                u.SummonedBy = e.SummonedBy?.UnitId ?? 0; u.StolenGold = e.StolenGold; u.Fled = e.Fled;
+                u.SummonedBy = e.SummonedBy?.UnitId ?? 0; u.StolenJade = e.StolenJade; u.Fled = e.Fled;
                 u.Redisguised = e.Redisguised; u.Disguise = e.Disguise?.Id ?? "";
                 u.HasIntent = e.Intent != null;
                 if (e.Intent != null)
@@ -117,7 +117,7 @@ namespace Mudang.Core.Battle
             if (s.Events != null) { Events.AddRange(s.Events); eventSeq = Events.Count > 0 ? Events[Events.Count - 1].Seq : 0; }
             foreach (var u in s.Allies)
             {
-                var equipment = u.Equipment.Select(id => db.Equipment[id]).ToList();
+                var equipment = u.Equipment.Select(id => db.GetEquipment(id) ?? throw new System.ArgumentException(id)).ToList();
                 var a = new AllyUnit(u.Id, db.Characters[u.Character], u.Slot, Math.Max(1, u.Hp), equipment);
                 Fill(a, u);
                 a.Energy = u.Energy; a.KillsThisBattle = u.KillsThisBattle; a.PendingEnergy = u.PendingEnergy; a.Regen = u.Regen;
@@ -133,7 +133,7 @@ namespace Mudang.Core.Battle
             {
                 var e = new EnemyUnit(u.Id, db.Enemies[u.Enemy], u.Order);
                 Fill(e, u);
-                e.Phase = u.Phase; e.ActionsPerRound = u.ActionsPerRound; e.StolenGold = u.StolenGold; e.Fled = u.Fled;
+                e.Phase = u.Phase; e.ActionsPerRound = u.ActionsPerRound; e.StolenJade = u.StolenJade; e.Fled = u.Fled;
                 e.Redisguised = u.Redisguised;
                 e.Disguise = string.IsNullOrEmpty(u.Disguise) ? null : db.Characters[u.Disguise];
                 Enemies.Add(e);
@@ -162,7 +162,7 @@ namespace Mudang.Core.Battle
             PendingDiscard = s.PendingDiscard;
             turnOrder = s.TurnOrder.Select(FindUnit).Where(u => u != null).ToList();
             turnIndex = s.TurnIndex;
-            GoldStolen = s.GoldStolen;
+            JadeStolen = s.JadeStolen;
             Log.AddRange(s.Log);
         }
 

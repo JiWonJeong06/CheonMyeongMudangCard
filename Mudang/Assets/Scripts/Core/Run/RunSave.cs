@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using Mudang.Core.Battle;
@@ -14,7 +14,7 @@ namespace Mudang.Core.Run
         public int Version = RunState.SaveVersion;
         public string Game = "mudang";
         public int NextSeed;
-        public int Gold, Jade;
+        public int Jade, Cloth, Coins, RunId;
         public int CurrentNode = -1;
         public List<int> Visited = new List<int>();
         public List<string> UsedElites = new List<string>();
@@ -47,7 +47,7 @@ namespace Mudang.Core.Run
     /// </summary>
     public sealed partial class RunState
     {
-        public const int SaveVersion = 1;
+        public const int SaveVersion = 2; // 2: 돈 → 옥구슬 · 오색천 · 엽전, 장비 강화
 
         public bool CanSave => Phase == RunPhase.ChooseNode;
 
@@ -56,7 +56,7 @@ namespace Mudang.Core.Run
             if (!CanSave) throw new InvalidOperationException("칸을 고를 때만 저장");
             var d = new RunSaveData
             {
-                NextSeed = Rng.Next(int.MaxValue), Gold = Gold, Jade = Jade,
+                NextSeed = Rng.Next(int.MaxValue), Jade = Jade, Cloth = Cloth, Coins = Coins, RunId = RunId,
                 CurrentNode = Current?.Id ?? -1, Visited = Visited.ToList(),
                 UsedElites = usedElites.ToList(), LastEncounter = lastEncounter ?? "", Floors = Map.Floors,
             };
@@ -85,12 +85,12 @@ namespace Mudang.Core.Run
                 n.Next.AddRange(s.Next);
                 map.Nodes.Add(n);
             }
-            var run = new RunState(db, new Rng(d.NextSeed), map) { Gold = d.Gold, Jade = d.Jade };
+            var run = new RunState(db, new Rng(d.NextSeed), map) { Jade = d.Jade, Cloth = d.Cloth, Coins = d.Coins, RunId = d.RunId };
             foreach (var s in d.Party)
             {
                 var m = new PartyMember { Def = db.Characters[s.CharacterId], Slot = s.Slot };
                 m.Deck.AddRange(s.Deck);
-                foreach (var id in s.Equipment) { var e = db.Equipment[id]; m.Equipment[e.Slot] = e; }
+                foreach (var id in s.Equipment) { var e = db.GetEquipment(id); m.Equipment[e.Slot] = e; }
                 m.Hp = Math.Min(s.Hp, m.MaxHp);
                 run.Party.Add(m);
             }
@@ -108,7 +108,7 @@ namespace Mudang.Core.Run
             if (d == null) return "빈 파일";
             if (d.Game != "mudang") return "이 게임의 저장 파일이 아님";
             if (d.Version != SaveVersion) return $"저장 형식이 다름 (파일 {d.Version}, 게임 {SaveVersion})";
-            if (d.Gold < 0 || d.Jade < 0) return "돈 · 옥구슬이 음수";
+            if (d.Jade < 0 || d.Cloth < 0 || d.Coins < 0) return "옥구슬 · 오색천 · 엽전이 음수";
             if (d.Floors < 1 || d.Floors > 50) return "층 수가 이상함";
             if (d.Nodes == null || d.Nodes.Count < 3 || d.Nodes.Count > 500) return "지도가 이상함";
             for (int i = 0; i < d.Nodes.Count; i++)
@@ -134,8 +134,8 @@ namespace Mudang.Core.Run
                 if (m.Deck == null || m.Deck.Count == 0 || m.Deck.Count > 500) return "덱이 이상함";
                 foreach (var id in m.Deck) if (id == null || db.GetCard(id) == null) return $"없는 카드 「{id}」";
                 if (m.Equipment == null) return "장비가 이상함";
-                foreach (var id in m.Equipment) if (id == null || !db.Equipment.ContainsKey(id)) return $"없는 장비 「{id}」";
-                if (m.Equipment.Select(id => db.Equipment[id].Slot).Distinct().Count() != m.Equipment.Count) return "같은 종류 장비가 둘";
+                foreach (var id in m.Equipment) if (id == null || db.GetEquipment(id) == null) return $"없는 장비 「{id}」";
+                if (m.Equipment.Select(id => db.GetEquipment(id).Slot).Distinct().Count() != m.Equipment.Count) return "같은 종류 장비가 둘";
             }
             if (d.Party.Select(p => p.CharacterId).Distinct().Count() != d.Party.Count) return "같은 캐릭터가 둘";
             return null;

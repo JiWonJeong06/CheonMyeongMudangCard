@@ -37,7 +37,7 @@ namespace Mudang.Core.Battle
         public Func<EnemyUnit, EnemyIntent> EnemyBrain;
 
         /// <summary>이 전투에서 도망친 적이 가져간 돈 (판 진행에서 뺀다).</summary>
-        public int GoldStolen { get; private set; }
+        public int JadeStolen { get; private set; }
 
         readonly GameDatabase db;
 

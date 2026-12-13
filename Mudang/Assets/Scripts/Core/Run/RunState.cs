@@ -29,11 +29,11 @@ namespace Mudang.Core.Run
         public string Name => Card != null ? Card.Name : Equipment.Name;
     }
 
-    /// <summary>전투 결과 보상: 공용 돈 · 옥구슬 + 캐릭터마다 3개 중 1개.</summary>
+    /// <summary>전투 결과 보상: 공용 옥구슬 · 오색천 + 판이 끝나면 받을 엽전 + 캐릭터마다 3개 중 1개.</summary>
     public sealed class BattleReward
     {
         public string Grade;
-        public int Gold, Jade, GoldStolen;
+        public int Jade, Cloth, Coins, JadeStolen;
         public readonly List<List<RewardOption>> Options = new List<List<RewardOption>>(); // 파티 순서대로
         public readonly List<bool> Done = new List<bool>();
         public bool AllDone => Done.All(d => d);
@@ -49,7 +49,12 @@ namespace Mudang.Core.Run
         public readonly Rng Rng;
         public readonly RunMap Map;
         public readonly List<PartyMember> Party = new List<PartyMember>();
-        public int Gold, Jade;
+        /// <summary>판 안 재화 (2026-12-14 정지원): 옥구슬 = 카드 사기 · 강화, 오색천 = 장비 사기 · 강화. 파티 공용.</summary>
+        public int Jade, Cloth;
+        /// <summary>판이 끝나면(이기든 지든) 받는 엽전. 각자 자기 PC에 쌓여 캐릭터 해금 · 신내림에 씀.</summary>
+        public int Coins;
+        /// <summary>판 번호 (엽전을 한 판에 한 번만 받게). 판을 새로 시작할 때 정함.</summary>
+        public int RunId;
         public MapNode Current { get; private set; }
         public RunPhase Phase { get; private set; } = RunPhase.ChooseNode;
         public BattleReward Reward { get; private set; }
@@ -80,6 +85,7 @@ namespace Mudang.Core.Run
                 Party.Add(m);
             }
             Map = MapGenerator.Generate(db, Rng);
+            RunId = (Guid.NewGuid().GetHashCode() & int.MaxValue) | 1;
             Log.Add("판 시작");
         }
 
@@ -150,7 +156,7 @@ namespace Mudang.Core.Run
             return new BattleCore(Db, setups, CurrentEncounter.EnemyIds, Rng.Next(int.MaxValue));
         }
 
-        /// <summary>끝난 전투를 판에 반영: 체력, 돈 · 옥구슬, 보상 만들기.</summary>
+        /// <summary>끝난 전투를 판에 반영: 체력, 옥구슬 · 오색천 · 엽전, 보상 만들기.</summary>
         public string FinishBattle(BattleCore battle)
         {
             if (Phase != RunPhase.Battle) return "전투 중이 아님";
@@ -175,26 +181,29 @@ namespace Mudang.Core.Run
                 if (heal > 0) m.Hp = Math.Min(m.MaxHp, m.Hp + heal);
             }
 
+            var grade = battle.Grade;
+            var (jade, cloth, coins) = Db.BattleRewards.TryGetValue(grade, out var v) ? v : (0, 0, 0);
+            Coins += coins;
+
             if (Current.Type == NodeType.Boss)
             {
+                Coins += Db.Setting("엽전_클리어", 100);
                 Phase = RunPhase.Won;
                 Log.Add("보스 처치 — 판 클리어!");
                 return null;
             }
 
-            var grade = battle.Grade;
-            var (gold, jade) = Db.BattleRewards.TryGetValue(grade, out var v) ? v : (0, 0);
-            int stolen = Math.Min(Gold + gold, battle.GoldStolen);
-            Gold += gold - stolen;
-            Jade += jade;
-            Reward = new BattleReward { Grade = grade, Gold = gold, Jade = jade, GoldStolen = stolen };
+            int stolen = Math.Min(Jade + jade, battle.JadeStolen);
+            Jade += jade - stolen;
+            Cloth += cloth;
+            Reward = new BattleReward { Grade = grade, Jade = jade, Cloth = cloth, Coins = coins, JadeStolen = stolen };
             bool elite = Current.Type == NodeType.Elite;
             foreach (var m in Party)
             {
                 Reward.Options.Add(MakeOffer(m, elite));
                 Reward.Done.Add(false);
             }
-            Log.Add($"승리: 성적 {grade}, 돈 +{gold}" + (stolen > 0 ? $" (도둑맞음 -{stolen})" : "") + $", 옥구슬 +{jade}");
+            Log.Add($"승리: 성적 {grade}, 옥구슬 +{jade}" + (stolen > 0 ? $" (도둑맞음 -{stolen})" : "") + $", 오색천 +{cloth}, 엽전 +{coins}");
             Phase = RunPhase.Reward;
             return null;
         }
@@ -235,7 +244,7 @@ namespace Mudang.Core.Run
         RewardOption PickEquipment(PartyMember m, bool elite, List<RewardOption> taken)
         {
             var pool = Db.Equipment.Values.Where(e => !taken.Any(t => t.Equipment == e)
-                                                      && !m.Equipment.Values.Contains(e)).ToList();
+                                                      && !m.Equipment.Values.Any(x => x.BaseId == e.BaseId)).ToList();
             if (pool.Count == 0) return null;
             var grades = pool.Select(e => e.Grade).Distinct().ToList();
             var grade = WeightedRarity(grades, elite ? "엘리트_장비_" : "보상_장비_");

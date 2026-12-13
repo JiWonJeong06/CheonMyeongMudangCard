@@ -10,7 +10,7 @@ using UnityEngine.UI;
 namespace Mudang.UI.Title
 {
     /// <summary>
-    /// 타이틀 씬: 타이틀(게임 시작 · 이어 하기 · 설정 · 종료) → 시작 방식(혼자 하기 · 방 만들기 · 코드로 참가) → 대기실 · 캐릭터 선택.
+    /// 타이틀 씬: 타이틀(게임 시작 · 이어 하기 · 도감 · 설정 · 종료) → 시작 방식(혼자 하기 · 방 만들기 · 코드로 참가) → 대기실 · 캐릭터 선택.
     /// Steam 친구 초대는 Steamworks를 붙일 때 (지금은 초대 코드만).
     /// </summary>
     public class TitleScreen : MonoBehaviour
@@ -20,6 +20,7 @@ namespace Mudang.UI.Title
         [SerializeField] Button startButton;
         [SerializeField] Button continueButton;
         [SerializeField] Button settingsButton;
+        [SerializeField] Button codexButton;
         [SerializeField] Button quitButton;
         [SerializeField] TMP_Text versionText;
 
@@ -37,6 +38,7 @@ namespace Mudang.UI.Title
         [Header("다른 화면")]
         [SerializeField] LobbyScreen lobbyScreen;
         [SerializeField] SettingsScreen settingsScreen;
+        [SerializeField] CodexScreen codexScreen;
         [SerializeField] LobbySync lobbySync;
 
         bool waitingForRoom;
@@ -46,6 +48,7 @@ namespace Mudang.UI.Title
             startButton.onClick.AddListener(() => Show(modePanel));
             continueButton.onClick.AddListener(() => { var e = RunSession.Continue(); if (e != null) { versionText.text = e; Refresh(); } });
             settingsButton.onClick.AddListener(() => settingsScreen.Open());
+            if (codexButton != null) codexButton.onClick.AddListener(() => { titlePanel.SetActive(false); codexScreen.Open(() => Show(titlePanel)); });
             quitButton.onClick.AddListener(Quit);
 
             soloButton.onClick.AddListener(() => OpenLobby(new LocalLobby(new LobbyState(GameData.Db.Characters.Keys.ToList())), () => Show(modePanel)));
@@ -70,6 +73,7 @@ namespace Mudang.UI.Title
             if (!string.IsNullOrEmpty(RunSession.TitleMessage)) { versionText.text = RunSession.TitleMessage; RunSession.TitleMessage = null; }
             settingsScreen.gameObject.SetActive(false);
             lobbyScreen.gameObject.SetActive(false);
+            if (codexScreen != null) codexScreen.gameObject.SetActive(false);
             Show(titlePanel);
         }
 

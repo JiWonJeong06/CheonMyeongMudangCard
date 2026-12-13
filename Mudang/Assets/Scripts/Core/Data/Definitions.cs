@@ -99,6 +99,26 @@ namespace Mudang.Core.Data
         public Rarity Grade;
         public int? N, M;
         public List<EffectStep> Effects = new List<EffectStep>();
+        /// <summary>강화 전 원래 장비 아이디 (원래 장비면 자기 아이디).</summary>
+        public string BaseId;
+        /// <summary>한 등급 위로 강화한 장비 (영웅이면 null).</summary>
+        public EquipmentDef Next;
+    }
+
+    /// <summary>캐릭터 소개 · 해금 (character_info.csv 한 줄). 도감 · 대기실에서 씀.</summary>
+    public sealed class HeroInfo
+    {
+        public string Id, Name, Title, Profile, Quote, Story;
+        public ClassRole Role;
+        /// <summary>소속 (스토리): 천명 · 호연파 · 지명 · 인명.</summary>
+        public string Group;
+        /// <summary>이름이 아직 없는 캐릭터 (「???」). 대기실에는 안 보이고 도감에만.</summary>
+        public bool Unnamed => Name == "???";
+        /// <summary>0 = 처음부터 열림, 0보다 크면 엽전 값, -1 = 준비 중 (아직 못 삼).</summary>
+        public int Price;
+        public bool Upcoming => Price < 0;
+        public bool Default => Price == 0;
+        public static readonly string[] Groups = { "천명", "호연파", "지명", "인명" };
     }
 
     public static class EquipStats

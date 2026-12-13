@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using Mudang.Core.Data;
@@ -55,7 +55,7 @@ namespace Mudang.Core.Battle
                 {
                     case "summon": if (Enemies.Count(x => x.Alive) >= MaxEnemies || SummonPool().Count == 0) return false; break;
                     case "revive_ally": if (!Enemies.Any(x => x != e && x.Downed && !x.Fled)) return false; break;
-                    case "flee": if (e.StolenGold <= 0) return false; break;
+                    case "flee": if (e.StolenJade <= 0) return false; break;
                 }
             }
             return true;
@@ -185,14 +185,14 @@ namespace Mudang.Core.Battle
                     }
                     break;
                 case "steal_gold":
-                    e.StolenGold += V(0);
-                    Log.Add($"  {e.Name}: 돈 {V(0)}을 훔침 (모두 {e.StolenGold})");
+                    e.StolenJade += V(0);
+                    Log.Add($"  {e.Name}: 옥구슬 {V(0)}을 훔침 (모두 {e.StolenJade})");
                     break;
                 case "flee":
                     e.Fled = true;
                     e.Downed = true;
-                    GoldStolen += e.StolenGold;
-                    Log.Add($"  {e.Name}: 돈 {e.StolenGold}을 들고 도망침");
+                    JadeStolen += e.StolenJade;
+                    Log.Add($"  {e.Name}: 옥구슬 {e.StolenJade}을 들고 도망침");
                     break;
                 case "block_self": e.Block += V(0); Log.Add($"  {e.Name}: 방어도 +{V(0)}"); break;
                 case "shield_self": e.Shield += V(0); Log.Add($"  {e.Name}: 보호막 +{V(0)}"); break;

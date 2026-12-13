@@ -7,7 +7,7 @@ battle.05,「{0}」 대상을 고르세요 (오른쪽 클릭 / Esc: 취소),Batt
 battle.06,준비 취소,BattleScreen.cs
 battle.07,계속,BattleScreen.cs
 battle.08,승리!\n{0}바퀴 · 성적 {1},BattleScreen.cs
-battle.09,\n도둑맞은 돈 {0},BattleScreen.cs
+battle.09,\n도둑맞은 옥구슬 {0},BattleScreen.cs
 battle.10,전멸…\n성적 F,BattleScreen.cs
 card.01, · 소멸,CardView.cs
 card.02,공격,CardView.cs
@@ -27,15 +27,15 @@ rewardcolumn.01,골랐어요,RewardColumn.cs
 rewardcolumn.02,{0} 고르는 중,RewardColumn.cs
 rewardoption.01,카드 · {0} · {1} · {2},RewardOptionView.cs
 rewardoption.02,장비 · {0} · {1},RewardOptionView.cs
-reward.01,성적 {0}   돈 +{1},RewardScreen.cs
+reward.01,성적 {0}   옥구슬 +{1},RewardScreen.cs
 reward.02, (도둑맞음 -{0}),RewardScreen.cs
-reward.03,   옥구슬 +{0},RewardScreen.cs
+reward.03,   오색천 +{0}   엽전 +{1} (판이 끝나면),RewardScreen.cs
 turnorderitem.speed,속도 {0},TurnOrderItem.cs 순서 카드 아래
 unit.01,쓰러짐,UnitView.cs
 unit.10,앞줄,UnitView.cs
 unit.11,뒷줄,UnitView.cs
 unit.12,\n{0}(으)로 둔갑,UnitView.cs
-unit.13,\n훔친 돈 {0},UnitView.cs
+unit.13,\n훔친 옥구슬 {0},UnitView.cs
 unit.14,\n2단계 (2번 행동),UnitView.cs
 unit.15,도망침,UnitView.cs
 unit.16,적 전체,UnitView.cs
@@ -63,24 +63,25 @@ decklist.02,  ({0}{1}),DeckList.cs
 decklist.03,[{0}] 없음,DeckList.cs
 decklist.04,팔기 +{0},DeckList.cs
 decklist.05,강화 {0} -{1},DeckList.cs
+decklist.06,{0}로 강화 -{1},DeckList.cs
 map.01,방장에게서 판을 받는 중…,MapScreen.cs
 map.02,저장한 판을 이어서 해요,MapScreen.cs
 map.03,저장 파일을 쓸 수 없어 새 판을 시작해요: ,MapScreen.cs
-map.04,돈 {0}   옥구슬 {1},MapScreen.cs
+map.04,옥구슬 {0}   오색천 {1}   엽전 +{2},MapScreen.cs
 map.05,{0}{1}  체력 {2}/{3}  덱 {4}장,MapScreen.cs
 map.06,  장비: ,MapScreen.cs
 map.07,휴식하기,MapScreen.cs
 map.08,투표했어요{0} — 다른 칸을 눌러 바꿀 수 있어요,MapScreen.cs
 map.09,갈 칸에 투표해 주세요 (동률이면 방장),MapScreen.cs
-map.10,억쇠를 봉인했다!\n판 클리어\n돈 {0} · 옥구슬 {1},MapScreen.cs
-map.11,전멸…\n{0}층에서 판이 끝났어요,MapScreen.cs
+map.10,억쇠를 봉인했다!\n판 클리어\n엽전 +{0} (가진 엽전 {1}),MapScreen.cs
+map.11,전멸…\n{0}층에서 판이 끝났어요\n엽전 +{1} (가진 엽전 {2}),MapScreen.cs
 shop.01,"카드 상점 — 사기 · 팔기 · 강화 (직업군 공통 카드만, 강화 {0})",ShopScreen.cs
-shop.02,장비 상점 — 사기 · 팔기 (같은 종류는 교체),ShopScreen.cs
+shop.02,장비 상점 — 사기 · 팔기 · 등급 올리기 (같은 종류는 교체),ShopScreen.cs
 shop.03,나가기 취소,ShopScreen.cs
 shop.04,상점 나가기,ShopScreen.cs
 shop.05,사기,ShopScreen.cs
-shop.06,돈,ShopScreen.cs
-shop.07,옥구슬,ShopScreen.cs
+shop.06,옥구슬,ShopScreen.cs
+shop.07,오색천,ShopScreen.cs
 lobby.01,전방,LobbyScreen.cs
 lobby.02,중앙,LobbyScreen.cs
 lobby.03,후방,LobbyScreen.cs
@@ -210,3 +211,29 @@ loading.tip.6,쓰러진 아군은 부활 카드로 다시 일으킬 수 있어�
 fx.intro.battle,전투 시작,BattleFx.cs 전투 시작 글자 (일반)
 fx.intro.elite,엘리트 전투,BattleFx.cs 전투 시작 글자
 fx.intro.boss,보스 전투,BattleFx.cs 전투 시작 글자
+lobby.locked,잠김 — 타이틀 [도감]에서 엽전 {1}으로 해금,LobbyScreen.cs
+card.locked,"<size=40%>잠김\n엽전 {0}</size>",CharacterCardView.cs
+title.codex,도감,TitleScreen 버튼
+codex.title,도감,CodexScreen.cs
+codex.coins,엽전 {0},CodexScreen.cs
+codex.name,{0}  <size=60%><color=#888>{1}</color></size>,CodexScreen.cs
+codex.info,"<b>{0}</b>\n<color=#666>{1}</color>",CodexScreen.cs
+codex.quote,<i>“{0}”</i>,CodexScreen.cs
+codex.play,<color=#555>전투: {0}</color>,CodexScreen.cs
+codex.sinnaerim,신내림,CodexScreen.cs
+codex.sin.1,기본,CodexScreen.cs
+codex.sin.2,갈래,CodexScreen.cs
+codex.sin.3,관문,CodexScreen.cs
+codex.sin.4,선택,CodexScreen.cs
+codex.sin.5,각성,CodexScreen.cs
+codex.sin_note,신내림은 준비 중이에요. 엽전으로 강화할 예정이에요.,CodexScreen.cs (임시)
+codex.unlock,해금 — 엽전 {0},CodexScreen.cs
+codex.unlocked,해금됨,CodexScreen.cs
+codex.upcoming,준비 중,CodexScreen.cs
+codex.unlocked_msg,「{0}」 해금!,CodexScreen.cs
+codex.back,돌아가기,CodexScreen.cs
+battle.equip_empty,[{0}] 없음,EquipSlotView.cs
+battle.equip_tip,"<b>[{0}] {1}</b> <size=80%>({2})</size>\n{3}",EquipSlotView.cs
+battle.drawpile,남은 덱,BattleScreen 뒤집힌 카드 아래
+codex.by_role,직업군,CodexScreen.cs
+codex.by_group,소속,CodexScreen.cs

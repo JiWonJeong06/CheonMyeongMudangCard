@@ -31,7 +31,7 @@ namespace Mudang.Tests
                 if (shop == null) continue;
                 run.Choose(run.Map.OnFloor(1).First(n => n.Next.Contains(shop.Id)).Id);
                 typeof(RunState).GetProperty("Phase").SetValue(run, RunPhase.ChooseNode);
-                run.Gold = 1000; run.Jade = 1000;
+                run.Jade = 1000; run.Cloth = 1000;
                 Assert.IsNull(run.Choose(shop.Id));
                 return run;
             }
@@ -61,15 +61,15 @@ namespace Mudang.Tests
             int deck = m.Deck.Count;
             Assert.IsNull(run.BuyCard(0));
             Assert.AreEqual(deck + 1, m.Deck.Count);
-            Assert.AreEqual(1000 - item.Price, run.Gold);
+            Assert.AreEqual(1000 - item.Price, run.Jade);
             Assert.IsNotNull(run.BuyCard(0), "같은 물건 두 번");
 
             var tank = run.Party[0];
             int i = tank.Deck.IndexOf("tk2");
-            int gold = run.Gold;
+            int gold = run.Jade;
             Assert.IsNull(run.UpgradeCard(0, i, "B"));
             Assert.AreEqual("tk2+B", tank.Deck[i]);
-            Assert.AreEqual(gold - run.UpgradePrice, run.Gold);
+            Assert.AreEqual(gold - run.UpgradePrice, run.Jade);
             Assert.IsNotNull(run.UpgradeCard(0, i, "A"), "두 번 강화");
             int unique = tank.Deck.FindIndex(id => run.Db.Cards.TryGetValue(id, out var c) && c.OwnerCharacterId != null);
             Assert.IsNotNull(run.UpgradeCard(0, unique, "A"), "고유 카드 강화");
@@ -85,10 +85,56 @@ namespace Mudang.Tests
             var item = run.Shop.Items[0];
             Assert.IsNull(run.BuyEquipment(0, 1));
             Assert.AreSame(item.Equipment, run.Party[1].Equipment[item.Equipment.Slot]);
-            Assert.AreEqual(1000 - item.Price, run.Jade);
+            Assert.AreEqual(1000 - item.Price, run.Cloth);
             Assert.IsNull(run.SellEquipment(1, item.Equipment.Slot));
-            Assert.AreEqual(1000 - item.Price + run.EquipSellPrice(item.Equipment), run.Jade);
+            Assert.AreEqual(1000 - item.Price + run.EquipSellPrice(item.Equipment), run.Cloth);
             Assert.IsNotNull(run.BuyCard(0), "장비 상점에서 카드");
+        }
+
+        [Test]
+        public void 장비_등급_올리기_오색천()
+        {
+            var db = Db();
+            var run = AtShop(db, NodeType.EquipShop);
+            var basic = db.Equipment["eq_w1"];
+            typeof(RunState).GetMethod("Equip", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance).Invoke(run, new object[] { run.Party[0], basic });
+            int cloth = run.Cloth;
+            Assert.IsNull(run.UpgradeEquipment(0, EquipSlot.Weapon));
+            var up = run.Party[0].Equipment[EquipSlot.Weapon];
+            Assert.AreEqual("eq_w1+", up.Id);
+            Assert.AreEqual(Rarity.Rare, up.Grade);
+            Assert.AreEqual(2, up.N);
+            Assert.AreEqual(cloth - run.EquipUpgradePrice(basic), run.Cloth);
+            Assert.IsNull(run.UpgradeEquipment(0, EquipSlot.Weapon));
+            Assert.AreEqual(Rarity.Epic, run.Party[0].Equipment[EquipSlot.Weapon].Grade);
+            Assert.IsNotNull(run.UpgradeEquipment(0, EquipSlot.Weapon), "영웅 위로는 못 올림");
+            // 저장 · 불러오기에도 강화한 장비가 남음
+            run.LeaveShop();
+            var back = RunState.FromSave(db, JsonUtility.FromJson<RunSaveData>(JsonUtility.ToJson(run.ToSave())), out var err);
+            Assert.IsNull(err);
+            Assert.AreEqual("eq_w1++", back.Party[0].Equipment[EquipSlot.Weapon].Id);
+        }
+
+        [Test]
+        public void 엽전_한_판에_한_번_해금은_엽전으로()
+        {
+            var db = Db();
+            var meta = new MetaData();
+            Assert.IsTrue(meta.IsUnlocked(db, "ha_young"), "기본 캐릭터");
+            Assert.IsFalse(meta.IsUnlocked(db, "im_hoon"));
+            Assert.IsFalse(meta.IsUnlocked(db, "sodam"), "준비 중");
+            Assert.IsTrue(meta.Award(7, 250));
+            Assert.IsFalse(meta.Award(7, 250), "같은 판 두 번");
+            Assert.AreEqual(250, meta.Coins);
+            Assert.IsNotNull(meta.Unlock(db, "im_hoon"), "엽전 모자람");
+            meta.Award(8, 100);
+            Assert.IsNull(meta.Unlock(db, "im_hoon"));
+            Assert.IsTrue(meta.IsUnlocked(db, "im_hoon"));
+            Assert.AreEqual(50, meta.Coins);
+            Assert.IsNotNull(meta.Unlock(db, "sodam"), "준비 중은 못 삼");
+            var bad = MetaData.Clean(new MetaData { Coins = -5, Unlocked = { "없는", "lee_ara" } }, db);
+            Assert.AreEqual(0, bad.Coins);
+            CollectionAssert.AreEqual(new[] { "lee_ara" }, bad.Unlocked);
         }
 
         [Test]
@@ -101,7 +147,7 @@ namespace Mudang.Tests
             var json = JsonUtility.ToJson(run.ToSave());
             var back = RunState.FromSave(db, JsonUtility.FromJson<RunSaveData>(json), out var err);
             Assert.IsNull(err);
-            Assert.AreEqual(run.Gold, back.Gold);
+            Assert.AreEqual(run.Jade, back.Jade);
             Assert.AreEqual(run.Current.Id, back.Current.Id);
             CollectionAssert.AreEqual(run.Party[0].Deck, back.Party[0].Deck);
             CollectionAssert.AreEqual(run.Choices().Select(n => n.Id), back.Choices().Select(n => n.Id));
@@ -122,7 +168,7 @@ namespace Mudang.Tests
             }
             Assert.IsNotNull(RunState.FromSave(db, JsonUtility.FromJson<RunSaveData>(good), out var ok), ok);
             Assert.IsNull(RunState.FromSave(db, Bad(d => d.Party[0].Deck.Add("없는카드")), out var e1), e1); Assert.IsNotNull(e1);
-            Assert.IsNull(RunState.FromSave(db, Bad(d => d.Gold = -1), out var e2)); Assert.IsNotNull(e2);
+            Assert.IsNull(RunState.FromSave(db, Bad(d => d.Cloth = -1), out var e2)); Assert.IsNotNull(e2);
             Assert.IsNull(RunState.FromSave(db, Bad(d => d.Nodes[0].Next.Add(999)), out var e3)); Assert.IsNotNull(e3);
             Assert.IsNull(RunState.FromSave(db, Bad(d => d.Party[1].CharacterId = d.Party[0].CharacterId), out var e4)); Assert.IsNotNull(e4);
             Assert.IsNull(RunState.FromSave(db, Bad(d => d.Version = 99), out var e5)); Assert.IsNotNull(e5);

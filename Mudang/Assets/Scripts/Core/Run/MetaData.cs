@@ -1,0 +1,70 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using Mudang.Core.Data;
+
+namespace Mudang.Core.Run
+{
+    /// <summary>
+    /// 판 밖 진행 (이 PC에만): 엽전 · 해금한 캐릭터. 판이 끝나면 엽전을 받고, 도감에서 캐릭터를 해금한다.
+    /// 기본 캐릭터(박규혁 · 하영 · 한주원)는 처음부터 열림, 나머지는 엽전으로 (2026-12-14 정지원).
+    /// 파일은 믿지 않고 고쳐 읽는다 (음수 · 없는 아이디는 버림).
+    /// </summary>
+    [Serializable]
+    public sealed class MetaData
+    {
+        public const int MaxCoins = 9999999;
+        const int KeepRuns = 30;
+
+        public int Version = 1;
+        public string Game = "mudang";
+        public int Coins;
+        public List<string> Unlocked = new List<string>();
+        /// <summary>엽전을 이미 받은 판 번호 (같은 판을 두 번 받지 않게).</summary>
+        public List<int> AwardedRuns = new List<int>();
+
+        public static HeroInfo Info(GameDatabase db, string id) => db.HeroInfos.FirstOrDefault(c => c.Id == id);
+
+        public bool IsUnlocked(GameDatabase db, string id)
+        {
+            var info = Info(db, id);
+            return info != null && !info.Upcoming && db.Characters.ContainsKey(id) && (info.Default || Unlocked.Contains(id));
+        }
+
+        /// <summary>판이 끝난 뒤 엽전 받기. 받았으면 true (이미 받은 판이면 false).</summary>
+        public bool Award(int runId, int coins)
+        {
+            if (runId == 0 || AwardedRuns.Contains(runId)) return false;
+            AwardedRuns.Add(runId);
+            while (AwardedRuns.Count > KeepRuns) AwardedRuns.RemoveAt(0);
+            Coins = (int)Math.Min(MaxCoins, (long)Coins + Math.Max(0, coins));
+            return true;
+        }
+
+        /// <summary>캐릭터 해금. 성공하면 null, 아니면 이유.</summary>
+        public string Unlock(GameDatabase db, string id)
+        {
+            var info = Info(db, id);
+            if (info == null) return "없는 캐릭터";
+            if (info.Upcoming) return "아직 준비 중인 캐릭터";
+            if (IsUnlocked(db, id)) return "이미 해금함";
+            if (Coins < info.Price) return $"엽전이 모자람 (필요 {info.Price}, 있음 {Coins})";
+            Coins -= info.Price;
+            Unlocked.Add(id);
+            return null;
+        }
+
+        /// <summary>읽은 파일 다듬기: 이상한 값은 버림.</summary>
+        public static MetaData Clean(MetaData d, GameDatabase db)
+        {
+            var c = new MetaData();
+            if (d == null || d.Game != "mudang") return c;
+            c.Coins = Math.Max(0, Math.Min(MaxCoins, d.Coins));
+            if (d.Unlocked != null)
+                c.Unlocked = d.Unlocked.Where(id => id != null && db.Characters.ContainsKey(id)).Distinct().ToList();
+            if (d.AwardedRuns != null)
+                c.AwardedRuns = d.AwardedRuns.Where(r => r != 0).Distinct().Skip(Math.Max(0, d.AwardedRuns.Count - KeepRuns)).ToList();
+            return c;
+        }
+    }
+}
