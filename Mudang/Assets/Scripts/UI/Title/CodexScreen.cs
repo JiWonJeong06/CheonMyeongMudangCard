@@ -46,9 +46,12 @@ namespace Mudang.UI.Title
         string selected;
         HeroInfo[] order;
         Action onBack;
+        Material breeze; // 대기실과 같은 일러스트 산들바람 · 숨쉬기 (Resources/IllustBreeze.mat)
 
         void Awake()
         {
+            var breezeBase = Resources.Load<Material>("IllustBreeze");
+            if (breezeBase != null) illustrationImage.material = breeze = new Material(breezeBase);
             for (int i = 0; i < tabButtons.Length; i++)
             {
                 int k = i;
@@ -62,6 +65,8 @@ namespace Mudang.UI.Title
             unlockButton.onClick.AddListener(OnUnlock);
             backButton.onClick.AddListener(() => { gameObject.SetActive(false); onBack?.Invoke(); });
         }
+
+        void OnDestroy() { if (breeze != null) Destroy(breeze); }
 
         public void Open(Action back)
         {
@@ -129,7 +134,8 @@ namespace Mudang.UI.Title
             var art = info.Upcoming ? null : Resources.Load<Sprite>("Illust/" + info.Id);
             illustrationImage.sprite = art;
             illustrationImage.enabled = art != null;
-            illustrationImage.color = unlocked ? Color.white : new Color(0.35f, 0.35f, 0.4f);
+            illustrationImage.color = Color.white; // 잠겨도 큰 일러스트는 어둡게 안 함 (카드 그림만 어둡게, 2026-12-14 정지원)
+            if (breeze != null) breeze.SetTexture("_FlexTex", art != null ? Resources.Load<Texture2D>("IllustMask/" + info.Id) : null);
             if (art != null)
             {
                 var rt = (RectTransform)illustrationImage.transform;
