@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
@@ -31,6 +31,7 @@ namespace Mudang.UI.Battle
         [SerializeField] float walkTime = 0.22f;
         [SerializeField] float returnTime = 0.2f;
         [SerializeField] float attackFps = 16f;
+        [SerializeField] float effectFps = 20f;         // 베기 이펙트
         [SerializeField] float projectileSpeed = 2200f; // 화면 점 / 초
         [SerializeField] float multiHitGap = 0.1f;
         [SerializeField] float afterActPause = 0.12f;
@@ -146,10 +147,44 @@ namespace Mudang.UI.Battle
             bool hitShown = false, animDone = false;
             StartCoroutine(Run(actor.PlayAnim("atk", attackFps, f =>
             {
-                if (!hitShown && (f >= impact || f < 0)) { hitShown = true; StartCoroutine(ApplyHits(hits)); }
+                if (!hitShown && (f >= impact || f < 0))
+                {
+                    hitShown = true;
+                    foreach (var id in hits.Select(h => h.Target).Distinct()) SlashEffect(actor, find(id));
+                    StartCoroutine(ApplyHits(hits));
+                }
             }), () => animDone = true));
             yield return new WaitUntil(() => animDone && hitShown);
             yield return new WaitForSeconds(multiHitGap * Mathf.Max(0, hits.Count - 1));
+        }
+
+        /// <summary>근거리 공격 이펙트 (뱀서 EFFECT · 보스 ATK_FX). 대상 몸 위에 공격 방향으로 한 번.</summary>
+        void SlashEffect(UnitView actor, UnitView target)
+        {
+            var frames = actor.Anim("effect");
+            if (frames == null || target == null || fxLayer == null) return;
+            var go = new GameObject("Slash", typeof(RectTransform), typeof(Image));
+            var rt = (RectTransform)go.transform;
+            rt.SetParent(fxLayer, false);
+            var body = actor.Body;
+            float s = Mathf.Abs(body.localScale.y);
+            rt.sizeDelta = body.rect.size * s;
+            rt.position = target.Body.position;
+            rt.localScale = new Vector3(actor.Facing > 0 ? -1 : 1, 1, 1); // 도트는 왼쪽을 보고 그려짐
+            var img = go.GetComponent<Image>();
+            img.preserveAspect = true;
+            img.raycastTarget = false;
+            StartCoroutine(EffectRoutine(img, frames));
+        }
+
+        IEnumerator EffectRoutine(Image img, Sprite[] frames)
+        {
+            foreach (var f in frames)
+            {
+                img.sprite = f;
+                yield return new WaitForSeconds(1f / effectFps);
+            }
+            Destroy(img.gameObject);
         }
 
         IEnumerator ApplyHits(List<BattleEvent> hits)

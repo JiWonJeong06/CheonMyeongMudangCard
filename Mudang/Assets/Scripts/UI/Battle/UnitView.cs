@@ -73,12 +73,15 @@ namespace Mudang.UI.Battle
         bool shownDowned;      // 화면에 쓰러진 것으로 보이는지 (연출 중에는 규칙 쪽 값보다 늦게 바뀜)
         Material bodyMat;      // 번쩍임 (Resources/FX/UIFlash)
         Coroutine flashing;
+        CanvasGroup group;     // 적이 쓰러지면 칸째로 사라지게
 
         void Awake()
         {
             defaultSprite = body.sprite;
             if (statusTip != null) statusTip.SetActive(false);
             bodyBasePos = body.rectTransform.anchoredPosition;
+            group = GetComponent<CanvasGroup>();
+            if (group == null) group = gameObject.AddComponent<CanvasGroup>();
             button.onClick.AddListener(() => onClick?.Invoke(this));
         }
 
@@ -324,16 +327,32 @@ namespace Mudang.UI.Battle
             hpText.text = downed ? Texts.T("unit.01") : $"{hp} / {Unit.MaxHp}";
         }
 
-        /// <summary>쓰러짐: 쓰러지는 그림을 끝까지 보이고 마지막 장면에 멈춤 (사라지지 않음).</summary>
+        /// <summary>
+        /// 쓰러짐 (2026-12-14 정지원): 아군은 쓰러진 자세로 남고, 적(원귀 · 귀신 · 보스)은 쓰러지는 그림 뒤 칸째로 사라짐.
+        /// </summary>
         public IEnumerator Fall()
         {
+            motions++; // 동작이 시작되기 전 한 프레임 사이에 Update가 쓰러진 자세(적은 사라짐)를 먼저 보이지 않게
             shownDowned = true;
-            yield return PlayAnim("die", 10f, null, hold: true);
+            try
+            {
+                yield return PlayAnim("die", 10f, null, hold: true);
+                if (Unit != null && !Unit.IsAlly)
+                    for (float t = 0; t < 0.35f; t += Time.deltaTime) { group.alpha = 1f - t / 0.35f; yield return null; }
+            }
+            finally { motions--; }
             ShowDownPose();
         }
 
         void ShowDownPose()
         {
+            if (Unit != null && !Unit.IsAlly)
+            {
+                group.alpha = 0f;
+                group.blocksRaycasts = false;
+                showingDown = true;
+                return;
+            }
             var f = Anim("die");
             if (f != null) body.sprite = f[f.Length - 1];
             body.color = f != null ? new Color(0.75f, 0.75f, 0.75f, 1f) : new Color(0.35f, 0.35f, 0.35f, 0.6f);
@@ -343,6 +362,8 @@ namespace Mudang.UI.Battle
         public void StandUp()
         {
             shownDowned = false;
+            group.alpha = 1f;
+            group.blocksRaycasts = true;
             showingDown = false;
             body.color = Color.white;
             if (idleFrames != null) body.sprite = idleFrames[0];

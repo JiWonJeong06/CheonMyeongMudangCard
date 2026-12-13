@@ -212,7 +212,8 @@ namespace Mudang.UI.Battle
             // 연출 중에는 칸을 다시 만들거나 새 값으로 바꾸지 않음 (끝나면 맞춤)
             var ids = battle.AllUnits.Select(u => u.UnitId).ToList();
             bool rebuild = unitViews.Count != ids.Count || unitViews.Any(v => !ids.Contains(v.Unit.UnitId));
-            if (rebuild && (!playing || unitViews.Count == 0)) BuildUnitViews();
+            bool fresh = rebuild && (!playing || unitViews.Count == 0);
+            if (fresh) BuildUnitViews();
             if (!playing)
                 foreach (var v in unitViews) v.Bind(battle.FindUnit(v.Unit.UnitId), OnUnitClicked, OnUnitHover);
 
@@ -220,7 +221,7 @@ namespace Mudang.UI.Battle
             var coop = RunSession.Coop;
             int showCard = mine ? selectedCard : (inRun ? coop.SelectedCard : -1);
             int showTarget = mine ? -1 : (inRun ? coop.SelectedTarget : -1);
-            if (!playing)
+            if (!playing || fresh) // 막 만든 칸은 연출 중이어도 이름 · 체력을 한 번 채움
                 foreach (var v in unitViews)
                     v.Refresh(v.Unit == battle.CurrentActor, mine ? IsSelectable(v.Unit) : v.Unit.UnitId == showTarget);
 
@@ -479,8 +480,11 @@ namespace Mudang.UI.Battle
             var news = battle.Events.Where(e => e.Seq > fxSeq).ToList();
             if (news.Count > 0) fxSeq = news[news.Count - 1].Seq;
             if (fx != null) fxQueue.AddRange(news);
+            // 연출할 게 있으면 먼저 「연출 중」으로: 칸이 결과(쓰러짐 · 체력)를 미리 보이지 않게
+            bool start = fx != null && fxQueue.Count > 0 && !playing;
+            if (start) playing = true;
             Refresh();
-            if (fx != null && fxQueue.Count > 0 && !playing) StartCoroutine(PlayQueue());
+            if (start) StartCoroutine(PlayQueue());
         }
 
         System.Collections.IEnumerator PlayQueue()
