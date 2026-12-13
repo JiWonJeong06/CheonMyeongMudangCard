@@ -252,6 +252,7 @@ namespace Mudang.UI.Title
                 card.SetGlow(i == selectedSlot, selectedColor);
                 if (HasSelectButtons)
                 {
+                    selectButtons[i].gameObject.SetActive(lobby.IsMulti); // 혼자 하기는 처음부터 세 자리 모두 내 자리라 [선택] 필요 없음 (2026-12-14 정지원)
                     bool takenByOther = s.Owner[i] != LobbyState.NoPlayer && s.Owner[i] != me;
                     selectButtons[i].interactable = !takenByOther;
                     bool mine = s.Owner[i] == me;
@@ -312,7 +313,7 @@ namespace Mudang.UI.Title
             {
                 illustrationText.text = "";
                 if (illustrationImage != null) illustrationImage.enabled = false;
-                descriptionText.text = Texts.T("lobby.14");
+                descriptionText.text = Texts.T(lobby.IsMulti ? "lobby.14" : "lobby.14_solo");
             }
 
             roomPanel.SetActive(lobby.IsMulti);

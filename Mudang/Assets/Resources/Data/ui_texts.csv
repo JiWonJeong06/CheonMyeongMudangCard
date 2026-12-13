@@ -95,6 +95,7 @@ lobby.slot_owner,{0} - {1},CharacterCardView.cs 자리 카드 위 판 (자리 - 
 lobby.tab_all,전체,LobbyScreen.cs 캐릭터 카드 탭
 lobby.13,{0}\n<size=40%>(일러스트 자리)</size>,LobbyScreen.cs
 lobby.14,"[선택]으로 자리에 앉고, 내 자리 카드를 누른 뒤 아래 캐릭터 카드를 눌러 놓아요.\n전방이 맨 앞(선두), 후방이 맨 뒤예요. 한 판 동안 바뀌지 않아요.",LobbyScreen.cs
+lobby.14_solo,"자리 카드를 누른 뒤 아래 캐릭터 카드를 눌러 놓아요.\n전방이 맨 앞(선두), 후방이 맨 뒤예요. 한 판 동안 바뀌지 않아요.",LobbyScreen.cs 혼자 하기 안내
 lobby.15,초대 코드  {0},LobbyScreen.cs
 lobby.16,들어온 사람\n,LobbyScreen.cs
 lobby.17,{0}{1} — 자리 {2},LobbyScreen.cs
