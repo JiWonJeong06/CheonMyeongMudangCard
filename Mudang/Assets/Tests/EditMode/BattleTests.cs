@@ -106,11 +106,11 @@ namespace Mudang.Tests
         {
             var db = Db();
             db.Enemies["same"] = new EnemyDef { Id = "same", Name = "같은속도", MaxHp = 50, Speed = 12, Row = EnemyRow.Front, Resist = new Resistances(0, 0, 0, 0) };
-            // 하영 속도 12, 신지현 8, 심여레 9
+            // 하영 속도 12 (공격), 신지현 10 (수호), 심여레 8 (지원) — 2026-12-14 직업군 속도
             var b = New(db, new[] { Ally(db, "shin_jihyun", 0), Ally(db, "ha_young", 1), Ally(db, "sim_yeore", 2) }, new[] { "same" });
             b.Start();
             var names = b.TurnOrder.Select(u => u.Name).ToList();
-            CollectionAssert.AreEqual(new[] { "하영", "같은속도", "심여레", "신지현" }, names);
+            CollectionAssert.AreEqual(new[] { "하영", "같은속도", "신지현", "심여레" }, names);
             Assert.AreEqual("하영", b.CurrentActor.Name);
         }
 
@@ -158,7 +158,7 @@ namespace Mudang.Tests
         // ---------- 방어도 · 보호막 · 피해 ----------
 
         [Test]
-        public void 방어도는_내다음차례에_사라지고_보호막이_방어도로_바뀜()
+        public void 방어도는_다음바퀴에_사라지고_보호막이_방어도로_바뀜()
         {
             var db = Db();
             var guard = Card(db, "guard", CardType.Skill, CardTarget.Self, 0, "block_self:N ; shield_self:M", 4, 10);
@@ -171,6 +171,27 @@ namespace Mudang.Tests
             b.EndTurn(a.UnitId); // 허수아비가 때림 (방어도 4가 먼저 막음, 보호막은 안 막음)
             Assert.AreEqual(10, a.Block, "방어도 4는 사라지고 보호막 10이 방어도 10이 됨 (더해지지 않음)");
             Assert.AreEqual(0, a.Shield);
+        }
+
+        [Test]
+        public void 보호막은_내차례가_아니라_한바퀴가_끝나야_방어도로()
+        {
+            // 2026-12-14 정지원: 보호막 · 방어도는 「한 바퀴」 기준
+            var db = Db();
+            var guard = Card(db, "guard", CardType.Skill, CardTarget.Self, 0, "shield_self:N", 10);
+            var b = New(db, new[] { Ally(db, "ha_young", 0), Ally(db, "sim_yeore", 1) }, new[] { "dummy" });
+            b.Start();
+            var ha = Cur(b);
+            Assert.AreEqual("하영", ha.Name);
+            b.PlayCard(ha.UnitId, Give(b, guard, 1).InstanceId);
+            b.EndTurn(ha.UnitId);
+            while (b.State == BattleState.Running && Cur(b).Name != "심여레") b.EndTurn(Cur(b).UnitId);
+            Assert.AreEqual(1, b.Round, "아직 같은 바퀴");
+            Assert.AreEqual(10, ha.Shield, "같은 바퀴 안에서는 보호막 그대로");
+            b.EndTurn(Cur(b).UnitId);
+            Assert.AreEqual(2, b.Round);
+            Assert.AreEqual(10, ha.Block, "새 바퀴가 시작되면 방어도로");
+            Assert.AreEqual(0, ha.Shield);
         }
 
         [Test]

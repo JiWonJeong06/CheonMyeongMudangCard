@@ -254,6 +254,8 @@ namespace Mudang.Core.Battle
         void BeginRound()
         {
             Round++;
+            // 새 바퀴: 모두의 방어도가 사라지고 보호막이 방어도로 바뀐다 (더해지지 않음, 한 바퀴 동안 유지)
+            foreach (var u in Allies.Cast<Unit>().Concat(Enemies)) { u.Block = u.Shield; u.Shield = 0; }
             turnOrder = AllUnits.ToList();
             turnOrder.Sort(CompareTurnOrder);
             turnIndex = -1;
@@ -293,9 +295,7 @@ namespace Mudang.Core.Battle
 
         void StartTurn(Unit u)
         {
-            // 방어도는 내 다음 차례가 시작될 때 사라지고, 보호막이 방어도로 바뀐다 (더해지지 않음)
-            u.Block = u.Shield;
-            u.Shield = 0;
+            // 방어도 · 보호막은 내 차례가 아니라 새 바퀴가 시작될 때 바뀜 (BeginRound, 2026-12-14 정지원)
             u.Undying = false;
             u.Counter = 0;
             foreach (var a in Allies) if (a.CoveredBy == u) a.CoveredBy = null;

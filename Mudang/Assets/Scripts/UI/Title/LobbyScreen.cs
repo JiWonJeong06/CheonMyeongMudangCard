@@ -41,6 +41,10 @@ namespace Mudang.UI.Title
         [Tooltip("전체 · 수호 · 공격 · 지원")]
         [SerializeField] Button[] tabButtons = new Button[4];
         [SerializeField] TMP_Text[] tabLabels = new TMP_Text[4];
+        [SerializeField] Button ownedButton;        // 「보유 중 □」: 켜면 해금한 캐릭터만 (2026-12-14 정지원)
+        [SerializeField] TMP_Text ownedLabel;
+        [SerializeField] Image ownedCheck;          // 네모 안 표시 (켜졌을 때만 보임)
+        bool ownedOnly;
         [SerializeField] Color tabOn = new Color(0.85f, 0.65f, 0.3f);
         [SerializeField] Color tabOff = new Color(0.27f, 0.25f, 0.33f);
 
@@ -116,6 +120,7 @@ namespace Mudang.UI.Title
                 int k = i;
                 if (tabButtons[i] != null) tabButtons[i].onClick.AddListener(() => { tab = k; BuildOrder(); Refresh(); if (faceScroll != null) faceScroll.horizontalNormalizedPosition = 0f; });
             }
+            if (ownedButton != null) ownedButton.onClick.AddListener(() => { ownedOnly = !ownedOnly; BuildOrder(); Refresh(); if (faceScroll != null) faceScroll.horizontalNormalizedPosition = 0f; });
             startButton.onClick.AddListener(OnStart);
             backButton.onClick.AddListener(() => onBack?.Invoke());
             savedRunButton.onClick.AddListener(ToggleSavedRun);
@@ -186,7 +191,11 @@ namespace Mudang.UI.Title
         }
 
         /// <summary>직업군 → 해금 → 잠김 → 준비 중 → 가나다 (2026-12-14 정지원). 탭이 고른 직업군만.</summary>
-        void BuildOrder() => order = Order(GameData.Db, tab);
+        void BuildOrder()
+        {
+            order = Order(GameData.Db, tab);
+            if (ownedOnly) order = order.Where(c => !c.Upcoming && MetaStore.IsUnlocked(c.Id)).ToArray();
+        }
 
         /// <summary>도감과 같은 순서. tab 0 = 전체, 1~3 = 수호 · 공격 · 지원, 4~7 = 소속(천명 · 인명 · 지명 · 호연파, 도감만).
         /// 대기실(lobby)에는 이름이 아직 없는 캐릭터(「???」)를 뺌.</summary>
@@ -284,6 +293,12 @@ namespace Mudang.UI.Title
             {
                 if (tabButtons[i] == null) continue;
                 tabButtons[i].image.color = i == tab ? tabOn : tabOff;
+                if (i == 0 && ownedButton != null)
+                {
+                    ownedButton.image.color = ownedOnly ? tabOn : tabOff;
+                    if (ownedLabel != null) ownedLabel.text = Texts.T("lobby.owned");
+                    if (ownedCheck != null) ownedCheck.enabled = ownedOnly;
+                }
                 if (tabLabels[i] != null) tabLabels[i].text = i == 0 ? Texts.T("lobby.tab_all") : Korean.Name((ClassRole)(i - 1));
             }
 
