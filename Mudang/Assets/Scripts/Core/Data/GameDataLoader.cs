@@ -45,7 +45,7 @@ namespace Mudang.Core.Data
             foreach (var row in Csv.ParseWithHeader(text))
             {
                 var at = $"characters.csv {row.LineNumber}번째 줄";
-                var c = new CharacterDef { Id = row["아이디"], Name = row["이름"], Memo = row["메모"] };
+                var c = new CharacterDef { Id = row["아이디"], Name = row["이름"], Memo = row["메모"], Description = row["설명"] };
                 if (!Korean.TryRole(row["직업군"], out c.Role)) r.Errors.Add($"{at}: 직업군 「{row["직업군"]}」을 모름");
                 if (!Korean.TryKind(row["공격유형"], out c.Kind)) r.Errors.Add($"{at}: 공격유형 「{row["공격유형"]}」을 모름");
                 c.MaxHp = Int(row, "체력", at, r);

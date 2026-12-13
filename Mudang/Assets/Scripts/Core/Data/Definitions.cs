@@ -25,6 +25,8 @@ namespace Mudang.Core.Data
     public sealed class CharacterDef
     {
         public string Id, Name, Memo;
+        /// <summary>대기실 설명 칸에 보이는 짧은 소개 (CSV 「설명」).</summary>
+        public string Description;
         public ClassRole Role;
         public AttackKind Kind;
         public int MaxHp, Speed, EnergyPerTurn, EnergyMax, HandSize;

@@ -225,6 +225,7 @@ namespace Mudang.UI.Title
                 }
                 else art = null;
                 illustrationText.text = art != null ? "" : Texts.T("lobby.13", d.Name);
+                descriptionText.paragraphSpacing = 14;
                 descriptionText.text = Describe(db, d);
             }
             else
@@ -257,11 +258,10 @@ namespace Mudang.UI.Title
         static string Describe(GameDatabase db, CharacterDef d)
         {
             string kind = d.Kind == AttackKind.Physical ? Texts.T("lobby.24") : Texts.T("lobby.25");
-            string range = d.Range == AttackRange.Melee ? Texts.T("lobby.26") : Texts.T("lobby.27");
-            var unique = db.Cards.Values.Where(c => c.OwnerCharacterId == d.Id).Select(c => c.Name);
-            return $"<b>{d.Name}</b>  {Korean.Name(d.Role)} · {range} {kind}\n" +
-                   Texts.T("lobby.28", d.MaxHp, d.Speed, d.EnergyPerTurn, d.HandSize) +
-                   Texts.T("lobby.29", string.Join(", ", unique));
+            return Texts.T("lobby.desc_name", d.Name) + "\n" +
+                   Texts.T("lobby.desc_role", Korean.Name(d.Role), kind) + "\n" +
+                   Texts.T("lobby.28", d.MaxHp, d.Speed, d.EnergyPerTurn, d.HandSize).TrimEnd('\n') + "\n" +
+                   d.Description;
         }
     }
 }

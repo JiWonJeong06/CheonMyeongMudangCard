@@ -98,7 +98,9 @@ lobby.25,마법,LobbyScreen.cs
 lobby.26,근거리,LobbyScreen.cs
 lobby.27,원거리,LobbyScreen.cs
 lobby.28,체력 {0}   속도 {1}   에너지 {2}/턴   손패 {3}\n,LobbyScreen.cs
-lobby.29,고유 카드: {0},LobbyScreen.cs
+lobby.29,고유 카드: {0},LobbyScreen.cs (지금 안 씀)
+lobby.desc_name,"<font=""Hahmlet-Black SDF""><size=350%>{0}</size></font>",LobbyScreen.cs 설명 칸 이름 (제목 글꼴 · 3.5배)
+lobby.desc_role,{0} · {1},LobbyScreen.cs 설명 칸 직업군 • 물리/마법
 settings.01,소리 크기 {0}%,SettingsScreen.cs
 title.01,버전 {0},TitleScreen.cs
 title.02,연결 중…,TitleScreen.cs
