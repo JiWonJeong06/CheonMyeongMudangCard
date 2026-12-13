@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Linq;
 using Mudang.Core.Data;
 using Mudang.Data;
 using Mudang.Run;
@@ -19,6 +20,10 @@ namespace Mudang.UI.Title
         [SerializeField] TMP_Text[] tabLabels = new TMP_Text[8];
         [SerializeField] TMP_Text roleGroupLabel;
         [SerializeField] TMP_Text storyGroupLabel;
+        [SerializeField] Button ownedButton;        // 「보유 중 □」: 켜면 해금한 캐릭터만 (대기실과 같은 버튼)
+        [SerializeField] TMP_Text ownedLabel;
+        [SerializeField] Image ownedCheck;
+        bool ownedOnly;
         [SerializeField] Color tabOn = new Color(0.85f, 0.65f, 0.3f);
         [SerializeField] Color tabOff = new Color(0.27f, 0.25f, 0.33f);
         [SerializeField] Button[] cardButtons = new Button[13];
@@ -62,6 +67,7 @@ namespace Mudang.UI.Title
                 int k = i;
                 cardButtons[i].onClick.AddListener(() => { if (k < order.Length) { selected = order[k].Id; messageText.text = ""; Refresh(); } });
             }
+            if (ownedButton != null) ownedButton.onClick.AddListener(() => { ownedOnly = !ownedOnly; Refresh(); });
             unlockButton.onClick.AddListener(OnUnlock);
             backButton.onClick.AddListener(() => { gameObject.SetActive(false); onBack?.Invoke(); });
         }
@@ -93,10 +99,17 @@ namespace Mudang.UI.Title
         {
             var db = GameData.Db;
             order = LobbyScreen.Order(db, tab, lobby: false);
+            if (ownedOnly) order = order.Where(c => !c.Upcoming && MetaStore.IsUnlocked(c.Id)).ToArray();
             if (selected == null || Array.FindIndex(order, c => c.Id == selected) < 0) selected = order.Length > 0 ? order[0].Id : null;
 
             titleText.text = Texts.T("codex.title");
             coinsText.text = Texts.T("codex.coins", MetaStore.Coins);
+            if (ownedButton != null)
+            {
+                ownedButton.image.color = ownedOnly ? tabOn : tabOff;
+                if (ownedLabel != null) ownedLabel.text = Texts.T("lobby.owned");
+                if (ownedCheck != null) ownedCheck.enabled = ownedOnly;
+            }
             for (int i = 0; i < tabButtons.Length; i++)
             {
                 tabButtons[i].image.color = i == tab ? tabOn : tabOff;
