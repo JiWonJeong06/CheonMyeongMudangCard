@@ -14,7 +14,7 @@ namespace Mudang.UI.Title
     /// <summary>
     /// 대기실 + 캐릭터 선택 (정지원 스케치: 자리 1 · 2 · 3, 설명 칸, 캐릭터 카드 줄, 큰 일러스트, 오른쪽 위 게임 시작).
     /// 캐릭터 카드 (2026-12-14 정지원): 위 자리 카드 · 아래 작은 카드 모두 일러스트 + 이름 / 직업군.
-    /// 아래 줄은 [전체 · 수호 · 공격 · 지원] 탭, 순서는 수호 → 공격 → 지원, 그 안에서 가나다. 끝의 「?」는 나올 캐릭터(공격).
+    /// 아래 줄은 [전체 · 수호 · 공격 · 지원] 탭, 순서는 수호 → 공격 → 지원, 그 안에서 가나다. 「?」는 나올 캐릭터(수호 · 공격, 각 직업군 끝).
     /// 자리 아래 [선택] = 그 자리에 앉기(내 자리가 됨), [선택 취소] = 자리 비우기(캐릭터도 빠짐).
     /// 큰 자리 칸(카드) = 캐릭터를 바꿀 내 자리 고르기 → 얼굴을 누르면 놓기 · 내 자리끼리 옮기기 · 바꾸기.
     /// 혼자 하기는 처음부터 세 자리 모두 내 자리.
@@ -41,8 +41,8 @@ namespace Mudang.UI.Title
         [SerializeField] TMP_Text[] tabLabels = new TMP_Text[4];
         [SerializeField] Color tabOn = new Color(0.85f, 0.65f, 0.3f);
         [SerializeField] Color tabOff = new Color(0.27f, 0.25f, 0.33f);
-        [Tooltip("아직 없는 캐릭터 「?」 카드의 직업군 (2026-12-14 정지원: 딜러 = 공격)")]
-        [SerializeField] string[] upcomingRoles = { "공격" };
+        [Tooltip("아직 없는 캐릭터 「?」 카드의 직업군 (2026-12-14 정지원: 수호 1 · 딜러(공격) 1)")]
+        [SerializeField] string[] upcomingRoles = { "수호", "공격" };
 
         [Header("설명 · 큰 일러스트")]
         [SerializeField] TMP_Text illustrationText;
