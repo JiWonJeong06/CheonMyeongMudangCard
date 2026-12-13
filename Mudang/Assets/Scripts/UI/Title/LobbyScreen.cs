@@ -76,7 +76,8 @@ namespace Mudang.UI.Title
                     illustrationText.color = new Color(0.2f, 0.2f, 0.25f);
                     if (messageText != null) messageText.color = new Color(0.75f, 0.2f, 0.1f);
                     var panelColor = new Color(0.22f, 0.22f, 0.27f);
-                    var di = descriptionText != null ? descriptionText.transform.parent.GetComponent<Image>() : null; if (di != null) di.color = panelColor;
+                    var di = descriptionText != null ? descriptionText.transform.parent.GetComponent<Image>() : null; if (di != null) di.color = Color.clear;
+                    if (descriptionText != null) descriptionText.color = new Color(0.1f, 0.1f, 0.12f);
                     var ri = roomPanel != null ? roomPanel.GetComponent<Image>() : null; if (ri != null) ri.color = panelColor;
                 }
             }
