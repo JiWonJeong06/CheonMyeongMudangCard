@@ -83,7 +83,7 @@ lobby.10,누르면 맡기,LobbyScreen.cs
 lobby.11, (나),LobbyScreen.cs
 lobby.12,\n<size=70%>자리 {0}</size>,LobbyScreen.cs
 lobby.13,{0}\n<size=40%>(일러스트 자리)</size>,LobbyScreen.cs
-lobby.14,"자리를 고르고, 아래 얼굴을 눌러 캐릭터를 놓아요.\n자리 1이 맨 앞(선두), 자리 3이 맨 뒤예요. 한 판 동안 바뀌지 않아요.",LobbyScreen.cs
+lobby.14,"자리 아래 [선택]을 눌러 자리를 먼저 고르고, 아래 얼굴을 눌러 캐릭터를 놓아요.\n자리 1이 맨 앞(선두), 자리 3이 맨 뒤예요. 한 판 동안 바뀌지 않아요.",LobbyScreen.cs
 lobby.15,초대 코드  {0},LobbyScreen.cs
 lobby.16,들어온 사람\n,LobbyScreen.cs
 lobby.17,{0}{1} — 자리 {2},LobbyScreen.cs
@@ -100,6 +100,11 @@ lobby.27,원거리,LobbyScreen.cs
 lobby.28,체력 {0}   속도 {1}   에너지 {2}/턴   손패 {3}\n,LobbyScreen.cs
 lobby.29,고유 카드: {0},LobbyScreen.cs (지금 안 씀)
 lobby.desc_name,"<font=""Hahmlet-Black SDF""><size=350%>{0}</size></font>",LobbyScreen.cs 설명 칸 이름 (제목 글꼴 · 3.5배)
+lobby.select,선택,LobbyScreen.cs 자리 칸 아래 버튼
+lobby.selected,선택됨,LobbyScreen.cs 고른 자리
+lobby.taken,다른 사람 자리,LobbyScreen.cs 멀티: 다른 사람이 맡은 자리
+lobby.select_first,먼저 자리 아래 [선택]을 눌러 자리를 골라 주세요,LobbyScreen.cs
+lobby.players_line,접속 {0}명   {1},LobbyScreen.cs 멀티 왼쪽 위 접속자 한 줄
 lobby.desc_role,{0} · {1},LobbyScreen.cs 설명 칸 직업군 • 물리/마법
 settings.01,소리 크기 {0}%,SettingsScreen.cs
 title.01,버전 {0},TitleScreen.cs

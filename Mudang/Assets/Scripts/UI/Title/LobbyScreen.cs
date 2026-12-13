@@ -13,8 +13,9 @@ namespace Mudang.UI.Title
 {
     /// <summary>
     /// 대기실 + 캐릭터 선택 (정지원 스케치: 자리 1 · 2 · 3, 설명 칸, 얼굴 9칸, 큰 일러스트, 오른쪽 위 게임 시작).
-    /// 자리를 누르면 그 자리를 고르고(비어 있으면 맡기), 얼굴을 누르면 고른 자리에 그 캐릭터를 놓는다.
-    /// 멀티면 왼쪽에 들어온 사람 목록과 초대 코드를 보여 준다.
+    /// 자리 아래 [선택]을 눌러 자리를 먼저 고르고(비어 있으면 맡기), 얼굴을 누르면 고른 자리에 그 캐릭터를 놓는다.
+    /// 자리 칸 자체를 누르면 그 자리 캐릭터를 보기만 한다.
+    /// 멀티도 같은 화면: 왼쪽 위 빈 곳에 초대 코드와 접속자를 한 줄로 보여 준다.
     /// </summary>
     public class LobbyScreen : MonoBehaviour
     {
@@ -27,6 +28,9 @@ namespace Mudang.UI.Title
         [SerializeField] Color otherColor = new Color(0.3f, 0.3f, 0.38f);
         [SerializeField] Color emptyColor = new Color(0.18f, 0.18f, 0.2f);
         [SerializeField] Color selectedColor = new Color(0.85f, 0.65f, 0.3f);
+        [Tooltip("자리 칸 아래 [선택] 버튼 (자리를 먼저 고름)")]
+        [SerializeField] Button[] selectButtons = new Button[3];
+        [SerializeField] TMP_Text[] selectLabels = new TMP_Text[3];
 
         [Header("얼굴 9칸 (캐릭터 순서대로, 남는 칸은 비움)")]
         [SerializeField] Button[] faceButtons = new Button[9];
@@ -83,10 +87,16 @@ namespace Mudang.UI.Title
             }
             var breezeBase = Resources.Load<Material>("IllustBreeze");
             if (illustrationImage != null && breezeBase != null) illustrationImage.material = breeze = new Material(breezeBase);
+            bool hasSelect = HasSelectButtons;
             for (int i = 0; i < slotButtons.Length; i++)
             {
                 int k = i;
-                slotButtons[i].onClick.AddListener(() => OnSlot(k));
+                if (hasSelect)
+                {
+                    slotButtons[i].onClick.AddListener(() => OnSlotPreview(k));
+                    selectButtons[i].onClick.AddListener(() => OnSelect(k));
+                }
+                else slotButtons[i].onClick.AddListener(() => OnSelect(k)); // [선택] 버튼 없는 예전 씬
             }
             for (int i = 0; i < faceButtons.Length; i++)
             {
@@ -94,10 +104,13 @@ namespace Mudang.UI.Title
                 faceButtons[i].onClick.AddListener(() => OnFace(k));
             }
             startButton.onClick.AddListener(OnStart);
-            releaseButton.onClick.AddListener(() => lobby?.Release(selectedSlot));
+            releaseButton.onClick.AddListener(() => { if (selectedSlot >= 0) lobby?.Release(selectedSlot); });
             backButton.onClick.AddListener(() => onBack?.Invoke());
             savedRunButton.onClick.AddListener(ToggleSavedRun);
         }
+
+        bool HasSelectButtons => selectButtons != null && selectButtons.Length == LobbyState.Slots && selectButtons.All(b => b != null)
+                                 && selectLabels != null && selectLabels.Length == LobbyState.Slots && selectLabels.All(t => t != null);
 
         /// <summary>저장한 판의 파티(자리 순서)로 고정하거나 풂.</summary>
         void ToggleSavedRun()
@@ -119,7 +132,7 @@ namespace Mudang.UI.Title
             // 대기실이 방 준비(초대 코드)보다 먼저 열릴 수 있음 → 방 상태가 바뀌어도 다시 그림
             if (SessionManager.Instance != null) { SessionManager.Instance.Changed -= Refresh; SessionManager.Instance.Changed += Refresh; }
             characterIds = GameData.Db.Characters.Keys.ToArray();
-            selectedSlot = 0;
+            selectedSlot = -1; // 자리를 먼저 골라야 캐릭터를 놓을 수 있음
             previewCharacter = null;
             messageText.text = "";
             gameObject.SetActive(true);
@@ -138,7 +151,16 @@ namespace Mudang.UI.Title
 
         void ShowMessage(string m) { if (messageText != null) messageText.text = m; }
 
-        void OnSlot(int slot)
+        /// <summary>자리 칸을 누름: 그 자리 캐릭터를 보기만 함.</summary>
+        void OnSlotPreview(int slot)
+        {
+            messageText.text = "";
+            previewCharacter = lobby.State.Character[slot];
+            Refresh();
+        }
+
+        /// <summary>[선택]: 이 자리를 고름 (비어 있으면 맡기).</summary>
+        void OnSelect(int slot)
         {
             selectedSlot = slot;
             messageText.text = "";
@@ -154,7 +176,8 @@ namespace Mudang.UI.Title
             var id = characterIds[index];
             previewCharacter = id;
             messageText.text = "";
-            if (lobby.State.Owner[selectedSlot] == lobby.LocalPlayer) lobby.Pick(selectedSlot, id);
+            if (selectedSlot < 0) ShowMessage(Texts.T("lobby.select_first"));
+            else if (lobby.State.Owner[selectedSlot] == lobby.LocalPlayer) lobby.Pick(selectedSlot, id);
             else ShowMessage(Texts.T("lobby.07"));
             Refresh();
         }
@@ -194,6 +217,13 @@ namespace Mudang.UI.Title
                 slotTexts[i].text = $"{SlotNames[i]}\n<size=130%>{ch}</size>\n{(lobby.IsMulti ? who : "")}";
                 slotButtons[i].image.color = i == selectedSlot ? selectedColor
                     : s.Owner[i] == me ? mineColor : s.Owner[i] == LobbyState.NoPlayer ? emptyColor : otherColor;
+                if (HasSelectButtons)
+                {
+                    bool takenByOther = s.Owner[i] != LobbyState.NoPlayer && s.Owner[i] != me;
+                    selectButtons[i].interactable = !takenByOther;
+                    selectButtons[i].image.color = i == selectedSlot ? selectedColor : new Color(0.27f, 0.25f, 0.33f);
+                    selectLabels[i].text = i == selectedSlot ? Texts.T("lobby.selected") : takenByOther ? Texts.T("lobby.taken") : Texts.T("lobby.select");
+                }
             }
 
             for (int i = 0; i < faceButtons.Length; i++)
@@ -206,7 +236,7 @@ namespace Mudang.UI.Title
                 faceTexts[i].text = c.Name + (inSlot >= 0 ? Texts.T("lobby.12", inSlot + 1) : "");
             }
 
-            var show = previewCharacter ?? s.Character[selectedSlot];
+            var show = previewCharacter ?? (selectedSlot >= 0 ? s.Character[selectedSlot] : null);
             if (show != null && db.Characters.TryGetValue(show, out var d))
             {
                 var art = Resources.Load<Sprite>("Illust/" + d.Id);
@@ -240,11 +270,11 @@ namespace Mudang.UI.Title
             {
                 var sm = SessionManager.Instance;
                 codeText.text = sm != null && sm.InSession ? Texts.T("lobby.15", sm.JoinCode) : "";
-                playersText.text = Texts.T("lobby.16") + string.Join("\n", s.Players.Select(p =>
-                    Texts.T("lobby.17", PlayerName(p), (p == me ? Texts.T("common.02") : ""), string.Join(", ", Enumerable.Range(0, 3).Where(i => s.Owner[i] == p).Select(i => i + 1)))));
+                playersText.text = Texts.T("lobby.players_line", s.Players.Count(),
+                    string.Join(" · ", s.Players.Select(p => PlayerName(p) + (p == me ? Texts.T("common.02") : ""))));
             }
 
-            releaseButton.gameObject.SetActive(lobby.IsMulti && s.Owner[selectedSlot] == me);
+            releaseButton.gameObject.SetActive(lobby.IsMulti && selectedSlot >= 0 && s.Owner[selectedSlot] == me);
             savedRunButton.gameObject.SetActive(lobby.IsMulti && lobby.IsHost && (RunSaveStore.Exists || s.Locked));
             savedRunLabel.text = s.Locked ? Texts.T("lobby.18") : Texts.T("lobby.19");
             startButton.gameObject.SetActive(lobby.IsHost);
