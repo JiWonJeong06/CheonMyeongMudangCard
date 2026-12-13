@@ -62,7 +62,14 @@ namespace Mudang.UI.Title
             if (illustrationImage == null && illustrationText != null)
             {
                 illustrationImage = illustrationText.transform.parent.GetComponent<Image>();
-                if (illustrationImage != null) { illustrationImage.color = Color.white; illustrationImage.preserveAspect = true; }
+                if (illustrationImage != null)
+                {
+                    illustrationImage.color = Color.white; illustrationImage.preserveAspect = true;
+                    var rt = (RectTransform)illustrationImage.transform; // 새 씬과 같은 자리 · 크기 (오른쪽 아래, 화면 1/3쯤)
+                    rt.anchorMin = rt.anchorMax = rt.pivot = new Vector2(0.5f, 0.5f);
+                    rt.anchoredPosition = new Vector2(490, -40); rt.sizeDelta = new Vector2(900, 1000);
+                    rt.SetAsFirstSibling();
+                }
             }
             for (int i = 0; i < slotButtons.Length; i++)
             {
@@ -191,7 +198,17 @@ namespace Mudang.UI.Title
             if (show != null && db.Characters.TryGetValue(show, out var d))
             {
                 var art = Resources.Load<Sprite>("Illust/" + d.Id);
-                if (illustrationImage != null) { illustrationImage.sprite = art; illustrationImage.enabled = art != null; }
+                if (illustrationImage != null)
+                {
+                    illustrationImage.sprite = art; illustrationImage.enabled = art != null;
+                    if (art != null) // 그림 아래쪽을 화면 바닥에 붙임 (가로 900 · 세로 최대 1000)
+                    {
+                        var rt = (RectTransform)illustrationImage.transform;
+                        float h = Mathf.Min(1000f, rt.sizeDelta.x * art.rect.height / art.rect.width);
+                        rt.sizeDelta = new Vector2(rt.sizeDelta.x, h);
+                        rt.anchoredPosition = new Vector2(rt.anchoredPosition.x, -540f + h / 2f);
+                    }
+                }
                 else art = null;
                 illustrationText.text = art != null ? "" : Texts.T("lobby.13", d.Name);
                 descriptionText.text = Describe(db, d);
