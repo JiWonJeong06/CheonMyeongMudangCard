@@ -56,6 +56,8 @@ namespace Mudang.UI.Title
         string previewCharacter;
         string[] characterIds;
 
+        Material breeze; // 일러스트 산들바람 · 숨쉬기 (Resources/IllustBreeze.mat, 값은 재질에서 조절)
+
         void Awake()
         {
             // 그림 칸이 연결 안 된 예전 씬이면: 일러스트 글자 상자의 바탕 그림을 그림 칸으로 씀
@@ -78,6 +80,8 @@ namespace Mudang.UI.Title
                     var ri = roomPanel != null ? roomPanel.GetComponent<Image>() : null; if (ri != null) ri.color = panelColor;
                 }
             }
+            var breezeBase = Resources.Load<Material>("IllustBreeze");
+            if (illustrationImage != null && breezeBase != null) illustrationImage.material = breeze = new Material(breezeBase);
             for (int i = 0; i < slotButtons.Length; i++)
             {
                 int k = i;
@@ -129,7 +133,7 @@ namespace Mudang.UI.Title
             gameObject.SetActive(false);
         }
 
-        void OnDestroy() => Close();
+        void OnDestroy() { Close(); if (breeze != null) Destroy(breeze); }
 
         void ShowMessage(string m) { if (messageText != null) messageText.text = m; }
 
@@ -208,6 +212,7 @@ namespace Mudang.UI.Title
                 if (illustrationImage != null)
                 {
                     illustrationImage.sprite = art; illustrationImage.enabled = art != null;
+                    if (breeze != null) breeze.SetTexture("_FlexTex", art != null ? Resources.Load<Texture2D>("IllustMask/" + d.Id) : null);
                     if (art != null) // 모든 캐릭터 화면 높이 그대로(1080), 화면 오른쪽 아래 구석에 붙임
                     {
                         var rt = (RectTransform)illustrationImage.transform;
