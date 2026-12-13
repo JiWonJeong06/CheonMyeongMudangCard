@@ -27,16 +27,21 @@ namespace Mudang.Tests
         }
 
         [Test]
-        public void 캐릭터_8명_직업군마다_물리_마법_한명씩()
+        public void 캐릭터_8명_수호2_공격3_지원3()
         {
             var db = Load().Database;
             Assert.AreEqual(8, db.Characters.Count);
-            foreach (ClassRole role in System.Enum.GetValues(typeof(ClassRole)))
+            var expected = new System.Collections.Generic.Dictionary<ClassRole, int>
+                { { ClassRole.Guardian, 2 }, { ClassRole.Attack, 3 }, { ClassRole.Support, 3 } };
+            foreach (var kv in expected)
             {
-                var members = db.Characters.Values.Where(c => c.Role == role).ToList();
-                Assert.AreEqual(2, members.Count, role.ToString());
-                Assert.AreEqual(1, members.Count(c => c.Kind == AttackKind.Physical), role.ToString());
+                var members = db.Characters.Values.Where(c => c.Role == kv.Key).ToList();
+                Assert.AreEqual(kv.Value, members.Count, kv.Key.ToString());
+                Assert.IsTrue(members.Any(c => c.Kind == AttackKind.Physical), kv.Key + " 물리");
+                Assert.IsTrue(members.Any(c => c.Kind == AttackKind.Magic), kv.Key + " 마법");
             }
+            Assert.AreEqual(AttackRange.Ranged, db.Characters["han_juwon"].Range);
+            Assert.AreEqual(AttackRange.Melee, db.Characters["ha_young"].Range);
         }
 
         [Test]
@@ -48,11 +53,12 @@ namespace Mudang.Tests
         }
 
         [Test]
-        public void 공통카드_직업군마다_8장()
+        public void 공통카드_수호8_공격16_지원8()
         {
             var db = Load().Database;
-            foreach (ClassRole role in System.Enum.GetValues(typeof(ClassRole)))
-                Assert.AreEqual(8, db.Cards.Values.Count(c => c.OwnerRole == role), role.ToString());
+            Assert.AreEqual(8, db.Cards.Values.Count(c => c.OwnerRole == ClassRole.Guardian));
+            Assert.AreEqual(16, db.Cards.Values.Count(c => c.OwnerRole == ClassRole.Attack));
+            Assert.AreEqual(8, db.Cards.Values.Count(c => c.OwnerRole == ClassRole.Support));
         }
 
         [Test]

@@ -48,6 +48,7 @@ namespace Mudang.Core.Data
                 var c = new CharacterDef { Id = row["아이디"], Name = row["이름"], Memo = row["메모"], Description = row["설명"] };
                 if (!Korean.TryRole(row["직업군"], out c.Role)) r.Errors.Add($"{at}: 직업군 「{row["직업군"]}」을 모름");
                 if (!Korean.TryKind(row["공격유형"], out c.Kind)) r.Errors.Add($"{at}: 공격유형 「{row["공격유형"]}」을 모름");
+                if (!Korean.TryRange(row["사거리"], out c.Range)) r.Errors.Add($"{at}: 사거리 「{row["사거리"]}」를 모름 (근거리 / 원거리)");
                 c.MaxHp = Int(row, "체력", at, r);
                 c.Speed = Int(row, "속도", at, r);
                 c.EnergyPerTurn = Int(row, "에너지_턴당", at, r);
@@ -129,8 +130,9 @@ namespace Mudang.Core.Data
                 if (!db.Cards.TryGetValue(cardId, out var card)) r.Errors.Add($"{at}: 카드 「{cardId}」가 cards.csv에 없음");
                 else if (ownerIsRole && card.OwnerRole != role)
                     r.Errors.Add($"{at}: 카드 「{cardId}」는 {owner} 공통 카드가 아님");
-                else if (ownerChar != null && card.OwnerCharacterId != ownerChar.Id)
-                    r.Errors.Add($"{at}: 카드 「{cardId}」는 {owner}의 고유 카드가 아님");
+                else if (ownerChar != null && card.OwnerCharacterId != ownerChar.Id
+                         && !(card.OwnerCharacterId == null && card.OwnerRole == ownerChar.Role)) // 캐릭터 줄에는 자기 고유 + 자기 직업군 공통 카드
+                    r.Errors.Add($"{at}: 카드 「{cardId}」는 {owner}의 고유 카드도 {Korean.Name(ownerChar.Role)} 공통 카드도 아님");
 
                 if (!db.StarterEntries.TryGetValue(owner, out var list))
                     db.StarterEntries[owner] = list = new List<(string, int)>();

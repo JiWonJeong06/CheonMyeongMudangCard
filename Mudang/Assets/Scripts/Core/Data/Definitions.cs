@@ -32,8 +32,8 @@ namespace Mudang.Core.Data
         public int MaxHp, Speed, EnergyPerTurn, EnergyMax, HandSize;
         public Resistances Resist;
 
-        /// <summary>근거리 · 원거리는 직업군이 정한다.</summary>
-        public AttackRange Range => Korean.RangeOf(Role);
+        /// <summary>근거리 · 원거리 (CSV 「사거리」). 직업군과 따로 정한다.</summary>
+        public AttackRange Range;
     }
 
     public sealed class CardDef

@@ -310,7 +310,7 @@ namespace Mudang.Core.Battle
             return new EnemyActionDef
             {
                 EnemyId = "mimic", Name = c.Name, Target = target, Effects = steps,
-                Range = Korean.RangeOf(ch.Role), Kind = ch.Kind,
+                Range = ch.Range, Kind = ch.Kind,
                 EffectScriptText = string.Join(" ; ", steps),
             };
         }

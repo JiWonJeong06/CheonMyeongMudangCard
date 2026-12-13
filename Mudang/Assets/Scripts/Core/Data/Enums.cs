@@ -3,13 +3,13 @@ using System.Collections.Generic;
 
 namespace Mudang.Core.Data
 {
-    /// <summary>직업군 (역할 4개).</summary>
-    public enum ClassRole { Tank, Melee, Ranged, Support }
+    /// <summary>직업군 3개: 수호 · 공격 · 지원 (2026-12-14 정지원 결정).</summary>
+    public enum ClassRole { Guardian, Attack, Support }
 
     /// <summary>물리 · 마법. 카드를 쓰는 캐릭터가 정한다.</summary>
     public enum AttackKind { Physical, Magic }
 
-    /// <summary>근거리 · 원거리. 직업군이 정한다.</summary>
+    /// <summary>근거리 · 원거리. 캐릭터마다 CSV 「사거리」로 정한다.</summary>
     public enum AttackRange { Melee, Ranged }
 
     /// <summary>카드 종류. Power = 지속 (전투 내내 효과).</summary>
@@ -52,8 +52,7 @@ namespace Mudang.Core.Data
     {
         static readonly Dictionary<string, ClassRole> roles = new Dictionary<string, ClassRole>
         {
-            { "탱커", ClassRole.Tank }, { "근접", ClassRole.Melee },
-            { "원거리", ClassRole.Ranged }, { "지원가", ClassRole.Support },
+            { "수호", ClassRole.Guardian }, { "공격", ClassRole.Attack }, { "지원", ClassRole.Support },
         };
 
         static readonly Dictionary<string, AttackKind> kinds = new Dictionary<string, AttackKind>
@@ -142,9 +141,6 @@ namespace Mudang.Core.Data
         public static bool TryStatus(string s, out DesignStatus v) => statuses.TryGetValue(s, out v);
         public static bool TryTier(string s, out EnemyTier v) => tiers.TryGetValue(s, out v);
         public static bool TryRow(string s, out EnemyRow v) => rows.TryGetValue(s, out v);
-
-        public static AttackRange RangeOf(ClassRole role) =>
-            role == ClassRole.Tank || role == ClassRole.Melee ? AttackRange.Melee : AttackRange.Ranged;
 
         public static string Name(ClassRole role)
         {
