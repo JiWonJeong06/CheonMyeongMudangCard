@@ -69,6 +69,13 @@ namespace Mudang.UI.Title
                     rt.anchorMin = rt.anchorMax = rt.pivot = new Vector2(0.5f, 0.5f);
                     rt.anchoredPosition = new Vector2(490, -40); rt.sizeDelta = new Vector2(900, 1000);
                     rt.SetAsFirstSibling();
+                    // 새 씬처럼 흰 바탕
+                    var bg = GetComponent<Image>(); if (bg != null) bg.color = Color.white;
+                    illustrationText.color = new Color(0.2f, 0.2f, 0.25f);
+                    if (messageText != null) messageText.color = new Color(0.75f, 0.2f, 0.1f);
+                    var panelColor = new Color(0.22f, 0.22f, 0.27f);
+                    var di = descriptionText != null ? descriptionText.transform.parent.GetComponent<Image>() : null; if (di != null) di.color = panelColor;
+                    var ri = roomPanel != null ? roomPanel.GetComponent<Image>() : null; if (ri != null) ri.color = panelColor;
                 }
             }
             for (int i = 0; i < slotButtons.Length; i++)
@@ -201,12 +208,13 @@ namespace Mudang.UI.Title
                 if (illustrationImage != null)
                 {
                     illustrationImage.sprite = art; illustrationImage.enabled = art != null;
-                    if (art != null) // 그림 아래쪽을 화면 바닥에 붙임 (가로 900 · 세로 최대 1000)
+                    if (art != null) // 모든 캐릭터 같은 높이(900), 화면 오른쪽 아래 구석에 붙임
                     {
                         var rt = (RectTransform)illustrationImage.transform;
-                        float h = Mathf.Min(1000f, rt.sizeDelta.x * art.rect.height / art.rect.width);
-                        rt.sizeDelta = new Vector2(rt.sizeDelta.x, h);
-                        rt.anchoredPosition = new Vector2(rt.anchoredPosition.x, -540f + h / 2f);
+                        const float h = 900f;
+                        float w = h * art.rect.width / art.rect.height;
+                        rt.sizeDelta = new Vector2(w, h);
+                        rt.anchoredPosition = new Vector2(960f - w / 2f, -540f + h / 2f);
                     }
                 }
                 else art = null;
