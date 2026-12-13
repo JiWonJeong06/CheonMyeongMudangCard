@@ -101,7 +101,10 @@ lobby.28,체력 {0}   속도 {1}   에너지 {2}/턴   손패 {3}\n,LobbyScreen.
 lobby.29,고유 카드: {0},LobbyScreen.cs (지금 안 씀)
 lobby.desc_name,"<font=""Hahmlet-Black SDF""><size=350%>{0}</size></font>",LobbyScreen.cs 설명 칸 이름 (제목 글꼴 · 3.5배)
 lobby.select,선택,LobbyScreen.cs 자리 칸 아래 버튼
-lobby.selected,선택됨,LobbyScreen.cs 고른 자리
+lobby.selected,선택됨,LobbyScreen.cs (지금 안 씀)
+lobby.unselect,선택 취소,LobbyScreen.cs 고른 자리 버튼 (다시 누르면 취소)
+lobby.host_named,{0} (방장),LobbyScreen.cs 닉네임 있는 방장
+title.nickname_hint,닉네임 (최대 10자),TitleScreen.cs 닉네임 칸 안내
 lobby.taken,다른 사람 자리,LobbyScreen.cs 멀티: 다른 사람이 맡은 자리
 lobby.select_first,먼저 자리 아래 [선택]을 눌러 자리를 골라 주세요,LobbyScreen.cs
 lobby.players_line,접속 {0}명   {1},LobbyScreen.cs 멀티 왼쪽 위 접속자 한 줄

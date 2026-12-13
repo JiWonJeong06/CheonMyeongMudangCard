@@ -28,6 +28,8 @@ namespace Mudang.UI.Title
         [SerializeField] Button soloButton;
         [SerializeField] Button hostButton;
         [SerializeField] TMP_InputField codeInput;
+        [Tooltip("멀티에서 다른 사람에게 보이는 닉네임 (이 PC에 저장)")]
+        [SerializeField] TMP_InputField nicknameInput;
         [SerializeField] Button joinButton;
         [SerializeField] Button modeBackButton;
         [SerializeField] TMP_Text modeMessage;
@@ -52,6 +54,16 @@ namespace Mudang.UI.Title
             modeBackButton.onClick.AddListener(() => Show(titlePanel));
             codeInput.characterLimit = 12;
             codeInput.contentType = TMP_InputField.ContentType.Alphanumeric;
+            if (nicknameInput != null)
+            {
+                nicknameInput.contentType = TMP_InputField.ContentType.Standard;
+                nicknameInput.lineType = TMP_InputField.LineType.SingleLine;
+                nicknameInput.characterLimit = LobbyState.MaxNameLength;
+                nicknameInput.text = Nickname.Current;
+                if (nicknameInput.placeholder is TMP_Text ph) ph.text = Texts.T("title.nickname_hint");
+                nicknameInput.onValueChanged.AddListener(Nickname.Save);
+                nicknameInput.onEndEdit.AddListener(_ => nicknameInput.SetTextWithoutNotify(Nickname.Current));
+            }
 
             if (SessionManager.Instance != null) SessionManager.Instance.Changed += Refresh;
             versionText.text = Texts.T("title.01", Application.version);

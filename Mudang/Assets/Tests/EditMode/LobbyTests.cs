@@ -16,7 +16,6 @@ namespace Mudang.Tests
             Assert.IsNotNull(s.CanStart());
             Assert.IsNull(s.Pick(0, 0, "a"));
             Assert.IsNull(s.Pick(0, 1, "b"));
-            Assert.IsNotNull(s.Pick(0, 2, "a"), "같은 캐릭터 둘");
             Assert.IsNotNull(s.Pick(0, 2, "zzz"), "없는 캐릭터");
             Assert.IsNull(s.Pick(0, 2, "c"));
             Assert.IsNull(s.CanStart());
@@ -81,6 +80,54 @@ namespace Mudang.Tests
             var copy = new LobbyState(Chars);
             Assert.IsTrue(copy.TryDecode(s.Encode()));
             Assert.IsTrue(copy.Locked);
+        }
+
+        [Test]
+        public void 닉네임_다듬기()
+        {
+            Assert.AreEqual("정지원", LobbyState.CleanName("  정지원 "));
+            Assert.AreEqual("abc", LobbyState.CleanName("a;b,c|=<>"), "주고받기 기호 · 글자 꾸밈 빼기");
+            Assert.AreEqual("가나다라마바사아자차", LobbyState.CleanName("가나다라마바사아자차카타"), "10자까지");
+            Assert.IsNull(LobbyState.CleanName("   "));
+            Assert.IsNull(LobbyState.CleanName(null));
+        }
+
+        [Test]
+        public void 닉네임_주고받기()
+        {
+            var s = new LobbyState(Chars);
+            s.AddPlayer(1);
+            s.SetName(0, "무당");
+            s.SetName(1, "<b>손님</b>");
+            s.SetName(7, "없는 사람");
+            var copy = new LobbyState(Chars);
+            Assert.IsTrue(copy.TryDecode(s.Encode()));
+            Assert.AreEqual("무당", copy.NameOf(0));
+            Assert.AreEqual("b손님/b", copy.NameOf(1));
+            Assert.IsNull(copy.NameOf(7));
+            Assert.IsTrue(copy.TryDecode("0;0,-1,-1;a,-,-;"), "닉네임 칸 없는 예전 글");
+            Assert.IsNull(copy.NameOf(0));
+            Assert.IsFalse(copy.TryDecode("0;0,-1,-1;a,-,-;;5=누구"), "방에 없는 사람 닉네임");
+            s.RemovePlayer(1);
+            Assert.IsNull(s.NameOf(1), "나가면 닉네임도 지움");
+        }
+
+        [Test]
+        public void 이미_있는_캐릭터는_옮기거나_서로_바꿈()
+        {
+            var s = new LobbyState(Chars);
+            for (int i = 0; i < 3; i++) s.Take(0, i);
+            s.Pick(0, 0, "a"); s.Pick(0, 2, "c");
+            Assert.IsNull(s.Pick(0, 1, "c"), "빈 자리로 옮김");
+            CollectionAssert.AreEqual(new[] { "a", "c", null }, s.PartyInSlotOrder());
+            Assert.IsNull(s.Pick(0, 1, "a"), "있던 캐릭터와 서로 바꿈");
+            CollectionAssert.AreEqual(new[] { "c", "a", null }, s.PartyInSlotOrder());
+
+            var m = new LobbyState(Chars);
+            m.AddPlayer(1);
+            m.Take(0, 0); m.Take(1, 1); m.Pick(1, 1, "b");
+            Assert.IsNotNull(m.Pick(0, 0, "b"), "다른 사람 자리 캐릭터는 못 가져옴");
+            Assert.AreEqual("b", m.Character[1]);
         }
     }
 }

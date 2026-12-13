@@ -42,11 +42,12 @@ namespace Mudang.Network
             {
                 State = new LobbyState(characterIds);
                 foreach (var id in NetworkManager.ConnectedClientsIds) State.AddPlayer(ToPlayer(id));
+                State.SetName(LocalPlayer, Nickname.Current);
                 NetworkManager.OnClientConnectedCallback += OnConnected;
                 NetworkManager.OnClientDisconnectCallback += OnDisconnected;
                 Publish();
             }
-            else OnShared(default, shared.Value);
+            else { OnShared(default, shared.Value); SetName(Nickname.Current); }
         }
 
         public override void OnNetworkDespawn()
@@ -92,6 +93,14 @@ namespace Mudang.Network
         public void Take(int slot) => TakeRpc(slot);
         public void Release(int slot) => ReleaseRpc(slot);
         public void Pick(int slot, string characterId) => PickRpc(slot, Array.IndexOf(characterIds, characterId));
+        public void SetName(string name) => SetNameRpc(new FixedString64Bytes(LobbyState.CleanName(name) ?? ""));
+
+        [Rpc(SendTo.Server)]
+        void SetNameRpc(FixedString64Bytes name, RpcParams p = default)
+        {
+            State.SetName(ToPlayer(p.Receive.SenderClientId), name.ToString());
+            Publish();
+        }
 
         [Rpc(SendTo.Server)]
         void TakeRpc(int slot, RpcParams p = default) => Answer(State.Take(ToPlayer(p.Receive.SenderClientId), slot), p);

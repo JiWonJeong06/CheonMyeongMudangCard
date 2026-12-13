@@ -51326,6 +51326,7 @@ MonoBehaviour:
   m_FallbackFontAssetTable:
   - {fileID: 11400000, guid: 70641a7980164fd47837247d1bd098a3, type: 2}
   - {fileID: 11400000, guid: dafcb404b777888459ce5b1f969cb68f, type: 2}
+  - {fileID: 11400000, guid: 41c3a99fe17b4b2469f04b7ed336534c, type: 2}
   m_FontWeightTable:
   - regularTypeface: {fileID: 0}
     italicTypeface: {fileID: 0}

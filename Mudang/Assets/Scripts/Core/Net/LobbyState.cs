@@ -26,6 +26,33 @@ namespace Mudang.Core.Net
         /// <summary>방에 있는 사람 (0 = 방장). 혼자 하기면 [0].</summary>
         public readonly List<int> Players = new List<int> { 0 };
 
+        /// <summary>사람별 닉네임 (없으면 화면에서 「방장 · 손님 N」).</summary>
+        public readonly Dictionary<int, string> Names = new Dictionary<int, string>();
+
+        public const int MaxNameLength = 10;
+
+        /// <summary>닉네임 다듬기: 주고받기 기호(; , | =)와 글자 꾸밈(&lt; &gt;) · 제어 문자를 빼고, 앞뒤 빈칸 없이 10자까지. 비면 null.</summary>
+        public static string CleanName(string name)
+        {
+            if (name == null) return null;
+            var sb = new StringBuilder();
+            foreach (var ch in name)
+                if (!char.IsControl(ch) && !char.IsSurrogate(ch) && ";,|=<>\\".IndexOf(ch) < 0) sb.Append(ch);
+            var s = sb.ToString().Trim();
+            if (s.Length > MaxNameLength) s = s.Substring(0, MaxNameLength).Trim();
+            return s.Length == 0 ? null : s;
+        }
+
+        /// <summary>닉네임 정하기 (방에 있는 사람만). 비우면 지움.</summary>
+        public void SetName(int player, string name)
+        {
+            if (!Players.Contains(player)) return;
+            var n = CleanName(name);
+            if (n == null) Names.Remove(player); else Names[player] = n;
+        }
+
+        public string NameOf(int player) => Names.TryGetValue(player, out var n) ? n : null;
+
         /// <summary>저장한 판 이어 하기: 캐릭터는 저장대로 고정, 자리만 고름.</summary>
         public bool Locked { get; private set; }
 
@@ -58,6 +85,7 @@ namespace Mudang.Core.Net
         public void RemovePlayer(int player)
         {
             Players.Remove(player);
+            Names.Remove(player);
             for (int i = 0; i < Slots; i++)
                 if (Owner[i] == player) { Owner[i] = NoPlayer; if (!Locked) Character[i] = null; }
         }
@@ -84,7 +112,11 @@ namespace Mudang.Core.Net
             return null;
         }
 
-        /// <summary>내 자리에 캐릭터 놓기. 다른 자리에 있는 캐릭터는 고를 수 없음.</summary>
+        /// <summary>
+        /// 내 자리에 캐릭터 놓기 (2026-12-13 정지원). 그 캐릭터가 내 다른 자리에 있으면 옮겨 오고,
+        /// 이 자리에 있던 캐릭터는 그 자리로 보냄 (서로 바꾸기, 이 자리가 비었으면 그냥 옮김).
+        /// 다른 사람 자리에 있는 캐릭터는 그 사람 동의 없이 못 가져옴.
+        /// </summary>
         public string Pick(int player, int slot, string characterId)
         {
             if (slot < 0 || slot >= Slots) return "없는 자리";
@@ -92,7 +124,12 @@ namespace Mudang.Core.Net
             if (Locked) return "저장한 판을 이어 해서 캐릭터는 바꿀 수 없어요";
             if (characterId == null || !validCharacters.Contains(characterId)) return "없는 캐릭터";
             for (int i = 0; i < Slots; i++)
-                if (i != slot && Character[i] == characterId) return "이미 파티에 있는 캐릭터예요";
+                if (i != slot && Character[i] == characterId)
+                {
+                    if (Owner[i] != player) return "다른 사람 자리에 있는 캐릭터예요";
+                    Character[i] = Character[slot]; // 서로 바꾸기 (비었으면 그 자리는 빔)
+                    break;
+                }
             Character[slot] = characterId;
             return null;
         }
@@ -118,7 +155,7 @@ namespace Mudang.Core.Net
         public List<string> PartyInSlotOrder() => Character.ToList();
 
         // ---------- 주고받기 (방장 → 모두) ----------
-        // 모양: 「사람,사람,..;주인,주인,주인;캐릭터,캐릭터,캐릭터」 (빈 캐릭터는 -)
+        // 모양: 「사람,사람,..;주인,주인,주인;캐릭터,캐릭터,캐릭터;L;사람=닉네임|사람=닉네임」 (빈 캐릭터는 -)
 
         public string Encode()
         {
@@ -127,6 +164,7 @@ namespace Mudang.Core.Net
             sb.Append(string.Join(",", Owner)).Append(';');
             sb.Append(string.Join(",", Character.Select(c => c ?? "-")));
             sb.Append(';').Append(Locked ? "L" : "");
+            sb.Append(';').Append(string.Join("|", Players.Where(Names.ContainsKey).Select(p => p + "=" + Names[p])));
             return sb.ToString();
         }
 
@@ -135,7 +173,7 @@ namespace Mudang.Core.Net
         {
             if (string.IsNullOrEmpty(text) || text.Length > 400) return false;
             var parts = text.Split(';');
-            if (parts.Length != 4 || (parts[3] != "" && parts[3] != "L")) return false;
+            if ((parts.Length != 4 && parts.Length != 5) || (parts[3] != "" && parts[3] != "L")) return false;
             var players = new List<int>();
             foreach (var s in parts[0].Split(','))
             {
@@ -151,8 +189,19 @@ namespace Mudang.Core.Net
                 if (!int.TryParse(owners[i], out o[i]) || (o[i] != NoPlayer && !players.Contains(o[i]))) return false;
                 if (chars[i] != "-" && !validCharacters.Contains(chars[i])) return false;
             }
+            var names = new Dictionary<int, string>();
+            if (parts.Length == 5 && parts[4] != "")
+                foreach (var pair in parts[4].Split('|'))
+                {
+                    int eq = pair.IndexOf('=');
+                    if (eq <= 0 || !int.TryParse(pair.Substring(0, eq), out int np) || !players.Contains(np)) return false;
+                    var n = CleanName(pair.Substring(eq + 1));
+                    if (n != null) names[np] = n;
+                }
             Players.Clear();
             Players.AddRange(players);
+            Names.Clear();
+            foreach (var kv in names) Names[kv.Key] = kv.Value;
             Locked = parts[3] == "L";
             for (int i = 0; i < Slots; i++)
             {

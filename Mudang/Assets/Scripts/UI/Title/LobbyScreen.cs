@@ -162,6 +162,11 @@ namespace Mudang.UI.Title
         /// <summary>[선택]: 이 자리를 고름 (비어 있으면 맡기).</summary>
         void OnSelect(int slot)
         {
+            if (slot == selectedSlot) // 다시 누르면 선택 취소 (놓은 캐릭터 · 맡은 자리는 그대로)
+            {
+                selectedSlot = -1; previewCharacter = null; messageText.text = "";
+                Refresh(); return;
+            }
             selectedSlot = slot;
             messageText.text = "";
             var s = lobby.State;
@@ -213,7 +218,7 @@ namespace Mudang.UI.Title
             for (int i = 0; i < LobbyState.Slots; i++)
             {
                 var ch = s.Character[i] != null ? db.Characters[s.Character[i]].Name : Texts.T("lobby.09");
-                string who = s.Owner[i] == LobbyState.NoPlayer ? Texts.T("lobby.10") : PlayerName(s.Owner[i]) + (s.Owner[i] == me ? Texts.T("lobby.11") : "");
+                string who = s.Owner[i] == LobbyState.NoPlayer ? Texts.T("lobby.10") : PlayerName(s, s.Owner[i]) + (s.Owner[i] == me ? Texts.T("lobby.11") : "");
                 slotTexts[i].text = $"{SlotNames[i]}\n<size=130%>{ch}</size>\n{(lobby.IsMulti ? who : "")}";
                 slotButtons[i].image.color = i == selectedSlot ? selectedColor
                     : s.Owner[i] == me ? mineColor : s.Owner[i] == LobbyState.NoPlayer ? emptyColor : otherColor;
@@ -222,7 +227,7 @@ namespace Mudang.UI.Title
                     bool takenByOther = s.Owner[i] != LobbyState.NoPlayer && s.Owner[i] != me;
                     selectButtons[i].interactable = !takenByOther;
                     selectButtons[i].image.color = i == selectedSlot ? selectedColor : new Color(0.27f, 0.25f, 0.33f);
-                    selectLabels[i].text = i == selectedSlot ? Texts.T("lobby.selected") : takenByOther ? Texts.T("lobby.taken") : Texts.T("lobby.select");
+                    selectLabels[i].text = i == selectedSlot ? Texts.T("lobby.unselect") : takenByOther ? Texts.T("lobby.taken") : Texts.T("lobby.select");
                 }
             }
 
@@ -271,7 +276,7 @@ namespace Mudang.UI.Title
                 var sm = SessionManager.Instance;
                 codeText.text = sm != null && sm.InSession ? Texts.T("lobby.15", sm.JoinCode) : "";
                 playersText.text = Texts.T("lobby.players_line", s.Players.Count(),
-                    string.Join(" · ", s.Players.Select(p => PlayerName(p) + (p == me ? Texts.T("common.02") : ""))));
+                    string.Join(" · ", s.Players.Select(p => PlayerName(s, p) + (p == me ? Texts.T("common.02") : ""))));
             }
 
             releaseButton.gameObject.SetActive(lobby.IsMulti && selectedSlot >= 0 && s.Owner[selectedSlot] == me);
@@ -283,7 +288,13 @@ namespace Mudang.UI.Title
             startLabel.text = why == null ? Texts.T("lobby.20") : Texts.T("lobby.21") + why + "</size>";
         }
 
-        static string PlayerName(int p) => p == 0 ? Texts.T("lobby.22") : Texts.T("lobby.23", p);
+        /// <summary>닉네임이 있으면 닉네임(방장은 「(방장)」을 붙임), 없으면 「방장 · 손님 N」.</summary>
+        static string PlayerName(LobbyState s, int p)
+        {
+            var n = s.NameOf(p);
+            if (n == null) return p == 0 ? Texts.T("lobby.22") : Texts.T("lobby.23", p);
+            return p == 0 ? Texts.T("lobby.host_named", n) : n;
+        }
 
         static string Describe(GameDatabase db, CharacterDef d)
         {
