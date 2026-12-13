@@ -47,6 +47,7 @@ namespace Mudang.UI.Battle
 
         [Header("글 · 버튼")]
         [SerializeField] TMP_Text roundText;
+        [SerializeField] float roundGap = 24f;             // 「N번째 바퀴」와 첫 순서 카드 사이
         [SerializeField] TMP_Text energyText;
         [SerializeField] TMP_Text promptText;
         [SerializeField] TMP_Text logText;
@@ -377,6 +378,17 @@ namespace Mudang.UI.Battle
                 bool on = i < order.Count;
                 orderItems[i].gameObject.SetActive(on);
                 if (on) orderItems[i].Set(order[i], order[i] == battle.CurrentActor, i < battle.TurnIndex);
+            }
+            // 「N번째 바퀴」는 순서 카드 바로 앞(왼쪽)에 (2026-12-14 정지원)
+            if (roundText != null && order.Count > 0)
+            {
+                LayoutRebuilder.ForceRebuildLayoutImmediate(turnOrderArea);
+                var first = (RectTransform)orderItems[0].transform;
+                var rt = roundText.rectTransform;
+                rt.pivot = new Vector2(1f, 0.5f);
+                roundText.alignment = TextAlignmentOptions.Right;
+                var left = first.TransformPoint(new Vector3(first.rect.xMin - roundGap, first.rect.center.y, 0));
+                rt.position = left;
             }
         }
 
