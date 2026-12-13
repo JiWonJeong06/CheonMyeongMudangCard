@@ -111,7 +111,7 @@ namespace Mudang.Tests
             Assert.AreEqual(65 + 20, a.MaxHp);
             Assert.AreEqual(12 + 2, a.Speed);
             Assert.AreEqual(db.Characters["ha_young"].Resist.Get(AttackRange.Melee, AttackKind.Magic) + 10, a.Resist.Get(AttackRange.Melee, AttackKind.Magic));
-            Assert.AreEqual(3, a.SpellPower, "하영은 마법 → 주술력");
+            Assert.AreEqual(3, a.AttackPower, "하영은 물리 → 공격력");
             Assert.AreEqual(3 + 1, a.Energy);
             Assert.AreEqual(5 + 1, a.Hand.Count);
         }

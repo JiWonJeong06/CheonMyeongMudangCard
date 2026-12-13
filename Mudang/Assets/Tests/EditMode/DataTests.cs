@@ -37,11 +37,12 @@ namespace Mudang.Tests
             {
                 var members = db.Characters.Values.Where(c => c.Role == kv.Key).ToList();
                 Assert.AreEqual(kv.Value, members.Count, kv.Key.ToString());
-                Assert.IsTrue(members.Any(c => c.Kind == AttackKind.Physical), kv.Key + " 물리");
-                Assert.IsTrue(members.Any(c => c.Kind == AttackKind.Magic), kv.Key + " 마법");
+                // 2026-12-14 정지원: 박규혁 · 하영 마법 → 물리 (수호는 둘 다 물리가 됨)
             }
             Assert.AreEqual(AttackRange.Ranged, db.Characters["han_juwon"].Range);
             Assert.AreEqual(AttackRange.Melee, db.Characters["ha_young"].Range);
+            Assert.AreEqual(AttackKind.Physical, db.Characters["park_gyuhyuk"].Kind);
+            Assert.AreEqual(AttackKind.Physical, db.Characters["ha_young"].Kind);
         }
 
         [Test]
