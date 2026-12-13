@@ -37,6 +37,7 @@ namespace Mudang.UI.Title
         [Header("캐릭터 카드 줄 (탭에 맞는 카드만 앞에서부터, 남는 칸은 숨김)")]
         [SerializeField] Button[] faceButtons = new Button[9];
         [SerializeField] CharacterCardView[] faceCards = new CharacterCardView[9];
+        [SerializeField] ScrollRect faceScroll;     // 얼굴 칸 줄: 10장만 보이고 나머지는 마우스 휠로 옆으로 (2026-12-14 정지원)
         [Tooltip("전체 · 수호 · 공격 · 지원")]
         [SerializeField] Button[] tabButtons = new Button[4];
         [SerializeField] TMP_Text[] tabLabels = new TMP_Text[4];
@@ -113,7 +114,7 @@ namespace Mudang.UI.Title
             for (int i = 0; i < tabButtons.Length; i++)
             {
                 int k = i;
-                if (tabButtons[i] != null) tabButtons[i].onClick.AddListener(() => { tab = k; BuildOrder(); Refresh(); });
+                if (tabButtons[i] != null) tabButtons[i].onClick.AddListener(() => { tab = k; BuildOrder(); Refresh(); if (faceScroll != null) faceScroll.horizontalNormalizedPosition = 0f; });
             }
             startButton.onClick.AddListener(OnStart);
             backButton.onClick.AddListener(() => onBack?.Invoke());
