@@ -137,14 +137,17 @@ namespace Mudang.Core.Net
         /// <summary>1명 = 3자리, 2명 = 2자리(그래야 상대가 1자리 이상), 3명 = 1자리.</summary>
         public int MaxSlotsPerPlayer => Slots - (Math.Min(Players.Count, Slots) - 1);
 
+        /// <summary>자리 이름 (2026-12-14 정지원: 전방 · 중앙 · 후방). 화면 글 lobby.01~03과 같게.</summary>
+        static readonly string[] SlotNames = { "전방", "중앙", "후방" };
+
         /// <summary>시작할 수 있으면 null, 아니면 이유.</summary>
         public string CanStart()
         {
             if (Players.Count > Slots) return "사람이 너무 많아요";
             for (int i = 0; i < Slots; i++)
             {
-                if (Owner[i] == NoPlayer) return $"자리 {i + 1}을 맡은 사람이 없어요";
-                if (Character[i] == null) return $"자리 {i + 1}의 캐릭터를 골라 주세요";
+                if (Owner[i] == NoPlayer) return $"{SlotNames[i]}을 맡은 사람이 없어요";
+                if (Character[i] == null) return $"{SlotNames[i]}의 캐릭터를 골라 주세요";
             }
             foreach (var p in Players)
                 if (SlotsOf(p) == 0) return "모든 사람이 자리를 하나 이상 맡아야 해요";

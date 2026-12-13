@@ -12,7 +12,9 @@ using UnityEngine.UI;
 namespace Mudang.UI.Title
 {
     /// <summary>
-    /// 대기실 + 캐릭터 선택 (정지원 스케치: 자리 1 · 2 · 3, 설명 칸, 얼굴 9칸, 큰 일러스트, 오른쪽 위 게임 시작).
+    /// 대기실 + 캐릭터 선택 (정지원 스케치: 자리 1 · 2 · 3, 설명 칸, 캐릭터 카드 줄, 큰 일러스트, 오른쪽 위 게임 시작).
+    /// 캐릭터 카드 (2026-12-14 정지원): 위 자리 카드 · 아래 작은 카드 모두 일러스트 + 이름 / 직업군.
+    /// 아래 줄은 [전체 · 수호 · 공격 · 지원] 탭, 순서는 수호 → 공격 → 지원, 그 안에서 가나다. 끝의 「?」는 나올 캐릭터(공격).
     /// 자리 아래 [선택] = 그 자리에 앉기(내 자리가 됨), [선택 취소] = 자리 비우기(캐릭터도 빠짐).
     /// 큰 자리 칸(카드) = 캐릭터를 바꿀 내 자리 고르기 → 얼굴을 누르면 놓기 · 내 자리끼리 옮기기 · 바꾸기.
     /// 혼자 하기는 처음부터 세 자리 모두 내 자리.
@@ -24,18 +26,23 @@ namespace Mudang.UI.Title
 
         [Header("자리 1 · 2 · 3")]
         [SerializeField] Button[] slotButtons = new Button[3];
-        [SerializeField] TMP_Text[] slotTexts = new TMP_Text[3];
-        [SerializeField] Color mineColor = new Color(0.25f, 0.45f, 0.35f);
-        [SerializeField] Color otherColor = new Color(0.3f, 0.3f, 0.38f);
-        [SerializeField] Color emptyColor = new Color(0.18f, 0.18f, 0.2f);
-        [SerializeField] Color selectedColor = new Color(0.85f, 0.65f, 0.3f);
+        [SerializeField] CharacterCardView[] slotCards = new CharacterCardView[3];
+        [SerializeField] Color selectedColor = new Color(1f, 0.82f, 0.3f);   // 캐릭터를 바꿀 자리 · 그 자리 캐릭터 카드 테두리
+        [SerializeField] Color inPartyColor = new Color(1f, 1f, 1f, 0.9f);   // 다른 자리에 놓인 캐릭터 카드 테두리
         [Tooltip("자리 칸 아래 [선택] 버튼 (자리를 먼저 고름)")]
         [SerializeField] Button[] selectButtons = new Button[3];
         [SerializeField] TMP_Text[] selectLabels = new TMP_Text[3];
 
-        [Header("얼굴 9칸 (캐릭터 순서대로, 남는 칸은 비움)")]
+        [Header("캐릭터 카드 줄 (탭에 맞는 카드만 앞에서부터, 남는 칸은 숨김)")]
         [SerializeField] Button[] faceButtons = new Button[9];
-        [SerializeField] TMP_Text[] faceTexts = new TMP_Text[9];
+        [SerializeField] CharacterCardView[] faceCards = new CharacterCardView[9];
+        [Tooltip("전체 · 수호 · 공격 · 지원")]
+        [SerializeField] Button[] tabButtons = new Button[4];
+        [SerializeField] TMP_Text[] tabLabels = new TMP_Text[4];
+        [SerializeField] Color tabOn = new Color(0.85f, 0.65f, 0.3f);
+        [SerializeField] Color tabOff = new Color(0.27f, 0.25f, 0.33f);
+        [Tooltip("아직 없는 캐릭터 「?」 카드의 직업군 (2026-12-14 정지원: 딜러 = 공격)")]
+        [SerializeField] string[] upcomingRoles = { "공격" };
 
         [Header("설명 · 큰 일러스트")]
         [SerializeField] TMP_Text illustrationText;
@@ -58,7 +65,9 @@ namespace Mudang.UI.Title
         Action onBack;
         int selectedSlot;
         string previewCharacter;
-        string[] characterIds;
+        string[] characterIds;      // 지금 탭에 보이는 카드 순서 (null = 「?」)
+        ClassRole?[] upcoming;      // 「?」 카드 직업군
+        int tab;                    // 0 전체, 1 수호, 2 공격, 3 지원
 
         Material breeze; // 일러스트 산들바람 · 숨쉬기 (Resources/IllustBreeze.mat, 값은 재질에서 조절)
 
@@ -103,6 +112,11 @@ namespace Mudang.UI.Title
                 int k = i;
                 faceButtons[i].onClick.AddListener(() => OnFace(k));
             }
+            for (int i = 0; i < tabButtons.Length; i++)
+            {
+                int k = i;
+                if (tabButtons[i] != null) tabButtons[i].onClick.AddListener(() => { tab = k; BuildOrder(); Refresh(); });
+            }
             startButton.onClick.AddListener(OnStart);
             backButton.onClick.AddListener(() => onBack?.Invoke());
             savedRunButton.onClick.AddListener(ToggleSavedRun);
@@ -130,7 +144,8 @@ namespace Mudang.UI.Title
             lobby.Refused += ShowMessage;
             // 대기실이 방 준비(초대 코드)보다 먼저 열릴 수 있음 → 방 상태가 바뀌어도 다시 그림
             if (SessionManager.Instance != null) { SessionManager.Instance.Changed -= Refresh; SessionManager.Instance.Changed += Refresh; }
-            characterIds = GameData.Db.Characters.Keys.ToArray();
+            tab = 0;
+            BuildOrder();
             selectedSlot = -1; // 캐릭터를 바꿀 내 자리 (큰 칸을 눌러 고름)
             previewCharacter = null;
             messageText.text = "";
@@ -171,9 +186,22 @@ namespace Mudang.UI.Title
             Refresh();
         }
 
+        /// <summary>수호 → 공격 → 지원, 같은 직업군은 가나다(「?」는 그 직업군 끝). 탭이 고른 직업군만.</summary>
+        void BuildOrder()
+        {
+            var list = GameData.Db.Characters.Values.Select(d => (role: d.Role, name: d.Name, id: d.Id))
+                .Concat((upcomingRoles ?? new string[0]).Select(r => Korean.TryRole(r, out var cr) ? cr : ClassRole.Attack)
+                    .Select(cr => (role: cr, name: "\uffff", id: (string)null)))
+                .Where(e => tab == 0 || (int)e.role == tab - 1)
+                .OrderBy(e => (int)e.role).ThenBy(e => e.name, StringComparer.Ordinal)
+                .ToList();
+            characterIds = list.Select(e => e.id).ToArray();
+            upcoming = list.Select(e => e.id == null ? (ClassRole?)e.role : null).ToArray();
+        }
+
         void OnFace(int index)
         {
-            if (index >= characterIds.Length) return;
+            if (index >= characterIds.Length || characterIds[index] == null) return;
             var id = characterIds[index];
             previewCharacter = id;
             messageText.text = "";
@@ -216,11 +244,12 @@ namespace Mudang.UI.Title
 
             for (int i = 0; i < LobbyState.Slots; i++)
             {
-                var ch = s.Character[i] != null ? db.Characters[s.Character[i]].Name : Texts.T("lobby.09");
                 string who = s.Owner[i] == LobbyState.NoPlayer ? Texts.T("lobby.10") : PlayerName(s, s.Owner[i]) + (s.Owner[i] == me ? Texts.T("lobby.11") : "");
-                slotTexts[i].text = $"{SlotNames[i]}\n<size=130%>{ch}</size>\n{(lobby.IsMulti ? who : "")}";
-                slotButtons[i].image.color = i == selectedSlot ? selectedColor
-                    : s.Owner[i] == me ? mineColor : s.Owner[i] == LobbyState.NoPlayer ? emptyColor : otherColor;
+                var card = slotCards[i];
+                if (s.Character[i] != null) card.Show(db.Characters[s.Character[i]]);
+                else card.ShowEmpty(Texts.T("lobby.09"));
+                card.SetHeader(SlotNames[i], lobby.IsMulti ? who : null);
+                card.SetGlow(i == selectedSlot, selectedColor);
                 if (HasSelectButtons)
                 {
                     bool takenByOther = s.Owner[i] != LobbyState.NoPlayer && s.Owner[i] != me;
@@ -234,11 +263,27 @@ namespace Mudang.UI.Title
             for (int i = 0; i < faceButtons.Length; i++)
             {
                 bool has = i < characterIds.Length;
-                faceButtons[i].interactable = has;
-                if (!has) { faceTexts[i].text = "?"; continue; }
+                faceButtons[i].gameObject.SetActive(has);
+                if (!has) continue;
+                var card = faceCards[i];
+                if (characterIds[i] == null)
+                {
+                    faceButtons[i].interactable = true; // 누르면 아무 일 없음 (꺼 두면 버튼이 회색으로 덮음)
+                    card.ShowUnknown(upcoming[i] ?? ClassRole.Attack);
+                    card.SetGlow(false, default);
+                    continue;
+                }
+                faceButtons[i].interactable = true;
                 var c = db.Characters[characterIds[i]];
                 int inSlot = Array.IndexOf(s.Character, c.Id);
-                faceTexts[i].text = c.Name + (inSlot >= 0 ? Texts.T("lobby.12", inSlot + 1) : "");
+                card.Show(c);
+                card.SetGlow(inSlot >= 0, inSlot == selectedSlot ? selectedColor : inPartyColor);
+            }
+            for (int i = 0; i < tabButtons.Length; i++)
+            {
+                if (tabButtons[i] == null) continue;
+                tabButtons[i].image.color = i == tab ? tabOn : tabOff;
+                if (tabLabels[i] != null) tabLabels[i].text = i == 0 ? Texts.T("lobby.tab_all") : Korean.Name((ClassRole)(i - 1));
             }
 
             var show = previewCharacter ?? (selectedSlot >= 0 ? s.Character[selectedSlot] : null);
