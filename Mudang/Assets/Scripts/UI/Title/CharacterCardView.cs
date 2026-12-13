@@ -43,16 +43,18 @@ namespace Mudang.UI.Title
             markText.text = sp != null ? "" : d.Name;
         }
 
-        /// <summary>나중에 나올 캐릭터 (준비 중): 그림 대신 「?」, 이름은 보여 줌.</summary>
-        public void ShowUnknown(ClassRole role, string name = "?")
+        /// <summary>나중에 나올 캐릭터 (준비 중): 그림이 있으면 어둡게 + 「준비 중」, 없으면 「?」. 이름은 보여 줌.</summary>
+        public void ShowUnknown(ClassRole role, string name = "?", string id = null)
         {
-            art.enabled = false;
-            art.color = Color.white;
+            var sp = id != null ? Resources.Load<Sprite>("IllustCard/" + id) : null;
+            art.sprite = sp;
+            art.enabled = sp != null;
+            art.color = sp != null ? new Color(0.3f, 0.3f, 0.34f) : Color.white;
             frame.color = RoleColor(role);
             Plate(true);
             nameText.text = name;
             roleText.text = Korean.Name(role);
-            markText.text = "?";
+            markText.text = sp != null ? Texts.T("card.upcoming") : "?";
         }
 
         /// <summary>잠긴 캐릭터 (2026-12-14 정지원): 그림을 어둡게, 가운데 「잠김 · 엽전 값」.</summary>

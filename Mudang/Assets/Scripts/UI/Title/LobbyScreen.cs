@@ -269,7 +269,7 @@ namespace Mudang.UI.Title
                 faceButtons[i].interactable = true; // 준비 중도 켜 둠: 누르면 아무 일 없음 (꺼 두면 버튼이 회색으로 덮음)
                 if (order[i].Upcoming)
                 {
-                    card.ShowUnknown(order[i].Role, order[i].Name);
+                    card.ShowUnknown(order[i].Role, order[i].Name, order[i].Id);
                     card.SetGlow(false, default);
                     continue;
                 }

@@ -112,6 +112,8 @@ namespace Mudang.Core.Data
     {
         public string Id, Name, Title, Profile, Quote, Story;
         public ClassRole Role;
+        /// <summary>물리 · 마법. 비어 있으면 아직 미정 (이름 미정 캐릭터).</summary>
+        public AttackKind? Kind;
         /// <summary>소속 (스토리): 천명 · 인명 · 지명 · 호연파.</summary>
         public string Group;
         /// <summary>이름이 아직 없는 캐릭터 (「???」). 대기실에는 안 보이고 도감에만.</summary>

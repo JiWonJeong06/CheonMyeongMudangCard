@@ -57,6 +57,12 @@ namespace Mudang.Core.Data
                 c.Group = row["소속"];
                 if (System.Array.IndexOf(HeroInfo.Groups, c.Group) < 0) r.Errors.Add($"{at}: 소속은 천명 / 호연파 / 지명 / 인명 중 하나");
                 if (!Korean.TryRole(row["직업군"], out c.Role)) r.Errors.Add($"{at}: 직업군 「{row["직업군"]}」을 모름");
+                var kind = row["공격유형"].Trim();
+                if (kind != "")
+                {
+                    if (Korean.TryKind(kind, out var k)) c.Kind = k;
+                    else r.Errors.Add($"{at}: 공격유형 「{kind}」을 모름 (물리 / 마법 / 빈칸)");
+                }
                 var price = row["해금"].Trim();
                 if (price == "기본") c.Price = 0;
                 else if (price == "준비 중") c.Price = -1;
@@ -64,7 +70,7 @@ namespace Mudang.Core.Data
                 if (db.Characters.TryGetValue(c.Id, out var def))
                 {
                     if (c.Upcoming) r.Errors.Add($"{at}: 이미 있는 캐릭터는 준비 중일 수 없음");
-                    if (def.Role != c.Role || def.Name != c.Name) r.Errors.Add($"{at}: 이름 · 직업군이 characters.csv와 다름");
+                    if (def.Role != c.Role || def.Name != c.Name || c.Kind != def.Kind) r.Errors.Add($"{at}: 이름 · 직업군 · 공격유형이 characters.csv와 다름");
                 }
                 else if (!c.Upcoming) r.Errors.Add($"{at}: characters.csv에 없는 캐릭터는 「준비 중」이어야 함");
                 db.HeroInfos.Add(c);

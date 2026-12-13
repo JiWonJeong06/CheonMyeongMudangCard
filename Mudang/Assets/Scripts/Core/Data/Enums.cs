@@ -123,6 +123,7 @@ namespace Mudang.Core.Data
         public static string Name(EquipSlot v) { foreach (var kv in slots) if (kv.Value == v) return kv.Key; return v.ToString(); }
         public static string Name(NodeType v) { foreach (var kv in nodeTypes) if (kv.Value == v) return kv.Key; return v.ToString(); }
         public static string Name(Rarity v) { foreach (var kv in rarities) if (kv.Value == v) return kv.Key; return v.ToString(); }
+        public static string Name(AttackKind v) { foreach (var kv in kinds) if (kv.Value == v) return kv.Key; return v.ToString(); }
 
         public static bool TryRange(string s, out AttackRange v) => ranges.TryGetValue(s, out v);
         public static bool TryEnemyTarget(string s, out EnemyTarget v) => enemyTargets.TryGetValue(s, out v);

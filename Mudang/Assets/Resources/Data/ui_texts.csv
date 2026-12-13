@@ -212,6 +212,7 @@ fx.intro.battle,전투 시작,BattleFx.cs 전투 시작 글자 (일반)
 fx.intro.elite,엘리트 전투,BattleFx.cs 전투 시작 글자
 fx.intro.boss,보스 전투,BattleFx.cs 전투 시작 글자
 lobby.locked,잠김 — 타이틀 [도감]에서 엽전 {1}으로 해금,LobbyScreen.cs
+card.upcoming,<size=40%>준비 중</size>,CharacterCardView.cs
 card.locked,"<size=40%>잠김\n엽전 {0}</size>",CharacterCardView.cs
 title.codex,도감,TitleScreen 버튼
 codex.title,도감,CodexScreen.cs

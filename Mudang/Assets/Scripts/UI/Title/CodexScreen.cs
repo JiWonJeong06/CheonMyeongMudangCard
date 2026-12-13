@@ -110,7 +110,7 @@ namespace Mudang.UI.Title
                 cardButtons[i].gameObject.SetActive(has);
                 if (!has) continue;
                 var c = order[i];
-                if (c.Upcoming) cards[i].ShowUnknown(c.Role, c.Name);
+                if (c.Upcoming) cards[i].ShowUnknown(c.Role, c.Name, c.Id);
                 else if (MetaStore.IsUnlocked(c.Id)) cards[i].Show(db.Characters[c.Id]);
                 else cards[i].ShowLocked(db.Characters[c.Id], c.Price);
                 cards[i].SetGlow(c.Id == selected, selectedColor);
@@ -119,7 +119,7 @@ namespace Mudang.UI.Title
             var info = Find(selected);
             if (info == null) return;
             bool unlocked = !info.Upcoming && MetaStore.IsUnlocked(info.Id);
-            nameText.text = Texts.T("codex.name", info.Name, Korean.Name(info.Role) + " · " + info.Group);
+            nameText.text = Texts.T("codex.name", info.Name, Korean.Name(info.Role) + (info.Kind.HasValue ? " · " + Korean.Name(info.Kind.Value) : "") + " · " + info.Group);
             var lines = string.IsNullOrEmpty(info.Profile) ? $"<b>{info.Title}</b>" : Texts.T("codex.info", info.Title, info.Profile);
             if (!string.IsNullOrEmpty(info.Quote)) lines += "\n\n" + Texts.T("codex.quote", info.Quote);
             lines += "\n\n" + info.Story;
@@ -131,7 +131,7 @@ namespace Mudang.UI.Title
             sinnaerimNote.text = Texts.T("codex.sin_note");
 
             // 큰 일러스트: 대기실과 같은 크기 (화면 높이 그대로, 오른쪽 아래 구석). 글 · 버튼은 왼쪽 칸과 아래 카드 줄에
-            var art = info.Upcoming ? null : Resources.Load<Sprite>("Illust/" + info.Id);
+            var art = Resources.Load<Sprite>("Illust/" + info.Id); // 준비 중이어도 그림이 있으면 보여 줌
             illustrationImage.sprite = art;
             illustrationImage.enabled = art != null;
             illustrationImage.color = Color.white; // 잠겨도 큰 일러스트는 어둡게 안 함 (카드 그림만 어둡게, 2026-12-14 정지원)
