@@ -27,6 +27,15 @@ namespace Mudang.Tests
         }
 
         [Test]
+        public void 적은_모두_직업군이_있음()
+        {
+            var db = Load().Database;
+            Assert.AreEqual(ClassRole.Guardian, db.Enemies["songaksi"].Class);
+            Assert.AreEqual(ClassRole.Support, db.Enemies["changgwi"].Class);
+            Assert.AreEqual(ClassRole.Attack, db.Enemies["eoksoe"].Class);
+        }
+
+        [Test]
         public void 캐릭터_8명_수호2_공격3_지원3()
         {
             var db = Load().Database;

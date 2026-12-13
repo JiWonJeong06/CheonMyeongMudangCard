@@ -187,7 +187,7 @@ namespace Mudang.UI.Title
         /// <summary>직업군 → 해금 → 잠김 → 준비 중 → 가나다 (2026-12-14 정지원). 탭이 고른 직업군만.</summary>
         void BuildOrder() => order = Order(GameData.Db, tab);
 
-        /// <summary>도감과 같은 순서. tab 0 = 전체, 1~3 = 수호 · 공격 · 지원, 4~7 = 소속(천명 · 호연파 · 지명 · 인명, 도감만).
+        /// <summary>도감과 같은 순서. tab 0 = 전체, 1~3 = 수호 · 공격 · 지원, 4~7 = 소속(천명 · 인명 · 지명 · 호연파, 도감만).
         /// 대기실(lobby)에는 이름이 아직 없는 캐릭터(「???」)를 뺌.</summary>
         public static HeroInfo[] Order(GameDatabase db, int tab, bool lobby = true) =>
             db.HeroInfos.Where(c => !(lobby && c.Unnamed))

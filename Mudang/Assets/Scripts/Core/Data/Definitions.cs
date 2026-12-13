@@ -69,6 +69,8 @@ namespace Mudang.Core.Data
     public sealed class EnemyDef
     {
         public string Id, Name, Group, Role, Memo;
+        /// <summary>직업군 (수호 · 공격 · 지원). 지금은 표시만 (2026-12-14 정지원).</summary>
+        public ClassRole Class;
         public EnemyTier Tier;
         public int MaxHp, Speed;
         public Resistances Resist;
@@ -110,7 +112,7 @@ namespace Mudang.Core.Data
     {
         public string Id, Name, Title, Profile, Quote, Story;
         public ClassRole Role;
-        /// <summary>소속 (스토리): 천명 · 호연파 · 지명 · 인명.</summary>
+        /// <summary>소속 (스토리): 천명 · 인명 · 지명 · 호연파.</summary>
         public string Group;
         /// <summary>이름이 아직 없는 캐릭터 (「???」). 대기실에는 안 보이고 도감에만.</summary>
         public bool Unnamed => Name == "???";
@@ -118,7 +120,7 @@ namespace Mudang.Core.Data
         public int Price;
         public bool Upcoming => Price < 0;
         public bool Default => Price == 0;
-        public static readonly string[] Groups = { "천명", "호연파", "지명", "인명" };
+        public static readonly string[] Groups = { "천명", "인명", "지명", "호연파" }; // 도감 소속 탭 순서 (2026-12-14 정지원)
     }
 
     public static class EquipStats

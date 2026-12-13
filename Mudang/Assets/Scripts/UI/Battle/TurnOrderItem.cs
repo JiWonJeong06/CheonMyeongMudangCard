@@ -32,7 +32,9 @@ namespace Mudang.UI.Battle
             var d = illust == null && id != null ? Resources.Load<Sprite>("Dot/" + id) : null;
             dot.sprite = d;
             dot.enabled = d != null;
-            background.color = u is AllyUnit a ? CharacterCardView.RoleColor(a.Def.Role) : enemyColor;
+            // 적도 직업군 색 (조금 어둡게, 아군 카드와 구별)
+            background.color = u is AllyUnit a ? CharacterCardView.RoleColor(a.Def.Role)
+                             : u is EnemyUnit eu ? Color.Lerp(CharacterCardView.RoleColor(eu.Disguise != null ? eu.Disguise.Role : eu.Def.Class), Color.black, 0.45f) : enemyColor;
             label.text = u.Name;
             if (speedText != null) speedText.text = Texts.T("turnorderitem.speed", u.Speed);
             dim.enabled = u.Downed || alreadyActed;

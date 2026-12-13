@@ -134,6 +134,7 @@ namespace Mudang.Core.Data
                 {
                     Id = row["아이디"], Name = row["이름"], Group = row["묶음"], Role = row["역할"], Memo = row["메모"],
                 };
+                if (!Korean.TryRole(row["직업군"], out e.Class)) r.Errors.Add($"{at}: 직업군 「{row["직업군"]}」을 모름 (수호 / 공격 / 지원)");
                 if (!Korean.TryTier(row["등급"], out e.Tier)) r.Errors.Add($"{at}: 등급 「{row["등급"]}」을 모름");
                 e.MaxHp = Int(row, "체력", at, r);
                 e.Speed = Int(row, "속도", at, r);
