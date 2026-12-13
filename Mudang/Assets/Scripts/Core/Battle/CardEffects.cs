@@ -32,7 +32,9 @@ namespace Mudang.Core.Battle
                 if (IsModifier(steps[i].Op)) continue;
                 var mods = new List<EffectStep>();
                 for (int j = i + 1; j < steps.Count && IsModifier(steps[j].Op); j++) mods.Add(steps[j]);
+                var watch = WatchStats();
                 RunStep(ctx, steps[i], mods);
+                EmitStatChanges(watch);
                 if (State != BattleState.Running) return;
             }
         }
@@ -297,6 +299,7 @@ namespace Mudang.Core.Battle
             t.Hp = Math.Max(1, Percent(t.MaxHp, percent));
             t.Block = 0; t.Shield = 0;
             Log.Add($"  {t.Name} 부활 (체력 {t.Hp})");
+            EmitRevive(t);
         }
 
         /// <summary>오늘의 운세: 무작위로 하나 — 공격력/주술력 +N · 카드 2장 뽑기 · 방어도 M.</summary>

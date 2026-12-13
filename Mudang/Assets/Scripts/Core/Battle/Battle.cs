@@ -60,6 +60,7 @@ namespace Mudang.Core.Battle
         {
             this.db = db;
             Rng = new Rng(seed);
+            Nonce = new System.Random().Next(1, int.MaxValue); // 규칙 계산(Rng)과 따로
             EnemyBrain = ChooseEnemyAction;
             foreach (var a in allies.OrderBy(a => a.Slot))
             {
@@ -138,6 +139,7 @@ namespace Mudang.Core.Battle
             }
             Log.Add($"{ally.Name}: 「{card.Def.Name}」 (에너지 {cost})" + (chosen != null ? $" → {chosen.Name}" : ""));
 
+            EmitAct(ally, card.Def.Name, HasDamage(card.Def.Effects), ally.Range, chosen);
             ResolveCard(ally, card, chosen);
 
             if (isAttack)

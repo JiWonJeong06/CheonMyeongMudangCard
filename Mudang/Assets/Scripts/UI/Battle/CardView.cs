@@ -3,12 +3,13 @@ using Mudang.Core.Battle;
 using Mudang.Core.Data;
 using TMPro;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 namespace Mudang.UI.Battle
 {
     /// <summary>손패 카드 한 장. 프리팹(Assets/Prefabs/UI/CardView)에서 모양을 고친다.</summary>
-    public class CardView : MonoBehaviour
+    public class CardView : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler, IBeginDragHandler, IDragHandler, IEndDragHandler
     {
         [Header("연결")]
         [SerializeField] Image frame;
@@ -30,23 +31,90 @@ namespace Mudang.UI.Battle
         [SerializeField, Range(0, 1)] float unaffordableAlpha = 0.45f;
         [Header("고른 카드가 위로 올라오는 높이")]
         [SerializeField] float selectedLift = 30f;
+        [Header("손패에서 움직이는 빠르기")]
+        [SerializeField] float follow = 16f;
 
         public CardInstance Card { get; private set; }
         Action<CardView> onClick;
         RectTransform inner;
+        RectTransform rt;
+
+        // 손패 자리 (BattleScreen이 부채꼴로 정해 줌)
+        Vector2 poseTarget;
+        float rotTarget, scaleTarget = 1f;
+        bool posed, held;
+        Action<CardView, bool> onHover;
+        Action<CardView, PointerEventData> onBeginDrag, onDrag, onEndDrag;
 
         void Awake()
         {
             button.onClick.AddListener(() => onClick?.Invoke(this));
             inner = frame.rectTransform;
+            rt = (RectTransform)transform;
+            rt.anchorMin = rt.anchorMax = new Vector2(0.5f, 0.5f);
+            rt.pivot = new Vector2(0.5f, 0.5f);
         }
+
+        public void SetHandlers(Action<CardView, bool> hover, Action<CardView, PointerEventData> begin,
+                                Action<CardView, PointerEventData> drag, Action<CardView, PointerEventData> end)
+        {
+            onHover = hover; onBeginDrag = begin; onDrag = drag; onEndDrag = end;
+        }
+
+        public void SetPose(Vector2 pos, float rotation, float scale)
+        {
+            poseTarget = pos; rotTarget = rotation; scaleTarget = scale;
+            if (!posed) { posed = true; rt.anchoredPosition = pos; rt.localEulerAngles = new Vector3(0, 0, rotation); }
+        }
+
+        void Update()
+        {
+            if (held || !posed) return;
+            float k = 1f - Mathf.Exp(-follow * Time.unscaledDeltaTime);
+            rt.anchoredPosition = Vector2.Lerp(rt.anchoredPosition, poseTarget, k);
+            float z = Mathf.LerpAngle(rt.localEulerAngles.z, rotTarget, k);
+            rt.localEulerAngles = new Vector3(0, 0, z);
+            rt.localScale = Vector3.Lerp(rt.localScale, Vector3.one * scaleTarget, k);
+        }
+
+        // ---- 잡기: 손에 든 카드는 마우스를 따라감. 놓으면 BattleScreen이 발동 여부를 정함 ----
+        public void BeginHold()
+        {
+            held = true;
+            group.blocksRaycasts = false; // 밑의 대상이 마우스를 받게
+            rt.localEulerAngles = Vector3.zero;
+            transform.SetAsLastSibling();
+        }
+
+        public void Hold(Vector2 localPos, float scale, bool ready)
+        {
+            rt.anchoredPosition = Vector2.Lerp(rt.anchoredPosition, localPos, 0.6f);
+            rt.localScale = Vector3.Lerp(rt.localScale, Vector3.one * scale, 0.35f);
+            frame.color = ready ? Color.Lerp(baseColor, Color.white, 0.6f) : baseColor;
+        }
+
+        public void EndHold()
+        {
+            held = false;
+            group.blocksRaycasts = true;
+            frame.color = baseColor;
+        }
+
+        public void OnPointerEnter(PointerEventData e) => onHover?.Invoke(this, true);
+        public void OnPointerExit(PointerEventData e) => onHover?.Invoke(this, false);
+        public void OnBeginDrag(PointerEventData e) => onBeginDrag?.Invoke(this, e);
+        public void OnDrag(PointerEventData e) => onDrag?.Invoke(this, e);
+        public void OnEndDrag(PointerEventData e) => onEndDrag?.Invoke(this, e);
+
+        Color baseColor = Color.white;
 
         public void Bind(CardInstance card, int currentCost, bool affordable, bool selected, Action<CardView> click)
         {
             Card = card;
             onClick = click;
             var d = card.Def;
-            frame.color = rarityColors[Mathf.Clamp((int)d.Rarity, 0, rarityColors.Length - 1)];
+            baseColor = rarityColors[Mathf.Clamp((int)d.Rarity, 0, rarityColors.Length - 1)];
+            if (!held) frame.color = baseColor;
             costText.text = currentCost.ToString();
             nameText.text = d.Name;
             typeText.text = $"{TypeName(d.Type)} · {TargetName(d.Target)}" + (d.Exhaust ? Texts.T("card.01") : "");

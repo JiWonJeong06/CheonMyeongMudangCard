@@ -7,6 +7,7 @@ using Mudang.Data;
 using Mudang.Run;
 using TMPro;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
 using BattleCore = Mudang.Core.Battle.Battle;
@@ -58,6 +59,20 @@ namespace Mudang.UI.Battle
         [SerializeField] Button continueButton;
         [SerializeField] RewardScreen rewardScreen;
 
+        [Header("연출 (공격 · 피격 · 숫자). 비우면 연출 없이 바로 바뀜")]
+        [SerializeField] BattleFx fx;
+
+        [Header("손패 부채꼴 (2026-12-14 정지원)")]
+        [SerializeField] float cardSpacing = 150f;      // 카드 사이 (많으면 좁아짐)
+        [SerializeField] float maxHandWidth = 900f;
+        [SerializeField] float fanAngle = 4f;           // 한 장마다 기울기 (도)
+        [SerializeField] float fanArc = 7f;             // 가장자리로 갈수록 내려가는 정도
+        [SerializeField] float hoverLift = 90f;
+        [SerializeField] float hoverScale = 1.3f;
+        [SerializeField] float hoverPush = 60f;         // 올린 카드 옆 카드가 비켜나는 거리
+        [Tooltip("대상 없는 카드(선두 · 전체 · 무작위 · 자신 …)는 손패 칸 가운데에서 이만큼 위로 꺼내야 놓았을 때 발동")]
+        [SerializeField] float playLineY = 230f;
+
         BattleCore battle;
         bool inRun;                                       // 판 진행 중 (아니면 이 씬만의 시험 전투)
         readonly List<UnitView> unitViews = new List<UnitView>();
@@ -68,6 +83,15 @@ namespace Mudang.UI.Battle
         readonly List<int> discardPicks = new List<int>(); // 손패 버리기로 고른 카드
         string message = "";
         TMP_Text continueLabel;
+
+        // 연출
+        bool playing;                                      // 사건 연출 중 (조작 막음)
+        readonly List<BattleEvent> fxQueue = new List<BattleEvent>();
+        int fxNonce, fxSeq;
+
+        // 손패 잡기
+        int hoveredCard = -1;                              // 마우스를 올린 카드 (InstanceId)
+        CardView dragging;
 
         void Start()
         {
@@ -121,7 +145,7 @@ namespace Mudang.UI.Battle
             selectedCard = -1;
             discardPicks.Clear();
             message = "";
-            Refresh();
+            Present();
         }
 
         void OnChanged()
@@ -132,7 +156,7 @@ namespace Mudang.UI.Battle
             {
                 if (battle == null || battle.CurrentActor?.UnitId != RunSession.CurrentBattle.CurrentActor?.UnitId) { selectedCard = -1; discardPicks.Clear(); }
                 battle = RunSession.CurrentBattle;
-                Refresh();
+                Present();
             }
             if (run.Phase == RunPhase.Reward)
             {
@@ -185,16 +209,20 @@ namespace Mudang.UI.Battle
             var actor = battle.CurrentActor as AllyUnit;
 
             // 보스가 원귀를 부르면 적이 바뀜 → 다시 배치. 손님 PC는 판 모습이 올 때마다 같은 칸에 새 정보를 넣음
+            // 연출 중에는 칸을 다시 만들거나 새 값으로 바꾸지 않음 (끝나면 맞춤)
             var ids = battle.AllUnits.Select(u => u.UnitId).ToList();
-            if (unitViews.Count != ids.Count || unitViews.Any(v => !ids.Contains(v.Unit.UnitId))) BuildUnitViews();
-            foreach (var v in unitViews) v.Bind(battle.FindUnit(v.Unit.UnitId), OnUnitClicked, OnUnitHover);
+            bool rebuild = unitViews.Count != ids.Count || unitViews.Any(v => !ids.Contains(v.Unit.UnitId));
+            if (rebuild && (!playing || unitViews.Count == 0)) BuildUnitViews();
+            if (!playing)
+                foreach (var v in unitViews) v.Bind(battle.FindUnit(v.Unit.UnitId), OnUnitClicked, OnUnitHover);
 
             // 남의 차례면 그 사람이 집은 카드 · 노리는 대상을 보여 줌
             var coop = RunSession.Coop;
             int showCard = mine ? selectedCard : (inRun ? coop.SelectedCard : -1);
             int showTarget = mine ? -1 : (inRun ? coop.SelectedTarget : -1);
-            foreach (var v in unitViews)
-                v.Refresh(v.Unit == battle.CurrentActor, mine ? IsSelectable(v.Unit) : v.Unit.UnitId == showTarget);
+            if (!playing)
+                foreach (var v in unitViews)
+                    v.Refresh(v.Unit == battle.CurrentActor, mine ? IsSelectable(v.Unit) : v.Unit.UnitId == showTarget);
 
             RefreshHand(actor, mine, showCard);
             RefreshTurnOrder();
@@ -202,7 +230,7 @@ namespace Mudang.UI.Battle
             roundText.text = Texts.T("battle.01", battle.Round);
             string owner = actor != null && inRun && RunSession.IsMulti ? $" ({RunSession.SlotOwnerName(actor.Slot)})" : "";
             energyText.text = actor != null ? Texts.T("battle.02", actor.Name, owner, actor.Energy, actor.Def.EnergyMax) : "";
-            endTurnButton.interactable = mine && battle.PendingDiscard == 0;
+            endTurnButton.interactable = mine && !playing && battle.PendingDiscard == 0;
 
             if (!mine && actor != null && battle.State == BattleState.Running)
                 promptText.text = Texts.T("battle.03", RunSession.SlotOwnerName(actor.Slot), actor.Name) + (message.Length > 0 ? $"\n{message}" : "");
@@ -216,7 +244,7 @@ namespace Mudang.UI.Battle
 
             bool ended = battle.State != BattleState.Running;
             bool reward = inRun && RunSession.Current != null && RunSession.Current.Phase == RunPhase.Reward;
-            resultPanel.SetActive(ended && !reward);
+            resultPanel.SetActive(ended && !reward && !playing);
             restartButton.gameObject.SetActive(!inRun);
             continueButton.gameObject.SetActive(inRun);
             if (continueLabel != null && inRun)
@@ -229,7 +257,12 @@ namespace Mudang.UI.Battle
         void RefreshHand(AllyUnit actor, bool mine, int showCard)
         {
             var hand = actor != null ? actor.Hand : new List<CardInstance>();
-            while (cardViews.Count < hand.Count) cardViews.Add(Instantiate(cardViewPrefab, handArea));
+            while (cardViews.Count < hand.Count)
+            {
+                var cv = Instantiate(cardViewPrefab, handArea);
+                cv.SetHandlers(OnCardHover, OnCardBeginDrag, OnCardDrag, OnCardEndDrag);
+                cardViews.Add(cv);
+            }
             for (int i = 0; i < cardViews.Count; i++)
             {
                 bool on = i < hand.Count;
@@ -240,6 +273,91 @@ namespace Mudang.UI.Battle
                 bool selected = c.InstanceId == showCard || (mine && discardPicks.Contains(c.InstanceId));
                 cardViews[i].Bind(c, cost, mine && (cost <= actor.Energy || battle.PendingDiscard > 0), selected, OnCardClicked);
             }
+            LayoutHand();
+        }
+
+        /// <summary>부채꼴로 늘어놓기. 마우스를 올린 카드는 위로 · 크게 · 맨 앞에, 옆 카드는 비켜남.</summary>
+        void LayoutHand()
+        {
+            var shown = cardViews.Where(c => c.gameObject.activeSelf).ToList();
+            int n = shown.Count;
+            if (n == 0) return;
+            float spacing = n > 1 ? Mathf.Min(cardSpacing, maxHandWidth / (n - 1)) : 0;
+            int h = shown.FindIndex(c => c.Card.InstanceId == hoveredCard && c != dragging);
+            for (int i = 0; i < n; i++)
+            {
+                var c = shown[i];
+                float k = i - (n - 1) / 2f;
+                var pos = new Vector2(k * spacing, -k * k * fanArc);
+                float rot = -k * fanAngle, scale = 1f;
+                if (h >= 0 && i != h) pos.x += Mathf.Sign(i - h) * hoverPush / Mathf.Abs(i - h);
+                if (i == h) { pos.y = hoverLift; rot = 0; scale = hoverScale; }
+                c.SetPose(pos, rot, scale);
+                c.transform.SetSiblingIndex(i);
+            }
+            if (h >= 0) shown[h].transform.SetAsLastSibling();
+            if (dragging != null) dragging.transform.SetAsLastSibling();
+        }
+
+        void OnCardHover(CardView v, bool enter)
+        {
+            if (dragging != null) return;
+            if (enter) hoveredCard = v.Card.InstanceId;
+            else if (hoveredCard == v.Card.InstanceId) hoveredCard = -1;
+            LayoutHand();
+        }
+
+        static bool NeedsTarget(CardTarget t) => t == CardTarget.Chosen || t == CardTarget.ChosenAlly || t == CardTarget.DownedAlly;
+
+        void OnCardBeginDrag(CardView v, PointerEventData e)
+        {
+            if (playing || battle.PendingDiscard > 0 || !MyTurn(out var actor) || battle.CostOf(actor, v.Card) > actor.Energy)
+            {
+                e.pointerDrag = null; // 잡지 못함
+                return;
+            }
+            dragging = v;
+            hoveredCard = -1;
+            v.BeginHold();
+            selectedCard = v.Card.InstanceId;   // 대상 카드면 고를 수 있는 대상이 빛남
+            hoverTarget = -1;
+            message = "";
+            SendSelection();
+            Refresh();
+        }
+
+        void OnCardDrag(CardView v, PointerEventData e)
+        {
+            if (dragging != v) return;
+            RectTransformUtility.ScreenPointToLocalPointInRectangle(handArea, e.position, e.pressEventCamera, out var lp);
+            bool above = lp.y > playLineY;
+            bool target = NeedsTarget(v.Card.Def.Target);
+            // 대상 카드는 위로 꺼내면 작아져서 대상을 가리지 않음 / 대상 없는 카드는 선을 넘으면 「놓으면 발동」 표시
+            v.Hold(lp, target ? (above ? 0.6f : 1f) : (above ? 1.15f : 1f), !target && above);
+        }
+
+        void OnCardEndDrag(CardView v, PointerEventData e)
+        {
+            if (dragging != v) return;
+            dragging = null;
+            v.EndHold();
+            RectTransformUtility.ScreenPointToLocalPointInRectangle(handArea, e.position, e.pressEventCamera, out var lp);
+            int card = v.Card.InstanceId;
+            if (!MyTurn(out var actor) || playing) { selectedCard = -1; SendSelection(); Refresh(); return; }
+            if (NeedsTarget(v.Card.Def.Target))
+            {
+                // 대상 위에 놓아야 발동
+                var t = hoverTarget >= 0 ? battle.FindUnit(hoverTarget) : null;
+                selectedCard = -1;
+                if (t != null && IsSelectableFor(v.Card, t)) { Send(RunCommand.PlayCard(actor.UnitId, card, t.UnitId)); return; }
+                SendSelection();
+                Refresh();
+                return;
+            }
+            selectedCard = -1;
+            if (lp.y > playLineY) { Send(RunCommand.PlayCard(actor.UnitId, card, -1)); return; }
+            SendSelection();
+            Refresh();
         }
 
         void RefreshTurnOrder()
@@ -256,10 +374,11 @@ namespace Mudang.UI.Battle
 
         CardInstance Selected => (battle.CurrentActor as AllyUnit)?.Hand.FirstOrDefault(c => c.InstanceId == selectedCard);
 
-        bool IsSelectable(Unit u)
+        bool IsSelectable(Unit u) => IsSelectableFor(Selected, u);
+
+        bool IsSelectableFor(CardInstance card, Unit u)
         {
-            var card = Selected;
-            if (card == null || battle.State != BattleState.Running) return false;
+            if (card == null || u == null || battle.State != BattleState.Running) return false;
             switch (card.Def.Target)
             {
                 case CardTarget.Chosen: return !u.IsAlly && u.Alive;
@@ -282,8 +401,8 @@ namespace Mudang.UI.Battle
                 RunCommandType.Discard => battle.Discard(c.A, c.List),
                 _ => null,
             };
-            Show(error);
-            Refresh();
+            message = error ?? "";
+            Present();
         }
 
         /// <summary>멀티: 내가 집은 카드 · 노리는 대상을 동료에게 보여 줌.</summary>
@@ -294,7 +413,7 @@ namespace Mudang.UI.Battle
 
         void OnCardClicked(CardView view)
         {
-            if (!MyTurn(out var actor)) return;
+            if (playing || !MyTurn(out var actor)) return;
             var card = view.Card;
 
             if (battle.PendingDiscard > 0)
@@ -328,7 +447,7 @@ namespace Mudang.UI.Battle
 
         void OnUnitClicked(UnitView view)
         {
-            if (!MyTurn(out var actor) || selectedCard < 0) return;
+            if (playing || !MyTurn(out var actor) || selectedCard < 0) return;
             int card = selectedCard;
             selectedCard = -1;
             Send(RunCommand.PlayCard(actor.UnitId, card, view.Unit.UnitId));
@@ -345,9 +464,37 @@ namespace Mudang.UI.Battle
 
         void OnEndTurn()
         {
-            if (!MyTurn(out var actor)) return;
+            if (playing || !MyTurn(out var actor)) return;
             selectedCard = -1;
             Send(RunCommand.EndTurn(actor.UnitId));
+        }
+
+        // ================= 연출 =================
+
+        /// <summary>새 사건이 있으면 연출을 차례대로 돌리고, 끝나면 칸을 새 값으로 맞춤. 손패 · 글은 바로 바뀜.</summary>
+        void Present()
+        {
+            if (battle == null) return;
+            if (battle.Nonce != fxNonce) { fxNonce = battle.Nonce; fxSeq = 0; fxQueue.Clear(); }
+            var news = battle.Events.Where(e => e.Seq > fxSeq).ToList();
+            if (news.Count > 0) fxSeq = news[news.Count - 1].Seq;
+            if (fx != null) fxQueue.AddRange(news);
+            Refresh();
+            if (fx != null && fxQueue.Count > 0 && !playing) StartCoroutine(PlayQueue());
+        }
+
+        System.Collections.IEnumerator PlayQueue()
+        {
+            playing = true;
+            Refresh();
+            while (fxQueue.Count > 0)
+            {
+                var batch = fxQueue.ToList();
+                fxQueue.Clear();
+                yield return fx.Play(batch, id => unitViews.FirstOrDefault(v => v.Unit != null && v.Unit.UnitId == id));
+            }
+            playing = false;
+            Refresh();
         }
 
         /// <summary>명령이 거절되면 이유를 보여 준다.</summary>

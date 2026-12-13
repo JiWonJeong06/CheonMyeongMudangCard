@@ -125,10 +125,13 @@ namespace Mudang.Core.Battle
             if (intent.Target == null || intent.Target.Downed) intent.Target = PickAllyTarget(a.Target);
 
             Log.Add($"{e.Name}: 「{a.Name}」" + (intent.Target != null ? $" → {intent.Target.Name}" : ""));
+            EmitAct(e, a.Name, HasDamage(a.Effects), a.Range, intent.Target);
             foreach (var step in a.Effects)
             {
                 if (e.Downed) break; // 반격 등으로 쓰러짐
+                var watch = WatchStats();
                 RunEnemyStep(e, intent, step);
+                EmitStatChanges(watch);
             }
             if (e.Alive) SetNextIntent(e);
         }
@@ -212,6 +215,7 @@ namespace Mudang.Core.Battle
                     r.Hp = Math.Max(1, Percent(r.MaxHp, V(0)));
                     r.Block = 0; r.Shield = 0;
                     Log.Add($"  {r.Name}: 체력 {r.Hp}로 부활");
+                    EmitRevive(r);
                     SetNextIntent(r);
                     break;
                 }

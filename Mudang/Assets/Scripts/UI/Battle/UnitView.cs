@@ -1,4 +1,6 @@
 ﻿using System;
+using System.Collections;
+using System.Collections.Generic;
 using System.Linq;
 using Mudang.Core.Battle;
 using TMPro;
@@ -62,6 +64,15 @@ namespace Mudang.UI.Battle
         int shownTip = -1;
         Sprite[] idleFrames;   // 아이들 모션 (Resources/DotIdle/아이디/00, 01, …). 없으면 첫 장면만
         float idleFps, idleTime;
+        string boundKey;       // 같은 캐릭터를 다시 Bind하면 모습을 처음부터 다시 꾸미지 않음
+        string dotId;
+        Vector2 bodyHome;
+        readonly Dictionary<string, Sprite[]> anims = new Dictionary<string, Sprite[]>();
+        int motions;           // 지금 도는 동작 수 (0이면 아이들)
+        bool showingDown;      // 쓰러짐 마지막 장면을 보여 주는 중
+        bool shownDowned;      // 화면에 쓰러진 것으로 보이는지 (연출 중에는 규칙 쪽 값보다 늦게 바뀜)
+        Material bodyMat;      // 번쩍임 (Resources/FX/UIFlash)
+        Coroutine flashing;
 
         void Awake()
         {
@@ -76,12 +87,24 @@ namespace Mudang.UI.Battle
             Unit = unit;
             onClick = click;
             onHover = hover;
+            string key = unit.UnitId + ":" + unit.Name;
+            if (key == boundKey) return; // 판 모습이 새로 와도 같은 캐릭터면 움직임 이어 가기
+            boundKey = key;
+            anims.Clear();
+            showingDown = false;
             var rt = body.rectTransform;
             float s = unit.IsAlly ? allyBodyScale : 1f;
             rt.localScale = new Vector3(unit.IsAlly && allyBodyFlip ? -s : s, s, 1f);
             rt.anchoredPosition = bodyBasePos + (unit.IsAlly ? allyBodyOffset : Vector2.zero);
             // 도트 그림: Resources/Dot/아이디 (뱀서 천명 도트의 첫 장면). 없으면 색 네모
-            string id = unit is AllyUnit al ? al.Def.Id : unit is EnemyUnit en ? en.Def.Id : null;
+            string id = unit is AllyUnit al ? al.Def.Id : unit is EnemyUnit en ? (en.Disguise != null ? en.Disguise.Id : en.Def.Id) : null;
+            dotId = id;
+            bodyHome = rt.anchoredPosition;
+            if (bodyMat == null)
+            {
+                var src = Resources.Load<Material>("FX/UIFlash");
+                if (src != null) { bodyMat = new Material(src); body.material = bodyMat; }
+            }
             var dot = id != null ? Resources.Load<Sprite>("Dot/" + id) : null;
             body.sprite = dot != null ? dot : defaultSprite;
             body.preserveAspect = dot != null;
@@ -97,9 +120,13 @@ namespace Mudang.UI.Battle
             else idleFrames = null;
         }
 
+        void OnDestroy() { if (bodyMat != null) Destroy(bodyMat); }
+
         void Update()
         {
-            if (idleFrames == null || Unit == null || Unit.Downed) return;
+            if (motions > 0 || showingDown) return;
+            if (shownDowned) { ShowDownPose(); return; }
+            if (idleFrames == null || Unit == null) return;
             idleTime += Time.deltaTime;
             body.sprite = idleFrames[(int)(idleTime * idleFps) % idleFrames.Length];
         }
@@ -113,8 +140,10 @@ namespace Mudang.UI.Battle
             nameText.text = u.Name;
             if (body.sprite == defaultSprite)
                 body.color = u.Downed ? downedColor : (u.IsAlly ? allyColor : enemyColor);
-            else
-                body.color = u.Downed ? new Color(0.35f, 0.35f, 0.35f, 0.6f) : Color.white;
+            else if (u.Downed) { if (motions == 0) ShowDownPose(); }
+            else if (showingDown) StandUp();
+            else body.color = Color.white;
+            shownDowned = u.Downed;
             hpFill.fillAmount = u.MaxHp == 0 ? 0 : (float)u.Hp / u.MaxHp;
             hpText.text = u.Downed ? Texts.T("unit.01") : $"{u.Hp} / {u.MaxHp}";
 
@@ -191,6 +220,140 @@ namespace Mudang.UI.Battle
             shownTip = i;
             statusTipText.text = statusTips[i];
             statusTip.SetActive(true);
+        }
+
+        // ================= 연출 (BattleFx가 부름) =================
+
+        public RectTransform Body => body.rectTransform;
+        /// <summary>적 쪽을 보는 방향: 아군 +1 (오른쪽), 적 -1.</summary>
+        public float Facing => Unit != null && Unit.IsAlly ? 1f : -1f;
+
+        public Sprite[] Anim(string key)
+        {
+            if (dotId == null) return null;
+            if (!anims.TryGetValue(key, out var f))
+            {
+                f = Resources.LoadAll<Sprite>($"DotAnim/{dotId}/{key}");
+                Array.Sort(f, (a, b) => string.CompareOrdinal(a.name, b.name));
+                anims[key] = f;
+            }
+            return f.Length > 0 ? f : null;
+        }
+
+        /// <summary>동작 한 번 재생. onFrame(번호)로 맞는 순간을 알려 줌. 그림이 없으면 바로 끝.</summary>
+        public IEnumerator PlayAnim(string key, float fps, Action<int> onFrame = null, bool hold = false)
+        {
+            var f = Anim(key);
+            if (f == null) { onFrame?.Invoke(-1); yield break; }
+            motions++;
+            try
+            {
+                for (int i = 0; i < f.Length; i++)
+                {
+                    body.sprite = f[i];
+                    onFrame?.Invoke(i);
+                    yield return new WaitForSeconds(1f / fps);
+                }
+            }
+            finally { motions--; }
+            if (!hold && idleFrames != null && motions == 0) body.sprite = idleFrames[0];
+        }
+
+        /// <summary>몸을 걸어서 옮김 (걷기 그림을 되풀이). back이면 뒤돌아서 감.</summary>
+        public IEnumerator WalkBody(Vector3 worldTo, float seconds, bool back)
+        {
+            motions++;
+            var rt = body.rectTransform;
+            var s = rt.localScale;
+            if (back) rt.localScale = new Vector3(-s.x, s.y, s.z);
+            var walk = Anim("walk");
+            Vector3 from = rt.position;
+            for (float t = 0; t < seconds; t += Time.deltaTime)
+            {
+                float k = Mathf.SmoothStep(0, 1, t / seconds);
+                rt.position = Vector3.Lerp(from, worldTo, k);
+                if (walk != null) body.sprite = walk[(int)(t * 14f) % walk.Length];
+                yield return null;
+            }
+            rt.position = worldTo;
+            rt.localScale = s;
+            motions--;
+        }
+
+        public void ReturnHome() => body.rectTransform.anchoredPosition = bodyHome;
+
+        /// <summary>맞음: 하얗게 번쩍 + 뒤로 밀렸다 돌아옴.</summary>
+        public IEnumerator Knockback(float pixels, float seconds)
+        {
+            var rt = body.rectTransform;
+            Vector2 home = rt.anchoredPosition;
+            Vector2 away = home + new Vector2(-Facing * pixels, 0);
+            for (float t = 0; t < seconds; t += Time.deltaTime)
+            {
+                float k = t / seconds;
+                rt.anchoredPosition = Vector2.Lerp(away, home, k * k);
+                yield return null;
+            }
+            rt.anchoredPosition = home;
+        }
+
+        public void Flash(Color color, float seconds)
+        {
+            if (bodyMat == null) return;
+            if (flashing != null) StopCoroutine(flashing);
+            flashing = StartCoroutine(FlashRoutine(color, seconds));
+        }
+
+        IEnumerator FlashRoutine(Color color, float seconds)
+        {
+            bodyMat.SetColor("_FlashColor", color);
+            for (float t = 0; t < seconds; t += Time.deltaTime)
+            {
+                bodyMat.SetFloat("_Flash", 1f - t / seconds);
+                yield return null;
+            }
+            bodyMat.SetFloat("_Flash", 0);
+            flashing = null;
+        }
+
+        /// <summary>연출 중에 체력 막대만 먼저 바꿈 (끝나면 Refresh가 전부 맞춤).</summary>
+        public void ShowHp(int hp, bool downed)
+        {
+            if (Unit == null) return;
+            hpFill.fillAmount = Unit.MaxHp == 0 ? 0 : (float)hp / Unit.MaxHp;
+            hpText.text = downed ? Texts.T("unit.01") : $"{hp} / {Unit.MaxHp}";
+        }
+
+        /// <summary>쓰러짐: 쓰러지는 그림을 끝까지 보이고 마지막 장면에 멈춤 (사라지지 않음).</summary>
+        public IEnumerator Fall()
+        {
+            shownDowned = true;
+            yield return PlayAnim("die", 10f, null, hold: true);
+            ShowDownPose();
+        }
+
+        void ShowDownPose()
+        {
+            var f = Anim("die");
+            if (f != null) body.sprite = f[f.Length - 1];
+            body.color = f != null ? new Color(0.75f, 0.75f, 0.75f, 1f) : new Color(0.35f, 0.35f, 0.35f, 0.6f);
+            showingDown = true;
+        }
+
+        public void StandUp()
+        {
+            shownDowned = false;
+            showingDown = false;
+            body.color = Color.white;
+            if (idleFrames != null) body.sprite = idleFrames[0];
+        }
+
+        /// <summary>움직이는 몸이 다른 칸 위로 그려지게 (동작 동안만).</summary>
+        public void BringBodyToFront(bool on)
+        {
+            var cv = body.GetComponent<Canvas>();
+            if (on && cv == null) { cv = body.gameObject.AddComponent<Canvas>(); cv.overrideSorting = true; cv.sortingOrder = 40; }
+            else if (!on && cv != null) Destroy(cv);
         }
 
         public void HideStatusTip(int i)

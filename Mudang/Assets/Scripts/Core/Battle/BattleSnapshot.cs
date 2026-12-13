@@ -46,6 +46,8 @@ namespace Mudang.Core.Battle
         public List<UnitSnap> Allies = new List<UnitSnap>();
         public List<UnitSnap> Enemies = new List<UnitSnap>();
         public List<string> Log = new List<string>();
+        public int Nonce;
+        public List<BattleEvent> Events = new List<BattleEvent>(); // 화면 연출용 최근 사건
     }
 
     public sealed partial class Battle
@@ -60,6 +62,8 @@ namespace Mudang.Core.Battle
                 TurnIndex = turnIndex, GoldStolen = GoldStolen,
                 TurnOrder = turnOrder.Select(u => u.UnitId).ToList(),
                 Log = Log.Skip(Math.Max(0, Log.Count - SnapshotLogLines)).ToList(),
+                Nonce = Nonce,
+                Events = Events.Skip(Math.Max(0, Events.Count - SnapshotEvents)).ToList(),
             };
             foreach (var a in Allies)
             {
@@ -109,6 +113,8 @@ namespace Mudang.Core.Battle
             Rng = new Rng(1);
             EnemyBrain = _ => null;
             IsMirror = true;
+            Nonce = s.Nonce;
+            if (s.Events != null) { Events.AddRange(s.Events); eventSeq = Events.Count > 0 ? Events[Events.Count - 1].Seq : 0; }
             foreach (var u in s.Allies)
             {
                 var equipment = u.Equipment.Select(id => db.Equipment[id]).ToList();

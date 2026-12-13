@@ -75,6 +75,33 @@ namespace Mudang.Tests
         // ---------- 차례 · 에너지 · 덱 ----------
 
         [Test]
+        public void 연출_사건_카드는_행동_다음_피해와_좋은효과()
+        {
+            var db = Db();
+            var hit = Card(db, "hit", CardType.Attack, CardTarget.Front, 0, "dmg:N ; block_self:M", 7, 3);
+            var b = New(db, new[] { Ally(db, "ha_young", 0) }, new[] { "dummy" });
+            b.Start();
+            var a = Cur(b);
+            int from = b.Events.Count;
+            b.PlayCard(a.UnitId, Give(b, hit, 1).InstanceId);
+            var ev = b.Events.Skip(from).ToList();
+            Assert.AreEqual(BattleEventType.Act, ev[0].Kind);
+            Assert.IsTrue(ev[0].Attack);
+            Assert.AreEqual((int)AttackRange.Melee, ev[0].Range);
+            var h = ev.First(e => e.Kind == BattleEventType.Hit);
+            Assert.AreEqual(a.UnitId, h.Actor);
+            Assert.AreEqual(7, h.Amount);
+            Assert.AreEqual(193, h.HpAfter);
+            Assert.IsTrue(ev.Any(e => e.Kind == BattleEventType.Buff && e.Text == "block" && e.Amount == 3 && e.Target == a.UnitId));
+            Assert.IsTrue(ev.Zip(ev.Skip(1), (x, y) => y.Seq == x.Seq + 1).All(ok => ok), "번호가 1씩 늘어남");
+
+            // 멀티: 판 모습으로 옮겨도 같은 사건 · 같은 전투 번호
+            var mirror = Battle.FromSnapshot(db, b.Snapshot());
+            Assert.AreEqual(b.Nonce, mirror.Nonce);
+            Assert.AreEqual(b.Events.Last().Seq, mirror.Events.Last().Seq);
+        }
+
+        [Test]
         public void 행동순서_속도순_같으면_아군먼저()
         {
             var db = Db();

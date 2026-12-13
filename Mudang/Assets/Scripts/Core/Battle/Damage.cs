@@ -50,6 +50,7 @@ namespace Mudang.Core.Battle
                 result.HpLost = before - target.Hp;
             }
             Log.Add($"  {source.Name} → {target.Name}: 피해 {raw} (방어도 {blocked} 막음, 체력 -{result.HpLost}) 남은 체력 {target.Hp}");
+            EmitHit(source, target, blocked, result.HpLost, result.Killed);
 
             // 반격: 공격받을 때마다 (반격끼리는 다시 반격하지 않음)
             if (canCounter && target.Alive && target.Counter > 0 && source.Alive && target is AllyUnit counterer)
@@ -64,6 +65,7 @@ namespace Mudang.Core.Battle
             if (u.Downed || amount <= 0) return;
             int before = u.Hp;
             u.Hp = Math.Min(u.MaxHp, u.Hp + amount);
+            if (u.Hp > before) EmitHeal(u, u.Hp - before);
             Log.Add($"  {u.Name}: 체력 +{u.Hp - before} → {u.Hp}");
         }
     }
