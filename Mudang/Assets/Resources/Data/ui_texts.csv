@@ -32,7 +32,6 @@ reward.02, (도둑맞음 -{0}),RewardScreen.cs
 reward.03,   옥구슬 +{0},RewardScreen.cs
 turnorderitem.01,{0}\n속도 {1},TurnOrderItem.cs
 unit.01,쓰러짐,UnitView.cs
-unit.09,에너지 {0}/{1},UnitView.cs
 unit.10,앞줄,UnitView.cs
 unit.11,뒷줄,UnitView.cs
 unit.12,\n{0}(으)로 둔갑,UnitView.cs
@@ -40,6 +39,13 @@ unit.13,\n훔친 돈 {0},UnitView.cs
 unit.14,\n2단계 (2번 행동),UnitView.cs
 unit.15,도망침,UnitView.cs
 unit.16,적 전체,UnitView.cs
+status.block,"<b>방어도 {0}</b>\n받는 피해를 먼저 막아요. 내 다음 차례가 시작되면 사라져요.",UnitView.cs 효과 아이콘 설명
+status.shield,"<b>보호막 {0}</b>\n내 다음 차례가 시작되면 방어도로 바뀌어요. 그전에는 피해를 막지 않아요.",UnitView.cs 효과 아이콘 설명
+status.attack,"<b>공격력 {0}</b>\n물리 피해에 {0}을 더해요. 이번 전투 동안 이어져요.",UnitView.cs 효과 아이콘 설명
+status.spell,"<b>주술력 {0}</b>\n마법 피해에 {0}을 더해요. 이번 전투 동안 이어져요.",UnitView.cs 효과 아이콘 설명
+status.counter,"<b>반격 {0}</b>\n공격받을 때마다 공격한 상대에게 피해 {0}을 돌려줘요. 내 다음 차례가 시작되면 사라져요.",UnitView.cs 효과 아이콘 설명
+status.undying,"<b>버팀</b>\n체력이 1 아래로 떨어지지 않아요. 내 다음 차례가 시작되면 사라져요.",UnitView.cs 효과 아이콘 설명
+status.cover,"<b>지킴</b>\n{0}이(가) 이 캐릭터를 노린 공격을 대신 받아요. {0}의 다음 차례가 시작되면 사라져요.",UnitView.cs 효과 아이콘 설명
 decklist.01,{0}  체력 {1}/{2}  덱 {3}장,DeckList.cs
 decklist.02,  ({0}{1}),DeckList.cs
 decklist.03,[{0}] 없음,DeckList.cs

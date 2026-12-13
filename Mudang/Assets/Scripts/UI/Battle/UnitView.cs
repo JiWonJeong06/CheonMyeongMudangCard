@@ -22,7 +22,12 @@ namespace Mudang.UI.Battle
         [Tooltip("상태 아이콘. 순서: 방어도 · 보호막 · 공격력 · 주술력 · 반격 · 버팀 · 지킴 (그림은 Art/UI/StatusIcons)")]
         [SerializeField] GameObject[] statusIcons;
         [SerializeField] TMP_Text[] statusValues;  // 아이콘마다 숫자 (버팀 · 지킴은 비움)
-        [SerializeField] TMP_Text infoText;        // 아군: 에너지 / 적: 줄
+        [SerializeField] GameObject statusTip;     // 아이콘에 마우스를 올리면 뜨는 설명 창
+        [SerializeField] TMP_Text statusTipText;
+        [SerializeField] TMP_Text infoText;        // 적: 앞줄 · 뒷줄 등 (아군은 비움)
+        [Tooltip("아군 에너지 네모 칸 (최대 에너지만큼 보임). 적은 숨김")]
+        [SerializeField] GameObject energyRoot;
+        [SerializeField] Image[] energyCells;
         [SerializeField] GameObject intentRoot;    // 적의 뒤집힌 카드
         [SerializeField] TMP_Text intentText;
         [SerializeField] GameObject turnMarker;    // 지금 차례 표시
@@ -33,6 +38,11 @@ namespace Mudang.UI.Battle
         [SerializeField] float allyBodyScale = 1.5f;
         [SerializeField] bool allyBodyFlip = true;
         [SerializeField] Vector2 allyBodyOffset = new Vector2(0, 30); // 커진 만큼 이름과 안 겹치게 위로
+
+        [Header("에너지 칸 색 (2026-12-14 정지원)")]
+        [SerializeField] Color energyEmpty = new Color(0.35f, 0.35f, 0.38f);   // 빈 칸: 회색
+        [SerializeField] Color energyNow = new Color(0.3f, 0.8f, 0.35f);       // 지금 에너지: 초록
+        [SerializeField] Color energyNext = new Color(0.95f, 0.8f, 0.2f);      // 다음 차례에 더 받는 몫: 노랑
 
         [Header("색")]
         [SerializeField] Color allyColor = new Color(0.3f, 0.5f, 0.8f);
@@ -47,12 +57,16 @@ namespace Mudang.UI.Battle
         Action<UnitView, bool> onHover; // 멀티: 노리는 대상을 동료에게 보여 주기
         Sprite defaultSprite;
         Vector2 bodyBasePos;
+        static readonly string[] StatusKeys = { "block", "shield", "attack", "spell", "counter", "undying", "cover" };
+        readonly string[] statusTips = new string[StatusKeys.Length];
+        int shownTip = -1;
         Sprite[] idleFrames;   // 아이들 모션 (Resources/DotIdle/아이디/00, 01, …). 없으면 첫 장면만
         float idleFps, idleTime;
 
         void Awake()
         {
             defaultSprite = body.sprite;
+            if (statusTip != null) statusTip.SetActive(false);
             bodyBasePos = body.rectTransform.anchoredPosition;
             button.onClick.AddListener(() => onClick?.Invoke(this));
         }
@@ -111,16 +125,19 @@ namespace Mudang.UI.Battle
             SetStatus(3, u.SpellPower != 0, u.SpellPower.ToString());
             SetStatus(4, u.Counter > 0, u.Counter.ToString());
             SetStatus(5, u.Undying, "");
-            SetStatus(6, u.CoveredBy != null, "");
+            SetStatus(6, u.CoveredBy != null, "", u.CoveredBy?.Name);
+            if (shownTip >= 0) ShowStatusTip(shownTip); // 보는 중에 값이 바뀌면 글도 바꿈
 
             if (u is AllyUnit a)
             {
                 // 덱 · 버림 · 손패 수는 따로 만들 예정 (2026-12-14 정지원). 손패는 아래 카드로 보임
-                infoText.text = Texts.T("unit.09", a.Energy, a.Def.EnergyMax);
+                infoText.text = "";
+                SetEnergy(a);
                 intentRoot.SetActive(false);
             }
             else if (u is EnemyUnit e)
             {
+                if (energyRoot != null) energyRoot.SetActive(false);
                 infoText.text = (e.Row == Core.Data.EnemyRow.Front ? Texts.T("unit.10") : Texts.T("unit.11"))
                                 + (e.Disguise != null ? Texts.T("unit.12", e.Disguise.Name) : "")
                                 + (e.StolenGold > 0 ? Texts.T("unit.13", e.StolenGold) : "")
@@ -143,11 +160,44 @@ namespace Mudang.UI.Battle
             button.interactable = selectable;
         }
 
-        void SetStatus(int i, bool on, string value)
+        /// <summary>에너지 네모 칸: 초록 = 지금, 노랑 = 다음 차례에 더 받는 몫 (최대까지), 회색 = 빈 칸.</summary>
+        void SetEnergy(AllyUnit a)
         {
+            if (energyRoot == null || energyCells == null) return;
+            energyRoot.SetActive(!a.Downed);
+            int max = a.Def.EnergyMax;
+            int next = Math.Min(max, a.Energy + a.Def.EnergyPerTurn + a.PendingEnergy); // Battle 차례 시작과 같은 계산
+            for (int i = 0; i < energyCells.Length; i++)
+            {
+                var c = energyCells[i];
+                if (c == null) continue;
+                c.gameObject.SetActive(i < max);
+                c.color = i < a.Energy ? energyNow : i < next ? energyNext : energyEmpty;
+            }
+        }
+
+        void SetStatus(int i, bool on, string value, string tipArg = null)
+        {
+            statusTips[i] = on ? Texts.T("status." + StatusKeys[i], tipArg ?? value) : null;
             if (statusIcons == null || i >= statusIcons.Length || statusIcons[i] == null) return;
             statusIcons[i].SetActive(on);
             if (on && statusValues != null && i < statusValues.Length && statusValues[i] != null) statusValues[i].text = value;
+        }
+
+        /// <summary>효과 아이콘에 마우스를 올렸을 때 (StatusIconHover가 부름).</summary>
+        public void ShowStatusTip(int i)
+        {
+            if (statusTip == null || i < 0 || i >= statusTips.Length || statusTips[i] == null) { HideStatusTip(shownTip); return; }
+            shownTip = i;
+            statusTipText.text = statusTips[i];
+            statusTip.SetActive(true);
+        }
+
+        public void HideStatusTip(int i)
+        {
+            if (i != shownTip || statusTip == null) return;
+            shownTip = -1;
+            statusTip.SetActive(false);
         }
     }
 }
