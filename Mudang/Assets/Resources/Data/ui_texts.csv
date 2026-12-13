@@ -32,14 +32,7 @@ reward.02, (도둑맞음 -{0}),RewardScreen.cs
 reward.03,   옥구슬 +{0},RewardScreen.cs
 turnorderitem.01,{0}\n속도 {1},TurnOrderItem.cs
 unit.01,쓰러짐,UnitView.cs
-unit.02,방어도 {0}  ,UnitView.cs
-unit.03,보호막 {0}  ,UnitView.cs
-unit.04,공격력 {0}  ,UnitView.cs
-unit.05,주술력 {0}  ,UnitView.cs
-unit.06,반격 {0}  ,UnitView.cs
-unit.07,버팀  ,UnitView.cs
-unit.08,{0}가 지킴  ,UnitView.cs
-unit.09,에너지 {0}/{1}\n덱 {2} · 버림 {3}\n손패: {4},UnitView.cs
+unit.09,에너지 {0}/{1},UnitView.cs
 unit.10,앞줄,UnitView.cs
 unit.11,뒷줄,UnitView.cs
 unit.12,\n{0}(으)로 둔갑,UnitView.cs

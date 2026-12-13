@@ -19,13 +19,20 @@ namespace Mudang.UI.Battle
         [SerializeField] TMP_Text nameText;
         [SerializeField] Image hpFill;
         [SerializeField] TMP_Text hpText;
-        [SerializeField] TMP_Text statusText;
-        [SerializeField] TMP_Text infoText;        // 아군: 에너지 · 손패 / 적: 줄
+        [Tooltip("상태 아이콘. 순서: 방어도 · 보호막 · 공격력 · 주술력 · 반격 · 버팀 · 지킴 (그림은 Art/UI/StatusIcons)")]
+        [SerializeField] GameObject[] statusIcons;
+        [SerializeField] TMP_Text[] statusValues;  // 아이콘마다 숫자 (버팀 · 지킴은 비움)
+        [SerializeField] TMP_Text infoText;        // 아군: 에너지 / 적: 줄
         [SerializeField] GameObject intentRoot;    // 적의 뒤집힌 카드
         [SerializeField] TMP_Text intentText;
         [SerializeField] GameObject turnMarker;    // 지금 차례 표시
         [SerializeField] Image targetGlow;         // 고를 수 있는 대상 표시
         [SerializeField] Button button;
+
+        [Header("아군 모습 (2026-12-14: 적 쪽을 보게 좌우 뒤집기, 1.5배)")]
+        [SerializeField] float allyBodyScale = 1.5f;
+        [SerializeField] bool allyBodyFlip = true;
+        [SerializeField] Vector2 allyBodyOffset = new Vector2(0, 30); // 커진 만큼 이름과 안 겹치게 위로
 
         [Header("색")]
         [SerializeField] Color allyColor = new Color(0.3f, 0.5f, 0.8f);
@@ -39,12 +46,14 @@ namespace Mudang.UI.Battle
         Action<UnitView> onClick;
         Action<UnitView, bool> onHover; // 멀티: 노리는 대상을 동료에게 보여 주기
         Sprite defaultSprite;
+        Vector2 bodyBasePos;
         Sprite[] idleFrames;   // 아이들 모션 (Resources/DotIdle/아이디/00, 01, …). 없으면 첫 장면만
         float idleFps, idleTime;
 
         void Awake()
         {
             defaultSprite = body.sprite;
+            bodyBasePos = body.rectTransform.anchoredPosition;
             button.onClick.AddListener(() => onClick?.Invoke(this));
         }
 
@@ -53,6 +62,10 @@ namespace Mudang.UI.Battle
             Unit = unit;
             onClick = click;
             onHover = hover;
+            var rt = body.rectTransform;
+            float s = unit.IsAlly ? allyBodyScale : 1f;
+            rt.localScale = new Vector3(unit.IsAlly && allyBodyFlip ? -s : s, s, 1f);
+            rt.anchoredPosition = bodyBasePos + (unit.IsAlly ? allyBodyOffset : Vector2.zero);
             // 도트 그림: Resources/Dot/아이디 (뱀서 천명 도트의 첫 장면). 없으면 색 네모
             string id = unit is AllyUnit al ? al.Def.Id : unit is EnemyUnit en ? en.Def.Id : null;
             var dot = id != null ? Resources.Load<Sprite>("Dot/" + id) : null;
@@ -91,20 +104,19 @@ namespace Mudang.UI.Battle
             hpFill.fillAmount = u.MaxHp == 0 ? 0 : (float)u.Hp / u.MaxHp;
             hpText.text = u.Downed ? Texts.T("unit.01") : $"{u.Hp} / {u.MaxHp}";
 
-            var status = "";
-            if (u.Block > 0) status += Texts.T("unit.02", u.Block);
-            if (u.Shield > 0) status += Texts.T("unit.03", u.Shield);
-            if (u.AttackPower != 0) status += Texts.T("unit.04", u.AttackPower);
-            if (u.SpellPower != 0) status += Texts.T("unit.05", u.SpellPower);
-            if (u.Counter > 0) status += Texts.T("unit.06", u.Counter);
-            if (u.Undying) status += Texts.T("unit.07");
-            if (u.CoveredBy != null) status += Texts.T("unit.08", u.CoveredBy.Name);
-            statusText.text = status;
+            // 상태 아이콘: 있는 것만 켜고 숫자를 붙임 (나쁜 상태이상이 생기면 여기 아이콘을 더함)
+            SetStatus(0, u.Block > 0, u.Block.ToString());
+            SetStatus(1, u.Shield > 0, u.Shield.ToString());
+            SetStatus(2, u.AttackPower != 0, u.AttackPower.ToString());
+            SetStatus(3, u.SpellPower != 0, u.SpellPower.ToString());
+            SetStatus(4, u.Counter > 0, u.Counter.ToString());
+            SetStatus(5, u.Undying, "");
+            SetStatus(6, u.CoveredBy != null, "");
 
             if (u is AllyUnit a)
             {
-                var hand = a.Hand.Count == 0 ? "-" : string.Join(", ", a.Hand.Select(c => c.Def.Name));
-                infoText.text = Texts.T("unit.09", a.Energy, a.Def.EnergyMax, a.DrawPile.Count, a.DiscardPile.Count, hand);
+                // 덱 · 버림 · 손패 수는 따로 만들 예정 (2026-12-14 정지원). 손패는 아래 카드로 보임
+                infoText.text = Texts.T("unit.09", a.Energy, a.Def.EnergyMax);
                 intentRoot.SetActive(false);
             }
             else if (u is EnemyUnit e)
@@ -129,6 +141,13 @@ namespace Mudang.UI.Battle
             turnMarker.SetActive(isCurrent);
             targetGlow.enabled = selectable;
             button.interactable = selectable;
+        }
+
+        void SetStatus(int i, bool on, string value)
+        {
+            if (statusIcons == null || i >= statusIcons.Length || statusIcons[i] == null) return;
+            statusIcons[i].SetActive(on);
+            if (on && statusValues != null && i < statusValues.Length && statusValues[i] != null) statusValues[i].text = value;
         }
     }
 }
