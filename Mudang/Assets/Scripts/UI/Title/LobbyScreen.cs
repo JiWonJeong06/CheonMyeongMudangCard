@@ -208,10 +208,10 @@ namespace Mudang.UI.Title
                 if (illustrationImage != null)
                 {
                     illustrationImage.sprite = art; illustrationImage.enabled = art != null;
-                    if (art != null) // 모든 캐릭터 같은 높이(900), 화면 오른쪽 아래 구석에 붙임
+                    if (art != null) // 모든 캐릭터 화면 높이 그대로(1080), 화면 오른쪽 아래 구석에 붙임
                     {
                         var rt = (RectTransform)illustrationImage.transform;
-                        const float h = 900f;
+                        const float h = 1080f;
                         float w = h * art.rect.width / art.rect.height;
                         rt.sizeDelta = new Vector2(w, h);
                         rt.anchoredPosition = new Vector2(960f - w / 2f, -540f + h / 2f);
