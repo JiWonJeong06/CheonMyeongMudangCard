@@ -35,6 +35,18 @@ namespace Mudang.Core.Battle
         public int Counter;        // 공격받을 때마다 반격 피해
         public Unit CoveredBy;     // 나를 노린 공격을 대신 받는 아군
 
+        // 버프 · 상태이상 (StatusDefs.cs). 값 · 남은 바퀴
+        public readonly int[] FxVal = new int[FxInfo.Count];
+        public readonly int[] FxRounds = new int[FxInfo.Count];
+        public int ContractOwner;  // 계약: 이 적과 계약한 아군 UnitId
+        public int Regen;          // 재생: 자기 차례 시작마다 회복
+
+        public int Get(Fx f) => FxVal[(int)f];
+        public bool Has(Fx f) => FxVal[(int)f] > 0;
+
+        /// <summary>지금 속도: 기절이면 0, 아니면 기본 + 속도 증가 - 속도 감소 (0 아래로는 안 내려감).</summary>
+        public int CurSpeed => Has(Fx.Stun) ? 0 : System.Math.Max(0, Speed + Get(Fx.SpeedUp) - Get(Fx.SpeedDown));
+
         protected Unit(int unitId, string name, int maxHp, int speed, Resistances resist)
         {
             UnitId = unitId; Name = name; MaxHp = maxHp; Hp = maxHp; Speed = speed; Resist = resist;
@@ -67,7 +79,6 @@ namespace Mudang.Core.Battle
         public int Energy;
         public int KillsThisBattle;
         public int PendingEnergy;          // 에너지 전달: 다음 차례 시작 때 더함
-        public int Regen;                  // 지속 회복: 자기 차례 시작마다
         public int PowerOnAttack;          // 지속 「공격 강화」
         public int ChosenBackBonus;        // 지속 「정밀 조준」
 

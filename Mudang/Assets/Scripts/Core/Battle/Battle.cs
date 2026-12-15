@@ -118,6 +118,8 @@ namespace Mudang.Core.Battle
 
             int cost = CostOf(ally, card);
             if (cost > ally.Energy) return $"에너지 부족 (필요 {cost}, 있음 {ally.Energy})";
+            if (ally.Has(Fx.AttackSeal) && IsAttackCard(card.Def)) return "공격 봉인: 공격 카드를 쓸 수 없음";
+            if (ally.Has(Fx.HealSeal) && IsHealCard(card.Def.Effects)) return "회복 봉인: 회복 · 재생 카드를 쓸 수 없음";
 
             Unit chosen = null;
             if (NeedsChosenTarget(card.Def.Target))
@@ -160,7 +162,11 @@ namespace Mudang.Core.Battle
                 PendingDiscard = 0;
             }
 
+            // 출혈: 공격한 뒤 중첩만큼 피해
+            if (State == BattleState.Running && HasDamage(card.Def.Effects)) DotTick(ally, Fx.Bleed);
+
             CheckBattleEnd();
+            if (State == BattleState.Running && ally.Downed) FinishAllyTurn(ally);
             return null;
         }
 
@@ -187,17 +193,23 @@ namespace Mudang.Core.Battle
             if (!CanAct(actorUnitId, out var ally, out var error)) return error;
             if (PendingDiscard > 0) return $"먼저 손패 {PendingDiscard}장을 버려야 함";
 
-            // 턴 끝에 남은 손패는 버린 카드 더미로
+            Log.Add($"{ally.Name}: 차례 끝");
+            DotTick(ally, Fx.Burn); // 화상: 차례 끝에
+            FinishAllyTurn(ally);
+            return null;
+        }
+
+        /// <summary>차례 정리 (끝내기 · 차례 중에 쓰러짐): 남은 손패는 버린 카드 더미로, 다음 행동으로.</summary>
+        void FinishAllyTurn(AllyUnit ally)
+        {
             ally.DiscardPile.AddRange(ally.Hand);
             ally.Hand.Clear();
             ally.AttacksPlayedThisTurn = 0;
             ally.NextAttackCostDown = 0;
             ally.NextAttackDamageUp = 0;
             ally.EnemiesAttackedThisTurn.Clear();
-            Log.Add($"{ally.Name}: 차례 끝");
-
-            AdvanceToNextActor();
-            return null;
+            PendingDiscard = 0;
+            if (State == BattleState.Running) AdvanceToNextActor();
         }
 
         /// <summary>이 카드를 지금 낼 때 드는 에너지.</summary>
@@ -239,11 +251,11 @@ namespace Mudang.Core.Battle
         // ================= 차례 진행 =================
 
         /// <summary>
-        /// 행동 순서: 속도 높은 순. 같으면 아군 먼저, 아군끼리는 진형 앞 → 뒤, 적끼리는 앞줄 → 뒷줄 → 나온 순서.
+        /// 행동 순서: 지금 속도(CurSpeed: 기절 0 · 속도 증가 · 감소) 높은 순. 같으면 아군 먼저, 아군끼리는 진형 앞 → 뒤, 적끼리는 앞줄 → 뒷줄 → 나온 순서.
         /// </summary>
         public static int CompareTurnOrder(Unit a, Unit b)
         {
-            if (a.Speed != b.Speed) return b.Speed.CompareTo(a.Speed);
+            if (a.CurSpeed != b.CurSpeed) return b.CurSpeed.CompareTo(a.CurSpeed);
             if (a.IsAlly != b.IsAlly) return a.IsAlly ? -1 : 1;
             if (a is AllyUnit aa && b is AllyUnit ab) return aa.Slot.CompareTo(ab.Slot);
             var ea = (EnemyUnit)a; var eb = (EnemyUnit)b;
@@ -254,10 +266,11 @@ namespace Mudang.Core.Battle
         void BeginRound()
         {
             Round++;
-            // 새 바퀴: 모두의 방어도가 사라지고 보호막이 방어도로 바뀐다 (더해지지 않음, 한 바퀴 동안 유지)
-            foreach (var u in Allies.Cast<Unit>().Concat(Enemies)) { u.Block = u.Shield; u.Shield = 0; }
+            // 새 바퀴: 모두의 방어도가 사라지고 보호막이 방어도로 바뀐다 (더해지지 않음, 한 바퀴 동안 유지. 보강이면 남음)
+            RoundFxBeforeOrder();
             turnOrder = AllUnits.ToList();
             turnOrder.Sort(CompareTurnOrder);
+            RoundFxAfterOrder();
             turnIndex = -1;
             Log.Add($"── {Round}번째 바퀴 ──");
         }
@@ -277,7 +290,7 @@ namespace Mudang.Core.Battle
                 if (actor.Downed) continue;
 
                 CurrentActor = actor;
-                StartTurn(actor);
+                if (!StartTurn(actor)) continue; // 독으로 쓰러짐
                 if (actor is EnemyUnit enemy)
                 {
                     BeforeEnemyActs(enemy);
@@ -286,31 +299,39 @@ namespace Mudang.Core.Battle
                         EnemyAct(enemy);
                         CheckBattleEnd();
                     }
+                    if (State == BattleState.Running) DotTick(enemy, Fx.Burn); // 화상: 차례 끝에
                     continue;
                 }
+                if (actor.Downed) continue;
                 return; // 아군 차례: 명령을 기다림
             }
             CurrentActor = null;
         }
 
-        void StartTurn(Unit u)
+        /// <summary>차례 시작. 독으로 쓰러지면 false.</summary>
+        bool StartTurn(Unit u)
         {
             // 방어도 · 보호막은 내 차례가 아니라 새 바퀴가 시작될 때 바뀜 (BeginRound, 2026-12-14 정지원)
             u.Undying = false;
             u.Counter = 0;
             foreach (var a in Allies) if (a.CoveredBy == u) a.CoveredBy = null;
 
+            DotTick(u, Fx.Poison); // 독: 차례 시작에
+            if (u.Downed || State != BattleState.Running) return false;
+            if (u.Regen > 0) Heal(u, u.Regen);
+            OnTurnStart(u);
+
             if (u is AllyUnit ally)
             {
                 ally.Energy = Math.Max(0, Math.Min(ally.Def.EnergyMax, ally.Energy + ally.Def.EnergyPerTurn + ally.PendingEnergy));
                 ally.PendingEnergy = 0;
-                if (ally.Regen > 0) Heal(ally, ally.Regen);
                 Draw(ally, ally.Def.HandSize + ally.FirstTurnExtraDraw);
                 ally.FirstTurnExtraDraw = 0;
                 ally.NextAttackDamageUp += ally.FirstTurnAttackUp;
                 ally.FirstTurnAttackUp = 0;
                 Log.Add($"{ally.Name}: 차례 시작 (에너지 {ally.Energy}, 손패 {ally.Hand.Count})");
             }
+            return true;
         }
 
         public void Draw(AllyUnit ally, int count)

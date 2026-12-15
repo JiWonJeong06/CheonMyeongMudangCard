@@ -313,7 +313,8 @@ namespace Mudang.UI.Battle
                     break;
                 case BattleEventType.Buff:
                 {
-                    bool down = e.Text == "energy_down";
+                    bool down = e.Text == "energy_down" || e.Text == "sealed"
+                                || (Core.Data.FxInfo.TryParse(e.Text, out var fxKind) && Core.Data.FxInfo.IsNegative(fxKind));
                     var c = down ? new Color(0.75f, 0.45f, 0.9f) : (e.Text == "block" || e.Text == "shield" || e.Text == "cover") ? guardColor : buffColor;
                     v.Flash(c, 0.3f);
                     Number(v, Texts.T("fx." + e.Text, e.Amount), c, smallSize, false);

@@ -51,13 +51,13 @@ fx.energy,에너지 +{0},BattleFx.cs 떠오르는 글
 fx.energy_down,에너지 -{0},BattleFx.cs 떠오르는 글
 fx.regen,재생 +{0},BattleFx.cs 떠오르는 글
 fx.revive,부활,BattleFx.cs 떠오르는 글
-status.block,"<b>방어도 {0}</b>\n받는 피해를 먼저 막아요. 다음 바퀴가 시작되면 사라져요.",UnitView.cs 효과 아이콘 설명
-status.shield,"<b>보호막 {0}</b>\n다음 바퀴가 시작되면 방어도로 바뀌어요. 그전에는 피해를 막지 않아요.",UnitView.cs 효과 아이콘 설명
-status.attack,"<b>공격력 {0}</b>\n물리 피해에 {0}을 더해요. 이번 전투 동안 이어져요.",UnitView.cs 효과 아이콘 설명
-status.spell,"<b>마법력 {0}</b>\n마법 피해에 {0}을 더해요. 이번 전투 동안 이어져요.",UnitView.cs 효과 아이콘 설명
-status.counter,"<b>반격 {0}</b>\n공격받을 때마다 공격한 상대에게 피해 {0}을 돌려줘요. 내 다음 차례가 시작되면 사라져요.",UnitView.cs 효과 아이콘 설명
-status.undying,"<b>버팀</b>\n체력이 1 아래로 떨어지지 않아요. 내 다음 차례가 시작되면 사라져요.",UnitView.cs 효과 아이콘 설명
-status.cover,"<b>지킴</b>\n{0}이(가) 이 캐릭터를 노린 공격을 대신 받아요. {0}의 다음 차례가 시작되면 사라져요.",UnitView.cs 효과 아이콘 설명
+status.block,<b>방어도 {0}</b>\n받는 피해를 먼저 막아요. 다음 바퀴가 시작되면 사라져요.,UnitView.cs 효과 아이콘 설명
+status.shield,<b>보호막 {0}</b>\n다음 바퀴가 시작되면 방어도로 바뀌어요. 그전에는 피해를 막지 않아요.,UnitView.cs 효과 아이콘 설명
+status.attack,<b>공격력 {0}</b>\n물리 피해에 {0}을 더해요. 이번 전투 동안 이어져요.,UnitView.cs 효과 아이콘 설명
+status.spell,<b>마법력 {0}</b>\n마법 피해에 {0}을 더해요. 이번 전투 동안 이어져요.,UnitView.cs 효과 아이콘 설명
+status.counter,<b>반격 {0}</b>\n공격받을 때마다 공격한 상대에게 피해 {0}을 돌려줘요. 내 다음 차례가 시작되면 사라져요.,UnitView.cs 효과 아이콘 설명
+status.undying,<b>버팀</b>\n체력이 1 아래로 떨어지지 않아요. 내 다음 차례가 시작되면 사라져요.,UnitView.cs 효과 아이콘 설명
+status.cover,<b>지킴</b>\n{0}이(가) 이 캐릭터를 노린 공격을 대신 받아요. {0}의 다음 차례가 시작되면 사라져요.,UnitView.cs 효과 아이콘 설명
 decklist.01,{0}  체력 {1}/{2}  덱 {3}장,DeckList.cs
 decklist.02,  ({0}{1}),DeckList.cs
 decklist.03,[{0}] 없음,DeckList.cs
@@ -203,7 +203,7 @@ prefab_shopitemview.03,팔림,Prefabs\UI\ShopItemView.prefab · SoldMark
 prefab_unitview.01,▼ 차례,Prefabs\UI\UnitView.prefab · TurnMarker
 loading.01,불러오는 중…,SceneFade.cs 로딩 화면
 loading.tip.1,대상 카드는 들고 가서 대상 위에 놓아야 발동해요.,SceneFade.cs 로딩 도움말 (Claude 초안 「임시」)
-loading.tip.2,"선두 · 전체 · 무작위 카드는 손패 위로 더 꺼내야 발동해요.",SceneFade.cs 로딩 도움말
+loading.tip.2,선두 · 전체 · 무작위 카드는 손패 위로 더 꺼내야 발동해요.,SceneFade.cs 로딩 도움말
 loading.tip.3,효과 아이콘에 마우스를 올리면 설명이 나와요.,SceneFade.cs 로딩 도움말
 loading.tip.4,에너지 칸의 노란색은 다음 차례에 더 받는 에너지예요.,SceneFade.cs 로딩 도움말
 loading.tip.5,속도가 같으면 아군이 먼저 움직여요.,SceneFade.cs 로딩 도움말
@@ -214,12 +214,12 @@ fx.intro.boss,보스 전투,BattleFx.cs 전투 시작 글자
 lobby.owned,보유 중,LobbyScreen.cs
 lobby.locked,잠김 — 타이틀 [도감]에서 엽전 {1}으로 해금,LobbyScreen.cs
 card.upcoming,<size=40%>준비 중</size>,CharacterCardView.cs
-card.locked,"<size=40%>잠김\n엽전 {0}</size>",CharacterCardView.cs
+card.locked,<size=40%>잠김\n엽전 {0}</size>,CharacterCardView.cs
 title.codex,도감,TitleScreen 버튼
 codex.title,도감,CodexScreen.cs
 codex.coins,엽전 {0},CodexScreen.cs
 codex.name,{0}  <size=60%><color=#888>{1}</color></size>,CodexScreen.cs
-codex.info,"<b>{0}</b>\n<color=#666>{1}</color>",CodexScreen.cs
+codex.info,<b>{0}</b>\n<color=#666>{1}</color>,CodexScreen.cs
 codex.quote,<i>“{0}”</i>,CodexScreen.cs
 codex.play,<color=#555>전투: {0}</color>,CodexScreen.cs
 codex.sinnaerim,신내림,CodexScreen.cs
@@ -235,7 +235,71 @@ codex.upcoming,준비 중,CodexScreen.cs
 codex.unlocked_msg,「{0}」 해금!,CodexScreen.cs
 codex.back,돌아가기,CodexScreen.cs
 battle.equip_empty,[{0}] 없음,EquipSlotView.cs
-battle.equip_tip,"<b>[{0}] {1}</b> <size=80%>({2})</size>\n{3}",EquipSlotView.cs
+battle.equip_tip,<b>[{0}] {1}</b> <size=80%>({2})</size>\n{3},EquipSlotView.cs
 battle.drawpile,남은 덱,BattleScreen 뒤집힌 카드 아래
 codex.by_role,직업군,CodexScreen.cs
 codex.by_group,소속,CodexScreen.cs
+status.rounds,\n남은 바퀴 {0},UnitView.cs 효과 설명 끝 (기간이 있는 효과)
+status.fortify,<b>보강 {0}바퀴</b>\n방어도가 새 바퀴에도 사라지지 않아요.,UnitView.cs 효과 아이콘 설명
+status.reflect,<b>반격 {0}바퀴</b>\n맞은 피해의 50%를 공격한 상대에게 되돌려줘요.,UnitView.cs 효과 아이콘 설명 (50% 임시)
+status.lifesteal,<b>흡혈 {0}바퀴</b>\n깎은 체력만큼 회복해요. 방어도로 막힌 양은 회복하지 않아요.,UnitView.cs 효과 아이콘 설명
+status.pierce,<b>저항 무시 {0}바퀴</b>\n상대의 저항을 무시하고 피해를 그대로 줘요.,UnitView.cs 효과 아이콘 설명
+status.guard,<b>대신 맞기 {0}바퀴</b>\n아군을 노린 적의 공격을 모두 대신 맞아요.,UnitView.cs 효과 아이콘 설명
+status.speed_up,<b>속도 +{0}</b>\n다음 바퀴 행동 순서가 빨라져요.{1},UnitView.cs 효과 아이콘 설명
+status.resist_up,<b>저항 +{0}%</b>\n저항 4종이 모두 올라가요.{1},UnitView.cs 효과 아이콘 설명
+status.status_resist,<b>상태이상 저항 {0}%</b>\n나쁜 효과에 걸리지 않을 확률이에요.{1},UnitView.cs 효과 아이콘 설명
+status.bleed,<b>출혈 {0}</b>\n공격할 때마다 피해 {0}을 받고 1 줄어요.,UnitView.cs 효과 아이콘 설명
+status.poison,<b>독 {0}</b>\n차례가 시작될 때 피해 {0}을 받고 1 줄어요.,UnitView.cs 효과 아이콘 설명
+status.burn,<b>화상 {0}</b>\n차례가 끝날 때 피해 {0}을 받고 1 줄어요.,UnitView.cs 효과 아이콘 설명
+status.stun,<b>기절 {0}바퀴</b>\n속도가 0이 되어 맨 마지막에 행동해요.,UnitView.cs 효과 아이콘 설명
+status.attack_seal,<b>공격 봉인 {0}바퀴</b>\n공격 카드를 쓸 수 없어요.,UnitView.cs 효과 아이콘 설명
+status.heal_seal,<b>회복 봉인 {0}바퀴</b>\n회복 · 재생 카드를 쓸 수 없어요.,UnitView.cs 효과 아이콘 설명
+status.weak,<b>약화 {0}</b>\n주는 피해가 {0}×5% 줄어요. 바퀴마다 2씩 줄어요.,UnitView.cs 효과 아이콘 설명 (수치 임시)
+status.vulnerable,<b>취약 {0}</b>\n저항 4종이 {0}×5% 내려가요. 바퀴마다 2씩 줄어요.,UnitView.cs 효과 아이콘 설명 (수치 임시)
+status.heal_down,<b>회복 감소 {0}</b>\n받는 회복이 {0}×5% 줄어요. 바퀴마다 2씩 줄어요.,UnitView.cs 효과 아이콘 설명 (수치 임시)
+status.speed_down,<b>속도 -{0}</b>\n다음 바퀴 행동 순서가 늦어져요.{1},UnitView.cs 효과 아이콘 설명
+status.magic_exposed,<b>마법 저항 무시 {0}바퀴</b>\n이 대상이 받는 마법 피해는 저항을 무시해요.,UnitView.cs 효과 아이콘 설명
+status.contract,<b>계약 {0}바퀴</b>\n계약한 캐릭터가 이 대상을 때리면 깎은 체력만큼 회복해요.,UnitView.cs 효과 아이콘 설명
+fxicon.fortify,강,UnitView.cs 효과 아이콘 글자
+fxicon.reflect,반,UnitView.cs 효과 아이콘 글자
+fxicon.lifesteal,흡,UnitView.cs 효과 아이콘 글자
+fxicon.pierce,무,UnitView.cs 효과 아이콘 글자
+fxicon.guard,대,UnitView.cs 효과 아이콘 글자
+fxicon.speed_up,빠,UnitView.cs 효과 아이콘 글자
+fxicon.resist_up,저,UnitView.cs 효과 아이콘 글자
+fxicon.status_resist,면,UnitView.cs 효과 아이콘 글자
+fxicon.bleed,혈,UnitView.cs 효과 아이콘 글자
+fxicon.poison,독,UnitView.cs 효과 아이콘 글자
+fxicon.burn,화,UnitView.cs 효과 아이콘 글자
+fxicon.stun,절,UnitView.cs 효과 아이콘 글자
+fxicon.attack_seal,봉,UnitView.cs 효과 아이콘 글자
+fxicon.heal_seal,금,UnitView.cs 효과 아이콘 글자
+fxicon.weak,약,UnitView.cs 효과 아이콘 글자
+fxicon.vulnerable,취,UnitView.cs 효과 아이콘 글자
+fxicon.heal_down,감,UnitView.cs 효과 아이콘 글자
+fxicon.speed_down,느,UnitView.cs 효과 아이콘 글자
+fxicon.magic_exposed,노,UnitView.cs 효과 아이콘 글자
+fxicon.contract,계,UnitView.cs 효과 아이콘 글자
+fx.fortify,보강 {0},BattleFx.cs 떠오르는 글
+fx.reflect,반격 {0},BattleFx.cs 떠오르는 글
+fx.lifesteal,흡혈 {0},BattleFx.cs 떠오르는 글
+fx.pierce,저항 무시,BattleFx.cs 떠오르는 글
+fx.guard,대신 맞기,BattleFx.cs 떠오르는 글
+fx.speed_up,속도 +{0},BattleFx.cs 떠오르는 글
+fx.resist_up,저항 +{0}%,BattleFx.cs 떠오르는 글
+fx.status_resist,상태이상 저항 {0}%,BattleFx.cs 떠오르는 글
+fx.bleed,출혈 {0},BattleFx.cs 떠오르는 글
+fx.poison,독 {0},BattleFx.cs 떠오르는 글
+fx.burn,화상 {0},BattleFx.cs 떠오르는 글
+fx.stun,기절,BattleFx.cs 떠오르는 글
+fx.attack_seal,공격 봉인,BattleFx.cs 떠오르는 글
+fx.heal_seal,회복 봉인,BattleFx.cs 떠오르는 글
+fx.weak,약화 {0},BattleFx.cs 떠오르는 글
+fx.vulnerable,취약 {0},BattleFx.cs 떠오르는 글
+fx.heal_down,회복 감소 {0},BattleFx.cs 떠오르는 글
+fx.speed_down,속도 -{0},BattleFx.cs 떠오르는 글
+fx.magic_exposed,마법 저항 무시,BattleFx.cs 떠오르는 글
+fx.contract,계약,BattleFx.cs 떠오르는 글
+fx.resisted,저항함,BattleFx.cs 떠오르는 글 (상태이상 저항으로 막음)
+fx.cleanse,정화,BattleFx.cs 떠오르는 글 (부정한 효과 제거)
+fx.sealed,봉인됨,BattleFx.cs 떠오르는 글 (공격 봉인으로 행동 못 함)

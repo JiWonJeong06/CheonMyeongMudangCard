@@ -124,15 +124,25 @@ namespace Mudang.Core.Battle
             // 노리던 대상이 쓰러졌으면 같은 방식으로 다시 고름
             if (intent.Target == null || intent.Target.Downed) intent.Target = PickAllyTarget(a.Target);
 
+            bool attack = HasDamage(a.Effects);
+            if (attack && e.Has(Fx.AttackSeal))
+            {
+                Log.Add($"{e.Name}: 공격 봉인 — 「{a.Name}」을 못 함");
+                EmitBuff(e, "sealed", 0);
+                SetNextIntent(e);
+                return;
+            }
             Log.Add($"{e.Name}: 「{a.Name}」" + (intent.Target != null ? $" → {intent.Target.Name}" : ""));
-            EmitAct(e, a.Name, HasDamage(a.Effects), a.Range, intent.Target);
+            EmitAct(e, a.Name, attack, a.Range, intent.Target);
             foreach (var step in a.Effects)
             {
                 if (e.Downed) break; // 반격 등으로 쓰러짐
+                if (e.Has(Fx.HealSeal) && step.Op.StartsWith("heal")) { Log.Add($"  {e.Name}: 회복 봉인"); continue; }
                 var watch = WatchStats();
                 RunEnemyStep(e, intent, step);
                 EmitStatChanges(watch);
             }
+            if (attack && e.Alive) DotTick(e, Fx.Bleed); // 출혈: 공격한 뒤
             if (e.Alive) SetNextIntent(e);
         }
 
@@ -221,6 +231,16 @@ namespace Mudang.Core.Battle
                 }
                 case "summon": Summon(e, V(0), V(1)); break;
                 case "mimic": break; // 둔갑한 뒤에는 고유 카드를 쓰므로 여기 오지 않음
+                case "fx":
+                case "fx_self":
+                case "fx_foes":
+                {
+                    FxInfo.TryParse(step.Args[0], out var f);
+                    int r = step.Args.Count > 2 ? V(2) : 0;
+                    var list = step.Op == "fx_self" ? new List<Unit> { e } : step.Op == "fx_foes" ? foes.Cast<Unit>().ToList() : PartyTargets(intent);
+                    foreach (var t in list) ApplyFx(t, f, V(1), r, e);
+                    break;
+                }
             }
         }
 

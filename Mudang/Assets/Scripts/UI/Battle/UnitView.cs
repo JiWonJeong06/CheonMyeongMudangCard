@@ -61,7 +61,10 @@ namespace Mudang.UI.Battle
         Sprite defaultSprite;
         Vector2 bodyBasePos;
         static readonly string[] StatusKeys = { "block", "shield", "attack", "spell", "counter", "undying", "cover" };
-        readonly string[] statusTips = new string[StatusKeys.Length];
+        readonly string[] statusTips = new string[StatusKeys.Length + Core.Data.FxInfo.Count];
+        GameObject[] fxIcons;  // 버프 · 상태이상 아이콘 (반격 아이콘을 본떠 실행 중에 만듦, 둘째 줄)
+        TMP_Text[] fxValues;
+        static readonly Color fxGood = new Color(0.22f, 0.55f, 0.42f), fxBad = new Color(0.62f, 0.22f, 0.42f);
         int shownTip = -1;
         Sprite[] idleFrames;   // 아이들 모션 (Resources/DotIdle/아이디/00, 01, …). 없으면 첫 장면만
         float idleFps, idleTime;
@@ -181,6 +184,7 @@ namespace Mudang.UI.Battle
             SetStatus(4, u.Counter > 0, u.Counter.ToString());
             SetStatus(5, u.Undying, "");
             SetStatus(6, u.CoveredBy != null, "", u.CoveredBy?.Name);
+            SetFxIcons(u);
             if (shownTip >= 0) ShowStatusTip(shownTip); // 보는 중에 값이 바뀌면 글도 바꿈
 
             if (u is AllyUnit a)
@@ -238,6 +242,79 @@ namespace Mudang.UI.Battle
             if (statusIcons == null || i >= statusIcons.Length || statusIcons[i] == null) return;
             statusIcons[i].SetActive(on);
             if (on && statusValues != null && i < statusValues.Length && statusValues[i] != null) statusValues[i].text = value;
+        }
+
+        /// <summary>버프 · 상태이상 아이콘: 처음 한 번 만들고, 걸린 것만 켠다. 글자 = fxicon.*, 설명 = status.*.</summary>
+        void SetFxIcons(Unit u)
+        {
+            int n = Core.Data.FxInfo.Count;
+            if (fxIcons == null) BuildFxIcons();
+            for (int i = 0; i < n; i++)
+            {
+                var f = (Core.Data.Fx)i;
+                int v = u.FxVal[i];
+                bool on = v > 0 && !u.Downed;
+                string key = Core.Data.FxInfo.Key(f);
+                string rounds = u.FxRounds[i] > 0 ? Texts.T("status.rounds", u.FxRounds[i]) : "";
+                statusTips[StatusKeys.Length + i] = on ? Texts.T("status." + key, v, rounds) : null;
+                if (fxIcons == null || fxIcons[i] == null) continue;
+                fxIcons[i].SetActive(on);
+                if (on && fxValues[i] != null) fxValues[i].text = v.ToString();
+            }
+        }
+
+        void BuildFxIcons()
+        {
+            if (statusIcons == null || statusIcons.Length < 5 || statusIcons[4] == null) return;
+            var template = statusIcons[4];
+            var row = new GameObject("FxIcons", typeof(RectTransform), typeof(GridLayoutGroup));
+            var rowRt = (RectTransform)row.transform;
+            var srcRt = (RectTransform)template.transform.parent;
+            rowRt.SetParent(srcRt.parent, false);
+            rowRt.anchorMin = srcRt.anchorMin; rowRt.anchorMax = srcRt.anchorMax; rowRt.pivot = new Vector2(0.5f, 1f);
+            rowRt.anchoredPosition = srcRt.anchoredPosition + new Vector2(0, -srcRt.sizeDelta.y / 2 - 2);
+            rowRt.sizeDelta = new Vector2(srcRt.sizeDelta.x, 60);
+            var grid = row.GetComponent<GridLayoutGroup>();
+            var cell = ((RectTransform)template.transform).sizeDelta;
+            grid.cellSize = cell; grid.spacing = new Vector2(2, 2);
+            grid.constraint = GridLayoutGroup.Constraint.FixedColumnCount;
+            grid.constraintCount = Mathf.Max(1, Mathf.FloorToInt((srcRt.sizeDelta.x + 2) / (cell.x + 2)));
+            grid.childAlignment = TextAnchor.UpperCenter;
+
+            int n = Core.Data.FxInfo.Count;
+            fxIcons = new GameObject[n];
+            fxValues = new TMP_Text[n];
+            for (int i = 0; i < n; i++)
+            {
+                var f = (Core.Data.Fx)i;
+                var go = Instantiate(template, rowRt, false);
+                go.name = "Fx_" + Core.Data.FxInfo.Key(f);
+                var hover = go.GetComponent<StatusIconHover>();
+                if (hover != null) hover.Setup(this, StatusKeys.Length + i);
+                var value = go.GetComponentInChildren<TMP_Text>(true);
+                fxValues[i] = value;
+                // 아이콘 그림 대신 색 네모 + 한 글자
+                foreach (var img in go.GetComponentsInChildren<Image>(true))
+                {
+                    if (img.gameObject == go) continue;
+                    img.sprite = null;
+                    img.color = Core.Data.FxInfo.IsNegative(f) ? fxBad : fxGood;
+                    if (value != null)
+                    {
+                        var letter = Instantiate(value, img.transform, false);
+                        letter.name = "Letter";
+                        var lrt = letter.rectTransform;
+                        lrt.anchorMin = Vector2.zero; lrt.anchorMax = Vector2.one;
+                        lrt.offsetMin = Vector2.zero; lrt.offsetMax = Vector2.zero;
+                        letter.alignment = TextAlignmentOptions.Center;
+                        letter.enableAutoSizing = true; letter.fontSizeMin = 8; letter.fontSizeMax = 16;
+                        letter.color = Color.white;
+                        letter.text = Texts.T("fxicon." + Core.Data.FxInfo.Key(f));
+                    }
+                    break;
+                }
+                go.SetActive(false);
+            }
         }
 
         /// <summary>효과 아이콘에 마우스를 올렸을 때 (StatusIconHover가 부름).</summary>

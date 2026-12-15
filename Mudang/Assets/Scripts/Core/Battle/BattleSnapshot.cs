@@ -20,6 +20,8 @@ namespace Mudang.Core.Battle
     {
         public int Id, Hp, Block, Shield, AttackPower, SpellPower, Counter, CoveredBy;
         public bool Downed, Undying;
+        public int[] FxVal = new int[0], FxRounds = new int[0];
+        public int ContractOwner;
 
         // 아군
         public string Character;
@@ -69,7 +71,7 @@ namespace Mudang.Core.Battle
             {
                 var u = Common(a);
                 u.Character = a.Def.Id; u.Slot = a.Slot; u.Energy = a.Energy; u.KillsThisBattle = a.KillsThisBattle;
-                u.PendingEnergy = a.PendingEnergy; u.Regen = a.Regen; u.PowerOnAttack = a.PowerOnAttack; u.ChosenBackBonus = a.ChosenBackBonus;
+                u.PendingEnergy = a.PendingEnergy; u.PowerOnAttack = a.PowerOnAttack; u.ChosenBackBonus = a.ChosenBackBonus;
                 u.AttacksPlayedThisTurn = a.AttacksPlayedThisTurn; u.NextAttackCostDown = a.NextAttackCostDown;
                 u.NextAttackDamageUp = a.NextAttackDamageUp; u.FirstTurnExtraDraw = a.FirstTurnExtraDraw; u.FirstTurnAttackUp = a.FirstTurnAttackUp;
                 u.EnemiesAttackedThisTurn = a.EnemiesAttackedThisTurn.ToList();
@@ -99,6 +101,7 @@ namespace Mudang.Core.Battle
         {
             Id = x.UnitId, Hp = x.Hp, Block = x.Block, Shield = x.Shield, AttackPower = x.AttackPower, SpellPower = x.SpellPower,
             Counter = x.Counter, CoveredBy = x.CoveredBy?.UnitId ?? 0, Downed = x.Downed, Undying = x.Undying,
+            FxVal = (int[])x.FxVal.Clone(), FxRounds = (int[])x.FxRounds.Clone(), ContractOwner = x.ContractOwner, Regen = x.Regen,
         };
 
         static List<CardSnap> Cards(IEnumerable<CardInstance> cards) =>
@@ -120,7 +123,7 @@ namespace Mudang.Core.Battle
                 var equipment = u.Equipment.Select(id => db.GetEquipment(id) ?? throw new System.ArgumentException(id)).ToList();
                 var a = new AllyUnit(u.Id, db.Characters[u.Character], u.Slot, Math.Max(1, u.Hp), equipment);
                 Fill(a, u);
-                a.Energy = u.Energy; a.KillsThisBattle = u.KillsThisBattle; a.PendingEnergy = u.PendingEnergy; a.Regen = u.Regen;
+                a.Energy = u.Energy; a.KillsThisBattle = u.KillsThisBattle; a.PendingEnergy = u.PendingEnergy;
                 a.PowerOnAttack = u.PowerOnAttack; a.ChosenBackBonus = u.ChosenBackBonus; a.AttacksPlayedThisTurn = u.AttacksPlayedThisTurn;
                 a.NextAttackCostDown = u.NextAttackCostDown; a.NextAttackDamageUp = u.NextAttackDamageUp;
                 a.FirstTurnExtraDraw = u.FirstTurnExtraDraw; a.FirstTurnAttackUp = u.FirstTurnAttackUp;
@@ -172,7 +175,9 @@ namespace Mudang.Core.Battle
         static void Fill(Unit x, UnitSnap u)
         {
             x.Hp = u.Hp; x.Block = u.Block; x.Shield = u.Shield; x.AttackPower = u.AttackPower; x.SpellPower = u.SpellPower;
-            x.Counter = u.Counter; x.Downed = u.Downed; x.Undying = u.Undying;
+            x.Counter = u.Counter; x.Downed = u.Downed; x.Undying = u.Undying; x.Regen = u.Regen; x.ContractOwner = u.ContractOwner;
+            if (u.FxVal != null) Array.Copy(u.FxVal, x.FxVal, Math.Min(u.FxVal.Length, x.FxVal.Length));
+            if (u.FxRounds != null) Array.Copy(u.FxRounds, x.FxRounds, Math.Min(u.FxRounds.Length, x.FxRounds.Length));
         }
 
         static void AddCards(GameDatabase db, List<CardInstance> list, List<CardSnap> cards)

@@ -77,6 +77,14 @@ namespace Mudang.Core.Data
                 { "power_self", (1, 1) },
                 { "power_on_attack_self", (1, 1) },   // 지속: 공격 카드를 쓸 때마다
                 { "dmg_bonus_chosen_back_self", (1, 1) }, // 지속: 지정 · 후방 공격 피해 +N
+                // 버프 · 상태이상 (StatusDefs.cs 이름): fx:bleed:N[:바퀴]
+                { "fx", (2, 3) },                     // 카드 대상에게 (적 대상 카드면 적, 아니면 아군)
+                { "fx_self", (2, 3) },
+                { "fx_allies", (2, 3) },              // 살아 있는 아군 전체
+                { "fx_enemies", (2, 3) },             // 살아 있는 적 전체
+                { "cleanse", (0, 0) },                // 카드 대상 아군의 부정한 효과 전부 제거
+                { "dispel", (0, 0) },                 // 카드 대상 적의 좋은 효과 1개 제거
+                { "strip_fortify_enemies", (0, 0) },  // 적 전체 보강 제거
                 // 기타
                 { "fortune", (2, 2) },                // 오늘의 운세: 공격력/마법력 +N · 2장 뽑기 · 방어도 M
             };
@@ -103,6 +111,9 @@ namespace Mudang.Core.Data
                 { "revive_ally", (1, 1) },      // 쓰러진 동료 적 1마리를 최대 체력 N%로 부활
                 { "summon", (2, 2) },           // 원귀 일반 적을 N~M마리 부름 (적은 최대 4마리)
                 { "mimic", (0, 0) },            // 손톱 먹은 쥐: 둔갑한 캐릭터의 고유 카드를 따라 씀
+                { "fx", (2, 3) },               // 대상 아군에게 버프 · 상태이상 (fx:bleed:N[:바퀴])
+                { "fx_self", (2, 3) },
+                { "fx_foes", (2, 3) },          // 동료 적 전체 (자신 포함)
             };
 
         /// <summary>장비(equipment.csv)에 쓰는 조각과 값 개수. 모두 그 장비를 낀 캐릭터에게.</summary>
@@ -153,9 +164,16 @@ namespace Mudang.Core.Data
                     errors.Add($"{where}: 「{op}」에는 값이 {count.min}~{count.max}개 필요한데 {args.Count}개");
                     continue;
                 }
+                bool fxOp = op == "fx" || op.StartsWith("fx_");
+                if (fxOp && !FxInfo.TryParse(args[0], out _))
+                {
+                    errors.Add($"{where}: 모르는 버프 · 상태이상 「{args[0]}」");
+                    continue;
+                }
                 for (int i = 0; i < args.Count; i++)
                 {
                     if (op == "dmg_chance" && i == 1) continue; // 확률표는 글자 그대로
+                    if (fxOp && i == 0) continue;               // 효과 이름
                     var a = args[i];
                     if (a == "N" && n == null) errors.Add($"{where}: 효과식에 N이 있는데 N 칸이 비어 있음");
                     else if (a == "M" && m == null) errors.Add($"{where}: 효과식에 M이 있는데 M 칸이 비어 있음");

@@ -36,7 +36,7 @@ namespace Mudang.UI.Battle
             background.color = u is AllyUnit a ? CharacterCardView.RoleColor(a.Def.Role)
                              : u is EnemyUnit eu ? Color.Lerp(CharacterCardView.RoleColor(eu.Disguise != null ? eu.Disguise.Role : eu.Def.Class), Color.black, 0.45f) : enemyColor;
             label.text = u.Name;
-            if (speedText != null) speedText.text = Texts.T("turnorderitem.speed", u.Speed);
+            if (speedText != null) speedText.text = Texts.T("turnorderitem.speed", u.CurSpeed);
             dim.enabled = u.Downed || alreadyActed;
             outline.enabled = isCurrent;
             outline.effectColor = currentOutline;

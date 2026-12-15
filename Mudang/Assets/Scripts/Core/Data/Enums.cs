@@ -123,6 +123,16 @@ namespace Mudang.Core.Data
         public static string Name(EquipSlot v) { foreach (var kv in slots) if (kv.Value == v) return kv.Key; return v.ToString(); }
         public static string Name(NodeType v) { foreach (var kv in nodeTypes) if (kv.Value == v) return kv.Key; return v.ToString(); }
         public static string Name(Rarity v) { foreach (var kv in rarities) if (kv.Value == v) return kv.Key; return v.ToString(); }
+        static readonly string[] fxNames =
+        {
+            "보강", "반격", "흡혈", "저항 무시", "대신 맞기", "속도 증가", "저항 증가", "상태이상 저항",
+            "출혈", "독", "화상", "기절", "공격 봉인", "회복 봉인", "약화", "취약", "회복 감소",
+            "속도 감소", "마법 저항 무시", "계약",
+        };
+
+        /// <summary>버프 · 상태이상 이름 (로그용. 화면 글은 ui_texts의 fxname.*).</summary>
+        public static string Name(Fx f) => fxNames[(int)f];
+
         public static string Name(AttackKind v) { foreach (var kv in kinds) if (kv.Value == v) return kv.Key; return v.ToString(); }
 
         public static bool TryRange(string s, out AttackRange v) => ranges.TryGetValue(s, out v);

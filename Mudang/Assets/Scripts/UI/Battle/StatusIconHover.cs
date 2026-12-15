@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 using UnityEngine.EventSystems;
 
 namespace Mudang.UI.Battle
@@ -9,6 +9,9 @@ namespace Mudang.UI.Battle
         [Tooltip("UnitView의 statusIcons 순서와 같은 번호")]
         [SerializeField] int index;
         [SerializeField] UnitView owner;
+
+        /// <summary>실행 중에 만든 아이콘 (버프 · 상태이상)에 번호를 붙인다.</summary>
+        public void Setup(UnitView o, int i) { owner = o; index = i; }
 
         public void OnPointerEnter(PointerEventData e) => owner.ShowStatusTip(index);
         public void OnPointerExit(PointerEventData e) => owner.HideStatusTip(index);

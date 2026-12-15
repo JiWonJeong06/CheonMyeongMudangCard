@@ -155,6 +155,32 @@ namespace Mudang.Core.Battle
                     a.ChosenBackBonus += Val(ctx, s, 0);
                     break;
 
+                // ---- 버프 · 상태이상 ----
+                case "fx":
+                case "fx_self":
+                case "fx_allies":
+                case "fx_enemies":
+                {
+                    FxInfo.TryParse(s.Args[0], out var f);
+                    int v = Val(ctx, s, 1), r = s.Args.Count > 2 ? Val(ctx, s, 2) : 0;
+                    List<Unit> list =
+                        s.Op == "fx_self" ? new List<Unit> { a } :
+                        s.Op == "fx_allies" ? Allies.Where(x => x.Alive).Cast<Unit>().ToList() :
+                        s.Op == "fx_enemies" ? LivingEnemies() :
+                        TargetsEnemies(ctx.Def.Target) ? EnemyTargets(ctx) : AllyTargets(ctx);
+                    foreach (var t in list) ApplyFx(t, f, v, r, a);
+                    break;
+                }
+                case "cleanse":
+                    foreach (var t in AllyTargets(ctx)) Cleanse(t);
+                    break;
+                case "dispel":
+                    foreach (var t in EnemyTargets(ctx)) DispelOne(t);
+                    break;
+                case "strip_fortify_enemies":
+                    foreach (var t in LivingEnemies()) ClearFx(t, Fx.Fortify);
+                    break;
+
                 // ---- 기타 ----
                 case "fortune":
                     Fortune(ctx, Val(ctx, s, 0), Val(ctx, s, 1));
@@ -233,6 +259,9 @@ namespace Mudang.Core.Battle
         }
 
         // ---------- 대상 ----------
+
+        static bool TargetsEnemies(CardTarget t) =>
+            t == CardTarget.Front || t == CardTarget.Back || t == CardTarget.Chosen || t == CardTarget.AllEnemies || t == CardTarget.Random;
 
         /// <summary>살아 있는 적, 앞줄 → 뒷줄 → 나온 순서.</summary>
         public List<Unit> LivingEnemies() =>
