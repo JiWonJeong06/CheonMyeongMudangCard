@@ -110,12 +110,17 @@ namespace Mudang.Core.Battle
         public int FirstTurnExtraDraw;
         public int FirstTurnAttackUp;
 
-        public AllyUnit(int unitId, CharacterDef def, int slot, int hp, List<EquipmentDef> equipment = null)
+        /// <summary>신내림 공통 트리로 더해진 값 (최대 체력 · 속도 · 저항). 판 모습에 실어 보냄.</summary>
+        public readonly int BonusHp, BonusSpeed, BonusResist;
+
+        public AllyUnit(int unitId, CharacterDef def, int slot, int hp, List<EquipmentDef> equipment = null,
+                        int bonusHp = 0, int bonusSpeed = 0, int bonusResist = 0)
             : base(unitId, def.Name,
-                   def.MaxHp + EquipStats.Sum(equipment, "max_hp"),
-                   def.Speed + EquipStats.Sum(equipment, "speed"),
-                   def.Resist.Plus(EquipStats.Sum(equipment, "resist")))
+                   def.MaxHp + EquipStats.Sum(equipment, "max_hp") + bonusHp,
+                   def.Speed + EquipStats.Sum(equipment, "speed") + bonusSpeed,
+                   def.Resist.Plus(EquipStats.Sum(equipment, "resist") + bonusResist))
         {
+            BonusHp = bonusHp; BonusSpeed = bonusSpeed; BonusResist = bonusResist;
             Def = def; Slot = slot; Hp = System.Math.Min(hp, MaxHp); RoleNow = def.Role;
             Equipment = equipment ?? new List<EquipmentDef>();
             if (Hp <= 0) { Hp = 0; Downed = true; }

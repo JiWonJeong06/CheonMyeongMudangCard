@@ -45,7 +45,9 @@ namespace Mudang.Run
         public static void StartNew(IList<string> partyInSlotOrder)
         {
             RunSaveStore.Delete();
-            StartSolo(new RunState(GameData.Db, partyInSlotOrder, UnityEngine.Random.Range(1, int.MaxValue)));
+            var run = new RunState(GameData.Db, partyInSlotOrder, UnityEngine.Random.Range(1, int.MaxValue));
+            run.SetShin(MetaStore.Shin); // 혼자 하기: 이 PC의 신내림. 멀티는 아직 정하지 않음 (물어볼 것)
+            StartSolo(run);
         }
 
         /// <summary>저장한 판 이어 하기. 못 읽으면 이유.</summary>

@@ -31,6 +31,7 @@ namespace Mudang.Core.Run
         public int Slot, Hp;
         public List<string> Deck = new List<string>();
         public List<string> Equipment = new List<string>();
+        public ShinLevels Shin = new ShinLevels(); // 신내림 (판을 시작할 때 정한 값)
     }
 
     [Serializable]
@@ -64,7 +65,7 @@ namespace Mudang.Core.Run
                 d.Party.Add(new MemberSave
                 {
                     CharacterId = m.Def.Id, Slot = m.Slot, Hp = m.Hp, Deck = m.Deck.ToList(),
-                    Equipment = m.Equipment.Values.Select(e => e.Id).ToList(),
+                    Equipment = m.Equipment.Values.Select(e => e.Id).ToList(), Shin = m.Shin.Copy(),
                 });
             foreach (var n in Map.Nodes)
                 d.Nodes.Add(new NodeSave { Floor = n.Floor, Index = n.Index, Count = n.CountOnFloor, Type = (int)n.Type, Next = n.Next.ToList() });
@@ -91,6 +92,8 @@ namespace Mudang.Core.Run
                 var m = new PartyMember { Def = db.Characters[s.CharacterId], Slot = s.Slot };
                 m.Deck.AddRange(s.Deck);
                 foreach (var id in s.Equipment) { var e = db.GetEquipment(id); m.Equipment[e.Slot] = e; }
+                m.Shin = db.CleanShin(s.Shin);
+                m.ShinHp = db.ShinValue(m.Shin, "hp");
                 m.Hp = Math.Min(s.Hp, m.MaxHp);
                 run.Party.Add(m);
             }

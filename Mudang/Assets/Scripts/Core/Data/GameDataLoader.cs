@@ -21,7 +21,7 @@ namespace Mudang.Core.Data
         public static readonly string[] Files =
         {
             "characters", "cards", "enemies", "starter_decks", "enemy_actions",
-            "equipment", "encounters", "battle_rewards", "run_settings", "card_upgrades", "shop_settings", "character_info", "skills", "combos",
+            "equipment", "encounters", "battle_rewards", "run_settings", "card_upgrades", "shop_settings", "character_info", "skills", "combos", "shinnaerim",
         };
 
         /// <summary>read(표 이름) → CSV 글.</summary>
@@ -42,6 +42,7 @@ namespace Mudang.Core.Data
             LoadCharacterInfo(read("character_info"), r);
             LoadSkills(read("skills"), r);
             LoadCombos(read("combos"), r);
+            LoadShin(read("shinnaerim"), r);
             return r;
         }
 
@@ -81,6 +82,23 @@ namespace Mudang.Core.Data
             }
             foreach (var id in db.Characters.Keys)
                 if (!ids.Contains(id)) r.Errors.Add($"character_info.csv: 「{id}」 줄이 없음");
+        }
+
+        static void LoadShin(string text, Result r)
+        {
+            var db = r.Database;
+            foreach (var row in Csv.ParseWithHeader(text))
+            {
+                var at = $"shinnaerim.csv {row.LineNumber}번째 줄 ({row["항목"]} {row["단계"]})";
+                var key = row["항목"];
+                if (Array.IndexOf(ShinLevels.Keys, key) < 0 || key == "passive" || key == "ult") { r.Errors.Add($"{at}: 항목은 hp · power · speed · energy · resist · block"); continue; }
+                var n = db.ShinNodes.Find(x => x.Key == key);
+                if (n == null) { n = new ShinNode { Key = key, Name = row["이름"] }; db.ShinNodes.Add(n); }
+                int level = Int(row, "단계", at, r);
+                if (level != n.Values.Count + 1) { r.Errors.Add($"{at}: 단계는 1부터 차례로"); continue; }
+                n.Values.Add(Int(row, "값", at, r));
+                n.Prices.Add(OptionalInt(row, "엽전", at, r));
+            }
         }
 
         static void LoadCombos(string text, Result r)

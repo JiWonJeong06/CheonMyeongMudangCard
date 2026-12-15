@@ -15,7 +15,8 @@ namespace Mudang.Core.Battle
         public int Hp;                // 체력은 전투가 끝나도 이어진다
         public List<string> DeckCardIds;
         public List<EquipmentDef> Equipment = new List<EquipmentDef>();
-        public int PassiveLevel, UltLevel; // 신내림 단계 (0 · 1 · 2)
+        public int PassiveLevel, UltLevel; // 신내림 단계 (0 · 1 · 2). Shin이 있으면 Shin 값을 씀
+        public ShinLevels Shin;            // 신내림 (공통 트리 + 패시브 · 궁극기). null = 모두 0
     }
 
     /// <summary>
@@ -66,8 +67,11 @@ namespace Mudang.Core.Battle
             EnemyBrain = ChooseEnemyAction;
             foreach (var a in allies.OrderBy(a => a.Slot))
             {
-                var ally = new AllyUnit(nextUnitId++, db.Characters[a.CharacterId], a.Slot, a.Hp, a.Equipment);
-                SetSkills(ally, a.PassiveLevel, a.UltLevel);
+                var shin = a.Shin != null ? db.CleanShin(a.Shin) : null;
+                var ally = new AllyUnit(nextUnitId++, db.Characters[a.CharacterId], a.Slot, a.Hp, a.Equipment,
+                                        db.ShinValue(shin, "hp"), db.ShinValue(shin, "speed"), db.ShinValue(shin, "resist"));
+                SetSkills(ally, shin?.Passive ?? a.PassiveLevel, shin?.Ult ?? a.UltLevel);
+                if (shin != null) shinStart[ally] = (db.ShinValue(shin, "power"), db.ShinValue(shin, "energy"), db.ShinValue(shin, "block"));
                 foreach (var id in a.DeckCardIds) ally.DrawPile.Add(new CardInstance(nextCardId++, db.GetCard(id)));
                 Rng.Shuffle(ally.DrawPile);
                 Allies.Add(ally);
@@ -90,7 +94,7 @@ namespace Mudang.Core.Battle
         /// <summary>전투 시작: 적의 첫 행동을 정하고, 첫 아군 차례까지 진행한다.</summary>
         public void Start()
         {
-            foreach (var a in Allies) ApplyEquipmentAtStart(a);
+            foreach (var a in Allies) { ApplyEquipmentAtStart(a); ApplyShinAtStart(a); }
             foreach (var e in Enemies) if (IsMimic(e)) Disguise(e);
             foreach (var e in Enemies) SetNextIntent(e);
             PassivesBeforeFirstRound();
@@ -102,6 +106,17 @@ namespace Mudang.Core.Battle
         // ================= 명령 =================
 
         /// <summary>장비 효과 중 전투 시작에 걸리는 것.</summary>
+        /// <summary>신내림: 전투 시작에 공격력/마법력 · 첫 차례 에너지 · 시작 방어도 (보호막으로 주면 첫 바퀴에 방어도).</summary>
+        readonly Dictionary<AllyUnit, (int power, int energy, int block)> shinStart = new Dictionary<AllyUnit, (int, int, int)>();
+
+        void ApplyShinAtStart(AllyUnit a)
+        {
+            if (a.Downed || !shinStart.TryGetValue(a, out var s)) return;
+            if (s.power != 0) a.AddPower(a.Kind, s.power);
+            a.PendingEnergy += s.energy;
+            a.Shield += s.block;
+        }
+
         void ApplyEquipmentAtStart(AllyUnit a)
         {
             if (a.Downed || a.Equipment.Count == 0) return;

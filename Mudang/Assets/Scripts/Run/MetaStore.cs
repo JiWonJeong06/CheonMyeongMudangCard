@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.IO;
 using Mudang.Core.Run;
 using Mudang.Data;
@@ -25,6 +25,9 @@ namespace Mudang.Run
         public static bool IsUnlocked(string id) => Data.IsUnlocked(GameData.Db, id);
 
         public static event Action Changed;
+
+        /// <summary>이 PC에 저장한 신내림 단계.</summary>
+        public static Core.Data.ShinLevels Shin(string id) => Data.ShinOf(id);
 
         public static void AwardRun(int runId, int coins)
         {

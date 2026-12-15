@@ -29,6 +29,31 @@ namespace Mudang.Core.Data
         public readonly List<(string name, int weight)> Sounds = new List<(string, int)>();
         public readonly List<ComboDef> Combos = new List<ComboDef>();
 
+        /// <summary>신내림 공통 트리 (shinnaerim.csv 순서).</summary>
+        public readonly List<ShinNode> ShinNodes = new List<ShinNode>();
+
+        /// <summary>신내림 공통 칸의 값 (없는 칸 · 0단계 = 0).</summary>
+        public int ShinValue(ShinLevels s, string key)
+        {
+            if (s == null) return 0;
+            var n = ShinNodes.Find(x => x.Key == key);
+            return n == null ? 0 : n.Value(s.Get(key));
+        }
+
+        /// <summary>단계를 범위 안으로 (공통 칸 = 그 칸 최대, 패시브 · 궁극기 = 2).</summary>
+        public ShinLevels CleanShin(ShinLevels s)
+        {
+            var c = new ShinLevels();
+            if (s == null) return c;
+            foreach (var key in ShinLevels.Keys)
+            {
+                var n = ShinNodes.Find(x => x.Key == key);
+                int max = key == "passive" || key == "ult" ? 2 : n?.MaxLevel ?? 0;
+                c.Set(key, System.Math.Max(0, System.Math.Min(max, s.Get(key))));
+            }
+            return c;
+        }
+
         /// <summary>패시브 · 궁극기 (SkillDef.Key → 정의).</summary>
         public readonly Dictionary<string, SkillDef> Skills = new Dictionary<string, SkillDef>();
 

@@ -16,7 +16,11 @@ namespace Mudang.Core.Run
         public readonly List<string> Deck = new List<string>();
         public readonly Dictionary<EquipSlot, EquipmentDef> Equipment = new Dictionary<EquipSlot, EquipmentDef>();
 
-        public int MaxHp => Def.MaxHp + EquipStats.Sum(Equipment.Values, "max_hp");
+        /// <summary>신내림 (판을 시작할 때 이 PC 기록에서 복사, 판 동안 그대로).</summary>
+        public ShinLevels Shin = new ShinLevels();
+
+        public int MaxHp => Def.MaxHp + EquipStats.Sum(Equipment.Values, "max_hp") + ShinHp;
+        public int ShinHp;  // 신내림 체력 (GameDatabase.ShinValue로 정함)
     }
 
     public enum RunPhase { ChooseNode, Battle, Reward, Shop, Rest, Won, Lost }
@@ -145,13 +149,28 @@ namespace Mudang.Core.Run
 
         // ================= 전투 =================
 
+        /// <summary>
+        /// 판을 시작할 때 신내림 단계를 넣는다 (혼자 하기: 이 PC 기록). 체력도 늘어난 최대 체력으로.
+        /// 「물어볼 것」 멀티에서 다른 사람 캐릭터의 신내림은 아직 전달하지 않음.
+        /// </summary>
+        public void SetShin(Func<string, ShinLevels> levelsOf)
+        {
+            foreach (var m in Party)
+            {
+                m.Shin = Db.CleanShin(levelsOf(m.Def.Id));
+                bool full = m.Hp >= m.MaxHp;
+                m.ShinHp = Db.ShinValue(m.Shin, "hp");
+                if (full) m.Hp = m.MaxHp;
+            }
+        }
+
         public BattleCore CreateBattle()
         {
             if (Phase != RunPhase.Battle) throw new InvalidOperationException("전투 칸이 아님");
             var setups = Party.Select(m => new AllySetup
             {
                 CharacterId = m.Def.Id, Slot = m.Slot, Hp = m.Hp, DeckCardIds = m.Deck.ToList(),
-                Equipment = m.Equipment.Values.ToList(),
+                Equipment = m.Equipment.Values.ToList(), Shin = m.Shin,
             }).ToList();
             return new BattleCore(Db, setups, CurrentEncounter.EnemyIds, Rng.Next(int.MaxValue));
         }

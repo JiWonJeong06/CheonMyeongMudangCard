@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using Mudang.Core.Data;
@@ -22,6 +22,18 @@ namespace Mudang.Core.Run
         public List<string> Unlocked = new List<string>();
         /// <summary>엽전을 이미 받은 판 번호 (같은 판을 두 번 받지 않게).</summary>
         public List<int> AwardedRuns = new List<int>();
+        /// <summary>신내림 단계 (캐릭터마다). 올리는 방법 · 엽전 가격은 아직 정하지 않음.</summary>
+        public List<ShinSave> Shin = new List<ShinSave>();
+
+        [Serializable]
+        public sealed class ShinSave
+        {
+            public string Id;
+            public ShinLevels Levels = new ShinLevels();
+        }
+
+        /// <summary>그 캐릭터의 신내림 단계 (없으면 모두 0).</summary>
+        public ShinLevels ShinOf(string id) => Shin.FirstOrDefault(s => s.Id == id)?.Levels?.Copy() ?? new ShinLevels();
 
         public static HeroInfo Info(GameDatabase db, string id) => db.HeroInfos.FirstOrDefault(c => c.Id == id);
 
@@ -64,6 +76,10 @@ namespace Mudang.Core.Run
                 c.Unlocked = d.Unlocked.Where(id => id != null && db.Characters.ContainsKey(id)).Distinct().ToList();
             if (d.AwardedRuns != null)
                 c.AwardedRuns = d.AwardedRuns.Where(r => r != 0).Distinct().Skip(Math.Max(0, d.AwardedRuns.Count - KeepRuns)).ToList();
+            if (d.Shin != null)
+                foreach (var s in d.Shin)
+                    if (s != null && s.Id != null && db.Characters.ContainsKey(s.Id) && c.Shin.All(x => x.Id != s.Id))
+                        c.Shin.Add(new ShinSave { Id = s.Id, Levels = db.CleanShin(s.Levels) });
             return c;
         }
     }

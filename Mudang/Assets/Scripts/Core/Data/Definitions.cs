@@ -74,6 +74,60 @@ namespace Mudang.Core.Data
         public int[] Beats;
     }
 
+    /// <summary>신내림 공통 트리 한 칸 (shinnaerim.csv): 단계마다 값 (원래 값에 더하지 않고 그 단계 값).</summary>
+    public sealed class ShinNode
+    {
+        public string Key, Name;
+        public readonly List<int> Values = new List<int>();   // [단계-1]
+        public readonly List<int?> Prices = new List<int?>();  // 엽전 (비어 있으면 미정)
+        public int MaxLevel => Values.Count;
+        public int Value(int level) => level <= 0 ? 0 : Values[System.Math.Min(level, Values.Count) - 1];
+    }
+
+    /// <summary>
+    /// 캐릭터 한 명의 신내림 단계 (판 밖 성장, 이 PC에 저장). 공통 트리 6칸 + 패시브 · 궁극기 (0 · 1 · 2).
+    /// </summary>
+    [System.Serializable]
+    public sealed class ShinLevels
+    {
+        public int Hp, Power, Speed, Energy, Resist, Block, Passive, Ult;
+
+        public int Get(string key)
+        {
+            switch (key)
+            {
+                case "hp": return Hp;
+                case "power": return Power;
+                case "speed": return Speed;
+                case "energy": return Energy;
+                case "resist": return Resist;
+                case "block": return Block;
+                case "passive": return Passive;
+                case "ult": return Ult;
+                default: return 0;
+            }
+        }
+
+        public void Set(string key, int v)
+        {
+            switch (key)
+            {
+                case "hp": Hp = v; break;
+                case "power": Power = v; break;
+                case "speed": Speed = v; break;
+                case "energy": Energy = v; break;
+                case "resist": Resist = v; break;
+                case "block": Block = v; break;
+                case "passive": Passive = v; break;
+                case "ult": Ult = v; break;
+            }
+        }
+
+        public static readonly string[] Keys = { "hp", "power", "speed", "energy", "resist", "block", "passive", "ult" };
+
+        public ShinLevels Copy() => (ShinLevels)MemberwiseClone();
+    }
+
     public enum SkillKind { Passive, Ultimate }
 
     /// <summary>

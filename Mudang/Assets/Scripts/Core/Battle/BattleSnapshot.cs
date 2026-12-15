@@ -32,7 +32,7 @@ namespace Mudang.Core.Battle
         public int Gauge, PassiveLevel, UltLevel, NextCardCostDown, RoleNow;
         public bool ComboThisTurn, Summon;
         public List<int> Beats = new List<int>();
-        public int SummonSpeed;
+        public int SummonSpeed, BonusHp, BonusSpeed, BonusResist;
         public List<string> PassiveKeys = new List<string>();
         public List<int> PassiveCounts = new List<int>();
         public List<string> Equipment = new List<string>();
@@ -85,6 +85,7 @@ namespace Mudang.Core.Battle
                 u.Gauge = a.Gauge; u.PassiveLevel = a.PassiveLevel; u.UltLevel = a.UltLevel; u.NextCardCostDown = a.NextCardCostDown;
                 u.RoleNow = (int)a.RoleNow; u.ComboThisTurn = a.ComboThisTurn; u.Summon = a.IsSummon; u.SummonSpeed = a.Speed;
                 u.Beats = a.Beats.ToList();
+                u.BonusHp = a.BonusHp; u.BonusSpeed = a.BonusSpeed; u.BonusResist = a.BonusResist;
                 u.PassiveKeys = a.PassiveCount.Keys.ToList(); u.PassiveCounts = a.PassiveCount.Values.ToList();
                 u.Equipment = a.Equipment.Select(e => e.Id).ToList();
                 u.Draw = Cards(a.DrawPile.OrderBy(c => c.InstanceId)); // 뽑는 순서는 숨김
@@ -133,7 +134,7 @@ namespace Mudang.Core.Battle
             {
                 var equipment = u.Equipment.Select(id => db.GetEquipment(id) ?? throw new System.ArgumentException(id)).ToList();
                 var a = u.Summon ? new AllyUnit(u.Id, SnakeDef(u.SummonSpeed), u.Slot, Math.Max(1, u.Hp)) { IsSummon = true }
-                                 : new AllyUnit(u.Id, db.Characters[u.Character], u.Slot, Math.Max(1, u.Hp), equipment);
+                                 : new AllyUnit(u.Id, db.Characters[u.Character], u.Slot, Math.Max(1, u.Hp), equipment, u.BonusHp, u.BonusSpeed, u.BonusResist);
                 Fill(a, u);
                 a.Energy = u.Energy; a.KillsThisBattle = u.KillsThisBattle; a.PendingEnergy = u.PendingEnergy;
                 a.PowerOnAttack = u.PowerOnAttack; a.ChosenBackBonus = u.ChosenBackBonus; a.AttacksPlayedThisTurn = u.AttacksPlayedThisTurn;
