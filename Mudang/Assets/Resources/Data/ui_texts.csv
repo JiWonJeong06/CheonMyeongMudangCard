@@ -306,7 +306,7 @@ fx.sealed,봉인됨,BattleFx.cs 떠오르는 글 (공격 봉인으로 행동 못
 card.15,가장 강한 아군,CardView.cs
 card.16,가장 강한 적,CardView.cs
 card.ult,궁극기,CardView.cs 궁극기 카드 종류 글
-unit.gauge,궁극기 {0}/{1},UnitView.cs 아군 궁극기 게이지
-unit.gauge_full,<color=#FFD24A>궁극기 {0}/{1} 준비!</color>,UnitView.cs 아군 궁극기 게이지 (찼을 때)
+unit.gauge,<size=85%>궁극기 {0}/{1}</size>,UnitView.cs 아군 궁극기 게이지
+unit.gauge_full,<size=85%><color=#FFD24A>궁극기 {0}/{1} 준비!</color></size>,UnitView.cs 아군 궁극기 게이지 (찼을 때)
 fx.combo,콤보! {0},BattleFx.cs 떠오르는 글 (콤보 이름)
-unit.beats,\n<size=80%><color=#E8B4A0>장단: {0}</color></size>,UnitView.cs 이번 차례에 이어 온 소리
+unit.beats,<size=85%><color=#E8B4A0> · 장단 {0}</color></size>,UnitView.cs 이번 차례에 이어 온 소리 (게이지 글 뒤)

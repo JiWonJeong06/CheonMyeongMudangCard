@@ -105,6 +105,7 @@ namespace Mudang.UI.Battle
             float s = unit.IsAlly ? allyBodyScale : 1f;
             rt.localScale = new Vector3(unit.IsAlly && allyBodyFlip ? -s : s, s, 1f);
             rt.anchoredPosition = bodyBasePos + (unit.IsAlly ? allyBodyOffset : Vector2.zero);
+            PlaceInfo(unit.IsAlly);
             // 도트 그림: Resources/Dot/아이디 (뱀서 천명 도트의 첫 장면). 없으면 색 네모
             string id = unit is AllyUnit al ? al.Def.Id : unit is EnemyUnit en ? (en.Disguise != null ? en.Disguise.Id : en.Def.Id) : null;
             dotId = id;
@@ -228,6 +229,21 @@ namespace Mudang.UI.Battle
             button.interactable = selectable;
         }
 
+        Vector2? infoHome;
+
+        /// <summary>아군: 이름 위 (에너지 칸과 안 겹치게) 한 줄 — 궁극기 게이지 · 장단. 적: 원래 자리 (앞줄 · 뒷줄).</summary>
+        void PlaceInfo(bool ally)
+        {
+            var irt = infoText.rectTransform;
+            if (infoHome == null) infoHome = irt.anchoredPosition;
+            irt.anchoredPosition = ally ? allyInfoAt : infoHome.Value;
+            infoText.textWrappingMode = ally ? TextWrappingModes.NoWrap : TextWrappingModes.Normal;
+            infoText.overflowMode = TextOverflowModes.Overflow;
+        }
+
+        [Header("아군 궁극기 게이지 · 장단 글 자리 (2026-12-16)")]
+        [SerializeField] Vector2 allyInfoAt = new Vector2(0, 16);
+
         /// <summary>에너지 네모 칸: 초록 = 지금, 노랑 = 다음 차례에 더 받는 몫 (최대까지), 회색 = 빈 칸.</summary>
         void SetEnergy(AllyUnit a)
         {
@@ -297,6 +313,7 @@ namespace Mudang.UI.Battle
                 var f = (Core.Data.Fx)i;
                 var go = Instantiate(template, rowRt, false);
                 go.name = "Fx_" + Core.Data.FxInfo.Key(f);
+                fxIcons[i] = go;
                 var hover = go.GetComponent<StatusIconHover>();
                 if (hover != null) hover.Setup(this, StatusKeys.Length + i);
                 var value = go.GetComponentInChildren<TMP_Text>(true);

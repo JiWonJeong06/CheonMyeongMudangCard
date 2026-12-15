@@ -152,7 +152,7 @@ namespace Mudang.UI.Battle
 
         [Header("장단 소리 글자")]
         [SerializeField] Vector2 soundAt = new Vector2(0, 48);
-        [SerializeField] Color soundColor = new Color(0.72f, 0.12f, 0.1f, 0.85f); // 부적 인주 빛
+        [SerializeField] Color soundColor = new Color(0.92f, 0.22f, 0.16f, 0.92f); // 부적 인주 빛
 
         /// <summary>효과문의 N · M 자리에 실제 숫자를 넣는다.</summary>
         public static string FillNumbers(CardDef d)
