@@ -99,7 +99,7 @@ namespace Mudang.Core.Battle
             if (u.Downed || amount <= 0) return 0;
             if (u.Has(Fx.HealDown)) amount = Percent(amount, 100 - FxInfo.DecayPercent * u.Get(Fx.HealDown));
             int before = u.Hp;
-            u.Hp = Math.Min(u.MaxHp, u.Hp + amount);
+            u.Hp = Math.Max(before, Math.Min(u.MaxHp, u.Hp + amount)); // 최대 체력보다 많으면(시험용) 줄이지 않음
             int gained = u.Hp - before;
             if (gained > 0) EmitHeal(u, gained);
             Log.Add($"  {u.Name}: 체력 +{gained} → {u.Hp}");

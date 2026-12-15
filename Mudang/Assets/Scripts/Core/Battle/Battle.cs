@@ -92,7 +92,9 @@ namespace Mudang.Core.Battle
             foreach (var a in Allies) ApplyEquipmentAtStart(a);
             foreach (var e in Enemies) if (IsMimic(e)) Disguise(e);
             foreach (var e in Enemies) SetNextIntent(e);
+            PassivesBeforeFirstRound();
             BeginRound();
+            PassivesAfterFirstRound();
             AdvanceToNextActor();
         }
 
@@ -302,6 +304,7 @@ namespace Mudang.Core.Battle
             turnOrder = AllUnits.ToList();
             turnOrder.Sort(CompareTurnOrder);
             RoundFxAfterOrder();
+            PassivesAtRoundStart();
             turnIndex = -1;
             Log.Add($"── {Round}번째 바퀴 ──");
         }
@@ -334,6 +337,12 @@ namespace Mudang.Core.Battle
                     continue;
                 }
                 if (actor.Downed) continue;
+                if (actor is AllyUnit summon && summon.IsSummon)
+                {
+                    SnakeAct(summon);
+                    if (State == BattleState.Running) DotTick(summon, Fx.Burn);
+                    continue;
+                }
                 return; // 아군 차례: 명령을 기다림
             }
             CurrentActor = null;
@@ -392,6 +401,7 @@ namespace Mudang.Core.Battle
             {
                 State = BattleState.Won;
                 CurrentActor = null;
+                Allies.RemoveAll(a => a.IsSummon); // 소환한 아군은 전투가 끝나면 사라짐
                 // 전투를 이기면 쓰러진 아군은 체력 30%로 부활
                 foreach (var a in Allies.Where(a => a.Downed))
                 {
@@ -400,7 +410,7 @@ namespace Mudang.Core.Battle
                 }
                 Log.Add($"승리 ({Round}바퀴, 성적 {Grade})");
             }
-            else if (Allies.All(a => a.Downed))
+            else if (Allies.Where(a => !a.IsSummon).All(a => a.Downed))
             {
                 State = BattleState.Lost;
                 CurrentActor = null;

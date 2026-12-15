@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using Mudang.Core.Data;
@@ -132,6 +132,7 @@ namespace Mudang.Core.Battle
             Log.Add($"  {u.Name}: {FxName(f)} 피해 {dmg} → 체력 {u.Hp}" + (killed ? " (쓰러짐)" : ""));
             EmitHit(u, u, 0, before - u.Hp, killed);
             if (killed) OnUnitDowned(u);
+            else CheckLowHp(u);
             CheckBattleEnd();
         }
 
@@ -149,7 +150,8 @@ namespace Mudang.Core.Battle
         {
             if (source != null && source.Has(Fx.Pierce)) return 0;
             if (kind == AttackKind.Magic && target.Has(Fx.MagicExposed)) return 0;
-            return target.Resist.Get(range, kind) + target.Get(Fx.ResistUp) - FxInfo.DecayPercent * target.Get(Fx.Vulnerable);
+            int down = !target.IsAlly && kind == AttackKind.Magic ? enemyMagicResistDown : 0; // 최랑 신내림 2
+            return target.Resist.Get(range, kind) + target.Get(Fx.ResistUp) - FxInfo.DecayPercent * target.Get(Fx.Vulnerable) - down;
         }
 
         /// <summary>약화: 주는 피해 -5%/중첩.</summary>

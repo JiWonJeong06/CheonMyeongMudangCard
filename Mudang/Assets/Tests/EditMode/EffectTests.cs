@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using Mudang.Core.Battle;
@@ -161,9 +161,9 @@ namespace Mudang.Tests
             var a = Cur(b);
             b.ApplyFx(a, Fx.Reflect, 2);
             int hp = a.Hp;
-            b.EndTurn(a.UnitId);                 // 허수아비가 10 (신지현 근거리물리 저항 25% → 8)
-            Assert.AreEqual(hp - 8, a.Hp);
-            Assert.AreEqual(200 - 4, b.Enemies[0].Hp);
+            b.EndTurn(a.UnitId);                 // 허수아비가 10 (신지현 근거리물리 저항 25% + 「월도의 저항」 12% → 6.3 → 6)
+            Assert.AreEqual(hp - 6, a.Hp);
+            Assert.AreEqual(200 - 3, b.Enemies[0].Hp);
         }
 
         [Test]
