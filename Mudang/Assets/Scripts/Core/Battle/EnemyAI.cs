@@ -224,7 +224,7 @@ namespace Mudang.Core.Battle
             }
         }
 
-        static string PowerName(AttackKind k) => k == AttackKind.Physical ? "공격력" : "주술력";
+        static string PowerName(AttackKind k) => k == AttackKind.Physical ? "공격력" : "마법력";
 
         // ================= 원귀 부르기 =================
 

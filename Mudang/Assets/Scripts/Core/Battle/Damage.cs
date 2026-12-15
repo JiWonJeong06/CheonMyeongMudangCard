@@ -15,7 +15,7 @@ namespace Mudang.Core.Battle
     {
         /// <summary>
         /// 피해 처리: 방어도가 먼저 막고 → 남은 피해에 저항(%)을 적용(반올림)해 체력을 깎는다.
-        /// raw는 공격력 · 주술력까지 더한 값.
+        /// raw는 공격력 · 마법력까지 더한 값.
         /// </summary>
         public DamageResult DealDamage(Unit source, Unit target, int raw, AttackRange range, AttackKind kind, bool canCounter = true)
         {

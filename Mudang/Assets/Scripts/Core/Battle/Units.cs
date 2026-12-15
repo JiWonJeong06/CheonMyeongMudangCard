@@ -27,7 +27,7 @@ namespace Mudang.Core.Battle
         public int Block;          // 방어도: 다음 바퀴가 시작될 때 사라짐
         public int Shield;         // 보호막: 다음 바퀴가 시작될 때 방어도로 바뀜 (그전엔 피해를 막지 않음)
         public int AttackPower;    // 공격력 (물리 피해에 더함)
-        public int SpellPower;     // 주술력 (마법 피해에 더함)
+        public int SpellPower;     // 마법력 (마법 피해에 더함)
         public bool Downed;        // 쓰러짐
 
         // 「이번 턴」 방어 효과: 내 다음 차례가 시작될 때까지 유지

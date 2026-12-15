@@ -141,7 +141,7 @@ namespace Mudang.Core.Battle
                     a.NextAttackDamageUp += Val(ctx, s, 0);
                     break;
 
-                // ---- 공격력 · 주술력 ----
+                // ---- 공격력 · 마법력 ----
                 case "power":
                     foreach (var t in AllyTargets(ctx)) t.AddPower(((AllyUnit)t).Kind, Val(ctx, s, 0));
                     break;
@@ -302,7 +302,7 @@ namespace Mudang.Core.Battle
             EmitRevive(t);
         }
 
-        /// <summary>오늘의 운세: 무작위로 하나 — 공격력/주술력 +N · 카드 2장 뽑기 · 방어도 M.</summary>
+        /// <summary>오늘의 운세: 무작위로 하나 — 공격력/마법력 +N · 카드 2장 뽑기 · 방어도 M.</summary>
         void Fortune(CardContext ctx, int power, int block)
         {
             foreach (var t in AllyTargets(ctx))

@@ -72,13 +72,13 @@ namespace Mudang.Core.Data
                 { "energy_next_turn", (1, 1) },
                 { "next_attack_cost_down_self", (1, 1) },
                 { "next_attack_dmg_up_self", (1, 1) },
-                // 공격력 · 주술력
-                { "power", (1, 1) },                  // 대상 유형에 맞춰 공격력 또는 주술력
+                // 공격력 · 마법력
+                { "power", (1, 1) },                  // 대상 유형에 맞춰 공격력 또는 마법력
                 { "power_self", (1, 1) },
                 { "power_on_attack_self", (1, 1) },   // 지속: 공격 카드를 쓸 때마다
                 { "dmg_bonus_chosen_back_self", (1, 1) }, // 지속: 지정 · 후방 공격 피해 +N
                 // 기타
-                { "fortune", (2, 2) },                // 오늘의 운세: 공격력/주술력 +N · 2장 뽑기 · 방어도 M
+                { "fortune", (2, 2) },                // 오늘의 운세: 공격력/마법력 +N · 2장 뽑기 · 방어도 M
             };
 
         /// <summary>적 행동(enemy_actions.csv)에 쓰는 조각과 값 개수.</summary>
@@ -92,7 +92,7 @@ namespace Mudang.Core.Data
                 { "flee", (0, 0) },             // 도망침 (훔친 돈이 있을 때만)
                 { "block_self", (1, 1) },
                 { "shield_self", (1, 1) },
-                { "power_self", (1, 1) },       // 자기 공격 유형에 맞춰 공격력 또는 주술력
+                { "power_self", (1, 1) },       // 자기 공격 유형에 맞춰 공격력 또는 마법력
                 { "heal_self", (1, 1) },
                 { "undying_self", (0, 0) },
                 { "block_allies", (1, 1) },     // 동료 적 전체 (자신 포함)
@@ -112,7 +112,7 @@ namespace Mudang.Core.Data
                 { "max_hp", (1, 1) },            // 최대 체력 +N (얻을 때 체력도 +N)
                 { "speed", (1, 1) },
                 { "resist", (1, 1) },            // 저항 4종 +N%
-                { "power", (1, 1) },             // 전투 시작에 공격력 · 주술력 +N (캐릭터 공격 유형에 맞춰)
+                { "power", (1, 1) },             // 전투 시작에 공격력 · 마법력 +N (캐릭터 공격 유형에 맞춰)
                 { "shield_start", (1, 1) },      // 전투 시작에 보호막 N
                 { "energy_start", (1, 1) },      // 첫 차례 에너지 +N
                 { "draw_start", (1, 1) },        // 첫 차례 N장 더 뽑기

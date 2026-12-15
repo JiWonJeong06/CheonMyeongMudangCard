@@ -22,7 +22,7 @@ namespace Mudang.UI.Battle
         [SerializeField] TMP_Text nameText;
         [SerializeField] Image hpFill;
         [SerializeField] TMP_Text hpText;
-        [Tooltip("상태 아이콘. 순서: 방어도 · 보호막 · 공격력 · 주술력 · 반격 · 버팀 · 지킴 (그림은 Art/UI/StatusIcons)")]
+        [Tooltip("상태 아이콘. 순서: 방어도 · 보호막 · 공격력 · 마법력 · 반격 · 버팀 · 지킴 (그림은 Art/UI/StatusIcons)")]
         [SerializeField] GameObject[] statusIcons;
         [SerializeField] TMP_Text[] statusValues;  // 아이콘마다 숫자 (버팀 · 지킴은 비움)
         [SerializeField] GameObject statusTip;     // 아이콘에 마우스를 올리면 뜨는 설명 창
