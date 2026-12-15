@@ -61,6 +61,7 @@ namespace Mudang.Core.Battle
         {
             this.db = db;
             Rng = new Rng(seed);
+            soundRng = new Rng(unchecked(seed * 31 + 7));
             Nonce = new System.Random().Next(1, int.MaxValue); // 규칙 계산(Rng)과 따로
             EnemyBrain = ChooseEnemyAction;
             foreach (var a in allies.OrderBy(a => a.Slot))
@@ -146,15 +147,24 @@ namespace Mudang.Core.Battle
             Log.Add($"{ally.Name}: 「{card.Def.Name}」 (에너지 {cost})" + (chosen != null ? $" → {chosen.Name}" : ""));
 
             EmitAct(ally, card.Def.Name, HasDamage(card.Def.Effects), ally.Range, chosen);
+            var combo = ult ? null : PushBeat(ally, card);
+            if (combo != null)
+            {
+                ally.ComboThisTurn = true;
+                comboPercent = ComboPercent;
+                Log.Add($"  콤보! 「{combo.Name}」 — 수치 {comboPercent}%");
+                EmitBuff(ally, "combo", db.Combos.IndexOf(combo));
+            }
             cardHit = false; cardHealed = false; resolvingCard = true;
             ResolveCard(ally, card, chosen);
             resolvingCard = false;
+            comboPercent = 100;
 
             // 궁극기 게이지: 카드 한 장마다 (비용 + 2), 직업군 몫 +5 (공격 = 적을 때림, 지원 = 회복함). 궁극기를 쓰면 0
             if (ult) ally.Gauge = 0;
             else
             {
-                int gain = cost + GaugePerCard;
+                int gain = cost + GaugePerCard + (combo != null ? GaugeCombo : 0);
                 if (ally.RoleNow == ClassRole.Attack && cardHit) gain += GaugeRoleBonus;
                 if (ally.RoleNow == ClassRole.Support && cardHealed) gain += GaugeRoleBonus;
                 AddGauge(ally, gain);
@@ -166,6 +176,7 @@ namespace Mudang.Core.Battle
                 if (ally.PowerOnAttack > 0) ally.AddPower(ally.Kind, ally.PowerOnAttack);
             }
 
+            if (combo != null && ally.Alive) OnCombo(ally);
             if (ult) ally.ExhaustPile.Add(card);
             else if (card.Def.Type == CardType.Power) ally.PowersInPlay.Add(card);
             else if (card.Def.Exhaust) ally.ExhaustPile.Add(card);
@@ -227,6 +238,7 @@ namespace Mudang.Core.Battle
             ally.NextAttackDamageUp = 0;
             ally.EnemiesAttackedThisTurn.Clear();
             ally.ComboThisTurn = false;
+            ally.Beats.Clear();
             PendingDiscard = 0;
             if (State == BattleState.Running) AdvanceToNextActor();
         }
@@ -388,6 +400,7 @@ namespace Mudang.Core.Battle
                 }
                 var card = ally.DrawPile[ally.DrawPile.Count - 1];
                 ally.DrawPile.RemoveAt(ally.DrawPile.Count - 1);
+                card.Sound = RollSound(); // 뽑을 때마다 장단 소리
                 ally.Hand.Add(card);
             }
         }

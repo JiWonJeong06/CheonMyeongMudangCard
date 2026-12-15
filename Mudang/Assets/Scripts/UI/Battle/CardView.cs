@@ -119,9 +119,40 @@ namespace Mudang.UI.Battle
             nameText.text = d.Name;
             typeText.text = (d.IsUltimate ? Texts.T("card.ult") : TypeName(d.Type)) + $" · {TargetName(d.Target)}" + (d.Exhaust ? Texts.T("card.01") : "");
             bodyText.text = FillNumbers(d);
+            SetSound(card.Sound);
             group.alpha = affordable ? 1f : unaffordableAlpha;
             inner.anchoredPosition = new Vector2(0, selected ? selectedLift : 0);
         }
+
+        TMP_Text soundText; // 장단 소리 글자 (부적 가운데 도장처럼). 이름 글자를 본떠 실행 중에 만듦
+
+        /// <summary>장단 소리 (2026-12-16 정지원 A안: 부적 위에 한글 글자). -1이면 숨김.</summary>
+        void SetSound(int sound)
+        {
+            var sounds = Mudang.Data.GameData.Db.Sounds;
+            bool on = sound >= 0 && sound < sounds.Count;
+            if (soundText == null)
+            {
+                if (!on) return;
+                soundText = Instantiate(nameText, nameText.transform.parent, false);
+                soundText.name = "Sound";
+                var rt = soundText.rectTransform;
+                rt.anchorMin = rt.anchorMax = new Vector2(0.5f, 0.5f);
+                rt.anchoredPosition = soundAt;
+                rt.sizeDelta = new Vector2(150, 56);
+                soundText.alignment = TextAlignmentOptions.Center;
+                soundText.enableAutoSizing = true; soundText.fontSizeMin = 14; soundText.fontSizeMax = 40;
+                soundText.color = soundColor;
+                soundText.fontStyle = FontStyles.Bold;
+                soundText.raycastTarget = false;
+            }
+            soundText.gameObject.SetActive(on);
+            if (on) soundText.text = sounds[sound].name;
+        }
+
+        [Header("장단 소리 글자")]
+        [SerializeField] Vector2 soundAt = new Vector2(0, 48);
+        [SerializeField] Color soundColor = new Color(0.72f, 0.12f, 0.1f, 0.85f); // 부적 인주 빛
 
         /// <summary>효과문의 N · M 자리에 실제 숫자를 넣는다.</summary>
         public static string FillNumbers(CardDef d)

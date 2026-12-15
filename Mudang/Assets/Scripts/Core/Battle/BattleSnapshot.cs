@@ -13,6 +13,7 @@ namespace Mudang.Core.Battle
     {
         public int Id;
         public string Card;
+        public int Sound = -1;
     }
 
     [Serializable]
@@ -30,6 +31,7 @@ namespace Mudang.Core.Battle
         public List<int> EnemiesAttackedThisTurn = new List<int>();
         public int Gauge, PassiveLevel, UltLevel, NextCardCostDown, RoleNow;
         public bool ComboThisTurn, Summon;
+        public List<int> Beats = new List<int>();
         public int SummonSpeed;
         public List<string> PassiveKeys = new List<string>();
         public List<int> PassiveCounts = new List<int>();
@@ -82,6 +84,7 @@ namespace Mudang.Core.Battle
                 u.EnemiesAttackedThisTurn = a.EnemiesAttackedThisTurn.ToList();
                 u.Gauge = a.Gauge; u.PassiveLevel = a.PassiveLevel; u.UltLevel = a.UltLevel; u.NextCardCostDown = a.NextCardCostDown;
                 u.RoleNow = (int)a.RoleNow; u.ComboThisTurn = a.ComboThisTurn; u.Summon = a.IsSummon; u.SummonSpeed = a.Speed;
+                u.Beats = a.Beats.ToList();
                 u.PassiveKeys = a.PassiveCount.Keys.ToList(); u.PassiveCounts = a.PassiveCount.Values.ToList();
                 u.Equipment = a.Equipment.Select(e => e.Id).ToList();
                 u.Draw = Cards(a.DrawPile.OrderBy(c => c.InstanceId)); // 뽑는 순서는 숨김
@@ -113,7 +116,7 @@ namespace Mudang.Core.Battle
         };
 
         static List<CardSnap> Cards(IEnumerable<CardInstance> cards) =>
-            cards.Select(c => new CardSnap { Id = c.InstanceId, Card = c.Def.Id }).ToList();
+            cards.Select(c => new CardSnap { Id = c.InstanceId, Card = c.Def.Id, Sound = c.Sound }).ToList();
 
         /// <summary>보기용 전투 (손님 PC). 명령은 넣지 말 것: 계산은 방장만 한다. 모양이 이상하면 예외.</summary>
         public static Battle FromSnapshot(GameDatabase db, BattleSnapshot s) => new Battle(db, s);
@@ -139,6 +142,7 @@ namespace Mudang.Core.Battle
                 foreach (var id in u.EnemiesAttackedThisTurn) a.EnemiesAttackedThisTurn.Add(id);
                 SetSkills(a, u.PassiveLevel, u.UltLevel);
                 a.Gauge = u.Gauge; a.NextCardCostDown = u.NextCardCostDown; a.RoleNow = (ClassRole)u.RoleNow; a.ComboThisTurn = u.ComboThisTurn;
+                if (u.Beats != null) a.Beats.AddRange(u.Beats);
                 if (u.PassiveKeys != null && u.PassiveCounts != null)
                     for (int i = 0; i < Math.Min(u.PassiveKeys.Count, u.PassiveCounts.Count); i++) a.PassiveCount[u.PassiveKeys[i]] = u.PassiveCounts[i];
                 AddCards(db, a.DrawPile, u.Draw); AddCards(db, a.Hand, u.Hand); AddCards(db, a.DiscardPile, u.Discard);
@@ -195,7 +199,7 @@ namespace Mudang.Core.Battle
 
         static void AddCards(GameDatabase db, List<CardInstance> list, List<CardSnap> cards)
         {
-            foreach (var c in cards) list.Add(new CardInstance(c.Id, db.GetCard(c.Card) ?? throw new ArgumentException("없는 카드 " + c.Card)));
+            foreach (var c in cards) list.Add(new CardInstance(c.Id, db.GetCard(c.Card) ?? throw new ArgumentException("없는 카드 " + c.Card)) { Sound = c.Sound });
         }
     }
 }

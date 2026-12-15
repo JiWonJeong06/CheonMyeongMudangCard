@@ -25,6 +25,10 @@ namespace Mudang.Core.Data
         /// <summary>궁극기 카드 (아이디 = ult_캐릭터_단계). 보상 · 상점에 나오지 않게 Cards와 따로 둔다.</summary>
         public readonly Dictionary<string, CardDef> UltCards = new Dictionary<string, CardDef>();
 
+        /// <summary>장단 소리 (이름, 뽑을 때 붙을 확률 %) · 콤보 목록 (combos.csv).</summary>
+        public readonly List<(string name, int weight)> Sounds = new List<(string, int)>();
+        public readonly List<ComboDef> Combos = new List<ComboDef>();
+
         /// <summary>패시브 · 궁극기 (SkillDef.Key → 정의).</summary>
         public readonly Dictionary<string, SkillDef> Skills = new Dictionary<string, SkillDef>();
 

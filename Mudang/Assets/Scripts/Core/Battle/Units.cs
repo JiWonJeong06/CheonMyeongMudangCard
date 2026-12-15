@@ -9,6 +9,9 @@ namespace Mudang.Core.Battle
         public readonly int InstanceId;
         public readonly CardDef Def;
 
+        /// <summary>장단 소리 (GameDatabase.Sounds 번호). 뽑을 때마다 새로 정해진다. -1 = 없음 (궁극기 카드).</summary>
+        public int Sound = -1;
+
         public CardInstance(int instanceId, CardDef def) { InstanceId = instanceId; Def = def; }
 
         public override string ToString() => $"{Def.Name}#{InstanceId}";
@@ -87,6 +90,7 @@ namespace Mudang.Core.Battle
         public bool GaugeFull => Ult != null && Gauge >= GaugeMax;
         public ClassRole RoleNow;          // 지금 직업군 (한주원 「배반자」로 바뀔 수 있음)
         public int NextCardCostDown;
+        public readonly List<int> Beats = new List<int>(); // 이번 차례에 낸 카드 소리 (콤보 확인용)
         public bool ComboThisTurn;
         public bool IsSummon;              // 소환된 아군 (구영혁의 뱀): 덱 없이 자동 행동, 전투가 끝나면 사라짐         // 이번 차례에 콤보를 성공했는지 (하영 궁극기 조건)       // 다음에 낼 카드 비용 - (임훈 「천연두의 저항」)
         public readonly Dictionary<string, int> PassiveCount = new Dictionary<string, int>(); // 패시브 발동 횟수 (이름 → 횟수)

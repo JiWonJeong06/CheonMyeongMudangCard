@@ -193,6 +193,12 @@ namespace Mudang.UI.Battle
                 // 궁극기 게이지 (2026-12-16): 이름 밑 글자. 차면 금색
                 infoText.text = a.Ult == null || a.Downed ? ""
                     : Texts.T(a.GaugeFull ? "unit.gauge_full" : "unit.gauge", a.Gauge, a.GaugeMax);
+                // 이번 차례에 이어 온 장단 소리 (콤보 확인용)
+                if (a.Beats.Count > 0 && !a.Downed)
+                {
+                    var sounds = Mudang.Data.GameData.Db.Sounds;
+                    infoText.text += Texts.T("unit.beats", string.Join(" ", a.Beats.Select(b => b >= 0 && b < sounds.Count ? sounds[b].name : "?")));
+                }
                 SetEnergy(a);
                 intentRoot.SetActive(false);
             }

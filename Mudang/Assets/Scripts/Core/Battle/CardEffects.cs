@@ -52,10 +52,10 @@ namespace Mudang.Core.Battle
 
                 // ---- 피해 ----
                 case "dmg":
-                    DamageStep(ctx, Val(ctx, s, 0), s.Args.Count > 1 ? Val(ctx, s, 1) : 1, mods);
+                    DamageStep(ctx, Scale(Val(ctx, s, 0)), s.Args.Count > 1 ? Val(ctx, s, 1) : 1, mods);
                     break;
                 case "dmg_chance":
-                    DamageStep(ctx, Val(ctx, s, 0), RollHits(s.Args[1]), mods);
+                    DamageStep(ctx, Scale(Val(ctx, s, 0)), RollHits(s.Args[1]), mods);
                     break;
                 case "dmg_equal_block":
                     DamageStep(ctx, a.Block, 1, mods);
@@ -76,16 +76,16 @@ namespace Mudang.Core.Battle
 
                 // ---- 방어 ----
                 case "block":
-                    foreach (var t in AllyTargets(ctx)) t.Block += Doubled(ctx, Val(ctx, s, 0), mods, t);
+                    foreach (var t in AllyTargets(ctx)) t.Block += Doubled(ctx, Scale(Val(ctx, s, 0)), mods, t);
                     break;
                 case "block_self":
-                    a.Block += Doubled(ctx, Val(ctx, s, 0), mods, a);
+                    a.Block += Doubled(ctx, Scale(Val(ctx, s, 0)), mods, a);
                     break;
                 case "shield":
-                    foreach (var t in AllyTargets(ctx)) t.Shield += Val(ctx, s, 0);
+                    foreach (var t in AllyTargets(ctx)) t.Shield += Scale(Val(ctx, s, 0));
                     break;
                 case "shield_self":
-                    a.Shield += Val(ctx, s, 0);
+                    a.Shield += Scale(Val(ctx, s, 0));
                     break;
                 case "share_shield":
                     ShareShield(a);
@@ -108,7 +108,7 @@ namespace Mudang.Core.Battle
 
                 // ---- 회복 · 부활 ----
                 case "heal":
-                    foreach (var t in AllyTargets(ctx)) Heal(t, Val(ctx, s, 0));
+                    foreach (var t in AllyTargets(ctx)) Heal(t, Scale(Val(ctx, s, 0)));
                     break;
                 case "heal_self_per_kill":
                     Heal(a, a.KillsThisBattle);

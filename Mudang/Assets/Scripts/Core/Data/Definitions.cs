@@ -67,6 +67,13 @@ namespace Mudang.Core.Data
         public bool IsUnique => OwnerCharacterId != null;
     }
 
+    /// <summary>콤보 (장단 한 토막, combos.csv). Beats = 소리 번호 (GameDatabase.Sounds 순서).</summary>
+    public sealed class ComboDef
+    {
+        public string Name;
+        public int[] Beats;
+    }
+
     public enum SkillKind { Passive, Ultimate }
 
     /// <summary>

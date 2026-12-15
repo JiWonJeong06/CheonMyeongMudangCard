@@ -329,5 +329,92 @@ namespace Mudang.Tests
             for (int i = 0; i < 20 && b.State == BattleState.Running && E(b).Hp == hp; i++) b.EndTurn(b.CurrentActor.UnitId);
             Assert.AreEqual(hp - 5, E(b).Hp);
         }
+
+        // ---------- 콤보 ----------
+
+        static int S(GameDatabase db, string name) => db.Sounds.FindIndex(s => s.name == name);
+
+        static void PlayWithSound(Battle b, CardDef c, int sound)
+        {
+            var a = Cur(b);
+            a.Energy = 10;
+            var inst = Give(b, c);
+            inst.Sound = sound;
+            Assert.IsNull(b.PlayCard(a.UnitId, inst.InstanceId));
+        }
+
+        [Test]
+        public void 콤보_덩기덕쿵이면_마지막카드_1점5배_게이지2더()
+        {
+            var db = Db();
+            Assert.AreEqual(5, db.Sounds.Count);
+            Assert.AreEqual(11, db.Combos.Count);
+            var hit = Card(db, "hit", CardType.Attack, CardTarget.Front, 0, "dmg:N", 10);
+            var b = New(db, new[] { "park_gyuhyuk" });
+            var a = Cur(b);
+            PlayWithSound(b, hit, S(db, "덩"));
+            PlayWithSound(b, hit, S(db, "기덕"));
+            int hp = E(b).Hp, gauge = a.Gauge;
+            Assert.IsFalse(a.ComboThisTurn);
+            PlayWithSound(b, hit, S(db, "쿵"));
+            Assert.IsTrue(a.ComboThisTurn);
+            Assert.AreEqual(hp - 15, E(b).Hp, "10 × 1.5");
+            Assert.AreEqual(gauge + 0 + 2 + 2, a.Gauge, "비용0 + 2 + 콤보 2 (수호는 때려도 +5 없음)");
+            Assert.AreEqual(0, a.Beats.Count, "콤보가 끝나면 처음부터");
+        }
+
+        [Test]
+        public void 콤보는_한차례_안에서만_차례가_끝나면_끊김()
+        {
+            var db = Db();
+            var blk = Card(db, "blk", CardType.Skill, CardTarget.Self, 0, "block_self:N", 10);
+            var b = New(db, new[] { "park_gyuhyuk" });
+            var a = Cur(b);
+            PlayWithSound(b, blk, S(db, "덩"));
+            PlayWithSound(b, blk, S(db, "덕"));
+            b.EndTurn(a.UnitId);
+            Assert.AreEqual(0, a.Beats.Count);
+            int block = a.Block;
+            PlayWithSound(b, blk, S(db, "덕"));
+            Assert.AreEqual(block + 10, a.Block, "앞 차례의 덩 덕에 이어지지 않음");
+            PlayWithSound(b, blk, S(db, "덕"));
+            PlayWithSound(b, blk, S(db, "쿵"));          // 덕 덕 쿵 = 휘모리 가락
+            Assert.AreEqual(block + 10 + 10 + 15, a.Block);
+        }
+
+        [Test]
+        public void 하영_완벽주의_콤보면_에너지1_공격력2()
+        {
+            var db = Db();
+            var blk = Card(db, "blk", CardType.Skill, CardTarget.Self, 0, "block_self:N", 1);
+            var b = New(db, new[] { "ha_young" });
+            var a = Cur(b);
+            PlayWithSound(b, blk, S(db, "덩"));
+            PlayWithSound(b, blk, S(db, "쿵"));
+            a.Energy = 5;
+            int power = a.AttackPower;
+            var inst = Give(b, blk); inst.Sound = S(db, "쿵");          // 덩 쿵 쿵 = 자진모리 첫가락
+            Assert.IsNull(b.PlayCard(a.UnitId, inst.InstanceId));
+            Assert.AreEqual(6, a.Energy);
+            Assert.AreEqual(power + 2, a.AttackPower);
+        }
+
+        [Test]
+        public void 소리는_뽑을때마다_확률표대로()
+        {
+            var db = Db();
+            var b = New(db, new[] { "park_gyuhyuk" });
+            var a = Cur(b);
+            Assert.IsTrue(a.Hand.All(c => c.Sound >= 0), "손패 카드마다 소리");
+            var count = new int[5];
+            for (int i = 0; i < 4000; i++)
+            {
+                a.DiscardPile.AddRange(a.Hand); a.Hand.Clear();
+                b.Draw(a, 1);
+                count[a.Hand[0].Sound]++;
+            }
+            for (int s = 0; s < 5; s++)
+                Assert.AreEqual(db.Sounds[s].weight / 100.0, count[s] / 4000.0, 0.03, db.Sounds[s].name);
+        }
     }
 }

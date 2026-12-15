@@ -313,6 +313,16 @@ namespace Mudang.UI.Battle
                     break;
                 case BattleEventType.Buff:
                 {
+                    if (e.Text == "combo")
+                    {
+                        var combos = Mudang.Data.GameData.Db.Combos;
+                        string name = e.Amount >= 0 && e.Amount < combos.Count ? combos[e.Amount].Name : "";
+                        var gold = new Color(1f, 0.82f, 0.3f);
+                        v.Flash(gold, 0.35f);
+                        Number(v, Texts.T("fx.combo", name), gold, smallSize + 8, false);
+                        Sparks(v, 14, gold, Color.white, upward: true);
+                        break;
+                    }
                     bool down = e.Text == "energy_down" || e.Text == "sealed"
                                 || (Core.Data.FxInfo.TryParse(e.Text, out var fxKind) && Core.Data.FxInfo.IsNegative(fxKind));
                     var c = down ? new Color(0.75f, 0.45f, 0.9f) : (e.Text == "block" || e.Text == "shield" || e.Text == "cover") ? guardColor : buffColor;

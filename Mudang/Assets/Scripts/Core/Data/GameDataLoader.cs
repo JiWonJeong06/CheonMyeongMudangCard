@@ -1,4 +1,6 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
 
 namespace Mudang.Core.Data
 {
@@ -19,7 +21,7 @@ namespace Mudang.Core.Data
         public static readonly string[] Files =
         {
             "characters", "cards", "enemies", "starter_decks", "enemy_actions",
-            "equipment", "encounters", "battle_rewards", "run_settings", "card_upgrades", "shop_settings", "character_info", "skills",
+            "equipment", "encounters", "battle_rewards", "run_settings", "card_upgrades", "shop_settings", "character_info", "skills", "combos",
         };
 
         /// <summary>read(표 이름) → CSV 글.</summary>
@@ -39,6 +41,7 @@ namespace Mudang.Core.Data
             LoadUpgrades(read("card_upgrades"), r);
             LoadCharacterInfo(read("character_info"), r);
             LoadSkills(read("skills"), r);
+            LoadCombos(read("combos"), r);
             return r;
         }
 
@@ -78,6 +81,27 @@ namespace Mudang.Core.Data
             }
             foreach (var id in db.Characters.Keys)
                 if (!ids.Contains(id)) r.Errors.Add($"character_info.csv: 「{id}」 줄이 없음");
+        }
+
+        static void LoadCombos(string text, Result r)
+        {
+            var db = r.Database;
+            var later = new List<(CsvRow row, string at)>();
+            foreach (var row in Csv.ParseWithHeader(text))
+            {
+                var at = $"combos.csv {row.LineNumber}번째 줄 ({row["이름"]})";
+                if (row["종류"] == "소리") db.Sounds.Add((row["이름"], Int(row, "값", at, r)));
+                else if (row["종류"] == "콤보") later.Add((row, at));
+                else r.Errors.Add($"{at}: 종류는 소리 / 콤보");
+            }
+            if (db.Sounds.Count > 0 && db.Sounds.Sum(s => s.weight) != 100) r.Errors.Add("combos.csv: 소리 확률의 합이 100이 아님");
+            foreach (var (row, at) in later)
+            {
+                var names = row["값"].Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
+                var beats = names.Select(n => db.Sounds.FindIndex(s => s.name == n)).ToArray();
+                if (beats.Length < 2 || beats.Any(b => b < 0)) { r.Errors.Add($"{at}: 소리 「{row["값"]}」를 모름 (소리 줄에 있는 이름을 띄어 써야 함)"); continue; }
+                db.Combos.Add(new ComboDef { Name = row["이름"], Beats = beats });
+            }
         }
 
         static void LoadSkills(string text, Result r)
