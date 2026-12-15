@@ -338,6 +338,7 @@ namespace Mudang.Tests
                 new[] { "park_gyuhyuk", "ha_young", "sim_yeore" },
                 new[] { "shin_jihyun", "im_hoon", "lee_ara" },
                 new[] { "han_juwon", "choi_hwanjo", "sim_yeore" },
+                new[] { "sodam", "gu_yeonghyeok", "lee_ara" },   // 2026-12-16 소담 · 구영혁
             };
             int finished = 0;
             for (int seed = 1; seed <= 30; seed++)

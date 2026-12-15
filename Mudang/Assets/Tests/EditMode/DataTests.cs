@@ -36,12 +36,12 @@ namespace Mudang.Tests
         }
 
         [Test]
-        public void 캐릭터_8명_수호2_공격3_지원3()
+        public void 캐릭터_10명_수호3_공격4_지원3()
         {
             var db = Load().Database;
-            Assert.AreEqual(8, db.Characters.Count);
+            Assert.AreEqual(10, db.Characters.Count); // 2026-12-16 소담 · 구영혁 열림
             var expected = new System.Collections.Generic.Dictionary<ClassRole, int>
-                { { ClassRole.Guardian, 2 }, { ClassRole.Attack, 3 }, { ClassRole.Support, 3 } };
+                { { ClassRole.Guardian, 3 }, { ClassRole.Attack, 4 }, { ClassRole.Support, 3 } };
             foreach (var kv in expected)
             {
                 var members = db.Characters.Values.Where(c => c.Role == kv.Key).ToList();
