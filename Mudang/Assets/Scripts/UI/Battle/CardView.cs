@@ -117,7 +117,7 @@ namespace Mudang.UI.Battle
             if (!held) frame.color = baseColor;
             costText.text = currentCost.ToString();
             nameText.text = d.Name;
-            typeText.text = $"{TypeName(d.Type)} · {TargetName(d.Target)}" + (d.Exhaust ? Texts.T("card.01") : "");
+            typeText.text = (d.IsUltimate ? Texts.T("card.ult") : TypeName(d.Type)) + $" · {TargetName(d.Target)}" + (d.Exhaust ? Texts.T("card.01") : "");
             bodyText.text = FillNumbers(d);
             group.alpha = affordable ? 1f : unaffordableAlpha;
             inner.anchoredPosition = new Vector2(0, selected ? selectedLift : 0);
@@ -142,7 +142,8 @@ namespace Mudang.UI.Battle
             CardTarget.Front => Texts.T("card.05"), CardTarget.Back => Texts.T("card.06"), CardTarget.Chosen => Texts.T("card.07"),
             CardTarget.Random => Texts.T("card.08"), CardTarget.AllEnemies => Texts.T("card.09"), CardTarget.Self => Texts.T("card.10"),
             CardTarget.ChosenAlly => Texts.T("card.11"), CardTarget.AllAllies => Texts.T("card.12"),
-            CardTarget.AllAlliesExceptSelf => Texts.T("card.13"), _ => Texts.T("card.14"),
+            CardTarget.AllAlliesExceptSelf => Texts.T("card.13"), CardTarget.StrongestAlly => Texts.T("card.15"),
+            CardTarget.StrongestEnemy => Texts.T("card.16"), _ => Texts.T("card.14"),
         };
     }
 }

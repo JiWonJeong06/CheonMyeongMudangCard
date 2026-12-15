@@ -15,6 +15,7 @@ namespace Mudang.Core.Battle
         public int Hp;                // 체력은 전투가 끝나도 이어진다
         public List<string> DeckCardIds;
         public List<EquipmentDef> Equipment = new List<EquipmentDef>();
+        public int PassiveLevel, UltLevel; // 신내림 단계 (0 · 1 · 2)
     }
 
     /// <summary>
@@ -65,6 +66,7 @@ namespace Mudang.Core.Battle
             foreach (var a in allies.OrderBy(a => a.Slot))
             {
                 var ally = new AllyUnit(nextUnitId++, db.Characters[a.CharacterId], a.Slot, a.Hp, a.Equipment);
+                SetSkills(ally, a.PassiveLevel, a.UltLevel);
                 foreach (var id in a.DeckCardIds) ally.DrawPile.Add(new CardInstance(nextCardId++, db.GetCard(id)));
                 Rng.Shuffle(ally.DrawPile);
                 Allies.Add(ally);
@@ -115,11 +117,10 @@ namespace Mudang.Core.Battle
 
             var card = ally.Hand.FirstOrDefault(c => c.InstanceId == cardInstanceId);
             if (card == null) return "손패에 없는 카드";
-
+            bool ult = card.Def.IsUltimate;
+            var why = CantPlay(ally, card);
+            if (why != null) return why;
             int cost = CostOf(ally, card);
-            if (cost > ally.Energy) return $"에너지 부족 (필요 {cost}, 있음 {ally.Energy})";
-            if (ally.Has(Fx.AttackSeal) && IsAttackCard(card.Def)) return "공격 봉인: 공격 카드를 쓸 수 없음";
-            if (ally.Has(Fx.HealSeal) && IsHealCard(card.Def.Effects)) return "회복 봉인: 회복 · 재생 카드를 쓸 수 없음";
 
             Unit chosen = null;
             if (NeedsChosenTarget(card.Def.Target))
@@ -133,6 +134,7 @@ namespace Mudang.Core.Battle
             // ---- 여기부터 실제로 바뀜 ----
             ally.Energy -= cost;
             ally.Hand.Remove(card);
+            if (!ult && card.Def.Cost > 0 && ally.NextCardCostDown > 0) ally.NextCardCostDown = 0;
             bool isAttack = card.Def.Type == CardType.Attack;
             if (isAttack)
             {
@@ -142,7 +144,19 @@ namespace Mudang.Core.Battle
             Log.Add($"{ally.Name}: 「{card.Def.Name}」 (에너지 {cost})" + (chosen != null ? $" → {chosen.Name}" : ""));
 
             EmitAct(ally, card.Def.Name, HasDamage(card.Def.Effects), ally.Range, chosen);
+            cardHit = false; cardHealed = false; resolvingCard = true;
             ResolveCard(ally, card, chosen);
+            resolvingCard = false;
+
+            // 궁극기 게이지: 카드 한 장마다 (비용 + 2), 직업군 몫 +5 (공격 = 적을 때림, 지원 = 회복함). 궁극기를 쓰면 0
+            if (ult) ally.Gauge = 0;
+            else
+            {
+                int gain = cost + GaugePerCard;
+                if (ally.RoleNow == ClassRole.Attack && cardHit) gain += GaugeRoleBonus;
+                if (ally.RoleNow == ClassRole.Support && cardHealed) gain += GaugeRoleBonus;
+                AddGauge(ally, gain);
+            }
 
             if (isAttack)
             {
@@ -150,7 +164,8 @@ namespace Mudang.Core.Battle
                 if (ally.PowerOnAttack > 0) ally.AddPower(ally.Kind, ally.PowerOnAttack);
             }
 
-            if (card.Def.Type == CardType.Power) ally.PowersInPlay.Add(card);
+            if (ult) ally.ExhaustPile.Add(card);
+            else if (card.Def.Type == CardType.Power) ally.PowersInPlay.Add(card);
             else if (card.Def.Exhaust) ally.ExhaustPile.Add(card);
             else ally.DiscardPile.Add(card);
 
@@ -202,21 +217,37 @@ namespace Mudang.Core.Battle
         /// <summary>차례 정리 (끝내기 · 차례 중에 쓰러짐): 남은 손패는 버린 카드 더미로, 다음 행동으로.</summary>
         void FinishAllyTurn(AllyUnit ally)
         {
+            ally.Hand.RemoveAll(c => c.Def.IsUltimate); // 궁극기 카드는 버리지 않고 다음 차례에 다시 손패로
             ally.DiscardPile.AddRange(ally.Hand);
             ally.Hand.Clear();
             ally.AttacksPlayedThisTurn = 0;
             ally.NextAttackCostDown = 0;
             ally.NextAttackDamageUp = 0;
             ally.EnemiesAttackedThisTurn.Clear();
+            ally.ComboThisTurn = false;
             PendingDiscard = 0;
             if (State == BattleState.Running) AdvanceToNextActor();
+        }
+
+        /// <summary>이 카드를 지금 낼 수 없는 이유 (에너지 · 봉인 · 궁극기 조건). 낼 수 있으면 null. 화면도 이걸로 어둡게 함.</summary>
+        public string CantPlay(AllyUnit ally, CardInstance card)
+        {
+            if (card.Def.IsUltimate && !ally.GaugeFull) return "궁극기 게이지가 아직 차지 않음";
+            if (card.Def.IsUltimate && card.Def.Effects.Any(s => s.Op == "need_combo") && !ally.ComboThisTurn) return "이번 차례에 콤보를 먼저 성공해야 함";
+            int cost = CostOf(ally, card);
+            if (cost > ally.Energy) return $"에너지 부족 (필요 {cost}, 있음 {ally.Energy})";
+            if (ally.Has(Fx.AttackSeal) && IsAttackCard(card.Def)) return "공격 봉인: 공격 카드를 쓸 수 없음";
+            if (ally.Has(Fx.HealSeal) && IsHealCard(card.Def.Effects)) return "회복 봉인: 회복 · 재생 카드를 쓸 수 없음";
+            return null;
         }
 
         /// <summary>이 카드를 지금 낼 때 드는 에너지.</summary>
         public int CostOf(AllyUnit ally, CardInstance card)
         {
+            if (card.Def.IsUltimate) return 0;
             int cost = card.Def.Cost;
             if (card.Def.Type == CardType.Attack) cost -= ally.NextAttackCostDown;
+            cost -= ally.NextCardCostDown;
             return Math.Max(0, cost);
         }
 
@@ -329,6 +360,7 @@ namespace Mudang.Core.Battle
                 ally.FirstTurnExtraDraw = 0;
                 ally.NextAttackDamageUp += ally.FirstTurnAttackUp;
                 ally.FirstTurnAttackUp = 0;
+                OfferUltimate(ally);
                 Log.Add($"{ally.Name}: 차례 시작 (에너지 {ally.Energy}, 손패 {ally.Hand.Count})");
             }
             return true;

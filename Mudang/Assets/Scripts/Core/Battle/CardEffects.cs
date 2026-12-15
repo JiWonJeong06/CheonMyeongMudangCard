@@ -17,7 +17,8 @@ namespace Mudang.Core.Battle
             public bool KilledAny;   // 바로 앞 피해 조각으로 적을 쓰러뜨렸는지
         }
 
-        static bool IsModifier(string op) => op.StartsWith("x2_if_") || op == "ramp_per_hit";
+        static bool IsModifier(string op) =>
+            op.StartsWith("x2_if_") || op == "ramp_per_hit" || op == "gain_block_from_hp" || op == "heal_from_hp" || op == "heal_from_hit";
 
         void ResolveCard(AllyUnit actor, CardInstance card, Unit chosen)
         {
@@ -47,6 +48,7 @@ namespace Mudang.Core.Battle
             switch (s.Op)
             {
                 case "none": break;
+                case "need_combo": break; // 쓸 수 있는지는 PlayCard에서 확인
 
                 // ---- 피해 ----
                 case "dmg":
@@ -207,6 +209,12 @@ namespace Mudang.Core.Battle
                 var r = DealDamage(a, t, raw, a.Range, a.Kind);
                 a.EnemiesAttackedThisTurn.Add(t.UnitId);
                 if (r.Killed) ctx.KilledAny = true;
+                foreach (var m in mods)
+                {
+                    if (m.Op == "gain_block_from_hp" && r.HpLost > 0) a.Block += r.HpLost;           // 막힌 양은 방어도로 안 바뀜
+                    if (m.Op == "heal_from_hp" && r.HpLost > 0) Heal(a, r.HpLost);
+                    if (m.Op == "heal_from_hit" && r.HpLost + r.Blocked > 0) Heal(a, r.HpLost + r.Blocked);
+                }
             }
 
             if (ctx.Def.Target == CardTarget.Random)
@@ -261,7 +269,21 @@ namespace Mudang.Core.Battle
         // ---------- 대상 ----------
 
         static bool TargetsEnemies(CardTarget t) =>
-            t == CardTarget.Front || t == CardTarget.Back || t == CardTarget.Chosen || t == CardTarget.AllEnemies || t == CardTarget.Random;
+            t == CardTarget.Front || t == CardTarget.Back || t == CardTarget.Chosen || t == CardTarget.AllEnemies || t == CardTarget.Random
+            || t == CardTarget.StrongestEnemy;
+
+        /// <summary>「가장 강한」: 공격력·마법력 → 최대 체력 → 현재 체력 → 무작위 (16번 요약 3).</summary>
+        Unit Strongest(List<Unit> list)
+        {
+            int Power(Unit u) => Math.Max(u.AttackPower, u.SpellPower);
+            int best = list.Max(Power);
+            var top = list.Where(u => Power(u) == best).ToList();
+            int maxHp = top.Max(u => u.MaxHp);
+            top = top.Where(u => u.MaxHp == maxHp).ToList();
+            int hp = top.Max(u => u.Hp);
+            top = top.Where(u => u.Hp == hp).ToList();
+            return top.Count == 1 ? top[0] : Rng.Pick(top);
+        }
 
         /// <summary>살아 있는 적, 앞줄 → 뒷줄 → 나온 순서.</summary>
         public List<Unit> LivingEnemies() =>
@@ -279,6 +301,7 @@ namespace Mudang.Core.Battle
                 case CardTarget.Back: return new List<Unit> { alive[alive.Count - 1] }; // 후방: 살아 있는 가장 뒤
                 case CardTarget.Chosen: return ctx.Chosen != null && ctx.Chosen.Alive ? new List<Unit> { ctx.Chosen } : new List<Unit>();
                 case CardTarget.AllEnemies: return alive;
+                case CardTarget.StrongestEnemy: return new List<Unit> { Strongest(alive) };
                 default: return new List<Unit>();
             }
         }
@@ -292,6 +315,11 @@ namespace Mudang.Core.Battle
                 case CardTarget.DownedAlly: return ctx.Chosen != null ? new List<Unit> { ctx.Chosen } : new List<Unit>();
                 case CardTarget.AllAllies: return Allies.Where(x => x.Alive).Cast<Unit>().ToList();
                 case CardTarget.AllAlliesExceptSelf: return Allies.Where(x => x.Alive && x != a).Cast<Unit>().ToList();
+                case CardTarget.StrongestAlly:
+                {
+                    var alive = Allies.Where(x => x.Alive).Cast<Unit>().ToList();
+                    return alive.Count == 0 ? alive : new List<Unit> { Strongest(alive) };
+                }
                 default: return new List<Unit> { a }; // 자신 (또는 적 대상 카드의 아군 효과)
             }
         }

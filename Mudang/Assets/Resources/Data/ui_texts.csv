@@ -303,3 +303,8 @@ fx.contract,계약,BattleFx.cs 떠오르는 글
 fx.resisted,저항함,BattleFx.cs 떠오르는 글 (상태이상 저항으로 막음)
 fx.cleanse,정화,BattleFx.cs 떠오르는 글 (부정한 효과 제거)
 fx.sealed,봉인됨,BattleFx.cs 떠오르는 글 (공격 봉인으로 행동 못 함)
+card.15,가장 강한 아군,CardView.cs
+card.16,가장 강한 적,CardView.cs
+card.ult,궁극기,CardView.cs 궁극기 카드 종류 글
+unit.gauge,궁극기 {0}/{1},UnitView.cs 아군 궁극기 게이지
+unit.gauge_full,<color=#FFD24A>궁극기 {0}/{1} 준비!</color>,UnitView.cs 아군 궁극기 게이지 (찼을 때)

@@ -19,7 +19,7 @@ namespace Mudang.Core.Data
         public static readonly string[] Files =
         {
             "characters", "cards", "enemies", "starter_decks", "enemy_actions",
-            "equipment", "encounters", "battle_rewards", "run_settings", "card_upgrades", "shop_settings", "character_info",
+            "equipment", "encounters", "battle_rewards", "run_settings", "card_upgrades", "shop_settings", "character_info", "skills",
         };
 
         /// <summary>read(표 이름) → CSV 글.</summary>
@@ -38,6 +38,7 @@ namespace Mudang.Core.Data
             LoadSettings(read("shop_settings"), r);
             LoadUpgrades(read("card_upgrades"), r);
             LoadCharacterInfo(read("character_info"), r);
+            LoadSkills(read("skills"), r);
             return r;
         }
 
@@ -77,6 +78,52 @@ namespace Mudang.Core.Data
             }
             foreach (var id in db.Characters.Keys)
                 if (!ids.Contains(id)) r.Errors.Add($"character_info.csv: 「{id}」 줄이 없음");
+        }
+
+        static void LoadSkills(string text, Result r)
+        {
+            var db = r.Database;
+            foreach (var row in Csv.ParseWithHeader(text))
+            {
+                var at = $"skills.csv {row.LineNumber}번째 줄 ({row["캐릭터"]} {row["종류"]} {row["단계"]})";
+                var s = new SkillDef
+                {
+                    CharacterId = row["캐릭터"], Name = row["기술이름"], Text = row["글"], Memo = row["메모"],
+                    Level = Int(row, "단계", at, r),
+                };
+                if (!db.HeroInfos.Exists(h => h.Id == s.CharacterId)) r.Errors.Add($"{at}: character_info에 없는 캐릭터");
+                if (row["종류"] == "패시브") s.Kind = SkillKind.Passive;
+                else if (row["종류"] == "궁극기") s.Kind = SkillKind.Ultimate;
+                else r.Errors.Add($"{at}: 종류는 패시브 / 궁극기");
+                if (s.Level < 0 || s.Level > 2) r.Errors.Add($"{at}: 단계는 0 · 1 · 2");
+
+                foreach (var part in row["값"].Split(';'))
+                {
+                    var kv = part.Trim();
+                    if (kv.Length == 0) continue;
+                    var bits = kv.Split('=');
+                    if (bits.Length != 2 || !int.TryParse(bits[1].Trim(), out var v)) { r.Errors.Add($"{at}: 값 「{kv}」은 이름=숫자"); continue; }
+                    s.Params[bits[0].Trim()] = v;
+                }
+
+                if (s.Kind == SkillKind.Ultimate)
+                {
+                    s.GaugeMax = Int(row, "게이지", at, r);
+                    var card = new CardDef
+                    {
+                        Id = $"ult_{s.CharacterId}_{s.Level}", Name = s.Name, Text = s.Text, Memo = s.Memo,
+                        Owner = row["캐릭터이름"], OwnerCharacterId = s.CharacterId,
+                        Cost = 0, Exhaust = true, Rarity = Rarity.Legendary, Status = DesignStatus.Confirmed,
+                        EffectScriptText = row["효과식"], IsUltimate = true,
+                    };
+                    if (!Korean.TryTarget(row["대상"], out card.Target)) r.Errors.Add($"{at}: 대상 「{row["대상"]}」을 모름");
+                    card.Effects = EffectScript.Parse(card.EffectScriptText, null, null, r.Errors, at);
+                    card.Type = card.Effects.Exists(e => e.Op.StartsWith("dmg")) ? CardType.Attack : CardType.Skill;
+                    s.Card = card;
+                    AddUnique(db.UltCards, card.Id, card, at, r);
+                }
+                AddUnique(db.Skills, SkillDef.Key(s.CharacterId, s.Kind, s.Level), s, at, r);
+            }
         }
 
         static void LoadCharacters(string text, Result r)

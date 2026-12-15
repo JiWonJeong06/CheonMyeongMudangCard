@@ -360,7 +360,7 @@ namespace Mudang.Tests
                         Assert.IsNull(b.Discard(a.UnitId, a.Hand.Take(b.PendingDiscard).Select(c => c.InstanceId).ToList()));
                         continue;
                     }
-                    var playable = a.Hand.Where(c => b.CostOf(a, c) <= a.Energy).ToList();
+                    var playable = a.Hand.Where(c => b.CantPlay(a, c) == null).ToList();
                     if (playable.Count == 0 || rng.Next(6) == 0) { Assert.IsNull(b.EndTurn(a.UnitId)); continue; }
                     var card = playable[rng.Next(playable.Count)];
                     int? target = card.Def.Target switch

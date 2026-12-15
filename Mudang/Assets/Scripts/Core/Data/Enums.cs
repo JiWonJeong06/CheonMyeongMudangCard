@@ -27,6 +27,8 @@ namespace Mudang.Core.Data
         AllAllies,           // 아군 전체
         AllAlliesExceptSelf, // 아군 전체(자신 제외)
         DownedAlly,          // 쓰러진 아군
+        StrongestAlly,       // 가장 강한 아군 (공격력·마법력 → 최대 체력 → 현재 체력 → 무작위)
+        StrongestEnemy,      // 가장 강한 적 (같은 기준)
     }
 
     public enum Rarity { Common, Rare, Epic, Legendary, Transcendent }
@@ -71,6 +73,7 @@ namespace Mudang.Core.Data
             { "무작위", CardTarget.Random }, { "전체", CardTarget.AllEnemies }, { "자신", CardTarget.Self },
             { "지정 아군", CardTarget.ChosenAlly }, { "아군 전체", CardTarget.AllAllies },
             { "아군 전체(자신 제외)", CardTarget.AllAlliesExceptSelf }, { "쓰러진 아군", CardTarget.DownedAlly },
+            { "가장 강한 아군", CardTarget.StrongestAlly }, { "가장 강한 적", CardTarget.StrongestEnemy },
         };
 
         static readonly Dictionary<string, Rarity> rarities = new Dictionary<string, Rarity>

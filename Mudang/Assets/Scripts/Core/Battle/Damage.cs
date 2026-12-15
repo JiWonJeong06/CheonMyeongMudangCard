@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Linq;
 using Mudang.Core.Data;
 
@@ -63,6 +63,7 @@ namespace Mudang.Core.Battle
             }
             Log.Add($"  {source.Name} → {target.Name}: 피해 {raw} (방어도 {blocked} 막음, 체력 -{result.HpLost}) 남은 체력 {target.Hp}");
             EmitHit(source, target, blocked, result.HpLost, result.Killed);
+            NoteHitForGauge(source, target);
             OnHit(source, target, result);
 
             // 흡혈 · 계약: 체력을 깎은 만큼 회복 (방어도로 막힌 양은 회복하지 않음)
@@ -102,6 +103,7 @@ namespace Mudang.Core.Battle
             int gained = u.Hp - before;
             if (gained > 0) EmitHeal(u, gained);
             Log.Add($"  {u.Name}: 체력 +{gained} → {u.Hp}");
+            if (gained > 0 && resolvingCard) cardHealed = true;
             if (gained > 0) OnHealed(u, gained);
             return gained;
         }

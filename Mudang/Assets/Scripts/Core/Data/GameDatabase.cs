@@ -20,7 +20,21 @@ namespace Mudang.Core.Data
 
         /// <summary>원래 카드 · 강화한 카드 모두에서 찾기.</summary>
         public CardDef GetCard(string id) =>
-            Cards.TryGetValue(id, out var c) ? c : UpgradedCards.TryGetValue(id, out var u) ? u : null;
+            Cards.TryGetValue(id, out var c) ? c : UpgradedCards.TryGetValue(id, out var u) ? u : UltCards.TryGetValue(id, out var x) ? x : null;
+
+        /// <summary>궁극기 카드 (아이디 = ult_캐릭터_단계). 보상 · 상점에 나오지 않게 Cards와 따로 둔다.</summary>
+        public readonly Dictionary<string, CardDef> UltCards = new Dictionary<string, CardDef>();
+
+        /// <summary>패시브 · 궁극기 (SkillDef.Key → 정의).</summary>
+        public readonly Dictionary<string, SkillDef> Skills = new Dictionary<string, SkillDef>();
+
+        /// <summary>그 단계가 없으면 낮은 단계로.</summary>
+        public SkillDef GetSkill(string characterId, SkillKind kind, int level)
+        {
+            for (int l = level; l >= 0; l--)
+                if (Skills.TryGetValue(SkillDef.Key(characterId, kind, l), out var s)) return s;
+            return null;
+        }
 
         /// <summary>원래 장비 (상점 · 보상에 나오는 것). 강화한 장비는 UpgradedEquipment.</summary>
         public readonly Dictionary<string, EquipmentDef> Equipment = new Dictionary<string, EquipmentDef>();

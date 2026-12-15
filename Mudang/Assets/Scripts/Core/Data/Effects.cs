@@ -48,6 +48,10 @@ namespace Mudang.Core.Data
                 { "x2_if_attacked_this_turn", (0, 0) },
                 { "x2_if_target_full_hp", (0, 0) },
                 { "ramp_per_hit", (1, 1) },           // 맞힐 때마다 피해 +M
+                { "gain_block_from_hp", (0, 0) },     // 깎은 체력만큼 방어도 (소담 궁극기)
+                { "heal_from_hp", (0, 0) },           // 깎은 체력만큼 회복 (임훈 궁극기)
+                { "heal_from_hit", (0, 0) },          // 방어도에 막힌 것까지 회복 (임훈 궁극기 신내림 2)
+                { "need_combo", (0, 0) },             // 이번 차례에 콤보를 성공해야 쓸 수 있음 (하영 궁극기)
                 // 방어
                 { "block", (1, 1) },                  // 대상에게 방어도
                 { "block_self", (1, 1) },

@@ -293,7 +293,7 @@ namespace Mudang.UI.Battle
                 var c = hand[i];
                 int cost = battle.CostOf(actor, c);
                 bool selected = c.InstanceId == showCard || (mine && discardPicks.Contains(c.InstanceId));
-                cardViews[i].Bind(c, cost, mine && (cost <= actor.Energy || battle.PendingDiscard > 0), selected, OnCardClicked);
+                cardViews[i].Bind(c, cost, mine && (battle.CantPlay(actor, c) == null || battle.PendingDiscard > 0), selected, OnCardClicked);
             }
             LayoutHand();
         }
@@ -333,7 +333,7 @@ namespace Mudang.UI.Battle
 
         void OnCardBeginDrag(CardView v, PointerEventData e)
         {
-            if (playing || battle.PendingDiscard > 0 || !MyTurn(out var actor) || battle.CostOf(actor, v.Card) > actor.Energy)
+            if (playing || battle.PendingDiscard > 0 || !MyTurn(out var actor) || battle.CantPlay(actor, v.Card) != null)
             {
                 e.pointerDrag = null; // 잡지 못함
                 return;

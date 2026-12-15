@@ -78,6 +78,17 @@ namespace Mudang.Core.Battle
 
         public int Energy;
         public int KillsThisBattle;
+
+        // 패시브 · 궁극기 (skills.csv). 단계 = 신내림
+        public int PassiveLevel, UltLevel;
+        public SkillDef Passive, Ult;
+        public int Gauge;                  // 궁극기 게이지 (전투가 끝나면 0: 전투마다 새로 만듦)
+        public int GaugeMax => Ult?.GaugeMax ?? 0;
+        public bool GaugeFull => Ult != null && Gauge >= GaugeMax;
+        public ClassRole RoleNow;          // 지금 직업군 (한주원 「배반자」로 바뀔 수 있음)
+        public int NextCardCostDown;
+        public bool ComboThisTurn;         // 이번 차례에 콤보를 성공했는지 (하영 궁극기 조건)       // 다음에 낼 카드 비용 - (임훈 「천연두의 저항」)
+        public readonly Dictionary<string, int> PassiveCount = new Dictionary<string, int>(); // 패시브 발동 횟수 (이름 → 횟수)
         public int PendingEnergy;          // 에너지 전달: 다음 차례 시작 때 더함
         public int PowerOnAttack;          // 지속 「공격 강화」
         public int ChosenBackBonus;        // 지속 「정밀 조준」
@@ -100,7 +111,7 @@ namespace Mudang.Core.Battle
                    def.Speed + EquipStats.Sum(equipment, "speed"),
                    def.Resist.Plus(EquipStats.Sum(equipment, "resist")))
         {
-            Def = def; Slot = slot; Hp = System.Math.Min(hp, MaxHp);
+            Def = def; Slot = slot; Hp = System.Math.Min(hp, MaxHp); RoleNow = def.Role;
             Equipment = equipment ?? new List<EquipmentDef>();
             if (Hp <= 0) { Hp = 0; Downed = true; }
         }

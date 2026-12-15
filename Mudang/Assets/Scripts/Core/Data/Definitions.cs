@@ -60,10 +60,33 @@ namespace Mudang.Core.Data
         public string EffectScriptText;
         public List<EffectStep> Effects;
         public bool Exhaust; // 소멸
+        public bool IsUltimate; // 궁극기 카드 (비용 0 · 소멸 · 게이지가 차면 손패에)
         public Rarity Rarity;
         public DesignStatus Status;
 
         public bool IsUnique => OwnerCharacterId != null;
+    }
+
+    public enum SkillKind { Passive, Ultimate }
+
+    /// <summary>
+    /// 캐릭터 패시브 · 궁극기 한 단계 (skills.csv, 14_원본 + 16번 요약). 단계 0 = 기본, 1 · 2 = 신내림.
+    /// 신내림 단계는 원래 값에 더하지 않고 그 줄 값으로 바꾼다.
+    /// </summary>
+    public sealed class SkillDef
+    {
+        public string CharacterId, Name, Text, Memo;
+        public SkillKind Kind;
+        public int Level;
+        /// <summary>패시브 값 (예: hp=50;block=15 → hp: 50, block: 15).</summary>
+        public Dictionary<string, int> Params = new Dictionary<string, int>();
+        /// <summary>궁극기: 게이지 최대치 · 카드.</summary>
+        public int GaugeMax;
+        public CardDef Card;
+
+        public int P(string key, int fallback = 0) => Params.TryGetValue(key, out var v) ? v : fallback;
+
+        public static string Key(string characterId, SkillKind kind, int level) => $"{characterId}/{kind}/{level}";
     }
 
     public sealed class EnemyDef

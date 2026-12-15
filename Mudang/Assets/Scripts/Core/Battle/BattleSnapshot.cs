@@ -28,6 +28,10 @@ namespace Mudang.Core.Battle
         public int Slot, Energy, KillsThisBattle, PendingEnergy, Regen, PowerOnAttack, ChosenBackBonus;
         public int AttacksPlayedThisTurn, NextAttackCostDown, NextAttackDamageUp, FirstTurnExtraDraw, FirstTurnAttackUp;
         public List<int> EnemiesAttackedThisTurn = new List<int>();
+        public int Gauge, PassiveLevel, UltLevel, NextCardCostDown, RoleNow;
+        public bool ComboThisTurn;
+        public List<string> PassiveKeys = new List<string>();
+        public List<int> PassiveCounts = new List<int>();
         public List<string> Equipment = new List<string>();
         public List<CardSnap> Draw = new List<CardSnap>(), Hand = new List<CardSnap>(), Discard = new List<CardSnap>(),
                               Exhaust = new List<CardSnap>(), Powers = new List<CardSnap>();
@@ -75,6 +79,9 @@ namespace Mudang.Core.Battle
                 u.AttacksPlayedThisTurn = a.AttacksPlayedThisTurn; u.NextAttackCostDown = a.NextAttackCostDown;
                 u.NextAttackDamageUp = a.NextAttackDamageUp; u.FirstTurnExtraDraw = a.FirstTurnExtraDraw; u.FirstTurnAttackUp = a.FirstTurnAttackUp;
                 u.EnemiesAttackedThisTurn = a.EnemiesAttackedThisTurn.ToList();
+                u.Gauge = a.Gauge; u.PassiveLevel = a.PassiveLevel; u.UltLevel = a.UltLevel; u.NextCardCostDown = a.NextCardCostDown;
+                u.RoleNow = (int)a.RoleNow; u.ComboThisTurn = a.ComboThisTurn;
+                u.PassiveKeys = a.PassiveCount.Keys.ToList(); u.PassiveCounts = a.PassiveCount.Values.ToList();
                 u.Equipment = a.Equipment.Select(e => e.Id).ToList();
                 u.Draw = Cards(a.DrawPile.OrderBy(c => c.InstanceId)); // 뽑는 순서는 숨김
                 u.Hand = Cards(a.Hand); u.Discard = Cards(a.DiscardPile); u.Exhaust = Cards(a.ExhaustPile); u.Powers = Cards(a.PowersInPlay);
@@ -128,6 +135,10 @@ namespace Mudang.Core.Battle
                 a.NextAttackCostDown = u.NextAttackCostDown; a.NextAttackDamageUp = u.NextAttackDamageUp;
                 a.FirstTurnExtraDraw = u.FirstTurnExtraDraw; a.FirstTurnAttackUp = u.FirstTurnAttackUp;
                 foreach (var id in u.EnemiesAttackedThisTurn) a.EnemiesAttackedThisTurn.Add(id);
+                SetSkills(a, u.PassiveLevel, u.UltLevel);
+                a.Gauge = u.Gauge; a.NextCardCostDown = u.NextCardCostDown; a.RoleNow = (ClassRole)u.RoleNow; a.ComboThisTurn = u.ComboThisTurn;
+                if (u.PassiveKeys != null && u.PassiveCounts != null)
+                    for (int i = 0; i < Math.Min(u.PassiveKeys.Count, u.PassiveCounts.Count); i++) a.PassiveCount[u.PassiveKeys[i]] = u.PassiveCounts[i];
                 AddCards(db, a.DrawPile, u.Draw); AddCards(db, a.Hand, u.Hand); AddCards(db, a.DiscardPile, u.Discard);
                 AddCards(db, a.ExhaustPile, u.Exhaust); AddCards(db, a.PowersInPlay, u.Powers);
                 Allies.Add(a);

@@ -190,7 +190,7 @@ namespace Mudang.Tests
                 {
                     var a = (AllyUnit)b.CurrentActor;
                     if (b.PendingDiscard > 0) { b.Discard(a.UnitId, a.Hand.Take(b.PendingDiscard).Select(c => c.InstanceId).ToList()); continue; }
-                    var cards = a.Hand.Where(c => b.CostOf(a, c) <= a.Energy && c.Def.Target != CardTarget.DownedAlly).ToList();
+                    var cards = a.Hand.Where(c => b.CantPlay(a, c) == null && c.Def.Target != CardTarget.DownedAlly).ToList();
                     if (cards.Count == 0) { b.EndTurn(a.UnitId); continue; }
                     var card = cards[rng.Next(cards.Count)];
                     int? t = card.Def.Target == CardTarget.Chosen ? b.LivingEnemies()[0].UnitId

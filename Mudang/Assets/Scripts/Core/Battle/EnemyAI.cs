@@ -142,6 +142,7 @@ namespace Mudang.Core.Battle
                 RunEnemyStep(e, intent, step);
                 EmitStatChanges(watch);
             }
+            GaugeAfterEnemyAction();
             if (attack && e.Alive) DotTick(e, Fx.Bleed); // 출혈: 공격한 뒤
             if (e.Alive) SetNextIntent(e);
         }

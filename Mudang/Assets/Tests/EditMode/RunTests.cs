@@ -157,7 +157,7 @@ namespace Mudang.Tests
                             {
                                 var a = (AllyUnit)b.CurrentActor;
                                 if (b.PendingDiscard > 0) { b.Discard(a.UnitId, a.Hand.Take(b.PendingDiscard).Select(c => c.InstanceId).ToList()); continue; }
-                                var card = a.Hand.FirstOrDefault(c => b.CostOf(a, c) <= a.Energy && c.Def.Target != CardTarget.DownedAlly);
+                                var card = a.Hand.FirstOrDefault(c => b.CantPlay(a, c) == null && c.Def.Target != CardTarget.DownedAlly);
                                 if (card == null) { b.EndTurn(a.UnitId); continue; }
                                 int? t = card.Def.Target == CardTarget.Chosen ? b.LivingEnemies()[0].UnitId : card.Def.Target == CardTarget.ChosenAlly ? a.UnitId : (int?)null;
                                 Assert.IsNull(b.PlayCard(a.UnitId, card.InstanceId, t));

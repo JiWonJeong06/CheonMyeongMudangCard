@@ -106,7 +106,7 @@ namespace Mudang.Tests
                     var b = h.Battle;
                     var a = (AllyUnit)b.CurrentActor;
                     int owner = a.Slot == 2 ? 1 : 0;
-                    var attack = a.Hand.FirstOrDefault(c => c.Def.Type == CardType.Attack && b.CostOf(a, c) <= a.Energy);
+                    var attack = a.Hand.FirstOrDefault(c => c.Def.Type == CardType.Attack && b.CantPlay(a, c) == null);
                     if (attack == null) { h.Apply(owner, RunCommand.EndTurn(a.UnitId)); continue; }
                     int target = attack.Def.Target == CardTarget.Chosen ? b.LivingEnemies()[0].UnitId : -1;
                     if (h.Apply(owner, RunCommand.PlayCard(a.UnitId, attack.InstanceId, target)) != null) h.Apply(owner, RunCommand.EndTurn(a.UnitId));

@@ -190,7 +190,9 @@ namespace Mudang.UI.Battle
             if (u is AllyUnit a)
             {
                 // 덱 · 버림 · 손패 수는 따로 만들 예정 (2026-12-14 정지원). 손패는 아래 카드로 보임
-                infoText.text = "";
+                // 궁극기 게이지 (2026-12-16): 이름 밑 글자. 차면 금색
+                infoText.text = a.Ult == null || a.Downed ? ""
+                    : Texts.T(a.GaugeFull ? "unit.gauge_full" : "unit.gauge", a.Gauge, a.GaugeMax);
                 SetEnergy(a);
                 intentRoot.SetActive(false);
             }
