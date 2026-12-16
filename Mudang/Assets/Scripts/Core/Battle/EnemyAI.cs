@@ -342,6 +342,7 @@ namespace Mudang.Core.Battle
                 }
                 var def = Rng.Pick(pool);
                 var minion = new EnemyUnit(nextUnitId++, def, nextEnemyOrder++, RollEnemyGear(def)) { SummonedBy = boss };
+                if (Enemies.Any(x => x.Def.Tier != EnemyTier.Normal)) minion.Row = EnemyRow.Front; // 부른 원귀도 앞에서 지킴
                 ApplyEnemyEquipment(minion);
                 Enemies.Add(minion);
                 SetNextIntent(minion);

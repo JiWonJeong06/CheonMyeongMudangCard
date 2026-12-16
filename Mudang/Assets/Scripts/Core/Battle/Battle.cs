@@ -80,8 +80,8 @@ namespace Mudang.Core.Battle
             }
             int order = 0;
             foreach (var id in WithEscorts(enemyIds)) Enemies.Add(new EnemyUnit(nextUnitId++, db.Enemies[id], order++, RollEnemyGear(db.Enemies[id])));
-            // 엘리트 전투 (2026-12-16 정지원): 엘리트는 뒷줄, 지키는 원귀는 앞줄
-            if (Enemies.Any(e => e.Def.Tier == EnemyTier.Elite) && Enemies.Any(e => e.Def.Tier == EnemyTier.Normal))
+            // 엘리트 · 보스 전투 (2026-12-16 정지원): 엘리트 · 보스는 뒷줄, 지키는 원귀는 앞줄
+            if (Enemies.Any(e => e.Def.Tier != EnemyTier.Normal) && Enemies.Any(e => e.Def.Tier == EnemyTier.Normal))
                 foreach (var e in Enemies) e.Row = e.Def.Tier == EnemyTier.Normal ? EnemyRow.Front : EnemyRow.Back;
             nextEnemyOrder = order;
         }
@@ -135,12 +135,12 @@ namespace Mudang.Core.Battle
         }
 
         /// <summary>
-        /// 엘리트 전투 (2026-12-16 정지원): 엘리트 혼자면 앞 · 가운데에 지키는 원귀 2마리를 붙임 (이 층 일반 전투에 나오는 원귀 중 무작위).
+        /// 엘리트 · 보스 전투 (2026-12-16 정지원): 엘리트나 보스 혼자면 앞 · 가운데에 지키는 원귀 2마리를 붙임 (이 층 일반 전투에 나오는 원귀 중 무작위).
         /// 층을 모르면 (시험) 그대로.
         /// </summary>
         IList<string> WithEscorts(IList<string> ids)
         {
-            if (Floor <= 0 || ids.Count != 1 || !db.Enemies.TryGetValue(ids[0], out var only) || only.Tier != EnemyTier.Elite) return ids;
+            if (Floor <= 0 || ids.Count != 1 || !db.Enemies.TryGetValue(ids[0], out var only) || only.Tier == EnemyTier.Normal) return ids;
             var pool = db.Encounters.Where(x => x.Kind == NodeType.Battle && Floor >= x.MinFloor && Floor <= x.MaxFloor)
                          .SelectMany(x => x.EnemyIds).Distinct()
                          .Where(id => db.Enemies.TryGetValue(id, out var d) && d.Group != null && d.Group.StartsWith("원귀")).ToList();

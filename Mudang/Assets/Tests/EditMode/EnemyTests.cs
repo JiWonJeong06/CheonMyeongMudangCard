@@ -102,7 +102,7 @@ namespace Mudang.Tests
             {
                 CharacterId = id, Slot = i, Hp = 999, DeckCardIds = db.BuildStarterDeck(id),
             }).ToList();
-            foreach (var elite in db.Enemies.Values.Where(x => x.Tier == EnemyTier.Elite))
+            foreach (var elite in db.Enemies.Values.Where(x => x.Tier != EnemyTier.Normal))
             {
                 var b = new Battle(db, party, new[] { elite.Id }, 3, floor: 5);
                 Assert.AreEqual(3, b.Enemies.Count, elite.Name);
@@ -125,7 +125,7 @@ namespace Mudang.Tests
             {
                 CharacterId = id, Slot = i, Hp = 999, DeckCardIds = db.BuildStarterDeck(id),
             }).ToList();
-            var boss = new Battle(db, party, new[] { "eoksoe" }, 5, floor: 16).Enemies[0];
+            var boss = new Battle(db, party, new[] { "eoksoe" }, 5, floor: 16).Enemies.First(e => e.IsBoss);
             Assert.AreEqual(2, boss.Equipment.Count);
             Assert.AreNotEqual(boss.Equipment[0].Slot, boss.Equipment[1].Slot);
             Assert.AreEqual(db.Enemies["eoksoe"].MaxHp + EquipStats.Sum(boss.Equipment, "max_hp"), boss.MaxHp);
