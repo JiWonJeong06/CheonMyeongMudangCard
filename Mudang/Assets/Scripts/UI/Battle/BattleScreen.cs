@@ -68,6 +68,14 @@ namespace Mudang.UI.Battle
         [Header("연출 (공격 · 피격 · 숫자). 비우면 연출 없이 바로 바뀜")]
         [SerializeField] BattleFx fx;
 
+        [Header("장단(콤보) 도움말 (2026-12-16): 버튼을 누를 때마다 켜고 끔")]
+        [SerializeField] Button comboHelpButton;
+        [SerializeField] TMP_Text comboHelpLabel;
+        [SerializeField] GameObject comboHelpPanel;
+        [SerializeField] TMP_Text comboHelpText;
+        [SerializeField] Color comboNextColor = new Color(1f, 0.82f, 0.3f);
+        bool comboHelpOn;
+
         [Header("손패 부채꼴 (2026-12-14 정지원)")]
         [SerializeField] float cardSpacing = 150f;      // 카드 사이 (많으면 좁아짐)
         [SerializeField] float maxHandWidth = 900f;
@@ -103,6 +111,8 @@ namespace Mudang.UI.Battle
         void Start()
         {
             endTurnButton.onClick.AddListener(OnEndTurn);
+            if (comboHelpButton != null) comboHelpButton.onClick.AddListener(() => { comboHelpOn = !comboHelpOn; RefreshComboHelp(); });
+            if (comboHelpPanel != null) comboHelpPanel.SetActive(false);
             restartButton.onClick.AddListener(StartTestBattle);
             continueButton.onClick.AddListener(() => RunSession.Do(RunCommand.Ready()));
             continueLabel = continueButton.GetComponentInChildren<TMP_Text>();
@@ -209,8 +219,40 @@ namespace Mudang.UI.Battle
             return v;
         }
 
+        /// <summary>장단 도움말: 소리 5개 확률 · 콤보 11개 · 지금 차례 아군이 이어 온 소리에 맞는 콤보는 다음 소리를 금색으로.</summary>
+        void RefreshComboHelp()
+        {
+            if (comboHelpLabel != null) comboHelpLabel.text = Texts.T(comboHelpOn ? "combo.help_close" : "combo.help_open");
+            if (comboHelpPanel == null) return;
+            comboHelpPanel.SetActive(comboHelpOn);
+            if (!comboHelpOn || comboHelpText == null) return;
+            var db = Mudang.Data.GameData.Db;
+            int total = db.Sounds.Sum(s => s.weight);
+            var sb = new System.Text.StringBuilder();
+            sb.Append(Texts.T("combo.help_title")).Append('\n');
+            sb.Append(Texts.T("combo.help_rule", battle != null ? battle.ComboPercent / 100f : 1.5f)).Append("\n\n");
+            sb.Append(Texts.T("combo.help_sounds", string.Join("  ", db.Sounds.Select(s => $"{s.name} {s.weight * 100 / System.Math.Max(1, total)}%")))).Append("\n\n");
+            var actor = battle?.CurrentActor as AllyUnit;
+            var progress = actor != null ? battle.ComboProgress(actor).ToDictionary(x => x.combo, x => x.matched) : new System.Collections.Generic.Dictionary<ComboDef, int>();
+            string gold = ColorUtility.ToHtmlStringRGB(comboNextColor);
+            foreach (var c in db.Combos)
+            {
+                progress.TryGetValue(c, out int m);
+                var beats = c.Beats.Select((b, i) =>
+                {
+                    string n = b >= 0 && b < db.Sounds.Count ? db.Sounds[b].name : "?";
+                    return i < m ? $"<color=#999><s>{n}</s></color>" : i == m && m > 0 ? $"<color=#{gold}><b>{n}</b></color>" : n;
+                });
+                sb.Append(Texts.T("combo.help_row", c.Name, string.Join(" · ", beats))).Append('\n');
+            }
+            if (actor != null && actor.Beats.Count > 0)
+                sb.Append('\n').Append(Texts.T("combo.help_now", actor.Name, string.Join(" ", actor.Beats.Select(b => b >= 0 && b < db.Sounds.Count ? db.Sounds[b].name : "?"))));
+            comboHelpText.text = sb.ToString();
+        }
+
         void Refresh()
         {
+            RefreshComboHelp();
             if (battle == null) return;
             bool mine = MyTurn(out var myActor);
             var actor = battle.CurrentActor as AllyUnit;

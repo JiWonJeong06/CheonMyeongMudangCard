@@ -336,3 +336,12 @@ codex.shin.no_price,미정,CodexScreen.cs 신내림 (가격이 비어 있음)
 codex.shin.buy,엽전 {0},CodexScreen.cs 신내림 올리기 버튼
 codex.shin.row,<b>{0}</b>  <size=85%><color=#E8C27A>{1}/{2}</color></size>\n<size=85%><color=#D6CDBF>{3}  →  {4}</color></size>,CodexScreen.cs 신내림 줄: 이름 · 단계 · 지금 → 다음
 codex.shin_bought,「{0}」 {1}단계!,CodexScreen.cs 신내림 올렸을 때
+lobby.passive,<size=85%><b>패시브 · {0}</b> <size=80%><color=#888>{1}단계</color></size>\n<size=80%>{2}</size></size>,LobbyScreen.cs 설명 칸 패시브 (이 PC 신내림의 지금 단계만)
+lobby.ult,<size=85%><b>궁극기 · {0}</b> <size=80%><color=#888>{1}단계 · 게이지 {3}</color></size>\n<size=80%>{2}</size></size>,LobbyScreen.cs 설명 칸 궁극기 (이 PC 신내림의 지금 단계만)
+combo.help_open,장단,BattleScreen.cs 장단 도움말 버튼 (꺼져 있을 때)
+combo.help_close,장단 닫기,BattleScreen.cs 장단 도움말 버튼 (켜져 있을 때)
+combo.help_title,<size=130%><b>장단 (콤보)</b></size>,BattleScreen.cs 장단 도움말 제목
+combo.help_rule,카드를 뽑을 때 부적에 소리가 하나씩 붙어요. 한 차례 안에 아래 순서대로 카드를 내면 콤보!\n<color=#E8C27A>마지막 카드 수치 ×{0:0.#} · 궁극기 게이지 +2</color>. 궁극기 카드는 줄에 안 껴요.,BattleScreen.cs 장단 도움말 규칙
+combo.help_sounds,<b>소리</b>  {0},BattleScreen.cs 장단 도움말 소리 확률
+combo.help_row,<b>{0}</b>   {1},BattleScreen.cs 장단 도움말 콤보 한 줄 (이미 맞은 소리는 줄 긋기 · 다음 소리는 금색)
+combo.help_now,<color=#E8B4A0>{0}의 이번 차례 장단: {1}</color>,BattleScreen.cs 장단 도움말 아래 (지금 차례 아군)
