@@ -142,6 +142,9 @@ namespace Mudang.UI.Battle
         }
 
         /// <summary>이 씬에서 바로 Play: Inspector 설정으로 혼자 시험 전투 (판과 상관없음).</summary>
+        [Tooltip("시험 전투의 층 (0 = 적 장비 · 엘리트 호위 없음)")]
+        [SerializeField] int testFloor = 0;
+
         public void StartTestBattle()
         {
             if (inRun) return;
@@ -159,7 +162,7 @@ namespace Mudang.UI.Battle
                 Debug.LogError($"[전투] 적 아이디 「{id}」 없음");
                 enemies.Remove(id);
             }
-            battle = new BattleCore(db, setups, enemies, randomSeedEachTime ? Random.Range(1, int.MaxValue) : seed);
+            battle = new BattleCore(db, setups, enemies, randomSeedEachTime ? Random.Range(1, int.MaxValue) : seed, testFloor);
             battle.Start();
             selectedCard = -1;
             discardPicks.Clear();

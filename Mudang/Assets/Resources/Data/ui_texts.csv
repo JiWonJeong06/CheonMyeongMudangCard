@@ -36,7 +36,7 @@ unit.10,앞줄,Front row,前列,UnitView.cs
 unit.11,뒷줄,Back row,後列,UnitView.cs
 unit.12,\n{0}(으)로 둔갑,\nDisguised as {0},\n{0}に化けた,UnitView.cs
 unit.13,\n훔친 옥구슬 {0},\nStolen Jade {0},\n盗んだ翡翠玉 {0},UnitView.cs
-unit.14,\n2단계 (2번 행동),\nPhase 2 (acts twice),\n第2段階 (2回行動),UnitView.cs
+unit.14,\n2단계 (에너지 +6),\nPhase 2 (Energy +6),\n第2段階 (エネルギー +6),UnitView.cs
 unit.15,도망침,Fled,逃走,UnitView.cs
 unit.16,적 전체,All enemies,敵全体,UnitView.cs
 fx.blocked,막음 {0},Blocked {0},防御 {0},BattleFx.cs 떠오르는 글
@@ -403,3 +403,4 @@ shop.talk_equip.2,팔도를 다 돌았지만\n이만한 물건은 없소.,I've w
 shop.talk_equip.3,주판알은 거짓말을 안 하오.\n값은 못 깎소!,The abacus never lies.\nNo haggling!,そろばんは嘘をつかねえ。\n値切りはなしだ！,"ShopKeeperView.cs 아저씨를 누르면 (이스터에그, 임시)"
 shop.talk_equip.4,오색천이 휘날리면\n좋은 장이 선다는 뜻이오.,"When the five-color cloth flies,\nit means a good market's open.",五色布がはためいたら\nいい市が立つって印さ。,"ShopKeeperView.cs 아저씨를 누르면 (이스터에그, 임시)"
 shop.talk_equip.5,귀신 베는 칼도\n귀신 막는 갑옷도 다 있소.,"Swords that cut ghosts,\narmor that stops 'em—got it all.",幽霊を斬る刀も\n幽霊を防ぐ鎧も全部あるぜ。,"ShopKeeperView.cs 아저씨를 누르면 (이스터에그, 임시)"
+unit.17,\n장비 {0},\nGear {0},\n装備 {0},UnitView.cs

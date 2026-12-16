@@ -113,6 +113,14 @@ namespace Mudang.Tests
             Assert.AreEqual(h.Battle.CurrentActor.UnitId, battle.CurrentActor.UnitId);
             foreach (var u in h.Battle.AllUnits) Assert.AreEqual(u.Hp, battle.FindUnit(u.UnitId).Hp, u.Name);
             foreach (var e in battle.Enemies) Assert.IsTrue(e.Intent == null || e.Intent.Name == "?", "적 카드 내용은 안 보냄");
+            foreach (var e in h.Battle.Enemies)
+            {
+                var m = (EnemyUnit)battle.FindUnit(e.UnitId);
+                Assert.AreEqual(e.Planned.Count, m.Planned.Count, "낼 카드 장수는 보냄");
+                Assert.IsTrue(m.Planned.All(x => x.Name == "?"), "낼 카드 내용은 안 보냄");
+                Assert.AreEqual(e.Row, m.Row);
+                Assert.AreEqual(e.MaxHp, m.MaxHp, "장비로 늘어난 체력도 같음");
+            }
             Assert.IsFalse(json.Contains("EffectScript"), "적 행동 식이 글에 없음");
             CollectionAssert.AreEqual(h.SlotOwner, view.Coop.SlotOwner);
         }

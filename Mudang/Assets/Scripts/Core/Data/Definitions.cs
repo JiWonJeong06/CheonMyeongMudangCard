@@ -164,6 +164,9 @@ namespace Mudang.Core.Data
         public Resistances Resist;
         public EnemyRow Row;
         public bool HasPixelArt;
+        /// <summary>노림 (2026-12-16 정지원): 한 명을 때릴 때 이 쪽을 고를 확률 (%). 나머지는 무작위. Aim = Front · Back · LowestHp, AimPercent 0 = 완전 무작위.</summary>
+        public EnemyTarget Aim = EnemyTarget.Random;
+        public int AimPercent;
     }
 
     /// <summary>
@@ -174,6 +177,8 @@ namespace Mudang.Core.Data
     {
         public string EnemyId, Name, Memo, EffectScriptText;
         public int Phase, Order;
+        /// <summary>적 카드 비용 (에너지) · 덱에 넣는 장수 (2026-12-16 정지원, 수치 임시).</summary>
+        public int Cost, Copies = 2;
         public EnemyTarget Target;
         public AttackRange Range;
         public AttackKind Kind;

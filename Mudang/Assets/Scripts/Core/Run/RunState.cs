@@ -172,7 +172,7 @@ namespace Mudang.Core.Run
                 CharacterId = m.Def.Id, Slot = m.Slot, Hp = m.Hp, DeckCardIds = m.Deck.ToList(),
                 Equipment = m.Equipment.Values.ToList(), Shin = m.Shin,
             }).ToList();
-            return new BattleCore(Db, setups, CurrentEncounter.EnemyIds, Rng.Next(int.MaxValue));
+            return new BattleCore(Db, setups, CurrentEncounter.EnemyIds, Rng.Next(int.MaxValue), Current?.Floor ?? 1);
         }
 
         /// <summary>끝난 전투를 판에 반영: 체력, 옥구슬 · 오색천 · 엽전, 보상 만들기.</summary>

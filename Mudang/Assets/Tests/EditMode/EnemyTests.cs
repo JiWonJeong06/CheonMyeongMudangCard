@@ -51,17 +51,88 @@ namespace Mudang.Tests
         }
 
         [Test]
-        public void 적_행동은_자기_목록_안에서_고름()
+        public void 적_카드는_자기_목록_안에서_에너지만큼_고름()
         {
             var db = Db();
             var b = New(db, "mongdalgwi", "mulgwisin", "yeokgwi");
             b.Start();
+            int most = 0;
             for (int i = 0; i < 30; i++)
             {
                 foreach (var e in b.Enemies)
-                    CollectionAssert.Contains(db.EnemyActions[e.Def.Id], e.Intent.Action, e.Name);
+                {
+                    foreach (var a in e.Planned) CollectionAssert.Contains(db.EnemyActions[e.Def.Id], a, e.Name);
+                    Assert.LessOrEqual(e.Planned.Sum(a => a.Cost), Battle.EnemyEnergyMax, e.Name);
+                    Assert.LessOrEqual(e.Energy, Battle.EnemyEnergyMax, e.Name);
+                    Assert.LessOrEqual(e.Hand.Count, Battle.EnemyHandSize, e.Name);
+                    Assert.IsNull(e.Intent, "누굴 노릴지는 미리 정하지 않음");
+                    most = System.Math.Max(most, e.Planned.Count);
+                }
                 b.EndTurn(b.CurrentActor.UnitId);
             }
+            Assert.GreaterOrEqual(most, 2, "에너지가 되면 한 차례에 여러 장");
+        }
+
+        [Test]
+        public void 노림_물귀신은_뒷줄을_자주_까마귀는_약한_아군을_자주()
+        {
+            var db = Db();
+            var b = New(db, "mulgwisin", "jeoseung_kkamagwi", "mongdalgwi");
+            b.Allies[1].Hp = 10;
+            b.Start();
+            var pick = typeof(Battle).GetMethod("PickAllyTarget", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
+            int Count(EnemyUnit e, Unit who)
+            {
+                int n = 0;
+                for (int i = 0; i < 600; i++) if (pick.Invoke(b, new object[] { e, EnemyTarget.Front }) == who) n++;
+                return n;
+            }
+            Assert.Greater(Count(b.Enemies[0], b.Allies[2]), 300, "물귀신: 뒷줄 60% + 무작위");
+            Assert.Greater(Count(b.Enemies[1], b.Allies[1]), 300, "까마귀: 체력 낮은 아군 60% + 무작위");
+            int front = Count(b.Enemies[2], b.Allies[0]);
+            Assert.Less(front, 300, "몽달귀: 완전 무작위 (행동에 적힌 「선두」와 상관없음)");
+            Assert.Greater(front, 100);
+        }
+
+        [Test]
+        public void 엘리트는_뒷줄_원귀_2마리가_앞을_지킴()
+        {
+            var db = Db();
+            var party = new[] { "park_gyuhyuk", "ha_young", "sim_yeore" }.Select((id, i) => new AllySetup
+            {
+                CharacterId = id, Slot = i, Hp = 999, DeckCardIds = db.BuildStarterDeck(id),
+            }).ToList();
+            foreach (var elite in db.Enemies.Values.Where(x => x.Tier == EnemyTier.Elite))
+            {
+                var b = new Battle(db, party, new[] { elite.Id }, 3, floor: 5);
+                Assert.AreEqual(3, b.Enemies.Count, elite.Name);
+                Assert.AreEqual(elite, b.Enemies[2].Def);
+                Assert.AreEqual(EnemyRow.Back, b.Enemies[2].Row);
+                for (int i = 0; i < 2; i++)
+                {
+                    Assert.AreEqual(EnemyRow.Front, b.Enemies[i].Row);
+                    StringAssert.StartsWith("원귀", b.Enemies[i].Def.Group);
+                }
+                Assert.AreEqual(1, new Battle(db, party, new[] { elite.Id }, 3).Enemies.Count, "층을 모르면 (시험) 그대로");
+            }
+        }
+
+        [Test]
+        public void 적_장비_층에_따라()
+        {
+            var db = Db();
+            var party = new[] { "park_gyuhyuk" }.Select((id, i) => new AllySetup
+            {
+                CharacterId = id, Slot = i, Hp = 999, DeckCardIds = db.BuildStarterDeck(id),
+            }).ToList();
+            var boss = new Battle(db, party, new[] { "eoksoe" }, 5, floor: 16).Enemies[0];
+            Assert.AreEqual(2, boss.Equipment.Count);
+            Assert.AreNotEqual(boss.Equipment[0].Slot, boss.Equipment[1].Slot);
+            Assert.AreEqual(db.Enemies["eoksoe"].MaxHp + EquipStats.Sum(boss.Equipment, "max_hp"), boss.MaxHp);
+            for (int seed = 1; seed < 30; seed++)
+                foreach (var e in new Battle(db, party, new[] { "mongdalgwi", "agwi" }, seed, floor: 2).Enemies)
+                    Assert.IsTrue(e.Equipment.All(x => x.Grade == Rarity.Common), "1~5층은 일반 장비만");
+            Assert.IsEmpty(new Battle(db, party, new[] { "eoksoe" }, 5).Enemies[0].Equipment, "층을 모르면 장비 없음");
         }
 
         [Test]
@@ -129,11 +200,12 @@ namespace Mudang.Tests
             var b = New(db, "eoksoe");
             b.Start();
             var boss = b.Enemies[0];
-            for (int i = 0; i < 20; i++) { Assert.AreNotEqual("땅 꺼짐", boss.Intent.Name); b.EndTurn(b.CurrentActor.UnitId); }
+            IEnumerable<string> Deck() => boss.DrawPile.Concat(boss.Hand).Concat(boss.DiscardPile).Select(a => a.Name);
+            for (int i = 0; i < 20; i++) { CollectionAssert.DoesNotContain(Deck().ToList(), "땅 꺼짐"); b.EndTurn(b.CurrentActor.UnitId); }
             boss.Hp = 100;
-            var seen = new HashSet<string>();
-            for (int i = 0; i < 40 && b.State == BattleState.Running; i++) { seen.Add(boss.Intent.Name); b.EndTurn(b.CurrentActor.UnitId); }
-            Assert.Contains("땅 꺼짐", seen.ToList());
+            Pass(b, () => boss.Phase == 2);
+            CollectionAssert.Contains(Deck().ToList(), "땅 꺼짐");
+            Assert.AreEqual(2, boss.ActionsPerRound, "2단계: 차례마다 에너지 +6");
         }
 
         [Test]
@@ -149,6 +221,7 @@ namespace Mudang.Tests
             var first = rat.Disguise;
             var uniqueNames = db.Cards.Values.Where(c => c.OwnerCharacterId == first.Id).Select(c => c.Name).ToList();
             Assert.IsTrue(rat.MimicActions.All(a => uniqueNames.Contains(a.Name)), "둔갑한 캐릭터의 고유 카드만 씀");
+            Assert.IsTrue(rat.DrawPile.Concat(rat.Hand).All(a => rat.MimicActions.Contains(a)), "덱도 그 카드로");
 
             rat.Hp = 30;
             int round = b.Round;

@@ -53,7 +53,6 @@ namespace Mudang.UI.Battle
         [SerializeField] Color downedColor = new Color(0.25f, 0.25f, 0.25f);
 
         [Header("적 카드의 대상 힌트를 보여 줄지 (보안: 손님에게는 대상 힌트만 보냄)")]
-        [SerializeField] bool showIntentTarget = true;
 
         public Unit Unit { get; private set; }
         Action<UnitView> onClick;
@@ -96,7 +95,8 @@ namespace Mudang.UI.Battle
             Unit = unit;
             onClick = click;
             onHover = hover;
-            string key = unit.UnitId + ":" + unit.Name;
+            // 손톱 먹은 쥐가 둔갑 · 재둔갑하면 모습을 바로 바꿈 (2026-12-16 정지원: 둔갑해도 쥐 그림 그대로이던 오류)
+            string key = unit.UnitId + ":" + unit.Name + ":" + (unit is EnemyUnit dz && dz.Disguise != null ? dz.Disguise.Id : "");
             if (key == boundKey) return; // 판 모습이 새로 와도 같은 캐릭터면 움직임 이어 가기
             boundKey = key;
             anims.Clear();
@@ -205,23 +205,20 @@ namespace Mudang.UI.Battle
             }
             else if (u is EnemyUnit e)
             {
-                if (energyRoot != null) energyRoot.SetActive(false);
+                // 적도 캐릭터처럼 에너지 칸 (2026-12-16 정지원)
+                SetEnergyCells(!e.Downed, e.Energy,
+                    Math.Min(Core.Battle.Battle.EnemyEnergyMax, e.Energy + Core.Battle.Battle.EnemyEnergyPerTurn * e.ActionsPerRound + e.PendingEnergy),
+                    Core.Battle.Battle.EnemyEnergyMax);
                 infoText.text = Texts.Tr(Core.Data.Korean.Name(e.Disguise != null ? e.Disguise.Role : e.Def.Class)) + " · "
                                 + (e.Row == Core.Data.EnemyRow.Front ? Texts.T("unit.10") : Texts.T("unit.11"))
                                 + (e.Disguise != null ? Texts.T("unit.12", e.Disguise.Name) : "")
                                 + (e.StolenJade > 0 ? Texts.T("unit.13", e.StolenJade) : "")
-                                + (e.Phase == 2 ? Texts.T("unit.14") : "");
+                                + (e.Phase == 2 ? Texts.T("unit.14") : "")
+                                + (e.Equipment.Count > 0 ? Texts.T("unit.17", string.Join(" · ", e.Equipment.Select(x => x.Name))) : "");
                 if (e.Fled) hpText.text = Texts.T("unit.15");
-                intentRoot.SetActive(!e.Downed && e.Intent != null);
-                if (e.Intent != null)
-                {
-                    var tt = e.Intent.TargetType;
-                    string target = tt == Core.Data.EnemyTarget.AllParty ? Texts.T("card.12")
-                        : tt == Core.Data.EnemyTarget.Self ? Texts.T("card.10")
-                        : tt == Core.Data.EnemyTarget.AllFoes ? Texts.T("unit.16")
-                        : e.Intent.Target != null ? e.Intent.Target.Name : "?";
-                    intentText.text = showIntentTarget ? $"?\n→ {target}" : "?";
-                }
+                // 머리 위: 누굴 노리는지는 숨기고, 다음 차례에 낼 카드 장수만 (카드 뒷면 + 숫자, 2026-12-16 정지원)
+                intentRoot.SetActive(!e.Downed && !e.Fled);
+                intentText.text = e.CardsNext.ToString();
             }
 
             turnMarker.SetActive(isCurrent);
@@ -230,13 +227,14 @@ namespace Mudang.UI.Battle
         }
 
         Vector2? infoHome;
+        [SerializeField] Vector2 enemyInfoShift = new Vector2(0f, -16f); // 적도 에너지 칸이 생겨서 (2026-12-16) 줄 · 직업군 글을 그 아래로
 
         /// <summary>아군: 이름 위 (에너지 칸과 안 겹치게) 한 줄 — 궁극기 게이지 · 장단. 적: 원래 자리 (앞줄 · 뒷줄).</summary>
         void PlaceInfo(bool ally)
         {
             var irt = infoText.rectTransform;
             if (infoHome == null) infoHome = irt.anchoredPosition;
-            irt.anchoredPosition = ally ? allyInfoAt : infoHome.Value;
+            irt.anchoredPosition = ally ? allyInfoAt : infoHome.Value + enemyInfoShift; // 적: 에너지 칸 아래로
             infoText.textWrappingMode = ally ? TextWrappingModes.NoWrap : TextWrappingModes.Normal;
             infoText.overflowMode = TextOverflowModes.Overflow;
         }
@@ -245,18 +243,19 @@ namespace Mudang.UI.Battle
         [SerializeField] Vector2 allyInfoAt = new Vector2(0, 16);
 
         /// <summary>에너지 네모 칸: 초록 = 지금, 노랑 = 다음 차례에 더 받는 몫 (최대까지), 회색 = 빈 칸.</summary>
-        void SetEnergy(AllyUnit a)
+        void SetEnergy(AllyUnit a) =>
+            SetEnergyCells(!a.Downed, a.Energy, Math.Min(a.Def.EnergyMax, a.Energy + a.Def.EnergyPerTurn + a.PendingEnergy), a.Def.EnergyMax); // Battle 차례 시작과 같은 계산
+
+        void SetEnergyCells(bool show, int now, int next, int max)
         {
             if (energyRoot == null || energyCells == null) return;
-            energyRoot.SetActive(!a.Downed);
-            int max = a.Def.EnergyMax;
-            int next = Math.Min(max, a.Energy + a.Def.EnergyPerTurn + a.PendingEnergy); // Battle 차례 시작과 같은 계산
+            energyRoot.SetActive(show);
             for (int i = 0; i < energyCells.Length; i++)
             {
                 var c = energyCells[i];
                 if (c == null) continue;
                 c.gameObject.SetActive(i < max);
-                c.color = i < a.Energy ? energyNow : i < next ? energyNext : energyEmpty;
+                c.color = i < now ? energyNow : i < next ? energyNext : energyEmpty;
             }
         }
 

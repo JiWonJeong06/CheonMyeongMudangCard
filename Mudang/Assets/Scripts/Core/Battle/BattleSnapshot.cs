@@ -6,7 +6,7 @@ using Mudang.Core.Data;
 namespace Mudang.Core.Battle
 {
     // 방장 → 손님: 전투 화면에 그릴 것. 손님 PC는 이걸로 「보기용 전투」를 다시 만든다 (계산은 방장만).
-    // 적의 뒤집힌 카드 내용은 넣지 않고 대상 힌트(대상 종류 · 대상)만 넣는다. 뽑을 더미는 순서를 숨긴다.
+    // 적 카드는 낼 장수만 넣는다 (내용 · 대상은 숨김). 뽑을 더미는 순서를 숨긴다.
 
     [Serializable]
     public sealed class CardSnap
@@ -45,6 +45,7 @@ namespace Mudang.Core.Battle
         public bool Fled, Redisguised, HasIntent;
         public string Disguise;
         public int IntentTargetType, IntentTarget;
+        public int Row, Planned; // 줄 · 다음 차례에 낼 카드 장수 (내용은 안 보냄)
     }
 
     [Serializable]
@@ -98,6 +99,8 @@ namespace Mudang.Core.Battle
                 u.Enemy = e.Def.Id; u.Order = e.Order; u.Phase = e.Phase; u.ActionsPerRound = e.ActionsPerRound;
                 u.SummonedBy = e.SummonedBy?.UnitId ?? 0; u.StolenJade = e.StolenJade; u.Fled = e.Fled;
                 u.Redisguised = e.Redisguised; u.Disguise = e.Disguise?.Id ?? "";
+                u.Row = (int)e.Row; u.Planned = e.Planned.Count; u.Energy = e.Energy;
+                u.Equipment = e.Equipment.Select(x => x.Id).ToList();
                 u.HasIntent = e.Intent != null;
                 if (e.Intent != null)
                 {
@@ -152,7 +155,10 @@ namespace Mudang.Core.Battle
             }
             foreach (var u in s.Enemies)
             {
-                var e = new EnemyUnit(u.Id, db.Enemies[u.Enemy], u.Order);
+                var gear = (u.Equipment ?? new List<string>()).Select(id => db.GetEquipment(id) ?? throw new System.ArgumentException(id)).ToList();
+                var e = new EnemyUnit(u.Id, db.Enemies[u.Enemy], u.Order, gear);
+                e.Row = (EnemyRow)u.Row; e.Energy = u.Energy;
+                for (int i = 0; i < u.Planned; i++) e.Planned.Add(new EnemyActionDef { Name = "?", Effects = new List<EffectStep>() });
                 Fill(e, u);
                 e.Phase = u.Phase; e.ActionsPerRound = u.ActionsPerRound; e.StolenJade = u.StolenJade; e.Fled = u.Fled;
                 e.Redisguised = u.Redisguised;

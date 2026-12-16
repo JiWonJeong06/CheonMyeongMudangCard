@@ -235,6 +235,14 @@ namespace Mudang.Core.Data
                 e.Speed = Int(row, "속도", at, r);
                 e.Resist = Resist(row, at, r);
                 if (!Korean.TryRow(row["줄"], out e.Row)) r.Errors.Add($"{at}: 줄 「{row["줄"]}」을 모름 (앞 / 뒤)");
+                var aim = row["노림"].Split(new[] { ' ' }, System.StringSplitOptions.RemoveEmptyEntries);
+                if (aim.Length == 2 && int.TryParse(aim[1], out var aimP) && aimP >= 0 && aimP <= 100
+                    && (aim[0] == "앞" || aim[0] == "뒤" || aim[0] == "약함"))
+                {
+                    e.Aim = aim[0] == "앞" ? EnemyTarget.Front : aim[0] == "뒤" ? EnemyTarget.Back : EnemyTarget.LowestHp;
+                    e.AimPercent = aimP;
+                }
+                else if (aim.Length != 0) r.Errors.Add($"{at}: 노림 「{row["노림"]}」을 모름 (비우거나 「앞 60」 · 「뒤 60」 · 「약함 60」)");
                 var art = row["도트"];
                 if (art == "있음") e.HasPixelArt = true;
                 else if (art != "없음") r.Errors.Add($"{at}: 도트는 있음 / 없음 중 하나");
@@ -282,6 +290,10 @@ namespace Mudang.Core.Data
                 if (!db.Enemies.ContainsKey(a.EnemyId)) r.Errors.Add($"{at}: 적 「{a.EnemyId}」가 enemies.csv에 없음");
                 a.Phase = row["단계"].Length == 0 ? 0 : Int(row, "단계", at, r);
                 a.Order = Int(row, "순서", at, r);
+                a.Cost = row["비용"].Length == 0 ? 1 : Int(row, "비용", at, r);
+                a.Copies = row["장수"].Length == 0 ? 2 : Int(row, "장수", at, r);
+                if (a.Cost < 0 || a.Cost > 10) r.Errors.Add($"{at}: 비용은 0~10");
+                if (a.Copies < 0) r.Errors.Add($"{at}: 장수는 0 이상");
                 if (!Korean.TryEnemyTarget(row["대상"], out a.Target))
                     r.Errors.Add($"{at}: 대상 「{row["대상"]}」을 모름 (선두 / 후방 / 무작위 / 전체 / 체력 최저 / 자신 / 동료 전체)");
                 if (!Korean.TryRange(row["거리"], out a.Range)) r.Errors.Add($"{at}: 거리 「{row["거리"]}」를 모름 (근거리 / 원거리)");

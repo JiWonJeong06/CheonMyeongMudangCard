@@ -628,7 +628,7 @@ N 피해. 대상이 엘리트 · 보스면 피해 2배 · 카드 1장 뽑기,Dea
 천명,Cheonmyeong,天命,group
 인명,Inmyeong,人命,group
 지명,Jimyeong,地命,group
-호연파,Hoyeon Faction,ホヨン派,group
+호연파,Hoyeon,ホヨン派,group
 먼저 손패 {0}장을 버려야 함,Discard {0} card(s) from your hand first,先に手札を{0}枚捨ててください,code:Battle.cs
 손패에 없는 카드,That card is not in your hand,手札にないカードです,code:Battle.cs
 대상을 골라야 함,Choose a target,対象を選んでください,code:Battle.cs
@@ -803,3 +803,7 @@ N 피해. 대상이 엘리트 · 보스면 피해 2배 · 카드 1장 뽑기,Dea
 단계가 이상함,Invalid phase,段階に問題があります,code:RunView.cs
 판 모습이 이상함: ,Invalid run state: ,ランの状態に問題があります: ,code:RunView.cs
 칸:일반,Battle,通常戦闘,지도 칸 이름 (희귀도 「일반」과 구별)
+{0}: 2단계! 부른 원귀를 먹고 커짐 (차례마다 에너지 +{1}),{0}: Phase 2! Devours its summoned ghosts and grows (Energy +{1} each turn),{0}：第2段階！呼んだ怨鬼を喰らって巨大化（毎ターンエネルギー +{1}）,code
+"{0}: 차례 시작 (에너지 {1}, 카드 {2}장)","{0}: Turn start (Energy {1}, {2} cards)",{0}：ターン開始（エネルギー {1}、カード {2}枚）,code
+ (에너지 {0}), (Energy {0}),（エネルギー {0}）,code
+{0}: 장비 {1},{0}: Gear {1},{0}：装備 {1},code

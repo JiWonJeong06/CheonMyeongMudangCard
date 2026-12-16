@@ -33,8 +33,7 @@ namespace Mudang.Core.Battle
         public readonly Rng Rng;
 
         /// <summary>
-        /// 적의 다음 행동을 고르는 방법. 기본은 enemy_actions.csv대로 (ChooseEnemyAction).
-        /// 테스트에서는 바꿔 끼울 수 있다.
+        /// 시험용: 적이 카드 대신 이 행동 1개를 한다 (차례마다 ActionsPerRound번). null이면 진짜 규칙 (덱 · 손패 · 에너지).
         /// </summary>
         public Func<EnemyUnit, EnemyIntent> EnemyBrain;
 
@@ -58,13 +57,16 @@ namespace Mudang.Core.Battle
         int nextCardId = 1;
         int nextUnitId = 1;
 
-        public Battle(GameDatabase db, IList<AllySetup> allies, IList<string> enemyIds, int seed)
+        /// <summary>몇 층 전투인지 (적 장비를 정함). 0 = 장비 없음 (시험).</summary>
+        public readonly int Floor;
+
+        public Battle(GameDatabase db, IList<AllySetup> allies, IList<string> enemyIds, int seed, int floor = 0)
         {
             this.db = db;
             Rng = new Rng(seed);
             soundRng = new Rng(unchecked(seed * 31 + 7));
             Nonce = new System.Random().Next(1, int.MaxValue); // 규칙 계산(Rng)과 따로
-            EnemyBrain = ChooseEnemyAction;
+            Floor = floor;
             foreach (var a in allies.OrderBy(a => a.Slot))
             {
                 var shin = a.Shin != null ? db.CleanShin(a.Shin) : null;
@@ -77,7 +79,10 @@ namespace Mudang.Core.Battle
                 Allies.Add(ally);
             }
             int order = 0;
-            foreach (var id in enemyIds) Enemies.Add(new EnemyUnit(nextUnitId++, db.Enemies[id], order++));
+            foreach (var id in WithEscorts(enemyIds)) Enemies.Add(new EnemyUnit(nextUnitId++, db.Enemies[id], order++, RollEnemyGear(db.Enemies[id])));
+            // 엘리트 전투 (2026-12-16 정지원): 엘리트는 뒷줄, 지키는 원귀는 앞줄
+            if (Enemies.Any(e => e.Def.Tier == EnemyTier.Elite) && Enemies.Any(e => e.Def.Tier == EnemyTier.Normal))
+                foreach (var e in Enemies) e.Row = e.Def.Tier == EnemyTier.Normal ? EnemyRow.Front : EnemyRow.Back;
             nextEnemyOrder = order;
         }
 
@@ -95,6 +100,7 @@ namespace Mudang.Core.Battle
         public void Start()
         {
             foreach (var a in Allies) { ApplyEquipmentAtStart(a); ApplyShinAtStart(a); }
+            foreach (var e in Enemies) ApplyEnemyEquipment(e);
             foreach (var e in Enemies) if (IsMimic(e)) Disguise(e);
             foreach (var e in Enemies) SetNextIntent(e);
             PassivesBeforeFirstRound();
@@ -126,6 +132,61 @@ namespace Mudang.Core.Battle
             a.PendingEnergy += EquipStats.Sum(a.Equipment, "energy_start");
             a.FirstTurnExtraDraw += EquipStats.Sum(a.Equipment, "draw_start");
             a.FirstTurnAttackUp += EquipStats.Sum(a.Equipment, "first_attack_up");
+        }
+
+        /// <summary>
+        /// 엘리트 전투 (2026-12-16 정지원): 엘리트 혼자면 앞 · 가운데에 지키는 원귀 2마리를 붙임 (이 층 일반 전투에 나오는 원귀 중 무작위).
+        /// 층을 모르면 (시험) 그대로.
+        /// </summary>
+        IList<string> WithEscorts(IList<string> ids)
+        {
+            if (Floor <= 0 || ids.Count != 1 || !db.Enemies.TryGetValue(ids[0], out var only) || only.Tier != EnemyTier.Elite) return ids;
+            var pool = db.Encounters.Where(x => x.Kind == NodeType.Battle && Floor >= x.MinFloor && Floor <= x.MaxFloor)
+                         .SelectMany(x => x.EnemyIds).Distinct()
+                         .Where(id => db.Enemies.TryGetValue(id, out var d) && d.Group != null && d.Group.StartsWith("원귀")).ToList();
+            if (pool.Count == 0) pool = SummonPool().Select(d => d.Id).ToList();
+            if (pool.Count == 0) return ids;
+            return new List<string> { Rng.Pick(pool), Rng.Pick(pool), ids[0] };
+        }
+
+        // ================= 적 장비 (2026-12-16 정지원: 적도 진짜 장비를 낌, 개수 · 등급은 임시) =================
+
+        static readonly string[] EnemyGearOps = { "max_hp", "speed", "resist", "power", "shield_start", "energy_start", "draw_start" };
+
+        /// <summary>
+        /// 「임시」 층에 따라 적 장비: 일반 적은 (10 + 층×4)% 확률로 1개 (최대 60%), 엘리트 1개 (9층부터 2개), 보스 2개.
+        /// 1~5층은 일반 등급만, 6층부터 희귀, 12층부터 영웅까지. 6층부터 30% · 12층부터 50%로 한 등급 강화. 같은 종류는 하나만.
+        /// </summary>
+        List<EquipmentDef> RollEnemyGear(EnemyDef d)
+        {
+            var gear = new List<EquipmentDef>();
+            if (Floor <= 0) return gear;
+            int count = d.Tier == EnemyTier.Boss ? 2 : d.Tier == EnemyTier.Elite ? (Floor >= 9 ? 2 : 1)
+                      : Rng.Next(100) < Math.Min(60, 10 + Floor * 4) ? 1 : 0;
+            var maxGrade = Floor >= 12 ? Rarity.Epic : Floor >= 6 ? Rarity.Rare : Rarity.Common;
+            var pool = db.Equipment.Values.Where(x => x.BaseId == x.Id && x.Grade <= maxGrade
+                                                      && x.Effects.Any(s => EnemyGearOps.Contains(s.Op))).ToList();
+            for (int i = 0; i < count; i++)
+            {
+                var left = pool.Where(x => gear.All(g => g.Slot != x.Slot)).ToList();
+                if (left.Count == 0) break;
+                var item = Rng.Pick(left);
+                int up = Floor >= 12 ? 50 : Floor >= 6 ? 30 : 0;
+                if (item.Next != null && Rng.Next(100) < up) item = item.Next;
+                gear.Add(item);
+            }
+            return gear;
+        }
+
+        void ApplyEnemyEquipment(EnemyUnit e)
+        {
+            if (e.Downed || e.Equipment.Count == 0) return;
+            int power = EquipStats.Sum(e.Equipment, "power");
+            if (power != 0) { e.AttackPower += power; e.SpellPower += power; }
+            e.Shield += EquipStats.Sum(e.Equipment, "shield_start");
+            e.PendingEnergy += EquipStats.Sum(e.Equipment, "energy_start");
+            e.ExtraDraw += EquipStats.Sum(e.Equipment, "draw_start");
+            Log.Add(L.F("{0}: 장비 {1}", e.Name, string.Join(", ", e.Equipment.Select(x => x.Name))));
         }
 
         public string PlayCard(int actorUnitId, int cardInstanceId, int? targetUnitId = null)
@@ -354,12 +415,7 @@ namespace Mudang.Core.Battle
                 if (!StartTurn(actor)) continue; // 독으로 쓰러짐
                 if (actor is EnemyUnit enemy)
                 {
-                    BeforeEnemyActs(enemy);
-                    for (int i = 0; i < enemy.ActionsPerRound && State == BattleState.Running && enemy.Alive; i++)
-                    {
-                        EnemyAct(enemy);
-                        CheckBattleEnd();
-                    }
+                    EnemyTurn(enemy);
                     if (State == BattleState.Running) DotTick(enemy, Fx.Burn); // 화상: 차례 끝에
                     continue;
                 }

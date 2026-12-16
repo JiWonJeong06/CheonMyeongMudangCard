@@ -134,15 +134,28 @@ namespace Mudang.Core.Battle
     public sealed class EnemyUnit : Unit
     {
         public readonly EnemyDef Def;
-        public readonly EnemyRow Row;
+        public EnemyRow Row;             // 엘리트 전투에서는 엘리트 = 뒷줄, 호위 원귀 = 앞줄 (Battle이 정함)
         public readonly int Order; // 같은 줄 안에서의 순서
 
         /// <summary>뒤집힌 카드: 다음에 할 행동. 손님에게는 대상 힌트만 보낸다.</summary>
-        public EnemyIntent Intent;
+        public EnemyIntent Intent;       // 시험용 EnemyBrain을 쓸 때만 (기본은 카드 · 에너지)
+
+        // 적 카드 (2026-12-16 정지원): 캐릭터와 같은 규칙. 차례마다 에너지 +3 (최대 10, 남으면 모음), 손패 5장, 쓴 카드는 버린 더미로
+        public int Energy;
+        public int PendingEnergy;        // 장비 「첫 차례 에너지」 등: 다음 차례 시작 때 더함
+        public int ExtraDraw;            // 장비 「첫 차례 카드 더 뽑기」
+        public readonly List<EnemyActionDef> DrawPile = new List<EnemyActionDef>();
+        public readonly List<EnemyActionDef> Hand = new List<EnemyActionDef>();
+        public readonly List<EnemyActionDef> DiscardPile = new List<EnemyActionDef>();
+        /// <summary>다음 차례에 낼 카드 (머리 위에 장수만 보임, 내용 · 대상은 숨김).</summary>
+        public readonly List<EnemyActionDef> Planned = new List<EnemyActionDef>();
+        public readonly List<EquipmentDef> Equipment;
+        /// <summary>머리 위에 보일 「낼 카드 장수」.</summary>
+        public int CardsNext => Intent != null ? 1 : Planned.Count;
 
         public int ActionIndex;          // 정해진 순서에서 다음 행동 위치
         public int Phase = 1;            // 보스 단계 (체력 50% 아래면 2)
-        public int ActionsPerRound = 1;  // 한 바퀴에 행동하는 횟수
+        public int ActionsPerRound = 1;  // 차례 에너지 배수 (보스 2단계 = 2: 에너지 +6). 시험용 EnemyBrain이면 행동 횟수
         public EnemyUnit SummonedBy;     // 보스가 부른 졸개면 그 보스
         public int StolenJade;           // 야광귀가 훔친 옥구슬
         public bool Fled;                // 도망침 (쓰러진 것으로 셈, 훔친 돈은 잃음)
@@ -154,10 +167,14 @@ namespace Mudang.Core.Battle
 
         public bool IsBoss => Def.Tier == EnemyTier.Boss;
 
-        public EnemyUnit(int unitId, EnemyDef def, int order)
-            : base(unitId, def.Name, def.MaxHp, def.Speed, def.Resist)
+        public EnemyUnit(int unitId, EnemyDef def, int order, List<EquipmentDef> equipment = null)
+            : base(unitId, def.Name,
+                   def.MaxHp + EquipStats.Sum(equipment, "max_hp"),
+                   def.Speed + EquipStats.Sum(equipment, "speed"),
+                   def.Resist.Plus(EquipStats.Sum(equipment, "resist")))
         {
             Def = def; Row = def.Row; Order = order;
+            Equipment = equipment ?? new List<EquipmentDef>();
         }
 
         public override bool IsAlly => false;
