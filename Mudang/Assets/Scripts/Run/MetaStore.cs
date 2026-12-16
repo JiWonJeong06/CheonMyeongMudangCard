@@ -29,6 +29,14 @@ namespace Mudang.Run
         /// <summary>이 PC에 저장한 신내림 단계.</summary>
         public static Core.Data.ShinLevels Shin(string id) => Data.ShinOf(id);
 
+        /// <summary>신내림 한 단계 올리기. 성공하면 null, 아니면 이유.</summary>
+        public static string BuyShin(string id, string key)
+        {
+            var error = Data.BuyShin(GameData.Db, id, key);
+            if (error == null) { Save(); Changed?.Invoke(); }
+            return error;
+        }
+
         public static void AwardRun(int runId, int coins)
         {
             if (Data.Award(runId, coins)) { Save(); Changed?.Invoke(); }

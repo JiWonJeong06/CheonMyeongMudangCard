@@ -32,6 +32,23 @@ namespace Mudang.Core.Run
             public ShinLevels Levels = new ShinLevels();
         }
 
+        /// <summary>신내림 한 단계 올리기 (해금한 캐릭터만, 엽전). 성공하면 null, 아니면 이유.</summary>
+        public string BuyShin(GameDatabase db, string id, string key)
+        {
+            if (!IsUnlocked(db, id)) return "해금한 캐릭터만 올릴 수 있음";
+            var cur = ShinOf(id);
+            int lv = cur.Get(key);
+            var price = db.ShinPrice(key, lv);
+            if (price == null) return "더 올릴 수 없음";
+            if (Coins < price.Value) return $"엽전이 모자람 (필요 {price.Value}, 있음 {Coins})";
+            Coins -= price.Value;
+            cur.Set(key, lv + 1);
+            var save = Shin.FirstOrDefault(s => s.Id == id);
+            if (save == null) Shin.Add(save = new ShinSave { Id = id });
+            save.Levels = cur;
+            return null;
+        }
+
         /// <summary>그 캐릭터의 신내림 단계 (없으면 모두 0).</summary>
         public ShinLevels ShinOf(string id) => Shin.FirstOrDefault(s => s.Id == id)?.Levels?.Copy() ?? new ShinLevels();
 

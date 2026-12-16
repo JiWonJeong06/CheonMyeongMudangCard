@@ -35,7 +35,7 @@ namespace Mudang.Tests
         public void 단계값은_더하지_않고_바꿈()
         {
             var db = Db();
-            Assert.AreEqual(6, db.ShinNodes.Count);
+            Assert.AreEqual(8, db.ShinNodes.Count); // 공통 6 + 패시브 · 궁극기
             var s = new ShinLevels { Hp = 3, Resist = 4, Block = 2 };
             Assert.AreEqual(15, db.ShinValue(s, "hp"));       // 5+10+15 가 아니라 15
             Assert.AreEqual(15, db.ShinValue(s, "resist"));
@@ -45,6 +45,26 @@ namespace Mudang.Tests
             Assert.AreEqual(5, big.Hp);
             Assert.AreEqual(2, big.Passive);
             Assert.AreEqual(0, big.Speed);
+        }
+
+        [Test]
+        public void 엽전으로_한_단계씩_올림()
+        {
+            var db = Db();
+            var m = new MetaData { Coins = 350 };
+            Assert.IsNotNull(m.BuyShin(db, "im_hoon", "hp"), "잠긴 캐릭터");
+            Assert.IsNull(m.BuyShin(db, "park_gyuhyuk", "hp"));       // 100
+            Assert.IsNull(m.BuyShin(db, "park_gyuhyuk", "hp"));       // 200
+            Assert.AreEqual(50, m.Coins);
+            Assert.AreEqual(2, m.ShinOf("park_gyuhyuk").Hp);
+            Assert.IsNotNull(m.BuyShin(db, "park_gyuhyuk", "hp"), "엽전 모자람");
+            m.Coins = 1000;
+            Assert.IsNull(m.BuyShin(db, "park_gyuhyuk", "ult"));
+            Assert.IsNull(m.BuyShin(db, "park_gyuhyuk", "ult"));
+            Assert.IsNotNull(m.BuyShin(db, "park_gyuhyuk", "ult"), "최대 2단계");
+            var again = MetaData.Clean(JsonUtility.FromJson<MetaData>(JsonUtility.ToJson(m)), db);
+            Assert.AreEqual(2, again.ShinOf("park_gyuhyuk").Ult);
+            Assert.AreEqual(2, again.ShinOf("park_gyuhyuk").Hp);
         }
 
         [Test]

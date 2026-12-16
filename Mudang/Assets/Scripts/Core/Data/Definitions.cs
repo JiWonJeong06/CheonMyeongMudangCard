@@ -126,6 +126,9 @@ namespace Mudang.Core.Data
         public static readonly string[] Keys = { "hp", "power", "speed", "energy", "resist", "block", "passive", "ult" };
 
         public ShinLevels Copy() => (ShinLevels)MemberwiseClone();
+
+        /// <summary>한 칸만 바꾼 복사본.</summary>
+        public ShinLevels With(string key, int level) { var c = Copy(); c.Set(key, level); return c; }
     }
 
     public enum SkillKind { Passive, Ultimate }

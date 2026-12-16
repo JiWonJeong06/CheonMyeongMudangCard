@@ -40,6 +40,14 @@ namespace Mudang.Core.Data
             return n == null ? 0 : n.Value(s.Get(key));
         }
 
+        /// <summary>다음 단계 엽전 (최대면 null, 가격이 비어 있어도 null).</summary>
+        public int? ShinPrice(string key, int currentLevel)
+        {
+            var n = ShinNodes.Find(x => x.Key == key);
+            if (n == null || currentLevel >= n.MaxLevel || currentLevel < 0) return null;
+            return n.Prices[currentLevel];
+        }
+
         /// <summary>단계를 범위 안으로 (공통 칸 = 그 칸 최대, 패시브 · 궁극기 = 2).</summary>
         public ShinLevels CleanShin(ShinLevels s)
         {
@@ -48,7 +56,7 @@ namespace Mudang.Core.Data
             foreach (var key in ShinLevels.Keys)
             {
                 var n = ShinNodes.Find(x => x.Key == key);
-                int max = key == "passive" || key == "ult" ? 2 : n?.MaxLevel ?? 0;
+                int max = n?.MaxLevel ?? 0;
                 c.Set(key, System.Math.Max(0, System.Math.Min(max, s.Get(key))));
             }
             return c;

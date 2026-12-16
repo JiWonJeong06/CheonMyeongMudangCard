@@ -223,12 +223,7 @@ codex.info,<b>{0}</b>\n<color=#666>{1}</color>,CodexScreen.cs
 codex.quote,<i>“{0}”</i>,CodexScreen.cs
 codex.play,<color=#555>전투: {0}</color>,CodexScreen.cs
 codex.sinnaerim,신내림,CodexScreen.cs
-codex.sin.1,기본,CodexScreen.cs
-codex.sin.2,갈래,CodexScreen.cs
-codex.sin.3,관문,CodexScreen.cs
-codex.sin.4,선택,CodexScreen.cs
-codex.sin.5,각성,CodexScreen.cs
-codex.sin_note,신내림은 준비 중이에요. 엽전으로 강화할 예정이에요.,CodexScreen.cs (임시)
+codex.sin_note,엽전으로 한 단계씩 올려요. 단계 값은 더하지 않고 그 값으로 바뀌어요.,CodexScreen.cs 신내림 쪽 아래 (해금한 캐릭터)
 codex.unlock,해금 — 엽전 {0},CodexScreen.cs
 codex.unlocked,해금됨,CodexScreen.cs
 codex.upcoming,준비 중,CodexScreen.cs
@@ -310,3 +305,34 @@ unit.gauge,<size=85%>궁극기 {0}/{1}</size>,UnitView.cs 아군 궁극기 게�
 unit.gauge_full,<size=85%><color=#FFD24A>궁극기 {0}/{1} 준비!</color></size>,UnitView.cs 아군 궁극기 게이지 (찼을 때)
 fx.combo,콤보! {0},BattleFx.cs 떠오르는 글 (콤보 이름)
 unit.beats,<size=85%><color=#E8B4A0> · 장단 {0}</color></size>,UnitView.cs 이번 차례에 이어 온 소리 (게이지 글 뒤)
+codex.page.0,소개,CodexScreen.cs 가운데 쪽 버튼
+codex.page.1,기술,CodexScreen.cs 가운데 쪽 버튼 (패시브 · 궁극기)
+codex.page.2,신내림,CodexScreen.cs 가운데 쪽 버튼
+codex.skill.passive,<size=115%><b>패시브 · {0}</b></size>,CodexScreen.cs 기술 쪽 제목
+codex.skill.ult,<size=115%><b>궁극기 · {0}</b></size>  <size=80%><color=#888>게이지 {1}</color></size>,CodexScreen.cs 기술 쪽 제목
+codex.skill.line,<size=85%>{0}단계</size>  {1},CodexScreen.cs 기술 쪽 단계마다 (지금 단계는 진하게)
+codex.skill.none,아직 기술이 없어요.,CodexScreen.cs
+codex.sin_locked,해금하면 신내림을 올릴 수 있어요.,CodexScreen.cs 신내림 쪽 아래 (잠긴 캐릭터)
+codex.sin_upcoming,준비 중인 캐릭터예요.,CodexScreen.cs 신내림 쪽 아래 (준비 중)
+codex.shin.hp,체력,CodexScreen.cs 신내림 칸 이름
+codex.shin.attack,공격력,CodexScreen.cs 신내림 칸 이름 (물리 캐릭터)
+codex.shin.magic,마법력,CodexScreen.cs 신내림 칸 이름 (마법 캐릭터)
+codex.shin.speed,속도,CodexScreen.cs 신내림 칸 이름
+codex.shin.energy,시작 에너지,CodexScreen.cs 신내림 칸 이름
+codex.shin.resist,저항,CodexScreen.cs 신내림 칸 이름
+codex.shin.block,시작 방어도,CodexScreen.cs 신내림 칸 이름
+codex.shin.passive,패시브,CodexScreen.cs 신내림 칸 이름
+codex.shin.ult,궁극기,CodexScreen.cs 신내림 칸 이름
+codex.shin.v.hp,최대 체력 +{0},CodexScreen.cs 신내림 값
+codex.shin.v.power,+{0},CodexScreen.cs 신내림 값
+codex.shin.v.speed,속도 +{0},CodexScreen.cs 신내림 값
+codex.shin.v.energy,첫 차례 에너지 +{0},CodexScreen.cs 신내림 값
+codex.shin.v.resist,저항 +{0}%,CodexScreen.cs 신내림 값
+codex.shin.v.block,전투 시작 방어도 {0},CodexScreen.cs 신내림 값
+codex.shin.level,{0}단계,CodexScreen.cs 신내림 값 (패시브 · 궁극기)
+codex.shin.none,없음,CodexScreen.cs 신내림 값 (0단계)
+codex.shin.max,최대,CodexScreen.cs 신내림 (끝까지 올림)
+codex.shin.no_price,미정,CodexScreen.cs 신내림 (가격이 비어 있음)
+codex.shin.buy,엽전 {0},CodexScreen.cs 신내림 올리기 버튼
+codex.shin.row,<b>{0}</b>  <size=85%><color=#E8C27A>{1}/{2}</color></size>\n<size=85%><color=#D6CDBF>{3}  →  {4}</color></size>,CodexScreen.cs 신내림 줄: 이름 · 단계 · 지금 → 다음
+codex.shin_bought,「{0}」 {1}단계!,CodexScreen.cs 신내림 올렸을 때
