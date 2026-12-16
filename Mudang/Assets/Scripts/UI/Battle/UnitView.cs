@@ -216,6 +216,9 @@ namespace Mudang.UI.Battle
                                 + (e.Phase == 2 ? Texts.T("unit.14") : "")
                                 + (e.Equipment.Count > 0 ? Texts.T("unit.17", string.Join(" · ", e.Equipment.Select(x => x.Name))) : "");
                 if (e.Fled) hpText.text = Texts.T("unit.15");
+                // 여러 줄이면 (둔갑 · 장비 등) 줄 수만큼 위로 올려 이름과 안 겹치게
+                int lines = infoText.text.Split('\n').Length;
+                infoText.rectTransform.anchoredPosition = allyInfoAt + new Vector2(0, (lines - 1) * infoText.fontSize * 1.2f);
                 // 머리 위: 누굴 노리는지는 숨기고, 다음 차례에 낼 카드 장수만 (카드 뒷면 + 숫자, 2026-12-16 정지원)
                 intentRoot.SetActive(!e.Downed && !e.Fled);
                 intentText.text = e.CardsNext.ToString();
@@ -227,15 +230,15 @@ namespace Mudang.UI.Battle
         }
 
         Vector2? infoHome;
-        [SerializeField] Vector2 enemyInfoShift = new Vector2(0f, -16f); // 적도 에너지 칸이 생겨서 (2026-12-16) 줄 · 직업군 글을 그 아래로
 
         /// <summary>아군: 이름 위 (에너지 칸과 안 겹치게) 한 줄 — 궁극기 게이지 · 장단. 적: 원래 자리 (앞줄 · 뒷줄).</summary>
         void PlaceInfo(bool ally)
         {
             var irt = infoText.rectTransform;
             if (infoHome == null) infoHome = irt.anchoredPosition;
-            irt.anchoredPosition = ally ? allyInfoAt : infoHome.Value + enemyInfoShift; // 적: 에너지 칸 아래로
-            infoText.textWrappingMode = ally ? TextWrappingModes.NoWrap : TextWrappingModes.Normal;
+            // 적도 아군처럼 이름 위 (2026-12-16 정지원: 아래는 에너지 칸 · 상태 아이콘과 겹쳐서). 여러 줄이면 위로 늘어남
+            irt.anchoredPosition = allyInfoAt;
+            infoText.textWrappingMode = TextWrappingModes.NoWrap;
             infoText.overflowMode = TextOverflowModes.Overflow;
         }
 
