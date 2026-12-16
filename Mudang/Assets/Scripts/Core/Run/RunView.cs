@@ -119,15 +119,15 @@ namespace Mudang.Core.Run
         public static RunState FromView(GameDatabase db, RunView v, out BattleCore battle, out string error)
         {
             battle = null;
-            if (v == null || v.Save == null) { error = "빈 판"; return null; }
-            if (v.Phase < 0 || v.Phase > (int)RunPhase.Lost) { error = "단계가 이상함"; return null; }
+            if (v == null || v.Save == null) { error = L.T("빈 판"); return null; }
+            if (v.Phase < 0 || v.Phase > (int)RunPhase.Lost) { error = L.T("단계가 이상함"); return null; }
             // 끝난 판 · 보스 칸도 보여 줘야 하므로 저장 검사의 「이미 끝난 판」은 피해 감
             int current = v.Save.CurrentNode;
             v.Save.CurrentNode = -1;
             var run = FromSave(db, v.Save, out error);
             v.Save.CurrentNode = current;
             if (run == null) return null;
-            if (current < -1 || current >= run.Map.Nodes.Count) { error = "지금 칸이 이상함"; return null; }
+            if (current < -1 || current >= run.Map.Nodes.Count) { error = L.T("지금 칸이 이상함"); return null; }
             try
             {
                 run.Current = current >= 0 ? run.Map.Get(current) : null;
@@ -163,7 +163,7 @@ namespace Mudang.Core.Run
             }
             catch (Exception e) when (e is ArgumentException || e is KeyNotFoundException || e is IndexOutOfRangeException || e is ArgumentOutOfRangeException || e is NullReferenceException)
             {
-                error = "판 모습이 이상함: " + e.Message;
+                error = L.T("판 모습이 이상함: ") + e.Message;
                 battle = null;
                 return null;
             }

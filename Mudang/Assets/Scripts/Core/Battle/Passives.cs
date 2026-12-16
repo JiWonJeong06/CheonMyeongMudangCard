@@ -55,7 +55,7 @@ namespace Mudang.Core.Battle
                 var alive = Enemies.Where(e => e.Alive).ToList();
                 if (sodam.Passive.P("all") > 0) foreach (var e in alive) sodamMarked.Add(e.UnitId);
                 else if (alive.Count > 0) sodamMarked.Add(Rng.Pick(alive).UnitId);
-                Log.Add($"{sodam.Name}: 「사자와 계약」 지정 → " + string.Join(", ", Enemies.Where(e => sodamMarked.Contains(e.UnitId)).Select(e => e.Name)));
+                Log.Add(L.F("{0}: 「사자와 계약」 지정 → ", sodam.Name) + string.Join(", ", Enemies.Where(e => sodamMarked.Contains(e.UnitId)).Select(e => e.Name)));
             }
         }
 
@@ -85,22 +85,22 @@ namespace Mudang.Core.Battle
                 var p = ara.Passive;
                 if (roll < 50)
                 {
-                    Log.Add($"{ara.Name}: 점괘 — 길 (아군 재생 +{p.P("good")})");
+                    Log.Add(L.F("{0}: 점괘 — 길 (아군 재생 +{1})", ara.Name, p.P("good")));
                     foreach (var a in Allies.Where(x => x.Alive)) { a.Regen += p.P("good"); EmitBuff(a, "regen", p.P("good")); }
                 }
                 else if (roll < 70)
                 {
-                    Log.Add($"{ara.Name}: 점괘 — 흉 (적 속도 -{p.P("bad")})");
+                    Log.Add(L.F("{0}: 점괘 — 흉 (적 속도 -{1})", ara.Name, p.P("bad")));
                     foreach (var e in LivingEnemies()) ApplyFx(e, Fx.SpeedDown, p.P("bad"), 1, ara);
                 }
                 else if (roll < 95)
                 {
-                    Log.Add($"{ara.Name}: 점괘 — 대길 (아군 회복 +{p.P("great")})");
+                    Log.Add(L.F("{0}: 점괘 — 대길 (아군 회복 +{1})", ara.Name, p.P("great")));
                     foreach (var a in Allies.Where(x => x.Alive).ToList()) Heal(a, p.P("great"));
                 }
                 else
                 {
-                    Log.Add($"{ara.Name}: 점괘 — 대흉 (적 속도 -{p.P("worst")})");
+                    Log.Add(L.F("{0}: 점괘 — 대흉 (적 속도 -{1})", ara.Name, p.P("worst")));
                     foreach (var e in LivingEnemies()) ApplyFx(e, Fx.SpeedDown, p.P("worst"), 1, ara);
                 }
             }
@@ -114,23 +114,23 @@ namespace Mudang.Core.Battle
                 switch (Rng.Next(5))
                 {
                     case 0:
-                        Log.Add($"{dong.Name}: 오방기 — 빨강 (에너지 +{p.P("energy")})");
+                        Log.Add(L.F("{0}: 오방기 — 빨강 (에너지 +{1})", dong.Name, p.P("energy")));
                         foreach (var a in allies) a.PendingEnergy += p.P("energy");
                         break;
                     case 1:
-                        Log.Add($"{dong.Name}: 오방기 — 파랑 (카드 {p.P("draw")}장 더)");
+                        Log.Add(L.F("{0}: 오방기 — 파랑 (카드 {1}장 더)", dong.Name, p.P("draw")));
                         foreach (var a in allies) a.FirstTurnExtraDraw += p.P("draw");
                         break;
                     case 2:
-                        Log.Add($"{dong.Name}: 오방기 — 하양 (보호막 {p.P("shield")})");
+                        Log.Add(L.F("{0}: 오방기 — 하양 (보호막 {1})", dong.Name, p.P("shield")));
                         foreach (var a in allies) { a.Shield += p.P("shield"); EmitBuff(a, "shield", p.P("shield")); }
                         break;
                     case 3:
-                        Log.Add($"{dong.Name}: 오방기 — 검정 (방어도 {p.P("block")})");
+                        Log.Add(L.F("{0}: 오방기 — 검정 (방어도 {1})", dong.Name, p.P("block")));
                         foreach (var a in allies) { a.Block += p.P("block"); EmitBuff(a, "block", p.P("block")); }
                         break;
                     default:
-                        Log.Add($"{dong.Name}: 오방기 — 노랑 (회복 {p.P("heal")})");
+                        Log.Add(L.F("{0}: 오방기 — 노랑 (회복 {1})", dong.Name, p.P("heal")));
                         foreach (var a in allies) Heal(a, p.P("heal"));
                         break;
                 }
@@ -168,7 +168,7 @@ namespace Mudang.Core.Battle
                 {
                     Bump(hw, "turn");
                     raw += bonus;
-                    Log.Add($"  {hw.Name}: 「명사수」 +{bonus}");
+                    Log.Add(L.F("  {0}: 「명사수」 +{1}", hw.Name, bonus));
                 }
             }
 
@@ -182,7 +182,7 @@ namespace Mudang.Core.Battle
                 int shield = sd.Passive.P("full") > 0 ? raw : cut;
                 sd.Shield += shield;
                 EmitBuff(sd, "shield", shield);
-                Log.Add($"  {sd.Name}: 「사자와 계약」 피해 {raw} → {cut}, 보호막 +{shield}");
+                Log.Add(L.F("  {0}: 「사자와 계약」 피해 {1} → {2}, 보호막 +{3}", sd.Name, raw, cut, shield));
                 raw = cut;
             }
             return raw;
@@ -211,12 +211,12 @@ namespace Mudang.Core.Battle
                 a.Block += p.P("block");
                 EmitBuff(a, "block", p.P("block"));
                 ApplyFx(a, Fx.Fortify, p.P("fortify"));
-                Log.Add($"  {a.Name}: 「리더의 힘」");
+                Log.Add(L.F("  {0}: 「리더의 힘」", a.Name));
             }
             if (Is(a, "im_hoon") && Count(a, "battle") < p.P("times", 2) && a.Hp * 100 <= a.MaxHp * p.P("hp", 30))
             {
                 Bump(a, "battle");
-                Log.Add($"  {a.Name}: 「천연두의 저항」");
+                Log.Add(L.F("  {0}: 「천연두의 저항」", a.Name));
                 Heal(a, p.P("heal"));
                 a.NextCardCostDown = Math.Max(a.NextCardCostDown, p.P("cost"));
             }
@@ -245,7 +245,7 @@ namespace Mudang.Core.Battle
                 han.RoleNow = ClassRole.Attack;
                 han.SpellPower += han.Passive.P("spell");
                 EmitBuff(han, "spell", han.Passive.P("spell"));
-                Log.Add($"  {han.Name}: 「배반자」 — 공격 직업군, 마법력 +{han.Passive.P("spell")}");
+                Log.Add(L.F("  {0}: 「배반자」 — 공격 직업군, 마법력 +{1}", han.Name, han.Passive.P("spell")));
             }
 
             // 구원 「뱀의 계약」: 쓰러진 아군 자리에 뱀 (최대 2번, 신내림 1: 3번)
@@ -266,7 +266,7 @@ namespace Mudang.Core.Battle
             a.AttackPower += p.P("power");
             EmitBuff(a, "attack", p.P("power"));
             if (p.P("draw") > 0) Draw(a, p.P("draw"));
-            Log.Add($"  {a.Name}: 「완벽주의」 에너지 +{p.P("energy")}, 공격력 +{p.P("power")}");
+            Log.Add(L.F("  {0}: 「완벽주의」 에너지 +{1}, 공격력 +{2}", a.Name, p.P("energy"), p.P("power")));
         }
 
         // ================= 구원의 뱀 =================
@@ -276,7 +276,7 @@ namespace Mudang.Core.Battle
 
         static CharacterDef SnakeDef(int speed) => new CharacterDef
         {
-            Id = "snake", Name = "뱀", Role = ClassRole.Attack, Kind = AttackKind.Magic, Range = AttackRange.Melee,
+            Id = "snake", Name = L.T("뱀"), Role = ClassRole.Attack, Kind = AttackKind.Magic, Range = AttackRange.Melee,
             MaxHp = SnakeHp, Speed = speed, EnergyPerTurn = 0, EnergyMax = 0, HandSize = 0, Resist = new Resistances(0, 0, 0, 0),
         };
 
@@ -286,7 +286,7 @@ namespace Mudang.Core.Battle
             var snake = new AllyUnit(nextUnitId++, SnakeDef(fallen.Speed), fallen.Slot, SnakeHp) { IsSummon = true };
             Allies.Add(snake);
             if (actNow) turnOrder.Insert(Math.Min(turnOrder.Count, turnIndex + 1), snake);
-            Log.Add($"  {fallen.Name} 자리에 뱀이 나타남 (속도 {snake.Speed})");
+            Log.Add(L.F("  {0} 자리에 뱀이 나타남 (속도 {1})", fallen.Name, snake.Speed));
             EmitRevive(snake);
         }
 
@@ -295,7 +295,7 @@ namespace Mudang.Core.Battle
         {
             var alive = LivingEnemies();
             if (alive.Count == 0) return;
-            EmitAct(snake, "뱀", true, snake.Range, alive[0]);
+            EmitAct(snake, L.T("뱀"), true, snake.Range, alive[0]);
             DealDamage(snake, alive[0], SnakeDamage + snake.SpellPower, snake.Range, snake.Kind);
             CheckBattleEnd();
         }

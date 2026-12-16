@@ -142,8 +142,8 @@ namespace Mudang.Core.Run
 
         public string Apply(int player, RunCommand c)
         {
-            if (c == null) return "빈 명령";
-            if (!Players.Contains(player)) return "방에 없는 사람";
+            if (c == null) return L.T("빈 명령");
+            if (!Players.Contains(player)) return L.T("방에 없는 사람");
             string error = Do(player, c);
             if (error == null)
             {
@@ -161,8 +161,8 @@ namespace Mudang.Core.Run
             switch (c.Type)
             {
                 case RunCommandType.VoteNode:
-                    if (run.Phase != RunPhase.ChooseNode) return "지금은 칸을 고를 때가 아님";
-                    if (!run.Choices().Any(n => n.Id == c.A)) return "갈 수 없는 칸";
+                    if (run.Phase != RunPhase.ChooseNode) return L.T("지금은 칸을 고를 때가 아님");
+                    if (!run.Choices().Any(n => n.Id == c.A)) return L.T("갈 수 없는 칸");
                     nodeVotes[p] = c.A;
                     return null;
 
@@ -172,63 +172,63 @@ namespace Mudang.Core.Run
                         if (!ready.Add(p)) ready.Remove(p); // 다시 누르면 취소
                         return null;
                     }
-                    return "지금은 준비할 때가 아님";
+                    return L.T("지금은 준비할 때가 아님");
 
                 case RunCommandType.VoteLeaveShop:
-                    if (run.Phase != RunPhase.Shop) return "상점이 아님";
+                    if (run.Phase != RunPhase.Shop) return L.T("상점이 아님");
                     if (!leaveVotes.Add(p)) leaveVotes.Remove(p);
                     return null;
 
                 case RunCommandType.BuyCard:
-                    if (run.Shop == null || c.A < 0 || c.A >= run.Shop.Items.Count) return "없는 물건";
-                    if (!ControlsMember(p, run.Shop.Items[c.A].MemberIndex)) return "내 캐릭터 카드가 아님";
+                    if (run.Shop == null || c.A < 0 || c.A >= run.Shop.Items.Count) return L.T("없는 물건");
+                    if (!ControlsMember(p, run.Shop.Items[c.A].MemberIndex)) return L.T("내 캐릭터 카드가 아님");
                     return run.BuyCard(c.A);
                 case RunCommandType.SellCard:
-                    if (!ControlsMember(p, c.A)) return "내 캐릭터가 아님";
+                    if (!ControlsMember(p, c.A)) return L.T("내 캐릭터가 아님");
                     return run.SellCard(c.A, c.B);
                 case RunCommandType.UpgradeCard:
-                    if (!ControlsMember(p, c.A)) return "내 캐릭터가 아님";
-                    if (c.C != 0 && c.C != 1) return "없는 갈래";
+                    if (!ControlsMember(p, c.A)) return L.T("내 캐릭터가 아님");
+                    if (c.C != 0 && c.C != 1) return L.T("없는 갈래");
                     return run.UpgradeCard(c.A, c.B, c.C == 0 ? "A" : "B");
                 case RunCommandType.BuyEquipment:
-                    if (!ControlsMember(p, c.B)) return "내 캐릭터가 아님";
+                    if (!ControlsMember(p, c.B)) return L.T("내 캐릭터가 아님");
                     return run.BuyEquipment(c.A, c.B);
                 case RunCommandType.SellEquipment:
-                    if (!ControlsMember(p, c.A)) return "내 캐릭터가 아님";
-                    if (!Enum.IsDefined(typeof(Data.EquipSlot), c.B)) return "없는 장비 칸";
+                    if (!ControlsMember(p, c.A)) return L.T("내 캐릭터가 아님");
+                    if (!Enum.IsDefined(typeof(Data.EquipSlot), c.B)) return L.T("없는 장비 칸");
                     return run.SellEquipment(c.A, (Data.EquipSlot)c.B);
                 case RunCommandType.UpgradeEquipment:
-                    if (!ControlsMember(p, c.A)) return "내 캐릭터가 아님";
-                    if (!Enum.IsDefined(typeof(Data.EquipSlot), c.B)) return "없는 장비 칸";
+                    if (!ControlsMember(p, c.A)) return L.T("내 캐릭터가 아님");
+                    if (!Enum.IsDefined(typeof(Data.EquipSlot), c.B)) return L.T("없는 장비 칸");
                     return run.UpgradeEquipment(c.A, (Data.EquipSlot)c.B);
 
                 case RunCommandType.TakeReward:
-                    if (!ControlsMember(p, c.A)) return "내 캐릭터가 아님";
+                    if (!ControlsMember(p, c.A)) return L.T("내 캐릭터가 아님");
                     return run.TakeReward(c.A, c.B);
 
                 case RunCommandType.PlayCard:
                 case RunCommandType.EndTurn:
                 case RunCommandType.Discard:
                 {
-                    if (Battle == null) return "전투 중이 아님";
-                    if (!(Battle.FindUnit(c.A) is AllyUnit actor)) return "없는 캐릭터";
-                    if (!Controls(p, actor.Slot)) return "내 캐릭터가 아님";
+                    if (Battle == null) return L.T("전투 중이 아님");
+                    if (!(Battle.FindUnit(c.A) is AllyUnit actor)) return L.T("없는 캐릭터");
+                    if (!Controls(p, actor.Slot)) return L.T("내 캐릭터가 아님");
                     if (c.Type == RunCommandType.PlayCard) return Battle.PlayCard(c.A, c.B, c.C >= 0 ? c.C : (int?)null);
                     if (c.Type == RunCommandType.EndTurn) return Battle.EndTurn(c.A);
-                    if (c.List == null || c.List.Count > 20) return "버릴 카드가 이상함";
+                    if (c.List == null || c.List.Count > 20) return L.T("버릴 카드가 이상함");
                     return Battle.Discard(c.A, c.List);
                 }
 
                 case RunCommandType.Select:
-                    if (Battle == null || !(Battle.CurrentActor is AllyUnit cur)) return "전투 중이 아님";
-                    if (!Controls(p, cur.Slot)) return "내 차례가 아님";
-                    if (c.A >= 0 && !cur.Hand.Any(x => x.InstanceId == c.A)) return "손패에 없는 카드";
-                    if (c.B >= 0 && Battle.FindUnit(c.B) == null) return "없는 대상";
+                    if (Battle == null || !(Battle.CurrentActor is AllyUnit cur)) return L.T("전투 중이 아님");
+                    if (!Controls(p, cur.Slot)) return L.T("내 차례가 아님");
+                    if (c.A >= 0 && !cur.Hand.Any(x => x.InstanceId == c.A)) return L.T("손패에 없는 카드");
+                    if (c.B >= 0 && Battle.FindUnit(c.B) == null) return L.T("없는 대상");
                     selectedCard = c.A;
                     selectedTarget = c.B;
                     return null;
             }
-            return "모르는 명령";
+            return L.T("모르는 명령");
         }
 
         bool ControlsMember(int player, int memberIndex) =>

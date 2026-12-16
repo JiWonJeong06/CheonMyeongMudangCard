@@ -25,11 +25,11 @@ namespace Mudang.UI.Battle
         public void Bind(EquipSlot slot, EquipmentDef e)
         {
             frame.color = e != null ? GradeColor(e.Grade) : new Color(0.2f, 0.2f, 0.24f, 0.8f);
-            label.text = e != null ? e.Name : Texts.T("battle.equip_empty", Korean.Name(slot));
+            label.text = e != null ? e.Name : Texts.T("battle.equip_empty", Texts.Tr(Korean.Name(slot)));
             label.color = e != null ? Color.white : new Color(1, 1, 1, 0.45f);
             tipText.text = e != null
-                ? Texts.T("battle.equip_tip", Korean.Name(slot), e.Name, Korean.Name(e.Grade), DeckList.Fill(e.Text, e.N, e.M))
-                : Texts.T("battle.equip_empty", Korean.Name(slot));
+                ? Texts.T("battle.equip_tip", Texts.Tr(Korean.Name(slot)), e.Name, Texts.Tr(Korean.Name(e.Grade)), DeckList.Fill(e.Text, e.N, e.M))
+                : Texts.T("battle.equip_empty", Texts.Tr(Korean.Name(slot)));
         }
 
         public void OnPointerEnter(PointerEventData e) { if (tip != null) tip.SetActive(true); }

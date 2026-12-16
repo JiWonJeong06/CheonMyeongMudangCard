@@ -87,7 +87,7 @@ namespace Mudang.UI.Map
             {
                 var c = item.Card;
                 titleText.text = $"{c.Name}  ({c.Cost})";
-                kindText.text = $"{run.Party[item.MemberIndex].Def.Name} · {CardView.TypeName(c.Type)} · {CardView.TargetName(c.Target)} · {Korean.Name(c.Rarity)}";
+                kindText.text = $"{run.Party[item.MemberIndex].Def.Name} · {CardView.TypeName(c.Type)} · {CardView.TargetName(c.Target)} · {Texts.Tr(Korean.Name(c.Rarity))}";
                 bodyText.text = CardView.FillNumbers(c);
                 frame.color = rarityColors[Mathf.Clamp((int)c.Rarity, 0, rarityColors.Length - 1)];
             }
@@ -95,7 +95,7 @@ namespace Mudang.UI.Map
             {
                 var e = item.Equipment;
                 titleText.text = e.Name;
-                kindText.text = $"{Korean.Name(e.Slot)} · {Korean.Name(e.Grade)}";
+                kindText.text = $"{Texts.Tr(Korean.Name(e.Slot))} · {Texts.Tr(Korean.Name(e.Grade))}";
                 var s = e.Text;
                 if (e.N != null) s = s.Replace("N", e.N.Value.ToString());
                 if (e.M != null) s = s.Replace("M", e.M.Value.ToString());

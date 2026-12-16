@@ -1,406 +1,405 @@
-﻿키,글,메모
-battle.01,{0}번째 바퀴,BattleScreen.cs
-battle.02,{0}{1}\n에너지 {2} / {3},BattleScreen.cs
-battle.03,{0}의 차례 — {1},BattleScreen.cs
-battle.04,버릴 카드를 {0}장 더 고르세요,BattleScreen.cs
-battle.05,「{0}」 대상을 고르세요 (오른쪽 클릭 / Esc: 취소),BattleScreen.cs
-battle.06,준비 취소,BattleScreen.cs
-battle.07,계속,BattleScreen.cs
-battle.08,승리!\n{0}바퀴 · 성적 {1},BattleScreen.cs
-battle.09,\n도둑맞은 옥구슬 {0},BattleScreen.cs
-battle.10,전멸…\n성적 F,BattleScreen.cs
-card.01, · 소멸,CardView.cs
-card.02,공격,CardView.cs
-card.03,스킬,CardView.cs
-card.04,지속,CardView.cs
-card.05,선두,CardView.cs
-card.06,후방,CardView.cs
-card.07,지정,CardView.cs
-card.08,무작위,CardView.cs
-card.09,전체,CardView.cs
-card.10,자신,CardView.cs
-card.11,지정 아군,CardView.cs
-card.12,아군 전체,CardView.cs
-card.13,다른 아군 전체,CardView.cs
-card.14,쓰러진 아군,CardView.cs
-rewardcolumn.01,골랐어요,RewardColumn.cs
-rewardcolumn.02,{0} 고르는 중,RewardColumn.cs
-rewardoption.01,카드 · {0} · {1} · {2},RewardOptionView.cs
-rewardoption.02,장비 · {0} · {1},RewardOptionView.cs
-reward.01,성적 {0}   옥구슬 +{1},RewardScreen.cs
-reward.02, (도둑맞음 -{0}),RewardScreen.cs
-reward.03,   오색천 +{0}   엽전 +{1} (판이 끝나면),RewardScreen.cs
-turnorderitem.speed,속도 {0},TurnOrderItem.cs 순서 카드 아래
-unit.01,쓰러짐,UnitView.cs
-unit.10,앞줄,UnitView.cs
-unit.11,뒷줄,UnitView.cs
-unit.12,\n{0}(으)로 둔갑,UnitView.cs
-unit.13,\n훔친 옥구슬 {0},UnitView.cs
-unit.14,\n2단계 (2번 행동),UnitView.cs
-unit.15,도망침,UnitView.cs
-unit.16,적 전체,UnitView.cs
-fx.blocked,막음 {0},BattleFx.cs 떠오르는 글
-fx.block,방어도 +{0},BattleFx.cs 떠오르는 글
-fx.shield,보호막 +{0},BattleFx.cs 떠오르는 글
-fx.attack,공격력 +{0},BattleFx.cs 떠오르는 글
-fx.spell,마법력 +{0},BattleFx.cs 떠오르는 글
-fx.counter,반격 +{0},BattleFx.cs 떠오르는 글
-fx.undying,버팀,BattleFx.cs 떠오르는 글
-fx.cover,지킴,BattleFx.cs 떠오르는 글
-fx.energy,에너지 +{0},BattleFx.cs 떠오르는 글
-fx.energy_down,에너지 -{0},BattleFx.cs 떠오르는 글
-fx.regen,재생 +{0},BattleFx.cs 떠오르는 글
-fx.revive,부활,BattleFx.cs 떠오르는 글
-status.block,<b>방어도 {0}</b>\n받는 피해를 먼저 막아요. 다음 바퀴가 시작되면 사라져요.,UnitView.cs 효과 아이콘 설명
-status.shield,<b>보호막 {0}</b>\n다음 바퀴가 시작되면 방어도로 바뀌어요. 그전에는 피해를 막지 않아요.,UnitView.cs 효과 아이콘 설명
-status.attack,<b>공격력 {0}</b>\n물리 피해에 {0}을 더해요. 이번 전투 동안 이어져요.,UnitView.cs 효과 아이콘 설명
-status.spell,<b>마법력 {0}</b>\n마법 피해에 {0}을 더해요. 이번 전투 동안 이어져요.,UnitView.cs 효과 아이콘 설명
-status.counter,<b>반격 {0}</b>\n공격받을 때마다 공격한 상대에게 피해 {0}을 돌려줘요. 내 다음 차례가 시작되면 사라져요.,UnitView.cs 효과 아이콘 설명
-status.undying,<b>버팀</b>\n체력이 1 아래로 떨어지지 않아요. 내 다음 차례가 시작되면 사라져요.,UnitView.cs 효과 아이콘 설명
-status.cover,<b>지킴</b>\n{0}이(가) 이 캐릭터를 노린 공격을 대신 받아요. {0}의 다음 차례가 시작되면 사라져요.,UnitView.cs 효과 아이콘 설명
-decklist.01,{0}  체력 {1}/{2}  덱 {3}장,DeckList.cs
-decklist.02,  ({0}{1}),DeckList.cs
-decklist.03,[{0}] 없음,DeckList.cs
-decklist.04,팔기 +{0},DeckList.cs
-decklist.05,강화 {0} -{1},DeckList.cs
-decklist.06,{0}로 강화 -{1},DeckList.cs
-map.01,방장에게서 판을 받는 중…,MapScreen.cs
-map.02,저장한 판을 이어서 해요,MapScreen.cs
-map.03,저장 파일을 쓸 수 없어 새 판을 시작해요: ,MapScreen.cs
-map.04,옥구슬 {0}   오색천 {1}   엽전 +{2},MapScreen.cs
-map.05,{0}{1}  체력 {2}/{3}  덱 {4}장,MapScreen.cs
-map.06,  장비: ,MapScreen.cs
-map.07,휴식하기,MapScreen.cs
-map.08,투표했어요{0} — 다른 칸을 눌러 바꿀 수 있어요,MapScreen.cs
-map.09,갈 칸에 투표해 주세요 (동률이면 방장),MapScreen.cs
-map.10,억쇠를 봉인했다!\n판 클리어\n엽전 +{0} (가진 엽전 {1}),MapScreen.cs
-map.11,전멸…\n{0}층에서 판이 끝났어요\n엽전 +{1} (가진 엽전 {2}),MapScreen.cs
-shop.01,"카드 상점 — 사기 · 팔기 · 강화 (직업군 공통 카드만, 강화 {0})",ShopScreen.cs
-shop.02,장비 상점 — 사기 · 팔기 · 등급 올리기 (같은 종류는 교체),ShopScreen.cs
-shop.03,나가기 취소,ShopScreen.cs
-shop.04,상점 나가기,ShopScreen.cs
-shop.05,사기,ShopScreen.cs
-shop.06,옥구슬,ShopScreen.cs
-shop.07,오색천,ShopScreen.cs
-lobby.01,전방,LobbyScreen.cs
-lobby.02,중앙,LobbyScreen.cs
-lobby.03,후방,LobbyScreen.cs
-lobby.04,새 판으로 바꿨어요,LobbyScreen.cs
-lobby.05,저장한 판이 없어요,LobbyScreen.cs
-lobby.06,저장한 판을 이어 해요. 자리만 골라 주세요,LobbyScreen.cs
-lobby.07,먼저 내 자리를 골라 주세요,LobbyScreen.cs
-lobby.08,저장한 판을 못 읽었어요,LobbyScreen.cs
-lobby.09,비어 있음,LobbyScreen.cs
-lobby.11, (나),LobbyScreen.cs
-lobby.slot_owner,{0} - {1},CharacterCardView.cs 자리 카드 위 판 (자리 - 닉네임)
-lobby.tab_all,전체,LobbyScreen.cs 캐릭터 카드 탭
-lobby.13,{0}\n<size=40%>(일러스트 자리)</size>,LobbyScreen.cs
-lobby.14,"[선택]으로 자리에 앉고, 내 자리 카드를 누른 뒤 아래 캐릭터 카드를 눌러 놓아요.\n전방이 맨 앞(선두), 후방이 맨 뒤예요. 한 판 동안 바뀌지 않아요.",LobbyScreen.cs
-lobby.14_solo,"자리 카드를 누른 뒤 아래 캐릭터 카드를 눌러 놓아요.\n전방이 맨 앞(선두), 후방이 맨 뒤예요. 한 판 동안 바뀌지 않아요.",LobbyScreen.cs 혼자 하기 안내
-lobby.15,초대 코드  {0},LobbyScreen.cs
-lobby.16,들어온 사람\n,LobbyScreen.cs
-lobby.17,{0}{1} — 자리 {2},LobbyScreen.cs
-lobby.18,새 판으로,LobbyScreen.cs
-lobby.19,저장한 판 이어 하기,LobbyScreen.cs
-lobby.20,게임 시작,LobbyScreen.cs
-lobby.21,게임 시작\n<size=55%>,LobbyScreen.cs
-lobby.22,방장,LobbyScreen.cs
-lobby.23,손님 {0},LobbyScreen.cs
-lobby.24,물리,LobbyScreen.cs
-lobby.25,마법,LobbyScreen.cs
-lobby.26,근거리,LobbyScreen.cs
-lobby.27,원거리,LobbyScreen.cs
-lobby.28,체력 {0}   속도 {1}   에너지 {2}/턴   손패 {3}\n,LobbyScreen.cs
-lobby.29,고유 카드: {0},LobbyScreen.cs (지금 안 씀)
-lobby.desc_name,"<font=""Hahmlet-Black SDF""><size=350%>{0}</size></font>",LobbyScreen.cs 설명 칸 이름 (제목 글꼴 · 3.5배)
-lobby.select,선택,LobbyScreen.cs 자리 칸 아래 버튼
-lobby.selected,선택됨,LobbyScreen.cs (지금 안 씀)
-lobby.unselect,선택 취소,LobbyScreen.cs 내 자리 버튼 (누르면 자리 비우기 · 캐릭터도 빠짐)
-lobby.host_named,{0} (방장),LobbyScreen.cs 닉네임 있는 방장
-title.nickname_hint,닉네임 (최대 10자),TitleScreen.cs 닉네임 칸 안내
-lobby.taken,다른 사람 자리,LobbyScreen.cs 멀티: 다른 사람이 맡은 자리
-lobby.select_first,먼저 캐릭터를 바꿀 내 자리 카드를 눌러 주세요,LobbyScreen.cs
-lobby.sit_first,먼저 자리 아래 [선택]을 눌러 자리에 앉아 주세요,LobbyScreen.cs
-lobby.players_line,접속 {0}명   {1},LobbyScreen.cs 멀티 왼쪽 위 접속자 한 줄
-lobby.desc_role,{0} · {1},LobbyScreen.cs 설명 칸 직업군 • 물리/마법
-title.01,버전 {0},TitleScreen.cs
-title.02,연결 중…,TitleScreen.cs
-title.03,새로 시작하면 저장한 판은 지워져요.,TitleScreen.cs
-runsave.01,저장 파일이 너무 큼,RunSaveStore.cs
-runsave.02,저장 파일을 읽지 못함: ,RunSaveStore.cs
-run.01,연결이 끊겨 판을 멈췄어요. 방을 다시 만들고 「저장한 판 이어 하기」로 이어 할 수 있어요.,RunSession.cs
-run.02,방장과 연결이 끊겨 판이 끝났어요.,RunSession.cs
-run.03,방장과 연결 중이에요,RunSession.cs
-lobby.30,방장만 할 수 있어요,LobbySync.cs
-runnet.01,판 모습이 너무 큼,RunNet.cs
-session.01,NetworkManager가 씬에 없음,SessionManager.cs
-session.02,방을 만들었어요. 초대 코드: {0},SessionManager.cs
-session.03,방 만들기 실패,SessionManager.cs
-session.04,초대 코드를 입력해 주세요.,SessionManager.cs
-session.05,방에 들어가는 중… (코드 {0}),SessionManager.cs
-session.06,참가 실패,SessionManager.cs
-session.07,방에서 나왔어요.,SessionManager.cs
-session.08,이미 방에 있거나 처리 중이에요.,SessionManager.cs
-session.09,온라인 서비스 연결 실패 (Project Settings → Services 연결을 확인해 주세요),SessionManager.cs
-session.10,접속 거절: {0},SessionManager.cs
-session.11,방장으로 시작했어요.,SessionManager.cs
-session.12,손님이 들어왔어요. (지금 {0}명),SessionManager.cs
-session.13,방에 들어왔어요. 버전 확인 통과.,SessionManager.cs
-session.14,손님이 나갔어요.,SessionManager.cs
-session.15,방장과 연결이 끊겼어요.,SessionManager.cs
-session.16,Relay 서버와 연결이 끊겼어요. 방을 다시 만들어 주세요.,SessionManager.cs
-common.01, · 나,DeckList.cs (내 캐릭터 표시)
-common.02, (나),LobbyScreen.cs (나 표시)
-scene_title.01,천명 : 무당,Scenes/Title.unity · Logo
-scene_title.02,이어 하기,Scenes/Title.unity · Label
-scene_title.03,설정,Scenes/Title.unity · Label
-scene_title.04,종료,Scenes/Title.unity · Label
-scene_title.05,버전,Scenes/Title.unity · Version
-scene_title.06,깡정 KKANGJEONG,Scenes/Title.unity · Company
-scene_title.07,시작 방식,Scenes/Title.unity · Header
-scene_title.08,새로 하기,Scenes/Title.unity · SoloButton Label (싱글플레이)
-scene_title.09,방 만들기,Scenes/Title.unity · HostButton Label (멀티플레이)
-scene_title.10,초대 코드,Scenes/Title.unity · Placeholder
-scene_title.11,참가,Scenes/Title.unity · JoinButton Label (코드 입력 옆)
-scene_title.12,Steam 친구 초대는 Steam을 붙인 뒤에 생겨요,Scenes/Title.unity · SteamNote
-scene_title.13,뒤로,Scenes/Title.unity · Label
-scene_title.14,자리,Scenes/Title.unity · Label
-scene_title.16,나가기,Scenes/Title.unity · Label
-scene_title.17,소리 크기,Scenes/Title.unity · VolumeText
-scene_title.18,전체 화면,Scenes/Title.unity · Label
-scene_title.19,해상도 · 전체 화면은 빌드한 게임에서 적용돼요,Scenes/Title.unity · Note
-scene_title.20,닫기,Scenes/Title.unity · Label
-scene_map.01,돈 0   옥구슬 0,Scenes/Map.unity · MoneyText
-scene_map.02,"빛나는 칸을 눌러 이동\n(1층이 아래, 보스가 맨 위)",Scenes/Map.unity · HelpText
-scene_map.03,휴식\n모두 체력 30% 회복,Scenes/Map.unity · Text
-scene_map.04,쉬기,Scenes/Map.unity · Label
-scene_map.05,타이틀로,Scenes/Map.unity · Label
-scene_map.06,판 결과,Scenes/Map.unity · Text
-scene_map.07,덱 · 장비 보기,Scenes/Map.unity · Label
-scene_map.08,상점,Scenes/Map.unity · Title
-scene_map.09,돈 0,Scenes/Map.unity · Money
-scene_map.10,이름,Scenes/Map.unity · Label
-scene_battle.01,1번째 바퀴,Scenes/Battle.unity · RoundText
-scene_battle.02,에너지,Scenes/Battle.unity · EnergyText
-scene_battle.03,차례 끝,Scenes/Battle.unity · Label
-scene_battle.04,승리!,Scenes/Battle.unity · ResultText
-scene_battle.05,다시 싸우기,Scenes/Battle.unity · Label
-scene_battle.06,성적,Scenes/Battle.unity · Header
-scene_battle.07,캐릭터마다 하나씩 고르거나 건너뛰세요,Scenes/Battle.unity · Guide
-scene_battle.08,건너뛰기,Scenes/Battle.unity · Label
-scene_battle.09,지도로,Scenes/Battle.unity · Label
-prefab_cardview.01,카드 이름,Prefabs\UI\CardView.prefab · Name
-prefab_cardview.02,공격 · 선두,Prefabs\UI\CardView.prefab · Type
-prefab_cardview.03,효과,Prefabs\UI\CardView.prefab · Body
-prefab_deckrowview.01,카드,Prefabs\UI\DeckRowView.prefab · Name
-prefab_deckrowview.02,버튼,Prefabs\UI\DeckRowView.prefab · Label
-prefab_mapnodeview.01,● 지금,Prefabs\UI\MapNodeView.prefab · CurrentMark
-prefab_mapnodeview.02,일반,Prefabs\UI\MapNodeView.prefab · Label
-prefab_shopitemview.01,종류,Prefabs\UI\ShopItemView.prefab · Kind
-prefab_shopitemview.02,돈 150,Prefabs\UI\ShopItemView.prefab · Price
-prefab_shopitemview.03,팔림,Prefabs\UI\ShopItemView.prefab · SoldMark
-prefab_unitview.01,▼ 차례,Prefabs\UI\UnitView.prefab · TurnMarker
-loading.01,불러오는 중…,SceneFade.cs 로딩 화면
-loading.tip.1,대상 카드는 들고 가서 대상 위에 놓아야 발동해요.,SceneFade.cs 로딩 도움말 (Claude 초안 「임시」)
-loading.tip.2,선두 · 전체 · 무작위 카드는 손패 위로 더 꺼내야 발동해요.,SceneFade.cs 로딩 도움말
-loading.tip.3,효과 아이콘에 마우스를 올리면 설명이 나와요.,SceneFade.cs 로딩 도움말
-loading.tip.4,에너지 칸의 노란색은 다음 차례에 더 받는 에너지예요.,SceneFade.cs 로딩 도움말
-loading.tip.5,속도가 같으면 아군이 먼저 움직여요.,SceneFade.cs 로딩 도움말
-loading.tip.6,쓰러진 아군은 부활 카드로 다시 일으킬 수 있어요.,SceneFade.cs 로딩 도움말
-fx.intro.battle,전투 시작,BattleFx.cs 전투 시작 글자 (일반)
-fx.intro.elite,엘리트 전투,BattleFx.cs 전투 시작 글자
-fx.intro.boss,보스 전투,BattleFx.cs 전투 시작 글자
-lobby.owned,보유 중,LobbyScreen.cs
-lobby.locked,잠김 — 타이틀 [도감]에서 엽전 {1}으로 해금,LobbyScreen.cs
-card.upcoming,<size=40%>준비 중</size>,CharacterCardView.cs
-card.locked,<size=40%>잠김\n엽전 {0}</size>,CharacterCardView.cs
-title.codex,도감,TitleScreen 버튼
-codex.title,도감,CodexScreen.cs
-codex.coins,엽전 {0},CodexScreen.cs
-codex.name,{0}  <size=60%><color=#888>{1}</color></size>,CodexScreen.cs
-codex.info,<b>{0}</b>\n<color=#666>{1}</color>,CodexScreen.cs
-codex.quote,<i>“{0}”</i>,CodexScreen.cs
-codex.play,<color=#555>전투: {0}</color>,CodexScreen.cs
-codex.sinnaerim,신내림,CodexScreen.cs
-codex.sin_note,엽전으로 한 단계씩 올려요. 단계 값은 더하지 않고 그 값으로 바뀌어요.,CodexScreen.cs 신내림 쪽 아래 (해금한 캐릭터)
-codex.unlock,해금 — 엽전 {0},CodexScreen.cs
-codex.unlocked,해금됨,CodexScreen.cs
-codex.upcoming,준비 중,CodexScreen.cs
-codex.unlocked_msg,「{0}」 해금!,CodexScreen.cs
-codex.back,돌아가기,CodexScreen.cs
-battle.equip_empty,[{0}] 없음,EquipSlotView.cs
-battle.equip_tip,<b>[{0}] {1}</b> <size=80%>({2})</size>\n{3},EquipSlotView.cs
-battle.drawpile,남은 덱,BattleScreen 뒤집힌 카드 아래
-codex.by_role,직업군,CodexScreen.cs
-codex.by_group,소속,CodexScreen.cs
-status.rounds,\n남은 바퀴 {0},UnitView.cs 효과 설명 끝 (기간이 있는 효과)
-status.fortify,<b>보강 {0}바퀴</b>\n방어도가 새 바퀴에도 사라지지 않아요.,UnitView.cs 효과 아이콘 설명
-status.reflect,<b>반격 {0}바퀴</b>\n맞은 피해의 50%를 공격한 상대에게 되돌려줘요.,UnitView.cs 효과 아이콘 설명 (50% 임시)
-status.lifesteal,<b>흡혈 {0}바퀴</b>\n깎은 체력만큼 회복해요. 방어도로 막힌 양은 회복하지 않아요.,UnitView.cs 효과 아이콘 설명
-status.pierce,<b>저항 무시 {0}바퀴</b>\n상대의 저항을 무시하고 피해를 그대로 줘요.,UnitView.cs 효과 아이콘 설명
-status.guard,<b>대신 맞기 {0}바퀴</b>\n아군을 노린 적의 공격을 모두 대신 맞아요.,UnitView.cs 효과 아이콘 설명
-status.speed_up,<b>속도 +{0}</b>\n다음 바퀴 행동 순서가 빨라져요.{1},UnitView.cs 효과 아이콘 설명
-status.resist_up,<b>저항 +{0}%</b>\n저항 4종이 모두 올라가요.{1},UnitView.cs 효과 아이콘 설명
-status.status_resist,<b>상태이상 저항 {0}%</b>\n나쁜 효과에 걸리지 않을 확률이에요.{1},UnitView.cs 효과 아이콘 설명
-status.bleed,<b>출혈 {0}</b>\n공격할 때마다 피해 {0}을 받고 1 줄어요.,UnitView.cs 효과 아이콘 설명
-status.poison,<b>독 {0}</b>\n차례가 시작될 때 피해 {0}을 받고 1 줄어요.,UnitView.cs 효과 아이콘 설명
-status.burn,<b>화상 {0}</b>\n차례가 끝날 때 피해 {0}을 받고 1 줄어요.,UnitView.cs 효과 아이콘 설명
-status.stun,<b>기절 {0}바퀴</b>\n속도가 0이 되어 맨 마지막에 행동해요.,UnitView.cs 효과 아이콘 설명
-status.attack_seal,<b>공격 봉인 {0}바퀴</b>\n공격 카드를 쓸 수 없어요.,UnitView.cs 효과 아이콘 설명
-status.heal_seal,<b>회복 봉인 {0}바퀴</b>\n회복 · 재생 카드를 쓸 수 없어요.,UnitView.cs 효과 아이콘 설명
-status.weak,<b>약화 {0}</b>\n주는 피해가 {0}×5% 줄어요. 바퀴마다 2씩 줄어요.,UnitView.cs 효과 아이콘 설명 (수치 임시)
-status.vulnerable,<b>취약 {0}</b>\n저항 4종이 {0}×5% 내려가요. 바퀴마다 2씩 줄어요.,UnitView.cs 효과 아이콘 설명 (수치 임시)
-status.heal_down,<b>회복 감소 {0}</b>\n받는 회복이 {0}×5% 줄어요. 바퀴마다 2씩 줄어요.,UnitView.cs 효과 아이콘 설명 (수치 임시)
-status.speed_down,<b>속도 -{0}</b>\n다음 바퀴 행동 순서가 늦어져요.{1},UnitView.cs 효과 아이콘 설명
-status.magic_exposed,<b>마법 저항 무시 {0}바퀴</b>\n이 대상이 받는 마법 피해는 저항을 무시해요.,UnitView.cs 효과 아이콘 설명
-status.contract,<b>계약 {0}바퀴</b>\n계약한 캐릭터가 이 대상을 때리면 깎은 체력만큼 회복해요.,UnitView.cs 효과 아이콘 설명
-fxicon.fortify,강,UnitView.cs 효과 아이콘 글자
-fxicon.reflect,반,UnitView.cs 효과 아이콘 글자
-fxicon.lifesteal,흡,UnitView.cs 효과 아이콘 글자
-fxicon.pierce,무,UnitView.cs 효과 아이콘 글자
-fxicon.guard,대,UnitView.cs 효과 아이콘 글자
-fxicon.speed_up,빠,UnitView.cs 효과 아이콘 글자
-fxicon.resist_up,저,UnitView.cs 효과 아이콘 글자
-fxicon.status_resist,면,UnitView.cs 효과 아이콘 글자
-fxicon.bleed,혈,UnitView.cs 효과 아이콘 글자
-fxicon.poison,독,UnitView.cs 효과 아이콘 글자
-fxicon.burn,화,UnitView.cs 효과 아이콘 글자
-fxicon.stun,절,UnitView.cs 효과 아이콘 글자
-fxicon.attack_seal,봉,UnitView.cs 효과 아이콘 글자
-fxicon.heal_seal,금,UnitView.cs 효과 아이콘 글자
-fxicon.weak,약,UnitView.cs 효과 아이콘 글자
-fxicon.vulnerable,취,UnitView.cs 효과 아이콘 글자
-fxicon.heal_down,감,UnitView.cs 효과 아이콘 글자
-fxicon.speed_down,느,UnitView.cs 효과 아이콘 글자
-fxicon.magic_exposed,노,UnitView.cs 효과 아이콘 글자
-fxicon.contract,계,UnitView.cs 효과 아이콘 글자
-fx.fortify,보강 {0},BattleFx.cs 떠오르는 글
-fx.reflect,반격 {0},BattleFx.cs 떠오르는 글
-fx.lifesteal,흡혈 {0},BattleFx.cs 떠오르는 글
-fx.pierce,저항 무시,BattleFx.cs 떠오르는 글
-fx.guard,대신 맞기,BattleFx.cs 떠오르는 글
-fx.speed_up,속도 +{0},BattleFx.cs 떠오르는 글
-fx.resist_up,저항 +{0}%,BattleFx.cs 떠오르는 글
-fx.status_resist,상태이상 저항 {0}%,BattleFx.cs 떠오르는 글
-fx.bleed,출혈 {0},BattleFx.cs 떠오르는 글
-fx.poison,독 {0},BattleFx.cs 떠오르는 글
-fx.burn,화상 {0},BattleFx.cs 떠오르는 글
-fx.stun,기절,BattleFx.cs 떠오르는 글
-fx.attack_seal,공격 봉인,BattleFx.cs 떠오르는 글
-fx.heal_seal,회복 봉인,BattleFx.cs 떠오르는 글
-fx.weak,약화 {0},BattleFx.cs 떠오르는 글
-fx.vulnerable,취약 {0},BattleFx.cs 떠오르는 글
-fx.heal_down,회복 감소 {0},BattleFx.cs 떠오르는 글
-fx.speed_down,속도 -{0},BattleFx.cs 떠오르는 글
-fx.magic_exposed,마법 저항 무시,BattleFx.cs 떠오르는 글
-fx.contract,계약,BattleFx.cs 떠오르는 글
-fx.resisted,저항함,BattleFx.cs 떠오르는 글 (상태이상 저항으로 막음)
-fx.cleanse,정화,BattleFx.cs 떠오르는 글 (부정한 효과 제거)
-fx.sealed,봉인됨,BattleFx.cs 떠오르는 글 (공격 봉인으로 행동 못 함)
-card.15,가장 강한 아군,CardView.cs
-card.16,가장 강한 적,CardView.cs
-card.ult,궁극기,CardView.cs 궁극기 카드 종류 글
-unit.gauge,<size=85%>궁극기 {0}/{1}</size>,UnitView.cs 아군 궁극기 게이지
-unit.gauge_full,<size=85%><color=#FFD24A>궁극기 {0}/{1} 준비!</color></size>,UnitView.cs 아군 궁극기 게이지 (찼을 때)
-fx.combo,콤보! {0},BattleFx.cs 떠오르는 글 (콤보 이름)
-unit.beats,<size=85%><color=#E8B4A0> · 장단 {0}</color></size>,UnitView.cs 이번 차례에 이어 온 소리 (게이지 글 뒤)
-codex.page.0,소개,CodexScreen.cs 가운데 쪽 버튼
-codex.page.1,기술,CodexScreen.cs 가운데 쪽 버튼 (패시브 · 궁극기)
-codex.page.2,신내림,CodexScreen.cs 가운데 쪽 버튼
-codex.skill.passive,<size=115%><b>패시브 · {0}</b></size>,CodexScreen.cs 기술 쪽 제목
-codex.skill.ult,<size=115%><b>궁극기 · {0}</b></size>  <size=80%><color=#888>게이지 {1}</color></size>,CodexScreen.cs 기술 쪽 제목
-codex.skill.line,<size=85%>{0}단계</size>  {1},CodexScreen.cs 기술 쪽 단계마다 (지금 단계는 진하게)
-codex.skill.none,아직 기술이 없어요.,CodexScreen.cs
-codex.sin_locked,해금하면 신내림을 올릴 수 있어요.,CodexScreen.cs 신내림 쪽 아래 (잠긴 캐릭터)
-codex.sin_upcoming,준비 중인 캐릭터예요.,CodexScreen.cs 신내림 쪽 아래 (준비 중)
-codex.shin.hp,체력,CodexScreen.cs 신내림 칸 이름
-codex.shin.attack,공격력,CodexScreen.cs 신내림 칸 이름 (물리 캐릭터)
-codex.shin.magic,마법력,CodexScreen.cs 신내림 칸 이름 (마법 캐릭터)
-codex.shin.speed,속도,CodexScreen.cs 신내림 칸 이름
-codex.shin.energy,시작 에너지,CodexScreen.cs 신내림 칸 이름
-codex.shin.resist,저항,CodexScreen.cs 신내림 칸 이름
-codex.shin.block,시작 방어도,CodexScreen.cs 신내림 칸 이름
-codex.shin.passive,패시브,CodexScreen.cs 신내림 칸 이름
-codex.shin.ult,궁극기,CodexScreen.cs 신내림 칸 이름
-codex.shin.v.hp,최대 체력 +{0},CodexScreen.cs 신내림 값
-codex.shin.v.power,+{0},CodexScreen.cs 신내림 값
-codex.shin.v.speed,속도 +{0},CodexScreen.cs 신내림 값
-codex.shin.v.energy,첫 차례 에너지 +{0},CodexScreen.cs 신내림 값
-codex.shin.v.resist,저항 +{0}%,CodexScreen.cs 신내림 값
-codex.shin.v.block,전투 시작 방어도 {0},CodexScreen.cs 신내림 값
-codex.shin.level,{0}단계,CodexScreen.cs 신내림 값 (패시브 · 궁극기)
-codex.shin.none,없음,CodexScreen.cs 신내림 값 (0단계)
-codex.shin.max,최대,CodexScreen.cs 신내림 (끝까지 올림)
-codex.shin.no_price,미정,CodexScreen.cs 신내림 (가격이 비어 있음)
-codex.shin.buy,엽전 {0},CodexScreen.cs 신내림 올리기 버튼
-codex.shin.row,<b>{0}</b>  <size=85%><color=#E8C27A>{1}/{2}</color></size>\n<size=85%><color=#D6CDBF>{3}  →  {4}</color></size>,CodexScreen.cs 신내림 줄: 이름 · 단계 · 지금 → 다음
-codex.shin_bought,「{0}」 {1}단계!,CodexScreen.cs 신내림 올렸을 때
-lobby.passive,<size=85%><b>패시브 · {0}</b> <size=80%><color=#888>{1}단계</color></size>\n<size=80%>{2}</size></size>,LobbyScreen.cs 설명 칸 패시브 (이 PC 신내림의 지금 단계만)
-lobby.ult,<size=85%><b>궁극기 · {0}</b> <size=80%><color=#888>{1}단계 · 게이지 {3}</color></size>\n<size=80%>{2}</size></size>,LobbyScreen.cs 설명 칸 궁극기 (이 PC 신내림의 지금 단계만)
-combo.help_open,장단,BattleScreen.cs 장단 도움말 버튼 (꺼져 있을 때)
-combo.help_close,장단 닫기,BattleScreen.cs 장단 도움말 버튼 (켜져 있을 때)
-combo.help_title,<size=130%><b>장단 (콤보)</b></size>,BattleScreen.cs 장단 도움말 제목
-combo.help_rule,카드를 뽑을 때 부적에 소리가 하나씩 붙어요. 한 차례 안에 아래 순서대로 카드를 내면 콤보!\n<color=#E8C27A>마지막 카드 수치 ×{0:0.#} · 궁극기 게이지 +2</color>. 궁극기 카드는 줄에 안 껴요.,BattleScreen.cs 장단 도움말 규칙
-combo.help_sounds,<b>소리</b>  {0},BattleScreen.cs 장단 도움말 소리 확률
-combo.help_row,<b>{0}</b>   {1},BattleScreen.cs 장단 도움말 콤보 한 줄 (이미 맞은 소리는 줄 긋기 · 다음 소리는 금색)
-combo.help_now,<color=#E8B4A0>{0}의 이번 차례 장단: {1}</color>,BattleScreen.cs 장단 도움말 아래 (지금 차례 아군)
-settings.title,설정,SettingsScreen.cs 제목
-settings.tab.0,그래픽,SettingsScreen.cs 탭
-settings.tab.1,사운드,SettingsScreen.cs 탭
-settings.tab.2,게임플레이,SettingsScreen.cs 탭
-settings.tab.3,기타,SettingsScreen.cs 탭
-settings.row.screen,화면 모드,SettingsScreen.cs 그래픽
-settings.row.resolution,해상도,SettingsScreen.cs 그래픽
-settings.row.vsync,수직 동기화,SettingsScreen.cs 그래픽
-settings.row.fps,최대 프레임,SettingsScreen.cs 그래픽 (수직 동기화를 끄면 씀)
-settings.row.shake,화면 흔들림,SettingsScreen.cs 그래픽 (세게 맞을 때 흔들림 · 멈춤)
-settings.row.master,전체 소리,SettingsScreen.cs 사운드
-settings.row.music,배경음악,SettingsScreen.cs 사운드
-settings.row.sfx,효과음,SettingsScreen.cs 사운드
-settings.row.mute,음소거,SettingsScreen.cs 사운드
-settings.row.combo_help,전투 시작 때 장단 도움말,SettingsScreen.cs 게임플레이
-settings.row.numbers,피해 숫자 표시,SettingsScreen.cs 게임플레이
-settings.row.keys,키 설정,SettingsScreen.cs 게임플레이
-settings.row.language,언어,SettingsScreen.cs 기타
-settings.row.version,버전,SettingsScreen.cs 기타
-settings.on,켬,SettingsScreen.cs
-settings.off,끔,SettingsScreen.cs
-settings.fullscreen,전체 화면,SettingsScreen.cs 화면 모드
-settings.windowed,창 모드,SettingsScreen.cs 화면 모드
-settings.fps_none,제한 없음,SettingsScreen.cs 최대 프레임
-settings.lang_ko,한국어,SettingsScreen.cs 언어 (지금은 한국어만)
-settings.graphics_note,<color=#9A9AA6>화면 모드 · 해상도는 빌드한 게임에서 적용돼요. 수직 동기화를 켜면 최대 프레임은 모니터에 맞춰요.</color>,SettingsScreen.cs 그래픽 아래 설명
-settings.sound_note,<color=#9A9AA6>배경음악 · 효과음은 소리가 들어가면 적용돼요.</color>,SettingsScreen.cs 사운드 아래 설명
-settings.keys_soon,<color=#9A9AA6>준비 중</color>,SettingsScreen.cs 키 설정 (나중에)
-settings.reset,초기화,SettingsScreen.cs 기타 버튼
-settings.reset_confirm,한 번 더 누르면 초기화,SettingsScreen.cs 기타 (2초 안에)
-settings.close,닫기,SettingsScreen.cs
-settings.row.reset,설정 초기화,SettingsScreen.cs 기타
-settings.misc_note,<color=#9A9AA6>설정만 처음 값으로 돌아가요. 엽전 · 해금 · 신내림 · 저장한 판은 그대로예요.</color>,SettingsScreen.cs 기타 아래 설명
-map.legend.title,칸 종류,MapScreen.cs 지도 옆 표 제목
-map.legend.0,일반 전투,MapScreen.cs 표
-map.legend.1,엘리트\n<size=75%><color=#B8B0A8>강한 적 · 좋은 보상 (피할 수 있음)</color></size>,MapScreen.cs 표
-map.legend.2,보스\n<size=75%><color=#B8B0A8>1장 마지막</color></size>,MapScreen.cs 표
-map.legend.3,카드 상점\n<size=75%><color=#B8B0A8>카드 사기 · 팔기 · 강화</color></size>,MapScreen.cs 표
-map.legend.4,장비 상점\n<size=75%><color=#B8B0A8>장비 사기 · 팔기</color></size>,MapScreen.cs 표
-map.legend.5,휴식\n<size=75%><color=#B8B0A8>체력 30% 회복</color></size>,MapScreen.cs 표
-scene_title.21,싱글플레이,Scenes/Title.unity · SoloBox 제목
-scene_title.22,멀티플레이,Scenes/Title.unity · MultiBox 제목
-title.new_confirm,한 번 더 누르면 새로 시작,TitleScreen.cs [새로 하기] 확인 (3초 안에)
-title.new_warn,저장한 판이 지워져요. [새로 하기]를 한 번 더 누르면 새로 시작해요.,TitleScreen.cs
-﻿키,글,메모
-shop.tab_buy,사기,ShopScreen.cs 탭
-shop.tab_sell_card,내 덱 (팔기 · 강화),ShopScreen.cs 탭
-shop.tab_sell_equip,내 장비 (팔기 · 등급 올리기),ShopScreen.cs 탭
-shop.greet_card,어서 오게.\n좋은 부적 있다오.,ShopKeeperView.cs 할머니 말풍선 (임시)
-shop.greet_equip,좋은 물건 있소!,ShopKeeperView.cs 아저씨 말풍선 (임시)
-shop.talk_card.1,"아이고, 늙은이 그리 콕콕 찌르지 마시게.","ShopKeeperView.cs 할머니를 누르면 (이스터에그, 임시)"
-shop.talk_card.2,이 붉은 건 물감이 아니라\n경면주사라오. 귀한 거여.,"ShopKeeperView.cs 할머니를 누르면 (이스터에그, 임시)"
-shop.talk_card.3,이 붓으로 쓴 부적은\n귀신도 읽고 줄행랑친다네.,"ShopKeeperView.cs 할머니를 누르면 (이스터에그, 임시)"
-shop.talk_card.4,부적은 정성이여.\n한 장 쓰는 데 밤을 꼬박 샌다오.,"ShopKeeperView.cs 할머니를 누르면 (이스터에그, 임시)"
-shop.talk_card.5,"살 거면 사고, 안 살 거면\n덱이나 좀 추리게.","ShopKeeperView.cs 할머니를 누르면 (이스터에그, 임시)"
-shop.talk_equip.1,"허허, 지게 건드리지 마시오!\n다 쏟아지오!","ShopKeeperView.cs 아저씨를 누르면 (이스터에그, 임시)"
-shop.talk_equip.2,팔도를 다 돌았지만\n이만한 물건은 없소.,"ShopKeeperView.cs 아저씨를 누르면 (이스터에그, 임시)"
-shop.talk_equip.3,주판알은 거짓말을 안 하오.\n값은 못 깎소!,"ShopKeeperView.cs 아저씨를 누르면 (이스터에그, 임시)"
-shop.talk_equip.4,오색천이 휘날리면\n좋은 장이 선다는 뜻이오.,"ShopKeeperView.cs 아저씨를 누르면 (이스터에그, 임시)"
-shop.talk_equip.5,귀신 베는 칼도\n귀신 막는 갑옷도 다 있소.,"ShopKeeperView.cs 아저씨를 누르면 (이스터에그, 임시)"
+﻿키,글,en,ja,메모
+battle.01,{0}번째 바퀴,Round {0},ラウンド {0},BattleScreen.cs
+battle.02,{0}{1}\n에너지 {2} / {3},{0}{1}\nEnergy {2} / {3},{0}{1}\nエネルギー {2} / {3},BattleScreen.cs
+battle.03,{0}의 차례 — {1},{0}'s turn — {1},{0}のターン — {1},BattleScreen.cs
+battle.04,버릴 카드를 {0}장 더 고르세요,Choose {0} more card(s) to discard,捨てるカードをあと {0} 枚選んでください,BattleScreen.cs
+battle.05,「{0}」 대상을 고르세요 (오른쪽 클릭 / Esc: 취소),Choose a target for '{0}' (Right-click / Esc: cancel),「{0}」の対象を選んでください(右クリック / Esc:キャンセル),BattleScreen.cs
+battle.06,준비 취소,Cancel ready,準備取消,BattleScreen.cs
+battle.07,계속,Continue,続ける,BattleScreen.cs
+battle.08,승리!\n{0}바퀴 · 성적 {1},Victory!\n{0} rounds · Grade {1},勝利!\n{0}ラウンド · 評価 {1},BattleScreen.cs
+battle.09,\n도둑맞은 옥구슬 {0},\nJade stolen: {0},\n盗まれた翡翠玉 {0},BattleScreen.cs
+battle.10,전멸…\n성적 F,Wiped out…\nGrade F,全滅…\n評価 F,BattleScreen.cs
+card.01, · 소멸, · Exhaust, · 消滅,CardView.cs
+card.02,공격,Attack,攻撃,CardView.cs
+card.03,스킬,Skill,スキル,CardView.cs
+card.04,지속,Power,持続,CardView.cs
+card.05,선두,Front,先頭,CardView.cs
+card.06,후방,Back,後方,CardView.cs
+card.07,지정,Target,指定,CardView.cs
+card.08,무작위,Random,ランダム,CardView.cs
+card.09,전체,All enemies,敵全体,CardView.cs
+card.10,자신,Self,自分,CardView.cs
+card.11,지정 아군,Target ally,指定の味方,CardView.cs
+card.12,아군 전체,All allies,味方全体,CardView.cs
+card.13,다른 아군 전체,All other allies,他の味方全体,CardView.cs
+card.14,쓰러진 아군,Downed ally,ダウンした味方,CardView.cs
+rewardcolumn.01,골랐어요,Chosen,選択済み,RewardColumn.cs
+rewardcolumn.02,{0} 고르는 중,{0} is choosing,{0}が選択中,RewardColumn.cs
+rewardoption.01,카드 · {0} · {1} · {2},Card · {0} · {1} · {2},カード · {0} · {1} · {2},RewardOptionView.cs
+rewardoption.02,장비 · {0} · {1},Equipment · {0} · {1},装備 · {0} · {1},RewardOptionView.cs
+reward.01,성적 {0}   옥구슬 +{1},Grade {0}   Jade +{1},評価 {0}   翡翠玉 +{1},RewardScreen.cs
+reward.02, (도둑맞음 -{0}), (Stolen -{0}), (盗まれた -{0}),RewardScreen.cs
+reward.03,   오색천 +{0}   엽전 +{1} (판이 끝나면),   Cloth +{0}   Coins +{1} (at run end),   五色布 +{0}   葉銭 +{1} (ラン終了時),RewardScreen.cs
+turnorderitem.speed,속도 {0},Speed {0},速度 {0},TurnOrderItem.cs 순서 카드 아래
+unit.01,쓰러짐,Down,ダウン,UnitView.cs
+unit.10,앞줄,Front row,前列,UnitView.cs
+unit.11,뒷줄,Back row,後列,UnitView.cs
+unit.12,\n{0}(으)로 둔갑,\nDisguised as {0},\n{0}に化けた,UnitView.cs
+unit.13,\n훔친 옥구슬 {0},\nStolen Jade {0},\n盗んだ翡翠玉 {0},UnitView.cs
+unit.14,\n2단계 (2번 행동),\nPhase 2 (acts twice),\n第2段階 (2回行動),UnitView.cs
+unit.15,도망침,Fled,逃走,UnitView.cs
+unit.16,적 전체,All enemies,敵全体,UnitView.cs
+fx.blocked,막음 {0},Blocked {0},防御 {0},BattleFx.cs 떠오르는 글
+fx.block,방어도 +{0},Block +{0},ブロック +{0},BattleFx.cs 떠오르는 글
+fx.shield,보호막 +{0},Shield +{0},シールド +{0},BattleFx.cs 떠오르는 글
+fx.attack,공격력 +{0},Attack +{0},攻撃力 +{0},BattleFx.cs 떠오르는 글
+fx.spell,마법력 +{0},Magic power +{0},魔法力 +{0},BattleFx.cs 떠오르는 글
+fx.counter,반격 +{0},Counter +{0},反撃 +{0},BattleFx.cs 떠오르는 글
+fx.undying,버팀,Endure,踏ん張り,BattleFx.cs 떠오르는 글
+fx.cover,지킴,Cover,かばう,BattleFx.cs 떠오르는 글
+fx.energy,에너지 +{0},Energy +{0},エネルギー +{0},BattleFx.cs 떠오르는 글
+fx.energy_down,에너지 -{0},Energy -{0},エネルギー -{0},BattleFx.cs 떠오르는 글
+fx.regen,재생 +{0},Regen +{0},再生 +{0},BattleFx.cs 떠오르는 글
+fx.revive,부활,Revived,復活,BattleFx.cs 떠오르는 글
+status.block,<b>방어도 {0}</b>\n받는 피해를 먼저 막아요. 다음 바퀴가 시작되면 사라져요.,<b>Block {0}</b>\nAbsorbs incoming damage first. Disappears when the next round starts.,<b>ブロック {0}</b>\n受けるダメージを先に防ぎます。次のラウンドが始まると消えます。,UnitView.cs 효과 아이콘 설명
+status.shield,<b>보호막 {0}</b>\n다음 바퀴가 시작되면 방어도로 바뀌어요. 그전에는 피해를 막지 않아요.,<b>Shield {0}</b>\nTurns into Block when the next round starts. Does not block damage before then.,<b>シールド {0}</b>\n次のラウンドが始まるとブロックに変わります。それまではダメージを防ぎません。,UnitView.cs 효과 아이콘 설명
+status.attack,<b>공격력 {0}</b>\n물리 피해에 {0}을 더해요. 이번 전투 동안 이어져요.,<b>Attack {0}</b>\nAdds {0} to physical damage. Lasts for this battle.,<b>攻撃力 {0}</b>\n物理ダメージに {0} を加えます。この戦闘中ずっと続きます。,UnitView.cs 효과 아이콘 설명
+status.spell,<b>마법력 {0}</b>\n마법 피해에 {0}을 더해요. 이번 전투 동안 이어져요.,<b>Magic power {0}</b>\nAdds {0} to magic damage. Lasts for this battle.,<b>魔法力 {0}</b>\n魔法ダメージに {0} を加えます。この戦闘中ずっと続きます。,UnitView.cs 효과 아이콘 설명
+status.counter,<b>반격 {0}</b>\n공격받을 때마다 공격한 상대에게 피해 {0}을 돌려줘요. 내 다음 차례가 시작되면 사라져요.,"<b>Counter {0}</b>\nWhenever attacked, deals {0} damage back to the attacker. Disappears when your next turn starts.",<b>反撃 {0}</b>\n攻撃を受けるたびに、攻撃した相手に {0} ダメージを返します。自分の次のターンが始まると消えます。,UnitView.cs 효과 아이콘 설명
+status.undying,<b>버팀</b>\n체력이 1 아래로 떨어지지 않아요. 내 다음 차례가 시작되면 사라져요.,<b>Endure</b>\nHP cannot drop below 1. Disappears when your next turn starts.,<b>踏ん張り</b>\nHPが1未満になりません。自分の次のターンが始まると消えます。,UnitView.cs 효과 아이콘 설명
+status.cover,<b>지킴</b>\n{0}이(가) 이 캐릭터를 노린 공격을 대신 받아요. {0}의 다음 차례가 시작되면 사라져요.,<b>Cover</b>\n{0} takes attacks aimed at this character instead. Disappears when {0}'s next turn starts.,<b>かばう</b>\n{0}がこのキャラクターへの攻撃を代わりに受けます。{0}の次のターンが始まると消えます。,UnitView.cs 효과 아이콘 설명
+decklist.01,{0}  체력 {1}/{2}  덱 {3}장,{0}  HP {1}/{2}  Deck {3},{0}  HP {1}/{2}  デッキ {3}枚,DeckList.cs
+decklist.02,  ({0}{1}),  ({0}{1}),  ({0}{1}),DeckList.cs
+decklist.03,[{0}] 없음,[{0}] None,[{0}] なし,DeckList.cs
+decklist.04,팔기 +{0},Sell +{0},売却 +{0},DeckList.cs
+decklist.05,강화 {0} -{1},Upgrade {0} -{1},強化 {0} -{1},DeckList.cs
+decklist.06,{0}로 강화 -{1},Upgrade to {0} -{1},{0}に強化 -{1},DeckList.cs
+map.01,방장에게서 판을 받는 중…,Receiving run from host…,ホストからランを受信中…,MapScreen.cs
+map.02,저장한 판을 이어서 해요,Continuing saved run,保存したランを続けます,MapScreen.cs
+map.03,저장 파일을 쓸 수 없어 새 판을 시작해요: ,"Can't use save file, starting a new run: ",セーブファイルを使えないため新しいランを始めます:,MapScreen.cs
+map.04,옥구슬 {0}   오색천 {1}   엽전 +{2},Jade {0}   Cloth {1}   Coins +{2},翡翠玉 {0}   五色布 {1}   葉銭 +{2},MapScreen.cs
+map.05,{0}{1}  체력 {2}/{3}  덱 {4}장,{0}{1}  HP {2}/{3}  Deck {4},{0}{1}  HP {2}/{3}  デッキ {4}枚,MapScreen.cs
+map.06,  장비: ,  Gear: ,  装備:,MapScreen.cs
+map.07,휴식하기,Rest,休憩する,MapScreen.cs
+map.08,투표했어요{0} — 다른 칸을 눌러 바꿀 수 있어요,Voted{0} — click another node to change,投票しました{0} — 他のマスを押すと変更できます,MapScreen.cs
+map.09,갈 칸에 투표해 주세요 (동률이면 방장),Vote for the next node (host breaks ties),進むマスに投票してください(同票ならホスト),MapScreen.cs
+map.10,억쇠를 봉인했다!\n판 클리어\n엽전 +{0} (가진 엽전 {1}),Eoksoe sealed!\nRun cleared\nCoins +{0} (total {1}),オクセを封印した!\nランクリア\n葉銭 +{0} (所持 {1}),MapScreen.cs
+map.11,전멸…\n{0}층에서 판이 끝났어요\n엽전 +{1} (가진 엽전 {2}),Wiped out…\nRun ended on floor {0}\nCoins +{1} (total {2}),全滅…\n{0}階でランが終わりました\n葉銭 +{1} (所持 {2}),MapScreen.cs
+shop.01,"카드 상점 — 사기 · 팔기 · 강화 (직업군 공통 카드만, 강화 {0})","Card shop — Buy · Sell · Upgrade (common class cards only, Upgrade {0})",カードショップ — 購入 · 売却 · 強化 (職業共通カードのみ、強化 {0}),ShopScreen.cs
+shop.02,장비 상점 — 사기 · 팔기 · 등급 올리기 (같은 종류는 교체),Equipment shop — Buy · Sell · Upgrade tier (same type replaces),装備ショップ — 購入 · 売却 · 等級アップ (同じ種類は入れ替え),ShopScreen.cs
+shop.03,나가기 취소,Stay,退店取消,ShopScreen.cs
+shop.04,상점 나가기,Leave shop,ショップを出る,ShopScreen.cs
+shop.05,사기,Buy,購入,ShopScreen.cs
+shop.06,옥구슬,Jade,翡翠玉,ShopScreen.cs
+shop.07,오색천,Cloth,五色布,ShopScreen.cs
+lobby.01,전방,Front,前衛,LobbyScreen.cs
+lobby.02,중앙,Middle,中衛,LobbyScreen.cs
+lobby.03,후방,Back,後衛,LobbyScreen.cs
+lobby.04,새 판으로 바꿨어요,Switched to a new run,新しいランに切り替えました,LobbyScreen.cs
+lobby.05,저장한 판이 없어요,No saved run,保存したランがありません,LobbyScreen.cs
+lobby.06,저장한 판을 이어 해요. 자리만 골라 주세요,Continuing saved run. Just pick your seat,保存したランを続けます。席だけ選んでください,LobbyScreen.cs
+lobby.07,먼저 내 자리를 골라 주세요,Pick your seat first,先に自分の席を選んでください,LobbyScreen.cs
+lobby.08,저장한 판을 못 읽었어요,Couldn't read the saved run,保存したランを読み込めませんでした,LobbyScreen.cs
+lobby.09,비어 있음,Empty,空き,LobbyScreen.cs
+lobby.11, (나), (me), (自分),LobbyScreen.cs
+lobby.slot_owner,{0} - {1},{0} - {1},{0} - {1},CharacterCardView.cs 자리 카드 위 판 (자리 - 닉네임)
+lobby.tab_all,전체,All,すべて,LobbyScreen.cs 캐릭터 카드 탭
+lobby.13,{0}\n<size=40%>(일러스트 자리)</size>,{0}\n<size=40%>(illustration placeholder)</size>,{0}\n<size=40%>(イラスト予定)</size>,LobbyScreen.cs
+lobby.14,"[선택]으로 자리에 앉고, 내 자리 카드를 누른 뒤 아래 캐릭터 카드를 눌러 놓아요.\n전방이 맨 앞(선두), 후방이 맨 뒤예요. 한 판 동안 바뀌지 않아요.","Take a seat with [Select], click your seat card, then click a character card below to place it.\nFront is the very front (Front), Back is the very back. Fixed for the whole run.",[選択]で席に着き、自分の席カードを押してから下のキャラクターカードを押して配置します。\n前衛が最前列(先頭)、後衛が最後列です。ラン中は変わりません。,LobbyScreen.cs
+lobby.14_solo,"자리 카드를 누른 뒤 아래 캐릭터 카드를 눌러 놓아요.\n전방이 맨 앞(선두), 후방이 맨 뒤예요. 한 판 동안 바뀌지 않아요.","Click a seat card, then click a character card below to place it.\nFront is the very front (Front), Back is the very back. Fixed for the whole run.",席カードを押してから下のキャラクターカードを押して配置します。\n前衛が最前列(先頭)、後衛が最後列です。ラン中は変わりません。,LobbyScreen.cs 혼자 하기 안내
+lobby.15,초대 코드  {0},Invite code  {0},招待コード  {0},LobbyScreen.cs
+lobby.16,들어온 사람\n,Players\n,参加者\n,LobbyScreen.cs
+lobby.17,{0}{1} — 자리 {2},{0}{1} — Seat {2},{0}{1} — 席 {2},LobbyScreen.cs
+lobby.18,새 판으로,New run,新しいラン,LobbyScreen.cs
+lobby.19,저장한 판 이어 하기,Continue saved run,保存したランを続ける,LobbyScreen.cs
+lobby.20,게임 시작,Start game,ゲーム開始,LobbyScreen.cs
+lobby.21,게임 시작\n<size=55%>,Start game\n<size=55%>,ゲーム開始\n<size=55%>,LobbyScreen.cs
+lobby.22,방장,Host,ホスト,LobbyScreen.cs
+lobby.23,손님 {0},Guest {0},ゲスト {0},LobbyScreen.cs
+lobby.24,물리,Physical,物理,LobbyScreen.cs
+lobby.25,마법,Magic,魔法,LobbyScreen.cs
+lobby.26,근거리,Melee,近距離,LobbyScreen.cs
+lobby.27,원거리,Ranged,遠距離,LobbyScreen.cs
+lobby.28,체력 {0}   속도 {1}   에너지 {2}/턴   손패 {3}\n,HP {0}   Speed {1}   Energy {2}/turn   Hand {3}\n,HP {0}   速度 {1}   エネルギー {2}/ターン   手札 {3}\n,LobbyScreen.cs
+lobby.29,고유 카드: {0},Unique card: {0},固有カード:{0},LobbyScreen.cs (지금 안 씀)
+lobby.desc_name,"<font=""Hahmlet-Black SDF""><size=350%>{0}</size></font>","<font=""Hahmlet-Black SDF""><size=350%>{0}</size></font>","<font=""Hahmlet-Black SDF""><size=350%>{0}</size></font>",LobbyScreen.cs 설명 칸 이름 (제목 글꼴 · 3.5배)
+lobby.select,선택,Select,選択,LobbyScreen.cs 자리 칸 아래 버튼
+lobby.selected,선택됨,Selected,選択中,LobbyScreen.cs (지금 안 씀)
+lobby.unselect,선택 취소,Deselect,選択解除,LobbyScreen.cs 내 자리 버튼 (누르면 자리 비우기 · 캐릭터도 빠짐)
+lobby.host_named,{0} (방장),{0} (Host),{0} (ホスト),LobbyScreen.cs 닉네임 있는 방장
+title.nickname_hint,닉네임 (최대 10자),Nickname (max 10 chars),ニックネーム (最大10文字),TitleScreen.cs 닉네임 칸 안내
+lobby.taken,다른 사람 자리,Taken,他の人の席,LobbyScreen.cs 멀티: 다른 사람이 맡은 자리
+lobby.select_first,먼저 캐릭터를 바꿀 내 자리 카드를 눌러 주세요,First click your seat card to change its character,先にキャラクターを変える自分の席カードを押してください,LobbyScreen.cs
+lobby.sit_first,먼저 자리 아래 [선택]을 눌러 자리에 앉아 주세요,First press [Select] under a seat to sit down,先に席の下の[選択]を押して席に着いてください,LobbyScreen.cs
+lobby.players_line,접속 {0}명   {1},Online {0}   {1},接続 {0}人   {1},LobbyScreen.cs 멀티 왼쪽 위 접속자 한 줄
+lobby.desc_role,{0} · {1},{0} · {1},{0} · {1},LobbyScreen.cs 설명 칸 직업군 • 물리/마법
+title.01,버전 {0},Version {0},バージョン {0},TitleScreen.cs
+title.02,연결 중…,Connecting…,接続中…,TitleScreen.cs
+title.03,새로 시작하면 저장한 판은 지워져요.,Starting new will erase your saved run.,新しく始めると保存したランは消えます。,TitleScreen.cs
+runsave.01,저장 파일이 너무 큼,Save file too large,セーブファイルが大きすぎます,RunSaveStore.cs
+runsave.02,저장 파일을 읽지 못함: ,Couldn't read save file: ,セーブファイルを読み込めません:,RunSaveStore.cs
+run.01,연결이 끊겨 판을 멈췄어요. 방을 다시 만들고 「저장한 판 이어 하기」로 이어 할 수 있어요.,"Connection lost, run paused. Create a room again and use 'Continue saved run' to resume.",接続が切れたためランを中断しました。部屋を作り直して「保存したランを続ける」で再開できます。,RunSession.cs
+run.02,방장과 연결이 끊겨 판이 끝났어요.,Lost connection to host. The run has ended.,ホストとの接続が切れ、ランが終了しました。,RunSession.cs
+run.03,방장과 연결 중이에요,Connecting to host,ホストに接続中です,RunSession.cs
+lobby.30,방장만 할 수 있어요,Only the host can do this,ホストのみ操作できます,LobbySync.cs
+runnet.01,판 모습이 너무 큼,Run state too large,ランの状態データが大きすぎます,RunNet.cs
+session.01,NetworkManager가 씬에 없음,NetworkManager not in scene,NetworkManagerがシーンにありません,SessionManager.cs
+session.02,방을 만들었어요. 초대 코드: {0},Room created. Invite code: {0},部屋を作成しました。招待コード:{0},SessionManager.cs
+session.03,방 만들기 실패,Failed to create room,部屋の作成に失敗,SessionManager.cs
+session.04,초대 코드를 입력해 주세요.,Please enter an invite code.,招待コードを入力してください。,SessionManager.cs
+session.05,방에 들어가는 중… (코드 {0}),Joining room… (code {0}),部屋に参加中… (コード {0}),SessionManager.cs
+session.06,참가 실패,Failed to join,参加に失敗,SessionManager.cs
+session.07,방에서 나왔어요.,Left the room.,部屋から退出しました。,SessionManager.cs
+session.08,이미 방에 있거나 처리 중이에요.,Already in a room or busy.,すでに部屋にいるか、処理中です。,SessionManager.cs
+session.09,온라인 서비스 연결 실패 (Project Settings → Services 연결을 확인해 주세요),Failed to connect to online services (check Project Settings → Services),オンラインサービスへの接続に失敗 (Project Settings → Services の接続を確認してください),SessionManager.cs
+session.10,접속 거절: {0},Connection refused: {0},接続拒否:{0},SessionManager.cs
+session.11,방장으로 시작했어요.,Started as host.,ホストとして開始しました。,SessionManager.cs
+session.12,손님이 들어왔어요. (지금 {0}명),A guest joined. (now {0}),ゲストが参加しました。(現在 {0}人),SessionManager.cs
+session.13,방에 들어왔어요. 버전 확인 통과.,Joined the room. Version check passed.,部屋に参加しました。バージョン確認OK。,SessionManager.cs
+session.14,손님이 나갔어요.,A guest left.,ゲストが退出しました。,SessionManager.cs
+session.15,방장과 연결이 끊겼어요.,Lost connection to host.,ホストとの接続が切れました。,SessionManager.cs
+session.16,Relay 서버와 연결이 끊겼어요. 방을 다시 만들어 주세요.,Lost connection to Relay server. Please create the room again.,Relayサーバーとの接続が切れました。部屋を作り直してください。,SessionManager.cs
+common.01, · 나, · Me, · 自分,DeckList.cs (내 캐릭터 표시)
+common.02, (나), (me), (自分),LobbyScreen.cs (나 표시)
+scene_title.01,천명 : 무당,천명 : 무당,天命：ムーダン,Scenes/Title.unity · Logo
+scene_title.02,이어 하기,Continue,続きから,Scenes/Title.unity · Label
+scene_title.03,설정,Settings,設定,Scenes/Title.unity · Label
+scene_title.04,종료,Quit,終了,Scenes/Title.unity · Label
+scene_title.05,버전,Version,バージョン,Scenes/Title.unity · Version
+scene_title.06,깡정 KKANGJEONG,깡정 KKANGJEONG,깡정 KKANGJEONG,Scenes/Title.unity · Company
+scene_title.07,시작 방식,Play mode,プレイ方式,Scenes/Title.unity · Header
+scene_title.08,새로 하기,New game,新しく始める,Scenes/Title.unity · SoloButton Label (싱글플레이)
+scene_title.09,방 만들기,Host,部屋を作る,Scenes/Title.unity · HostButton Label (멀티플레이)
+scene_title.10,초대 코드,Invite code,招待コード,Scenes/Title.unity · Placeholder
+scene_title.11,참가,Join,参加,Scenes/Title.unity · JoinButton Label (코드 입력 옆)
+scene_title.12,Steam 친구 초대는 Steam을 붙인 뒤에 생겨요,Steam friend invites come after Steam integration,Steamフレンド招待はSteam対応後に追加されます,Scenes/Title.unity · SteamNote
+scene_title.13,뒤로,Back,戻る,Scenes/Title.unity · Label
+scene_title.14,자리,Seat,席,Scenes/Title.unity · Label
+scene_title.16,나가기,Leave,退出,Scenes/Title.unity · Label
+scene_title.17,소리 크기,Volume,音量,Scenes/Title.unity · VolumeText
+scene_title.18,전체 화면,Fullscreen,フルスクリーン,Scenes/Title.unity · Label
+scene_title.19,해상도 · 전체 화면은 빌드한 게임에서 적용돼요,Resolution · fullscreen apply in the built game,解像度 · フルスクリーンはビルド版で適用されます,Scenes/Title.unity · Note
+scene_title.20,닫기,Close,閉じる,Scenes/Title.unity · Label
+scene_map.01,돈 0   옥구슬 0,Coins 0   Jade 0,葉銭 0   翡翠玉 0,Scenes/Map.unity · MoneyText
+scene_map.02,"빛나는 칸을 눌러 이동\n(1층이 아래, 보스가 맨 위)","Click a glowing node to move\n(Floor 1 at bottom, boss at top)",光るマスを押して移動\n(1階が下、ボスが一番上),Scenes/Map.unity · HelpText
+scene_map.03,휴식\n모두 체력 30% 회복,Rest\nAll heal 30% HP,休憩\n全員HPを30%回復,Scenes/Map.unity · Text
+scene_map.04,쉬기,Rest,休む,Scenes/Map.unity · Label
+scene_map.05,타이틀로,To title,タイトルへ,Scenes/Map.unity · Label
+scene_map.06,판 결과,Run result,ラン結果,Scenes/Map.unity · Text
+scene_map.07,덱 · 장비 보기,Deck · Gear,デッキ · 装備,Scenes/Map.unity · Label
+scene_map.08,상점,Shop,ショップ,Scenes/Map.unity · Title
+scene_map.09,돈 0,Coins 0,葉銭 0,Scenes/Map.unity · Money
+scene_map.10,이름,Name,名前,Scenes/Map.unity · Label
+scene_battle.01,1번째 바퀴,Round 1,ラウンド 1,Scenes/Battle.unity · RoundText
+scene_battle.02,에너지,Energy,エネルギー,Scenes/Battle.unity · EnergyText
+scene_battle.03,차례 끝,End turn,ターン終了,Scenes/Battle.unity · Label
+scene_battle.04,승리!,Victory!,勝利!,Scenes/Battle.unity · ResultText
+scene_battle.05,다시 싸우기,Retry,再戦,Scenes/Battle.unity · Label
+scene_battle.06,성적,Grade,評価,Scenes/Battle.unity · Header
+scene_battle.07,캐릭터마다 하나씩 고르거나 건너뛰세요,Pick one per character or skip,キャラクターごとに1つ選ぶか、スキップしてください,Scenes/Battle.unity · Guide
+scene_battle.08,건너뛰기,Skip,スキップ,Scenes/Battle.unity · Label
+scene_battle.09,지도로,To map,マップへ,Scenes/Battle.unity · Label
+prefab_cardview.01,카드 이름,Card name,カード名,Prefabs\UI\CardView.prefab · Name
+prefab_cardview.02,공격 · 선두,Attack · Front,攻撃 · 先頭,Prefabs\UI\CardView.prefab · Type
+prefab_cardview.03,효과,Effect,効果,Prefabs\UI\CardView.prefab · Body
+prefab_deckrowview.01,카드,Card,カード,Prefabs\UI\DeckRowView.prefab · Name
+prefab_deckrowview.02,버튼,Button,ボタン,Prefabs\UI\DeckRowView.prefab · Label
+prefab_mapnodeview.01,● 지금,● Now,● 現在,Prefabs\UI\MapNodeView.prefab · CurrentMark
+prefab_mapnodeview.02,일반,Battle,通常戦闘,Prefabs\UI\MapNodeView.prefab · Label
+prefab_shopitemview.01,종류,Type,種類,Prefabs\UI\ShopItemView.prefab · Kind
+prefab_shopitemview.02,돈 150,Coins 150,葉銭 150,Prefabs\UI\ShopItemView.prefab · Price
+prefab_shopitemview.03,팔림,Sold,売切,Prefabs\UI\ShopItemView.prefab · SoldMark
+prefab_unitview.01,▼ 차례,▼ Turn,▼ ターン,Prefabs\UI\UnitView.prefab · TurnMarker
+loading.01,불러오는 중…,Loading…,読み込み中…,SceneFade.cs 로딩 화면
+loading.tip.1,대상 카드는 들고 가서 대상 위에 놓아야 발동해요.,Targeted cards must be dragged onto a target to activate.,対象カードは対象の上までドラッグすると発動します。,SceneFade.cs 로딩 도움말 (Claude 초안 「임시」)
+loading.tip.2,선두 · 전체 · 무작위 카드는 손패 위로 더 꺼내야 발동해요.,"Front, All and Random cards must be dragged higher above your hand to activate.",先頭・全体・ランダムのカードは、手札より上に大きく引き出すと発動します。,SceneFade.cs 로딩 도움말
+loading.tip.3,효과 아이콘에 마우스를 올리면 설명이 나와요.,Hover over an effect icon to see its description.,効果アイコンにマウスを乗せると説明が表示されます。,SceneFade.cs 로딩 도움말
+loading.tip.4,에너지 칸의 노란색은 다음 차례에 더 받는 에너지예요.,Yellow slots on the Energy bar are extra Energy you gain next turn.,エネルギー欄の黄色は、次のターンに追加でもらえるエネルギーです。,SceneFade.cs 로딩 도움말
+loading.tip.5,속도가 같으면 아군이 먼저 움직여요.,"When Speed is tied, allies act first.",速度が同じなら、味方が先に行動します。,SceneFade.cs 로딩 도움말
+loading.tip.6,쓰러진 아군은 부활 카드로 다시 일으킬 수 있어요.,Downed allies can be brought back with revive cards.,ダウンした味方は復活カードで立ち上がらせることができます。,SceneFade.cs 로딩 도움말
+fx.intro.battle,전투 시작,Battle start,戦闘開始,BattleFx.cs 전투 시작 글자 (일반)
+fx.intro.elite,엘리트 전투,Elite battle,エリート戦,BattleFx.cs 전투 시작 글자
+fx.intro.boss,보스 전투,Boss battle,ボス戦,BattleFx.cs 전투 시작 글자
+lobby.owned,보유 중,Owned,所持中,LobbyScreen.cs
+lobby.locked,잠김 — 타이틀 [도감]에서 엽전 {1}으로 해금,Locked — unlock in [Codex] on the title screen for {1} Coins,ロック中 — タイトルの[図鑑]で葉銭 {1} で解放,LobbyScreen.cs
+card.upcoming,<size=40%>준비 중</size>,<size=40%>Coming soon</size>,<size=40%>準備中</size>,CharacterCardView.cs
+card.locked,<size=40%>잠김\n엽전 {0}</size>,<size=40%>Locked\n{0} Coins</size>,<size=40%>ロック中\n葉銭 {0}</size>,CharacterCardView.cs
+title.codex,도감,Codex,図鑑,TitleScreen 버튼
+codex.title,도감,Codex,図鑑,CodexScreen.cs
+codex.coins,엽전 {0},Coins {0},葉銭 {0},CodexScreen.cs
+codex.name,{0}  <size=60%><color=#888>{1}</color></size>,{0}  <size=60%><color=#888>{1}</color></size>,{0}  <size=60%><color=#888>{1}</color></size>,CodexScreen.cs
+codex.info,<b>{0}</b>\n<color=#666>{1}</color>,<b>{0}</b>\n<color=#666>{1}</color>,<b>{0}</b>\n<color=#666>{1}</color>,CodexScreen.cs
+codex.quote,<i>“{0}”</i>,<i>“{0}”</i>,<i>「{0}」</i>,CodexScreen.cs
+codex.play,<color=#555>전투: {0}</color>,<color=#555>Combat: {0}</color>,<color=#555>戦闘：{0}</color>,CodexScreen.cs
+codex.sinnaerim,신내림,Spirit Descent,神降ろし,CodexScreen.cs
+codex.sin_note,엽전으로 한 단계씩 올려요. 단계 값은 더하지 않고 그 값으로 바뀌어요.,Raise one level at a time with Coins. Level values don't stack; each level replaces the last.,葉銭で1段階ずつ上げます。段階の値は加算されず、その値に置き換わります。,CodexScreen.cs 신내림 쪽 아래 (해금한 캐릭터)
+codex.unlock,해금 — 엽전 {0},Unlock — {0} Coins,解放 — 葉銭 {0},CodexScreen.cs
+codex.unlocked,해금됨,Unlocked,解放済み,CodexScreen.cs
+codex.upcoming,준비 중,Coming soon,準備中,CodexScreen.cs
+codex.unlocked_msg,「{0}」 해금!,'{0}' unlocked!,「{0}」解放！,CodexScreen.cs
+codex.back,돌아가기,Back,戻る,CodexScreen.cs
+battle.equip_empty,[{0}] 없음,[{0}] None,[{0}] なし,EquipSlotView.cs
+battle.equip_tip,<b>[{0}] {1}</b> <size=80%>({2})</size>\n{3},<b>[{0}] {1}</b> <size=80%>({2})</size>\n{3},<b>[{0}] {1}</b> <size=80%>({2})</size>\n{3},EquipSlotView.cs
+battle.drawpile,남은 덱,Draw pile,山札,BattleScreen 뒤집힌 카드 아래
+codex.by_role,직업군,Role,職業,CodexScreen.cs
+codex.by_group,소속,Affiliation,所属,CodexScreen.cs
+status.rounds,\n남은 바퀴 {0},\nRounds left: {0},\n残り {0} ラウンド,UnitView.cs 효과 설명 끝 (기간이 있는 효과)
+status.fortify,<b>보강 {0}바퀴</b>\n방어도가 새 바퀴에도 사라지지 않아요.,<b>Fortify {0} rounds</b>\nBlock doesn't disappear at the start of a new round.,<b>補強 {0} ラウンド</b>\n新しいラウンドになってもブロックが消えません。,UnitView.cs 효과 아이콘 설명
+status.reflect,<b>반격 {0}바퀴</b>\n맞은 피해의 50%를 공격한 상대에게 되돌려줘요.,<b>Counter {0} rounds</b>\nReturns 50% of damage taken to the attacker.,<b>反撃 {0} ラウンド</b>\n受けたダメージの50%を攻撃した相手に返します。,UnitView.cs 효과 아이콘 설명 (50% 임시)
+status.lifesteal,<b>흡혈 {0}바퀴</b>\n깎은 체력만큼 회복해요. 방어도로 막힌 양은 회복하지 않아요.,<b>Lifesteal {0} rounds</b>\nHeals for HP dealt. Damage stopped by Block doesn't heal.,<b>吸血 {0} ラウンド</b>\n削ったHP分だけ回復します。ブロックで防がれた分は回復しません。,UnitView.cs 효과 아이콘 설명
+status.pierce,<b>저항 무시 {0}바퀴</b>\n상대의 저항을 무시하고 피해를 그대로 줘요.,<b>Pierce {0} rounds</b>\nIgnores the target's Resistance and deals full damage.,<b>耐性無視 {0} ラウンド</b>\n相手の耐性を無視してダメージをそのまま与えます。,UnitView.cs 효과 아이콘 설명
+status.guard,<b>대신 맞기 {0}바퀴</b>\n아군을 노린 적의 공격을 모두 대신 맞아요.,<b>Cover {0} rounds</b>\nTakes every enemy attack aimed at allies.,<b>身代わり {0} ラウンド</b>\n味方を狙った敵の攻撃をすべて代わりに受けます。,UnitView.cs 효과 아이콘 설명
+status.speed_up,<b>속도 +{0}</b>\n다음 바퀴 행동 순서가 빨라져요.{1},<b>Speed +{0}</b>\nActs earlier next round.{1},<b>速度 +{0}</b>\n次のラウンドの行動順が早くなります。{1},UnitView.cs 효과 아이콘 설명
+status.resist_up,<b>저항 +{0}%</b>\n저항 4종이 모두 올라가요.{1},<b>Resistance +{0}%</b>\nRaises all 4 Resistances.{1},<b>耐性 +{0}%</b>\n4種の耐性がすべて上がります。{1},UnitView.cs 효과 아이콘 설명
+status.status_resist,<b>상태이상 저항 {0}%</b>\n나쁜 효과에 걸리지 않을 확률이에요.{1},<b>Status Resist {0}%</b>\nChance to avoid negative effects.{1},<b>状態異常耐性 {0}%</b>\n悪い効果にかからない確率です。{1},UnitView.cs 효과 아이콘 설명
+status.bleed,<b>출혈 {0}</b>\n공격할 때마다 피해 {0}을 받고 1 줄어요.,"<b>Bleed {0}</b>\nTakes {0} damage each time it attacks, then decreases by 1.",<b>出血 {0}</b>\n攻撃するたびに {0} ダメージを受け、1減ります。,UnitView.cs 효과 아이콘 설명
+status.poison,<b>독 {0}</b>\n차례가 시작될 때 피해 {0}을 받고 1 줄어요.,"<b>Poison {0}</b>\nTakes {0} damage at the start of its turn, then decreases by 1.",<b>毒 {0}</b>\nターン開始時に {0} ダメージを受け、1減ります。,UnitView.cs 효과 아이콘 설명
+status.burn,<b>화상 {0}</b>\n차례가 끝날 때 피해 {0}을 받고 1 줄어요.,"<b>Burn {0}</b>\nTakes {0} damage at the end of its turn, then decreases by 1.",<b>火傷 {0}</b>\nターン終了時に {0} ダメージを受け、1減ります。,UnitView.cs 효과 아이콘 설명
+status.stun,<b>기절 {0}바퀴</b>\n속도가 0이 되어 맨 마지막에 행동해요.,<b>Stun {0} rounds</b>\nSpeed becomes 0; acts last.,<b>気絶 {0} ラウンド</b>\n速度が0になり、最後に行動します。,UnitView.cs 효과 아이콘 설명
+status.attack_seal,<b>공격 봉인 {0}바퀴</b>\n공격 카드를 쓸 수 없어요.,<b>Attack Seal {0} rounds</b>\nCannot play Attack cards.,<b>攻撃封印 {0} ラウンド</b>\n攻撃カードを使えません。,UnitView.cs 효과 아이콘 설명
+status.heal_seal,<b>회복 봉인 {0}바퀴</b>\n회복 · 재생 카드를 쓸 수 없어요.,<b>Heal Seal {0} rounds</b>\nCannot play heal or regeneration cards.,<b>回復封印 {0} ラウンド</b>\n回復・再生カードを使えません。,UnitView.cs 효과 아이콘 설명
+status.weak,<b>약화 {0}</b>\n주는 피해가 {0}×5% 줄어요. 바퀴마다 2씩 줄어요.,<b>Weak {0}</b>\nDamage dealt is reduced by {0}×5%. Decreases by 2 each round.,<b>弱体 {0}</b>\n与えるダメージが {0}×5% 減ります。ラウンドごとに2減ります。,UnitView.cs 효과 아이콘 설명 (수치 임시)
+status.vulnerable,<b>취약 {0}</b>\n저항 4종이 {0}×5% 내려가요. 바퀴마다 2씩 줄어요.,<b>Vulnerable {0}</b>\nAll 4 Resistances are lowered by {0}×5%. Decreases by 2 each round.,<b>脆弱 {0}</b>\n4種の耐性が {0}×5% 下がります。ラウンドごとに2減ります。,UnitView.cs 효과 아이콘 설명 (수치 임시)
+status.heal_down,<b>회복 감소 {0}</b>\n받는 회복이 {0}×5% 줄어요. 바퀴마다 2씩 줄어요.,<b>Heal Down {0}</b>\nHealing received is reduced by {0}×5%. Decreases by 2 each round.,<b>回復減少 {0}</b>\n受ける回復が {0}×5% 減ります。ラウンドごとに2減ります。,UnitView.cs 효과 아이콘 설명 (수치 임시)
+status.speed_down,<b>속도 -{0}</b>\n다음 바퀴 행동 순서가 늦어져요.{1},<b>Speed -{0}</b>\nActs later next round.{1},<b>速度 -{0}</b>\n次のラウンドの行動順が遅くなります。{1},UnitView.cs 효과 아이콘 설명
+status.magic_exposed,<b>마법 저항 무시 {0}바퀴</b>\n이 대상이 받는 마법 피해는 저항을 무시해요.,<b>Magic Exposed {0} rounds</b>\nMagic damage taken by this unit ignores Resistance.,<b>魔法耐性無視 {0} ラウンド</b>\nこの対象が受ける魔法ダメージは耐性を無視します。,UnitView.cs 효과 아이콘 설명
+status.contract,<b>계약 {0}바퀴</b>\n계약한 캐릭터가 이 대상을 때리면 깎은 체력만큼 회복해요.,"<b>Contract {0} rounds</b>\nWhen the contracted character hits this unit, they heal for HP dealt.",<b>契約 {0} ラウンド</b>\n契約したキャラクターがこの対象を攻撃すると、削ったHP分だけ回復します。,UnitView.cs 효과 아이콘 설명
+fxicon.fortify,강,Fo,固,UnitView.cs 효과 아이콘 글자
+fxicon.reflect,반,Co,反,UnitView.cs 효과 아이콘 글자
+fxicon.lifesteal,흡,Ls,吸,UnitView.cs 효과 아이콘 글자
+fxicon.pierce,무,Pi,貫,UnitView.cs 효과 아이콘 글자
+fxicon.guard,대,Cv,庇,UnitView.cs 효과 아이콘 글자
+fxicon.speed_up,빠,Sp,速,UnitView.cs 효과 아이콘 글자
+fxicon.resist_up,저,Rs,耐,UnitView.cs 효과 아이콘 글자
+fxicon.status_resist,면,Im,免,UnitView.cs 효과 아이콘 글자
+fxicon.bleed,혈,Bl,血,UnitView.cs 효과 아이콘 글자
+fxicon.poison,독,Ps,毒,UnitView.cs 효과 아이콘 글자
+fxicon.burn,화,Bu,火,UnitView.cs 효과 아이콘 글자
+fxicon.stun,절,St,絶,UnitView.cs 효과 아이콘 글자
+fxicon.attack_seal,봉,AS,封,UnitView.cs 효과 아이콘 글자
+fxicon.heal_seal,금,HS,禁,UnitView.cs 효과 아이콘 글자
+fxicon.weak,약,Wk,弱,UnitView.cs 효과 아이콘 글자
+fxicon.vulnerable,취,Vu,脆,UnitView.cs 효과 아이콘 글자
+fxicon.heal_down,감,HD,減,UnitView.cs 효과 아이콘 글자
+fxicon.speed_down,느,Sl,遅,UnitView.cs 효과 아이콘 글자
+fxicon.magic_exposed,노,Mx,露,UnitView.cs 효과 아이콘 글자
+fxicon.contract,계,Ct,契,UnitView.cs 효과 아이콘 글자
+fx.fortify,보강 {0},Fortify {0},補強 {0},BattleFx.cs 떠오르는 글
+fx.reflect,반격 {0},Counter {0},反撃 {0},BattleFx.cs 떠오르는 글
+fx.lifesteal,흡혈 {0},Lifesteal {0},吸血 {0},BattleFx.cs 떠오르는 글
+fx.pierce,저항 무시,Pierce,耐性無視,BattleFx.cs 떠오르는 글
+fx.guard,대신 맞기,Cover,身代わり,BattleFx.cs 떠오르는 글
+fx.speed_up,속도 +{0},Speed +{0},速度 +{0},BattleFx.cs 떠오르는 글
+fx.resist_up,저항 +{0}%,Resistance +{0}%,耐性 +{0}%,BattleFx.cs 떠오르는 글
+fx.status_resist,상태이상 저항 {0}%,Status Resist {0}%,状態異常耐性 {0}%,BattleFx.cs 떠오르는 글
+fx.bleed,출혈 {0},Bleed {0},出血 {0},BattleFx.cs 떠오르는 글
+fx.poison,독 {0},Poison {0},毒 {0},BattleFx.cs 떠오르는 글
+fx.burn,화상 {0},Burn {0},火傷 {0},BattleFx.cs 떠오르는 글
+fx.stun,기절,Stun,気絶,BattleFx.cs 떠오르는 글
+fx.attack_seal,공격 봉인,Attack Seal,攻撃封印,BattleFx.cs 떠오르는 글
+fx.heal_seal,회복 봉인,Heal Seal,回復封印,BattleFx.cs 떠오르는 글
+fx.weak,약화 {0},Weak {0},弱体 {0},BattleFx.cs 떠오르는 글
+fx.vulnerable,취약 {0},Vulnerable {0},脆弱 {0},BattleFx.cs 떠오르는 글
+fx.heal_down,회복 감소 {0},Heal Down {0},回復減少 {0},BattleFx.cs 떠오르는 글
+fx.speed_down,속도 -{0},Speed -{0},速度 -{0},BattleFx.cs 떠오르는 글
+fx.magic_exposed,마법 저항 무시,Magic Exposed,魔法耐性無視,BattleFx.cs 떠오르는 글
+fx.contract,계약,Contract,契約,BattleFx.cs 떠오르는 글
+fx.resisted,저항함,Resisted,抵抗,BattleFx.cs 떠오르는 글 (상태이상 저항으로 막음)
+fx.cleanse,정화,Cleanse,浄化,BattleFx.cs 떠오르는 글 (부정한 효과 제거)
+fx.sealed,봉인됨,Sealed,封印中,BattleFx.cs 떠오르는 글 (공격 봉인으로 행동 못 함)
+card.15,가장 강한 아군,Strongest ally,最も強い味方,CardView.cs
+card.16,가장 강한 적,Strongest enemy,最も強い敵,CardView.cs
+card.ult,궁극기,Ultimate,奥義,CardView.cs 궁극기 카드 종류 글
+unit.gauge,<size=85%>궁극기 {0}/{1}</size>,<size=85%>Ultimate {0}/{1}</size>,<size=85%>奥義 {0}/{1}</size>,UnitView.cs 아군 궁극기 게이지
+unit.gauge_full,<size=85%><color=#FFD24A>궁극기 {0}/{1} 준비!</color></size>,<size=85%><color=#FFD24A>Ultimate {0}/{1} Ready!</color></size>,<size=85%><color=#FFD24A>奥義 {0}/{1} 準備完了！</color></size>,UnitView.cs 아군 궁극기 게이지 (찼을 때)
+fx.combo,콤보! {0},Combo! {0},コンボ！ {0},BattleFx.cs 떠오르는 글 (콤보 이름)
+unit.beats,<size=85%><color=#E8B4A0> · 장단 {0}</color></size>,<size=85%><color=#E8B4A0> · Jangdan {0}</color></size>,<size=85%><color=#E8B4A0> · チャンダン {0}</color></size>,UnitView.cs 이번 차례에 이어 온 소리 (게이지 글 뒤)
+codex.page.0,소개,Profile,紹介,CodexScreen.cs 가운데 쪽 버튼
+codex.page.1,기술,Skills,技,CodexScreen.cs 가운데 쪽 버튼 (패시브 · 궁극기)
+codex.page.2,신내림,Spirit Descent,神降ろし,CodexScreen.cs 가운데 쪽 버튼
+codex.skill.passive,<size=115%><b>패시브 · {0}</b></size>,<size=115%><b>Passive · {0}</b></size>,<size=115%><b>パッシブ · {0}</b></size>,CodexScreen.cs 기술 쪽 제목
+codex.skill.ult,<size=115%><b>궁극기 · {0}</b></size>  <size=80%><color=#888>게이지 {1}</color></size>,<size=115%><b>Ultimate · {0}</b></size>  <size=80%><color=#888>Gauge {1}</color></size>,<size=115%><b>奥義 · {0}</b></size>  <size=80%><color=#888>ゲージ {1}</color></size>,CodexScreen.cs 기술 쪽 제목
+codex.skill.line,<size=85%>{0}단계</size>  {1},<size=85%>Lv. {0}</size>  {1},<size=85%>{0}段階</size>  {1},CodexScreen.cs 기술 쪽 단계마다 (지금 단계는 진하게)
+codex.skill.none,아직 기술이 없어요.,No skills yet.,まだ技がありません。,CodexScreen.cs
+codex.sin_locked,해금하면 신내림을 올릴 수 있어요.,Unlock this character to raise Spirit Descent.,解放すると神降ろしを上げられます。,CodexScreen.cs 신내림 쪽 아래 (잠긴 캐릭터)
+codex.sin_upcoming,준비 중인 캐릭터예요.,This character is coming soon.,準備中のキャラクターです。,CodexScreen.cs 신내림 쪽 아래 (준비 중)
+codex.shin.hp,체력,HP,HP,CodexScreen.cs 신내림 칸 이름
+codex.shin.attack,공격력,Attack,攻撃力,CodexScreen.cs 신내림 칸 이름 (물리 캐릭터)
+codex.shin.magic,마법력,Magic power,魔法力,CodexScreen.cs 신내림 칸 이름 (마법 캐릭터)
+codex.shin.speed,속도,Speed,速度,CodexScreen.cs 신내림 칸 이름
+codex.shin.energy,시작 에너지,Starting Energy,初期エネルギー,CodexScreen.cs 신내림 칸 이름
+codex.shin.resist,저항,Resistance,耐性,CodexScreen.cs 신내림 칸 이름
+codex.shin.block,시작 방어도,Starting Block,初期ブロック,CodexScreen.cs 신내림 칸 이름
+codex.shin.passive,패시브,Passive,パッシブ,CodexScreen.cs 신내림 칸 이름
+codex.shin.ult,궁극기,Ultimate,奥義,CodexScreen.cs 신내림 칸 이름
+codex.shin.v.hp,최대 체력 +{0},Max HP +{0},最大HP +{0},CodexScreen.cs 신내림 값
+codex.shin.v.power,+{0},+{0},+{0},CodexScreen.cs 신내림 값
+codex.shin.v.speed,속도 +{0},Speed +{0},速度 +{0},CodexScreen.cs 신내림 값
+codex.shin.v.energy,첫 차례 에너지 +{0},First-turn Energy +{0},最初のターンのエネルギー +{0},CodexScreen.cs 신내림 값
+codex.shin.v.resist,저항 +{0}%,Resistance +{0}%,耐性 +{0}%,CodexScreen.cs 신내림 값
+codex.shin.v.block,전투 시작 방어도 {0},Block {0} at battle start,戦闘開始時ブロック {0},CodexScreen.cs 신내림 값
+codex.shin.level,{0}단계,Lv. {0},{0}段階,CodexScreen.cs 신내림 값 (패시브 · 궁극기)
+codex.shin.none,없음,None,なし,CodexScreen.cs 신내림 값 (0단계)
+codex.shin.max,최대,Max,最大,CodexScreen.cs 신내림 (끝까지 올림)
+codex.shin.no_price,미정,TBD,未定,CodexScreen.cs 신내림 (가격이 비어 있음)
+codex.shin.buy,엽전 {0},{0} Coins,葉銭 {0},CodexScreen.cs 신내림 올리기 버튼
+codex.shin.row,<b>{0}</b>  <size=85%><color=#E8C27A>{1}/{2}</color></size>\n<size=85%><color=#D6CDBF>{3}  →  {4}</color></size>,<b>{0}</b>  <size=85%><color=#E8C27A>{1}/{2}</color></size>\n<size=85%><color=#D6CDBF>{3}  →  {4}</color></size>,<b>{0}</b>  <size=85%><color=#E8C27A>{1}/{2}</color></size>\n<size=85%><color=#D6CDBF>{3}  →  {4}</color></size>,CodexScreen.cs 신내림 줄: 이름 · 단계 · 지금 → 다음
+codex.shin_bought,「{0}」 {1}단계!,'{0}' Lv. {1}!,「{0}」{1}段階！,CodexScreen.cs 신내림 올렸을 때
+lobby.passive,<size=85%><b>패시브 · {0}</b> <size=80%><color=#888>{1}단계</color></size>\n<size=80%>{2}</size></size>,<size=85%><b>Passive · {0}</b> <size=80%><color=#888>Lv. {1}</color></size>\n<size=80%>{2}</size></size>,<size=85%><b>パッシブ · {0}</b> <size=80%><color=#888>{1}段階</color></size>\n<size=80%>{2}</size></size>,LobbyScreen.cs 설명 칸 패시브 (이 PC 신내림의 지금 단계만)
+lobby.ult,<size=85%><b>궁극기 · {0}</b> <size=80%><color=#888>{1}단계 · 게이지 {3}</color></size>\n<size=80%>{2}</size></size>,<size=85%><b>Ultimate · {0}</b> <size=80%><color=#888>Lv. {1} · Gauge {3}</color></size>\n<size=80%>{2}</size></size>,<size=85%><b>奥義 · {0}</b> <size=80%><color=#888>{1}段階 · ゲージ {3}</color></size>\n<size=80%>{2}</size></size>,LobbyScreen.cs 설명 칸 궁극기 (이 PC 신내림의 지금 단계만)
+combo.help_open,장단,Jangdan,チャンダン,BattleScreen.cs 장단 도움말 버튼 (꺼져 있을 때)
+combo.help_close,장단 닫기,Close,閉じる,BattleScreen.cs 장단 도움말 버튼 (켜져 있을 때)
+combo.help_title,<size=130%><b>장단 (콤보)</b></size>,<size=130%><b>Jangdan (Combo)</b></size>,<size=130%><b>チャンダン(コンボ)</b></size>,BattleScreen.cs 장단 도움말 제목
+combo.help_rule,카드를 뽑을 때 부적에 소리가 하나씩 붙어요. 한 차례 안에 아래 순서대로 카드를 내면 콤보!\n<color=#E8C27A>마지막 카드 수치 ×{0:0.#} · 궁극기 게이지 +2</color>. 궁극기 카드는 줄에 안 껴요.,Each card you draw gets a sound on its talisman. Play cards in the order below within one turn for a combo!\n<color=#E8C27A>Last card's value ×{0:0.#} · Ultimate gauge +2</color>. Ultimate cards don't count toward the sequence.,カードを引くと護符に音が1つずつ付きます。1ターン内に下の順番でカードを出せばコンボ！\n<color=#E8C27A>最後のカードの数値 ×{0:0.#} · 奥義ゲージ +2</color>。奥義カードは並びに含まれません。,BattleScreen.cs 장단 도움말 규칙
+combo.help_sounds,<b>소리</b>  {0},<b>Sounds</b>  {0},<b>音</b>  {0},BattleScreen.cs 장단 도움말 소리 확률
+combo.help_row,<b>{0}</b>   {1},<b>{0}</b>   {1},<b>{0}</b>   {1},BattleScreen.cs 장단 도움말 콤보 한 줄 (이미 맞은 소리는 줄 긋기 · 다음 소리는 금색)
+combo.help_now,<color=#E8B4A0>{0}의 이번 차례 장단: {1}</color>,<color=#E8B4A0>{0}'s Jangdan this turn: {1}</color>,<color=#E8B4A0>{0}の今ターンのチャンダン：{1}</color>,BattleScreen.cs 장단 도움말 아래 (지금 차례 아군)
+settings.title,설정,Settings,設定,SettingsScreen.cs 제목
+settings.tab.0,그래픽,Graphics,グラフィック,SettingsScreen.cs 탭
+settings.tab.1,사운드,Sound,サウンド,SettingsScreen.cs 탭
+settings.tab.2,게임플레이,Gameplay,ゲームプレイ,SettingsScreen.cs 탭
+settings.tab.3,기타,Other,その他,SettingsScreen.cs 탭
+settings.row.screen,화면 모드,Display mode,画面モード,SettingsScreen.cs 그래픽
+settings.row.resolution,해상도,Resolution,解像度,SettingsScreen.cs 그래픽
+settings.row.vsync,수직 동기화,V-Sync,垂直同期,SettingsScreen.cs 그래픽
+settings.row.fps,최대 프레임,Max frame rate,最大フレームレート,SettingsScreen.cs 그래픽 (수직 동기화를 끄면 씀)
+settings.row.shake,화면 흔들림,Screen shake,画面の揺れ,SettingsScreen.cs 그래픽 (세게 맞을 때 흔들림 · 멈춤)
+settings.row.master,전체 소리,Master volume,全体音量,SettingsScreen.cs 사운드
+settings.row.music,배경음악,Music,BGM,SettingsScreen.cs 사운드
+settings.row.sfx,효과음,Sound effects,効果音,SettingsScreen.cs 사운드
+settings.row.mute,음소거,Mute,ミュート,SettingsScreen.cs 사운드
+settings.row.combo_help,전투 시작 때 장단 도움말,Jangdan help at battle start,戦闘開始時にチャンダンのヘルプ,SettingsScreen.cs 게임플레이
+settings.row.numbers,피해 숫자 표시,Show damage numbers,ダメージ数値表示,SettingsScreen.cs 게임플레이
+settings.row.keys,키 설정,Key bindings,キー設定,SettingsScreen.cs 게임플레이
+settings.row.language,언어,Language,言語,SettingsScreen.cs 기타
+settings.row.version,버전,Version,バージョン,SettingsScreen.cs 기타
+settings.on,켬,On,オン,SettingsScreen.cs
+settings.off,끔,Off,オフ,SettingsScreen.cs
+settings.fullscreen,전체 화면,Fullscreen,フルスクリーン,SettingsScreen.cs 화면 모드
+settings.windowed,창 모드,Windowed,ウィンドウ,SettingsScreen.cs 화면 모드
+settings.fps_none,제한 없음,Unlimited,無制限,SettingsScreen.cs 최대 프레임
+settings.lang_ko,한국어,한국어,한국어,SettingsScreen.cs 언어 (지금은 한국어만)
+settings.graphics_note,<color=#9A9AA6>화면 모드 · 해상도는 빌드한 게임에서 적용돼요. 수직 동기화를 켜면 최대 프레임은 모니터에 맞춰요.</color>,"<color=#9A9AA6>Display mode and resolution apply in the built game. With V-Sync on, max frame rate matches your monitor.</color>",<color=#9A9AA6>画面モード・解像度はビルドしたゲームで適用されます。垂直同期をオンにすると、最大フレームレートはモニターに合わせます。</color>,SettingsScreen.cs 그래픽 아래 설명
+settings.sound_note,<color=#9A9AA6>배경음악 · 효과음은 소리가 들어가면 적용돼요.</color>,<color=#9A9AA6>Music and sound effects will apply once audio is added.</color>,<color=#9A9AA6>BGM・効果音はサウンドが追加されると適用されます。</color>,SettingsScreen.cs 사운드 아래 설명
+settings.keys_soon,<color=#9A9AA6>준비 중</color>,<color=#9A9AA6>Coming soon</color>,<color=#9A9AA6>準備中</color>,SettingsScreen.cs 키 설정 (나중에)
+settings.reset,초기화,Reset,初期化,SettingsScreen.cs 기타 버튼
+settings.reset_confirm,한 번 더 누르면 초기화,Press again to reset,もう一度押すと初期化,SettingsScreen.cs 기타 (2초 안에)
+settings.close,닫기,Close,閉じる,SettingsScreen.cs
+settings.row.reset,설정 초기화,Reset settings,設定の初期化,SettingsScreen.cs 기타
+settings.misc_note,<color=#9A9AA6>설정만 처음 값으로 돌아가요. 엽전 · 해금 · 신내림 · 저장한 판은 그대로예요.</color>,"<color=#9A9AA6>Only settings return to defaults. Coins, unlocks, Spirit Descent and saved runs are kept.</color>",<color=#9A9AA6>設定だけが初期値に戻ります。葉銭・解放・神降ろし・保存したランはそのままです。</color>,SettingsScreen.cs 기타 아래 설명
+map.legend.title,칸 종류,Node types,マスの種類,MapScreen.cs 지도 옆 표 제목
+map.legend.0,일반 전투,Battle,通常戦闘,MapScreen.cs 표
+map.legend.1,엘리트\n<size=75%><color=#B8B0A8>강한 적 · 좋은 보상 (피할 수 있음)</color></size>,Elite\n<size=75%><color=#B8B0A8>Strong enemies · better rewards (avoidable)</color></size>,エリート\n<size=75%><color=#B8B0A8>強い敵・良い報酬(回避可能)</color></size>,MapScreen.cs 표
+map.legend.2,보스\n<size=75%><color=#B8B0A8>1장 마지막</color></size>,Boss\n<size=75%><color=#B8B0A8>End of Act 1</color></size>,ボス\n<size=75%><color=#B8B0A8>第1章の最後</color></size>,MapScreen.cs 표
+map.legend.3,카드 상점\n<size=75%><color=#B8B0A8>카드 사기 · 팔기 · 강화</color></size>,Card shop\n<size=75%><color=#B8B0A8>Buy · sell · upgrade cards</color></size>,カードショップ\n<size=75%><color=#B8B0A8>カードの購入・売却・強化</color></size>,MapScreen.cs 표
+map.legend.4,장비 상점\n<size=75%><color=#B8B0A8>장비 사기 · 팔기</color></size>,Equipment shop\n<size=75%><color=#B8B0A8>Buy · sell equipment</color></size>,装備ショップ\n<size=75%><color=#B8B0A8>装備の購入・売却</color></size>,MapScreen.cs 표
+map.legend.5,휴식\n<size=75%><color=#B8B0A8>체력 30% 회복</color></size>,Rest\n<size=75%><color=#B8B0A8>Heal 30% HP</color></size>,休憩\n<size=75%><color=#B8B0A8>HPを30%回復</color></size>,MapScreen.cs 표
+scene_title.21,싱글플레이,Single player,シングルプレイ,Scenes/Title.unity · SoloBox 제목
+scene_title.22,멀티플레이,Multiplayer,マルチプレイ,Scenes/Title.unity · MultiBox 제목
+title.new_confirm,한 번 더 누르면 새로 시작,Press again to start new,もう一度押すと新しく開始,TitleScreen.cs [새로 하기] 확인 (3초 안에)
+title.new_warn,저장한 판이 지워져요. [새로 하기]를 한 번 더 누르면 새로 시작해요.,Your saved run will be deleted. Press [New game] again to start over.,保存したランが消えます。[ニューゲーム]をもう一度押すと新しく始めます。,TitleScreen.cs
+shop.tab_buy,사기,Buy,購入,ShopScreen.cs 탭
+shop.tab_sell_card,내 덱 (팔기 · 강화),My deck (sell · upgrade),自分のデッキ(売却・強化),ShopScreen.cs 탭
+shop.tab_sell_equip,내 장비 (팔기 · 등급 올리기),My gear (sell · upgrade),自分の装備(売却・等級上げ),ShopScreen.cs 탭
+shop.greet_card,어서 오게.\n좋은 부적 있다오.,"Welcome, dearie.\nI've fine talismans here.",いらっしゃい。\nいい護符があるよ。,ShopKeeperView.cs 할머니 말풍선 (임시)
+shop.greet_equip,좋은 물건 있소!,Got good stuff here!,いい品があるぜ！,ShopKeeperView.cs 아저씨 말풍선 (임시)
+shop.talk_card.1,"아이고, 늙은이 그리 콕콕 찌르지 마시게.","Oh my, don't go poking an old woman like that.",あれまあ、年寄りをそうつつかんでおくれ。,"ShopKeeperView.cs 할머니를 누르면 (이스터에그, 임시)"
+shop.talk_card.2,이 붉은 건 물감이 아니라\n경면주사라오. 귀한 거여.,"This red's not paint, dearie,\nit's cinnabar. Precious stuff.",この赤いのは絵の具じゃなくて\n辰砂だよ。貴重なもんさ。,"ShopKeeperView.cs 할머니를 누르면 (이스터에그, 임시)"
+shop.talk_card.3,이 붓으로 쓴 부적은\n귀신도 읽고 줄행랑친다네.,A talisman from this brush—\nghosts read it and run for their lives.,この筆で書いた護符はね、\n幽霊も読んだら逃げ出すのさ。,"ShopKeeperView.cs 할머니를 누르면 (이스터에그, 임시)"
+shop.talk_card.4,부적은 정성이여.\n한 장 쓰는 데 밤을 꼬박 샌다오.,Talismans take devotion.\nI stay up all night for just one.,護符は真心だよ。\n一枚書くのに夜通しかかるんだ。,"ShopKeeperView.cs 할머니를 누르면 (이스터에그, 임시)"
+shop.talk_card.5,"살 거면 사고, 안 살 거면\n덱이나 좀 추리게.","Buy if you're buying. If not,\nat least go trim your deck.",買うなら買う、買わないなら\nデッキでも整理しておいで。,"ShopKeeperView.cs 할머니를 누르면 (이스터에그, 임시)"
+shop.talk_equip.1,"허허, 지게 건드리지 마시오!\n다 쏟아지오!","Hey, hands off the A-frame!\nIt'll all spill out!",おいおい、背負子に触るな！\n全部こぼれちまう！,"ShopKeeperView.cs 아저씨를 누르면 (이스터에그, 임시)"
+shop.talk_equip.2,팔도를 다 돌았지만\n이만한 물건은 없소.,I've walked all eight provinces\nand never seen goods like these.,八道を全部回ったが\nこれほどの品はねえぞ。,"ShopKeeperView.cs 아저씨를 누르면 (이스터에그, 임시)"
+shop.talk_equip.3,주판알은 거짓말을 안 하오.\n값은 못 깎소!,The abacus never lies.\nNo haggling!,そろばんは嘘をつかねえ。\n値切りはなしだ！,"ShopKeeperView.cs 아저씨를 누르면 (이스터에그, 임시)"
+shop.talk_equip.4,오색천이 휘날리면\n좋은 장이 선다는 뜻이오.,"When the five-color cloth flies,\nit means a good market's open.",五色布がはためいたら\nいい市が立つって印さ。,"ShopKeeperView.cs 아저씨를 누르면 (이스터에그, 임시)"
+shop.talk_equip.5,귀신 베는 칼도\n귀신 막는 갑옷도 다 있소.,"Swords that cut ghosts,\narmor that stops 'em—got it all.",幽霊を斬る刀も\n幽霊を防ぐ鎧も全部あるぜ。,"ShopKeeperView.cs 아저씨를 누르면 (이스터에그, 임시)"

@@ -70,16 +70,16 @@ namespace Mudang.UI.Map
             var lines = new List<(string name, string detail, (string, Action)[] acts)>();
             foreach (EquipSlot slot in Enum.GetValues(typeof(EquipSlot)))
             {
-                if (!m.Equipment.TryGetValue(slot, out var e)) { lines.Add((Texts.T("decklist.03", Korean.Name(slot)), "", new (string, Action)[0])); continue; }
+                if (!m.Equipment.TryGetValue(slot, out var e)) { lines.Add((Texts.T("decklist.03", Texts.Tr(Korean.Name(slot))), "", new (string, Action)[0])); continue; }
                 var eacts = new List<(string, Action)>();
                 if (mode == DeckListMode.EquipShop && mine)
                 {
                     eacts.Add((Texts.T("decklist.04", run.EquipSellPrice(e)), () => RunSession.Do(RunCommand.SellEquipment(mi, (int)slot))));
                     if (e.Next != null)
-                        eacts.Add((Texts.T("decklist.06", Korean.Name(e.Next.Grade), run.EquipUpgradePrice(e)), () => RunSession.Do(RunCommand.UpgradeEquipment(mi, (int)slot))));
+                        eacts.Add((Texts.T("decklist.06", Texts.Tr(Korean.Name(e.Next.Grade)), run.EquipUpgradePrice(e)), () => RunSession.Do(RunCommand.UpgradeEquipment(mi, (int)slot))));
                 }
                 var acts = eacts.ToArray();
-                lines.Add(($"[{Korean.Name(slot)}] {e.Name} ({Korean.Name(e.Grade)})", Fill(e.Text, e.N, e.M), acts));
+                lines.Add(($"[{Texts.Tr(Korean.Name(slot))}] {e.Name} ({Texts.Tr(Korean.Name(e.Grade))})", Fill(e.Text, e.N, e.M), acts));
             }
             for (int i = 0; i < m.Deck.Count; i++)
             {

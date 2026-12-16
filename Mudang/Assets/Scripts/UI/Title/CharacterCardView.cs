@@ -40,7 +40,7 @@ namespace Mudang.UI.Title
             frame.color = RoleColor(d.Role);
             Plate(true);
             nameText.text = d.Name;
-            roleText.text = Korean.Name(d.Role);
+            roleText.text = Texts.Tr(Korean.Name(d.Role));
             markText.text = sp != null ? "" : d.Name;
             Lock(false);
         }
@@ -57,7 +57,7 @@ namespace Mudang.UI.Title
             frame.color = RoleColor(role);
             Plate(true);
             nameText.text = name;
-            roleText.text = Korean.Name(role);
+            roleText.text = Texts.Tr(Korean.Name(role));
             markText.text = sp != null ? Texts.T("card.upcoming") : "?";
             Lock(false);
         }

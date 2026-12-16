@@ -141,7 +141,7 @@ namespace Mudang.UI.Battle
         /// <summary>동그라미 안 글: 3글자 이상(더러러러)은 반씩 두 줄로 — 글자가 덜 작아짐. 자동 크기라 밖으로 안 나감.</summary>
         public static string SoundLabel(string name)
         {
-            if (string.IsNullOrEmpty(name) || name.Length < 3) return name;
+            if (string.IsNullOrEmpty(name) || name.Length < 3 || !System.Text.RegularExpressions.Regex.IsMatch(name, "^[가-힣]+$")) return name;   // 한글만 나눔 (영어 · 일본어는 자동 크기)
             int half = (name.Length + 1) / 2;
             return name.Substring(0, half) + "\n" + name.Substring(half);
         }
@@ -149,9 +149,16 @@ namespace Mudang.UI.Battle
         /// <summary>효과문의 N · M 자리에 실제 숫자를 넣는다.</summary>
         public static string FillNumbers(CardDef d)
         {
-            var s = d.Text;
-            if (d.N != null) s = s.Replace("N", d.N.Value.ToString());
-            if (d.M != null) s = s.Replace("M", d.M.Value.ToString());
+            return FillNumbers(d.Text, d.N, d.M);
+        }
+
+        /// <summary>글을 고른 언어로 바꾸고 N · M 자리에 숫자. 영어 낱말 속 N · M (None 등)은 건드리지 않음.</summary>
+        public static string FillNumbers(string text, int? n, int? m)
+        {
+            var s = Texts.Tr(text);
+            if (string.IsNullOrEmpty(s)) return s;
+            if (n != null) s = System.Text.RegularExpressions.Regex.Replace(s, "(?<![A-Za-z])N(?![A-Za-z])", n.Value.ToString());
+            if (m != null) s = System.Text.RegularExpressions.Regex.Replace(s, "(?<![A-Za-z])M(?![A-Za-z])", m.Value.ToString());
             return s;
         }
 

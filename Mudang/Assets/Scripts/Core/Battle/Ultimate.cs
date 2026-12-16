@@ -29,7 +29,7 @@ namespace Mudang.Core.Battle
             if (a.Ult == null || amount <= 0 || a.Downed) return;
             int before = a.Gauge;
             a.Gauge = Math.Min(a.GaugeMax, a.Gauge + amount);
-            if (a.Gauge > before) Log.Add($"  {a.Name}: 궁극기 게이지 {a.Gauge}/{a.GaugeMax}");
+            if (a.Gauge > before) Log.Add(L.F("  {0}: 궁극기 게이지 {1}/{2}", a.Name, a.Gauge, a.GaugeMax));
             if (CurrentActor == a) OfferUltimate(a);
         }
 
@@ -38,7 +38,7 @@ namespace Mudang.Core.Battle
         {
             if (!a.GaugeFull || a.Downed || a.Hand.Any(c => c.Def.IsUltimate)) return;
             a.Hand.Add(new CardInstance(nextCardId++, a.Ult.Card));
-            Log.Add($"  {a.Name}: 궁극기 「{a.Ult.Name}」 준비됨");
+            Log.Add(L.F("  {0}: 궁극기 「{1}」 준비됨", a.Name, a.Ult.Name));
         }
 
         /// <summary>피해 하나가 들어갈 때: 게이지 몫 기록.</summary>

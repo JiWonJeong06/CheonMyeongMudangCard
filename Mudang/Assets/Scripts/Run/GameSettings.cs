@@ -16,6 +16,7 @@ namespace Mudang.Run
         const string VSyncKey = "settings.vsync", FpsKey = "settings.fps", ShakeKey = "settings.shake";
         const string MusicKey = "settings.music", SfxKey = "settings.sfx", MuteKey = "settings.mute";
         const string ComboHelpKey = "settings.combo_help", NumbersKey = "settings.numbers";
+        const string LanguageKey = "settings.language";
 
         public static event System.Action Changed;
 
@@ -94,6 +95,14 @@ namespace Mudang.Run
 
         // ---------- 기타 ----------
         /// <summary>설정만 처음 값으로 (엽전 · 해금 · 신내림 · 저장한 판은 그대로).</summary>
+        // ---------- 기타 ----------
+        /// <summary>언어 (2026-12-16 정지원): 0 한국어 · 1 English · 2 日本語. 설정 초기화해도 그대로 둠.</summary>
+        public static int Language
+        {
+            get => Mathf.Clamp(PlayerPrefs.GetInt(LanguageKey, 0), 0, 2);
+            set => SetInt(LanguageKey, Mathf.Clamp(value, 0, 2));
+        }
+
         public static void ResetAll()
         {
             foreach (var k in new[] { VolumeKey, FullscreenKey, ResolutionKey, VSyncKey, FpsKey, ShakeKey, MusicKey, SfxKey, MuteKey, ComboHelpKey, NumbersKey })

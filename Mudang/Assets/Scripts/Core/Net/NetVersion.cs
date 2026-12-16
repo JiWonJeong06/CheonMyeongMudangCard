@@ -15,11 +15,11 @@ namespace Mudang.Core.Net
         /// <summary>문제없으면 null, 아니면 손님에게 보여 줄 이유.</summary>
         public static string Check(string payload, string hostAppVersion)
         {
-            if (string.IsNullOrEmpty(payload)) return "게임 정보가 없는 접속이에요.";
+            if (string.IsNullOrEmpty(payload)) return L.T("게임 정보가 없는 접속이에요.");
             var parts = payload.Split('|');
-            if (parts.Length != 3 || parts[0] != Game) return "천명 : 무당 접속이 아니에요.";
+            if (parts.Length != 3 || parts[0] != Game) return L.T("천명 : 무당 접속이 아니에요.");
             if (parts[1] != hostAppVersion || parts[2] != Protocol.ToString())
-                return $"게임 버전이 달라요. (방장 {hostAppVersion}, 내 버전 {parts[1]}) 같은 버전으로 맞춰 주세요.";
+                return L.F("게임 버전이 달라요. (방장 {0}, 내 버전 {1}) 같은 버전으로 맞춰 주세요.", hostAppVersion, parts[1]);
             return null;
         }
     }

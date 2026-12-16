@@ -227,7 +227,7 @@ namespace Mudang.UI.Title
             for (int i = 0; i < tabButtons.Length; i++)
             {
                 tabButtons[i].image.color = i == tab ? tabOn : tabOff;
-                tabLabels[i].text = i == 0 ? Texts.T("lobby.tab_all") : i <= 3 ? Korean.Name((ClassRole)(i - 1)) : HeroInfo.Groups[i - 4];
+                tabLabels[i].text = i == 0 ? Texts.T("lobby.tab_all") : i <= 3 ? Texts.Tr(Korean.Name((ClassRole)(i - 1))) : Texts.Tr(HeroInfo.Groups[i - 4]);
             }
             if (roleGroupLabel != null) roleGroupLabel.text = Texts.T("codex.by_role");
             if (storyGroupLabel != null) storyGroupLabel.text = Texts.T("codex.by_group");
@@ -246,7 +246,7 @@ namespace Mudang.UI.Title
             var info = Find(selected);
             if (info == null) return;
             bool unlocked = !info.Upcoming && MetaStore.IsUnlocked(info.Id);
-            nameText.text = Texts.T("codex.name", info.Name, Korean.Name(info.Role) + (info.Kind.HasValue ? " · " + Korean.Name(info.Kind.Value) : "") + " · " + info.Group);
+            nameText.text = Texts.T("codex.name", info.Name, Texts.Tr(Korean.Name(info.Role)) + (info.Kind.HasValue ? " · " + Texts.Tr(Korean.Name(info.Kind.Value)) : "") + " · " + Texts.Tr(info.Group));
             var lines = string.IsNullOrEmpty(info.Profile) ? $"<b>{info.Title}</b>" : Texts.T("codex.info", info.Title, info.Profile);
             if (!string.IsNullOrEmpty(info.Quote)) lines += "\n\n" + Texts.T("codex.quote", info.Quote);
             lines += "\n\n" + info.Story;

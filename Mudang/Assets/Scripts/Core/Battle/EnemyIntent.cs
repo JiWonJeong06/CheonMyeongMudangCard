@@ -35,6 +35,6 @@ namespace Mudang.Core.Battle
     {
         public static int TempDamage(EnemyUnit e) => 5 + e.MaxHp / 10;
 
-        public static EnemyIntent Choose(EnemyUnit e) => EnemyIntent.Attack("기본 공격", EnemyTarget.Front, TempDamage(e));
+        public static EnemyIntent Choose(EnemyUnit e) => EnemyIntent.Attack(L.T("기본 공격"), EnemyTarget.Front, TempDamage(e));
     }
 }

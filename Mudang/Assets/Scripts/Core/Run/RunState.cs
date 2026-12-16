@@ -90,7 +90,7 @@ namespace Mudang.Core.Run
             }
             Map = MapGenerator.Generate(db, Rng);
             RunId = (Guid.NewGuid().GetHashCode() & int.MaxValue) | 1;
-            Log.Add("판 시작");
+            Log.Add(L.T("판 시작"));
         }
 
         // ================= 지도 =================
@@ -106,9 +106,9 @@ namespace Mudang.Core.Run
         /// <summary>칸을 고름. 멀티에서는 투표 결과(동률이면 방장)를 넣는다.</summary>
         public string Choose(int nodeId)
         {
-            if (Phase != RunPhase.ChooseNode) return "지금은 칸을 고를 때가 아님";
+            if (Phase != RunPhase.ChooseNode) return L.T("지금은 칸을 고를 때가 아님");
             var node = Choices().FirstOrDefault(n => n.Id == nodeId);
-            if (node == null) return "갈 수 없는 칸";
+            if (node == null) return L.T("갈 수 없는 칸");
             Current = node;
             Visited.Add(node.Id);
             Log.Add($"{node}");
@@ -178,8 +178,8 @@ namespace Mudang.Core.Run
         /// <summary>끝난 전투를 판에 반영: 체력, 옥구슬 · 오색천 · 엽전, 보상 만들기.</summary>
         public string FinishBattle(BattleCore battle)
         {
-            if (Phase != RunPhase.Battle) return "전투 중이 아님";
-            if (battle.State == BattleState.Running) return "전투가 아직 안 끝남";
+            if (Phase != RunPhase.Battle) return L.T("전투 중이 아님");
+            if (battle.State == BattleState.Running) return L.T("전투가 아직 안 끝남");
 
             foreach (var m in Party)
             {
@@ -190,7 +190,7 @@ namespace Mudang.Core.Run
             if (battle.State == BattleState.Lost)
             {
                 Phase = RunPhase.Lost;
-                Log.Add("전멸 — 판 끝");
+                Log.Add(L.T("전멸 — 판 끝"));
                 return null;
             }
 
@@ -208,7 +208,7 @@ namespace Mudang.Core.Run
             {
                 Coins += Db.Setting("엽전_클리어", 100);
                 Phase = RunPhase.Won;
-                Log.Add("보스 처치 — 판 클리어!");
+                Log.Add(L.T("보스 처치 — 판 클리어!"));
                 return null;
             }
 
@@ -227,7 +227,7 @@ namespace Mudang.Core.Run
                 Reward.Options.Add(o);
                 Reward.Done.Add(false);
             }
-            Log.Add($"승리: 성적 {grade}, 옥구슬 +{jade}" + (stolen > 0 ? $" (도둑맞음 -{stolen})" : "") + $", 오색천 +{cloth}, 엽전 +{coins}");
+            Log.Add(L.F("승리: 성적 {0}, 옥구슬 +{1}", grade, jade) + (stolen > 0 ? L.F(" (도둑맞음 -{0})", stolen) : "") + L.F(", 오색천 +{0}, 엽전 +{1}", cloth, coins));
             Phase = RunPhase.Reward;
             return null;
         }
@@ -289,11 +289,11 @@ namespace Mudang.Core.Run
         /// <summary>보상 고르기. optionIndex = -1이면 건너뛰기.</summary>
         public string TakeReward(int memberIndex, int optionIndex)
         {
-            if (Phase != RunPhase.Reward) return "지금은 보상을 고를 때가 아님";
-            if (memberIndex < 0 || memberIndex >= Party.Count) return "없는 캐릭터";
-            if (Reward.Done[memberIndex]) return "이미 골랐음";
+            if (Phase != RunPhase.Reward) return L.T("지금은 보상을 고를 때가 아님");
+            if (memberIndex < 0 || memberIndex >= Party.Count) return L.T("없는 캐릭터");
+            if (Reward.Done[memberIndex]) return L.T("이미 골랐음");
             var options = Reward.Options[memberIndex];
-            if (optionIndex < -1 || optionIndex >= options.Count) return "없는 보상";
+            if (optionIndex < -1 || optionIndex >= options.Count) return L.T("없는 보상");
 
             var m = Party[memberIndex];
             if (optionIndex >= 0)
@@ -301,9 +301,9 @@ namespace Mudang.Core.Run
                 var o = options[optionIndex];
                 if (o.Card != null) m.Deck.Add(o.Card.Id);
                 else Equip(m, o.Equipment); // 같은 종류는 교체
-                Log.Add($"{m.Def.Name}: 보상 「{o.Name}」");
+                Log.Add(L.F("{0}: 보상 「{1}」", m.Def.Name, o.Name));
             }
-            else Log.Add($"{m.Def.Name}: 보상 건너뜀");
+            else Log.Add(L.F("{0}: 보상 건너뜀", m.Def.Name));
             Reward.Done[memberIndex] = true;
             if (Reward.AllDone) { Reward = null; Phase = RunPhase.ChooseNode; }
             return null;
@@ -314,17 +314,17 @@ namespace Mudang.Core.Run
         /// <summary>휴식: 체력 30% 회복만 (쓰러진 사람은 없음: 전투에서 이기면 부활하므로).</summary>
         public string Rest()
         {
-            if (Phase != RunPhase.Rest) return "휴식 칸이 아님";
+            if (Phase != RunPhase.Rest) return L.T("휴식 칸이 아님");
             int pct = Db.Setting("휴식_회복", 30);
             foreach (var m in Party) m.Hp = Math.Min(m.MaxHp, m.Hp + BattleCore.Percent(m.MaxHp, pct));
-            Log.Add($"휴식: 체력 {pct}% 회복");
+            Log.Add(L.F("휴식: 체력 {0}% 회복", pct));
             Phase = RunPhase.ChooseNode;
             return null;
         }
 
         public string LeaveShop()
         {
-            if (Phase != RunPhase.Shop) return "상점이 아님";
+            if (Phase != RunPhase.Shop) return L.T("상점이 아님");
             Shop = null;
             Phase = RunPhase.ChooseNode;
             return null;

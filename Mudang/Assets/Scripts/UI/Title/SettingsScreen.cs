@@ -92,7 +92,11 @@ namespace Mudang.UI.Title
             Flip(comboHelp, () => GameSettings.ComboHelpAtStart = !GameSettings.ComboHelpAtStart);
             Flip(numbers, () => GameSettings.DamageNumbers = !GameSettings.DamageNumbers);
 
-            if (language != null) { language.prev.interactable = false; language.next.interactable = false; }   // 한국어만
+            if (language != null)   // 언어 (2026-12-16 정지원: 한국어 · English · 日本語) → 바꾸면 화면을 새로 그림
+            {
+                language.prev.onClick.AddListener(() => Texts.SetLanguage((Texts.Language + 2) % 3));
+                language.next.onClick.AddListener(() => Texts.SetLanguage((Texts.Language + 1) % 3));
+            }
             if (resetButton != null) resetButton.onClick.AddListener(OnReset);
             if (closeButton != null) closeButton.onClick.AddListener(() => gameObject.SetActive(false));
         }
@@ -186,7 +190,7 @@ namespace Mudang.UI.Title
             if (keysText != null) keysText.text = Texts.T("settings.keys_soon");
 
             // 기타
-            Set(language, Texts.T("settings.lang_ko"));
+            Set(language, Texts.LanguageNames[Texts.Language]);
             if (versionText != null) versionText.text = Application.version;
             if (resetLabel != null) resetLabel.text = Texts.T(resetArmedUntil > 0 ? "settings.reset_confirm" : "settings.reset");
             if (closeLabel != null) closeLabel.text = Texts.T("settings.close");

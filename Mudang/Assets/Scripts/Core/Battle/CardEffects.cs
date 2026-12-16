@@ -349,7 +349,7 @@ namespace Mudang.Core.Battle
             t.Downed = false;
             t.Hp = Math.Max(1, Percent(t.MaxHp, percent));
             t.Block = 0; t.Shield = 0;
-            Log.Add($"  {t.Name} 부활 (체력 {t.Hp})");
+            Log.Add(L.F("  {0} 부활 (체력 {1})", t.Name, t.Hp));
             EmitRevive(t);
         }
 
@@ -361,9 +361,9 @@ namespace Mudang.Core.Battle
                 var ally = (AllyUnit)t;
                 switch (Rng.Next(3))
                 {
-                    case 0: ally.AddPower(ally.Kind, power); Log.Add($"  운세: {ally.Name} 힘 +{power}"); break;
-                    case 1: Draw(ally, 2); Log.Add($"  운세: {ally.Name} 카드 2장"); break;
-                    default: ally.Block += block; Log.Add($"  운세: {ally.Name} 방어도 +{block}"); break;
+                    case 0: ally.AddPower(ally.Kind, power); Log.Add(L.F("  운세: {0} 힘 +{1}", ally.Name, power)); break;
+                    case 1: Draw(ally, 2); Log.Add(L.F("  운세: {0} 카드 2장", ally.Name)); break;
+                    default: ally.Block += block; Log.Add(L.F("  운세: {0} 방어도 +{1}", ally.Name, block)); break;
                 }
             }
         }

@@ -63,7 +63,7 @@ namespace Mudang.Core.Net
         {
             if (characters == null) { Locked = false; for (int i = 0; i < Slots; i++) Character[i] = null; return null; }
             if (characters.Count != Slots || characters.Any(c => c == null || !validCharacters.Contains(c)) || characters.Distinct().Count() != Slots)
-                return "저장한 판의 파티가 이상해요";
+                return L.T("저장한 판의 파티가 이상해요");
             for (int i = 0; i < Slots; i++) Character[i] = characters[i];
             Locked = true;
             return null;
@@ -93,11 +93,11 @@ namespace Mudang.Core.Net
         /// <summary>빈 자리 맡기. 다른 사람이 자리를 고를 수 있도록, 한 사람이 가질 수 있는 자리 수를 제한한다.</summary>
         public string Take(int player, int slot)
         {
-            if (!Players.Contains(player)) return "방에 없는 사람";
-            if (slot < 0 || slot >= Slots) return "없는 자리";
+            if (!Players.Contains(player)) return L.T("방에 없는 사람");
+            if (slot < 0 || slot >= Slots) return L.T("없는 자리");
             if (Owner[slot] == player) return null;
-            if (Owner[slot] != NoPlayer) return "다른 사람이 맡은 자리예요";
-            if (SlotsOf(player) >= MaxSlotsPerPlayer) return $"지금 인원에서는 한 사람이 {MaxSlotsPerPlayer}자리까지 맡을 수 있어요";
+            if (Owner[slot] != NoPlayer) return L.T("다른 사람이 맡은 자리예요");
+            if (SlotsOf(player) >= MaxSlotsPerPlayer) return L.F("지금 인원에서는 한 사람이 {0}자리까지 맡을 수 있어요", MaxSlotsPerPlayer);
             Owner[slot] = player;
             return null;
         }
@@ -105,8 +105,8 @@ namespace Mudang.Core.Net
         /// <summary>내 자리 비우기.</summary>
         public string Release(int player, int slot)
         {
-            if (slot < 0 || slot >= Slots) return "없는 자리";
-            if (Owner[slot] != player) return "내 자리가 아니에요";
+            if (slot < 0 || slot >= Slots) return L.T("없는 자리");
+            if (Owner[slot] != player) return L.T("내 자리가 아니에요");
             Owner[slot] = NoPlayer;
             if (!Locked) Character[slot] = null;
             return null;
@@ -119,14 +119,14 @@ namespace Mudang.Core.Net
         /// </summary>
         public string Pick(int player, int slot, string characterId)
         {
-            if (slot < 0 || slot >= Slots) return "없는 자리";
-            if (Owner[slot] != player) return "내 자리가 아니에요";
-            if (Locked) return "저장한 판을 이어 해서 캐릭터는 바꿀 수 없어요";
-            if (characterId == null || !validCharacters.Contains(characterId)) return "없는 캐릭터";
+            if (slot < 0 || slot >= Slots) return L.T("없는 자리");
+            if (Owner[slot] != player) return L.T("내 자리가 아니에요");
+            if (Locked) return L.T("저장한 판을 이어 해서 캐릭터는 바꿀 수 없어요");
+            if (characterId == null || !validCharacters.Contains(characterId)) return L.T("없는 캐릭터");
             for (int i = 0; i < Slots; i++)
                 if (i != slot && Character[i] == characterId)
                 {
-                    if (Owner[i] != player) return "다른 사람 자리에 있는 캐릭터예요";
+                    if (Owner[i] != player) return L.T("다른 사람 자리에 있는 캐릭터예요");
                     Character[i] = Character[slot]; // 서로 바꾸기 (비었으면 그 자리는 빔)
                     break;
                 }
@@ -143,14 +143,14 @@ namespace Mudang.Core.Net
         /// <summary>시작할 수 있으면 null, 아니면 이유.</summary>
         public string CanStart()
         {
-            if (Players.Count > Slots) return "사람이 너무 많아요";
+            if (Players.Count > Slots) return L.T("사람이 너무 많아요");
             for (int i = 0; i < Slots; i++)
             {
                 if (Owner[i] == NoPlayer) return $"{SlotNames[i]}을 맡은 사람이 없어요";
                 if (Character[i] == null) return $"{SlotNames[i]}의 캐릭터를 골라 주세요";
             }
             foreach (var p in Players)
-                if (SlotsOf(p) == 0) return "모든 사람이 자리를 하나 이상 맡아야 해요";
+                if (SlotsOf(p) == 0) return L.T("모든 사람이 자리를 하나 이상 맡아야 해요");
             return null;
         }
 

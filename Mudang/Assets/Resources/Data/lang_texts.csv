@@ -1,0 +1,805 @@
+﻿한국어,en,ja,메모
+칼바람,Blade Gale,刃風,cards.이름
+피해 N. 이번 턴에 낸 3번째 공격 카드면 피해 2배,Deal N damage. Double if this is your 3rd Attack this turn.,N ダメージ。このターン3枚目の攻撃カードならダメージ2倍。,cards.효과문
+회전 베기,Spin Slash,回転斬り,cards.이름
+"피해 N, 자신 방어도 M",Deal N damage. Gain M Block.,N ダメージ。ブロック M を得る。,cards.효과문
+칼비,Blade Rain,刃の雨,cards.이름
+무작위 적 1명에게 작은 피해 N을 7번,Deal N damage to a random enemy 7 times.,ランダムな敵1体に N ダメージを7回。,cards.효과문
+일섬,Flash Cut,一閃,cards.이름
+"큰 피해 N, 소멸",Deal N damage. Exhaust.,N ダメージ。消滅。,cards.효과문
+계획 세우기,Make a Plan,計画を立てる,cards.이름
+"카드 2장 뽑기, 에너지 1 얻기",Draw 2 cards. Gain 1 Energy.,カードを2枚引く。エネルギー1を得る。,cards.효과문
+자세 잡기,Take Stance,構え,cards.이름
+"방어도 N, 공격력 +1",Gain N Block. Attack +1.,ブロック N を得る。攻撃力+1。,cards.효과문
+찌르기,Thrust,突き,cards.이름
+피해 N,Deal N damage.,N ダメージ。,cards.효과문
+적장 사냥,Commander Hunt,敵将狩り,cards.이름
+피해 N. 대상이 엘리트 · 보스면 피해 2배,Deal N damage. Double vs. Elites and Bosses.,N ダメージ。対象がエリート・ボスならダメージ2倍。,cards.효과문
+창 휘두르기,Spear Sweep,槍払い,cards.이름
+긴 찌르기,Long Thrust,長突き,cards.이름
+피해 N (창을 길게 내질러 뒷줄까지 닿음),Deal N damage. (Reaches the back row.),N ダメージ。(後列まで届く),cards.효과문
+달려가기,Dash,駆けつけ,cards.이름
+"카드 1장 뽑기, 이번 턴 다음 공격 카드 비용 -1",Draw 1 card. Your next Attack this turn costs 1 less.,カードを1枚引く。このターン次の攻撃カードのコスト-1。,cards.효과문
+구하러 가기,To the Rescue,救援,cards.이름
+"아군 1명에게 방어도 N, 카드 1장 뽑기",Give an ally N Block. Draw 1 card.,味方1人にブロック N 。カードを1枚引く。,cards.효과문
+삼지창 찌르기,Trident Thrust,三叉槍突き,cards.이름
+땅 찍기,Ground Slam,地面叩き,cards.이름
+버티기,Hold Out,踏ん張り,cards.이름
+방어도 N. 내 체력이 50% 이하면 방어도 2배,Gain N Block. Double if your HP is 50% or less.,ブロック N を得る。自分のHPが50%以下なら2倍。,cards.효과문
+결계,Barrier,結界,cards.이름
+아군 전체 보호막 N,All allies gain N Shield.,味方全体にシールド N 。,cards.효과문
+지휘,Command,指揮,cards.이름
+대상 아군이 카드 2장 뽑기,Target ally draws 2 cards.,対象の味方がカードを2枚引く。,cards.효과문
+물러서지 마라,Stand Your Ground,退くな,cards.이름
+방어도 N. 이번 턴 내 체력은 1 아래로 떨어지지 않음. 소멸,Gain N Block. Your HP can't drop below 1 this turn. Exhaust.,ブロック N を得る。このターン、自分のHPは1未満にならない。消滅。,cards.효과문
+월도 베기,Moon Blade Slash,月刀斬り,cards.이름
+만월 베기,Full Moon Slash,満月斬り,cards.이름
+무작위 적 1명에게 피해 N을 3~5번 (3번 55% · 4번 30% · 5번 15%),Deal N damage to a random enemy 3-5 times (3: 55% · 4: 30% · 5: 15%).,ランダムな敵1体に N ダメージを3~5回(3回55%・4回30%・5回15%)。,cards.효과문
+보호막 나누기 (가칭),Share Shield (WIP),シールド分配(仮),cards.이름
+내 보호막을 아군들에게 방어도로 똑같이 나누어 줌. 내 보호막은 사라짐. 나머지는 체력 낮은 아군 1명에게,Split your Shield evenly among allies as Block. Lose your Shield. Remainder goes to the lowest-HP ally.,自分のシールドを味方にブロックとして均等に分ける。自分のシールドは消える。余りはHPの低い味方1人へ。,cards.효과문
+보호막 쌓기 (가칭),Build Shield (WIP),シールド蓄積(仮),cards.이름
+자신 보호막 N,Gain N Shield.,自分にシールド N 。,cards.효과문
+정면 돌파,Breakthrough,正面突破,cards.이름
+피해 N. 이 공격으로 적을 쓰러뜨리면 자신 방어도 M,"Deal N damage. If this kills, gain M Block.",N ダメージ。この攻撃で敵を倒したらブロック M を得る。,cards.효과문
+숨 돌리기,Catch Breath,一息つく,cards.이름
+방어도 N. 이번 전투에서 쓰러뜨린 적 수만큼 체력 회복,Gain N Block. Heal 1 HP per enemy defeated this battle.,ブロック N を得る。この戦闘で倒した敵の数だけHP回復。,cards.효과문
+부적 던지기,Talisman Toss,護符投げ,cards.이름
+벽사부,Warding Charm,辟邪符,cards.이름
+"아군 전체 보호막 N, 공격력/마법력 +M (이번 전투)",All allies gain N Shield and Attack/Magic +M (this battle).,味方全体にシールド N 、攻撃力/魔法力+ M (この戦闘中)。,cards.효과문
+수호부,Guardian Charm,守護符,cards.이름
+"보호막 N, 나는 카드 1장 뽑기",Give N Shield. You draw 1 card.,シールド N 。自分はカードを1枚引く。,cards.효과문
+기운 부적,Vigor Charm,気の護符,cards.이름
+대상이 이번 전투 동안 자기 차례마다 체력 N 회복,Target heals N HP each turn this battle.,この戦闘中、対象は自分のターンごとにHPを N 回復。,cards.효과문
+계산,Calculate,計算,cards.이름
+"카드 2장 뽑고, 손패 1장 버리기",Draw 2 cards. Discard 1 card.,カードを2枚引き、手札を1枚捨てる。,cards.효과문
+부적 나눠 주기,Hand Out Charms,護符配り,cards.이름
+"대상의 공격력/마법력 +N (이번 전투), 다음 행동 때 에너지 +1",Target gets Attack/Magic +N (this battle) and +1 Energy on its next action.,対象の攻撃力/魔法力+ N (この戦闘中)、次の行動時にエネルギー+1。,cards.효과문
+활 쏘기,Shoot,弓射ち,cards.이름
+편전,Pyeonjeon,片箭,cards.이름
+피해 N (작은 화살로 멀리 있는 적을 맞힘),Deal N damage. (A small arrow that hits distant foes.),N ダメージ。(小さな矢で遠くの敵を射る),cards.효과문
+화살비,Arrow Rain,矢の雨,cards.이름
+무작위 적 1명에게 피해 N을 5번,Deal N damage to a random enemy 5 times.,ランダムな敵1体に N ダメージを5回。,cards.효과문
+꿰뚫는 화살,Piercing Arrow,貫く矢,cards.이름
+피해 N (줄 선 적을 모두 꿰뚫음),Deal N damage. (Pierces every enemy in line.),N ダメージ。(並んだ敵をすべて貫く),cards.효과문
+바람 읽기,Read the Wind,風読み,cards.이름
+"방어도 N, 카드 1장 뽑기. 이번 턴 다음 공격 카드 피해 +M",Gain N Block. Draw 1 card. Your next Attack this turn deals M more damage.,ブロック N を得る。カードを1枚引く。このターン次の攻撃カードのダメージ+ M 。,cards.효과문
+큰 화살,Great Arrow,大矢,cards.이름
+부채 바람,Fan Gust,扇の風,cards.이름
+꽃잎 춤,Petal Dance,花びらの舞,cards.이름
+무작위 적 1명에게 피해 N을 4번,Deal N damage to a random enemy 4 times.,ランダムな敵1体に N ダメージを4回。,cards.효과문
+밥 챙기기,Square Meal,ご飯をしっかり,cards.이름
+체력 N 회복,Heal N HP.,HPを N 回復。,cards.효과문
+다 같이 먹자,Let's Eat Together,みんなで食べよう,cards.이름
+아군 전체 체력 N 회복,All allies heal N HP.,味方全体のHPを N 回復。,cards.효과문
+바람벽,Wind Wall,風の壁,cards.이름
+아군 전체 방어도 N,All allies gain N Block.,味方全体にブロック N 。,cards.효과문
+산신의 숨 (가칭),Mountain Spirit's Breath (WIP),山神の息吹(仮),cards.이름
+"쓰러진 아군 1명을 최대 체력의 30%로 부활, 소멸",Revive a downed ally at 30% max HP. Exhaust.,ダウンした味方1人を最大HPの30%で復活。消滅。,cards.효과문
+신칼 던지기,Spirit Knife Throw,神刀投げ,cards.이름
+신칼 튕기기,Spirit Knife Ricochet,神刀弾き,cards.이름
+"무작위 적 1명에게 피해 N을 3번, 맞힐 때마다 피해 +M",Deal N damage to a random enemy 3 times. +M damage per hit.,ランダムな敵1体に N ダメージを3回。命中するたびダメージ+ M 。,cards.효과문
+첫 수,Opening Move,先手,cards.이름
+피해 N. 대상의 체력이 가득 차 있으면 피해 2배,Deal N damage. Double if the target is at full HP.,N ダメージ。対象のHPが満タンならダメージ2倍。,cards.효과문
+신칼 춤,Spirit Knife Dance,神刀の舞,cards.이름
+오늘의 운세,Today's Fortune,今日の運勢,cards.이름
+무작위로 하나: 공격력/마법력 +N · 카드 2장 뽑기 · 방어도 N,Random one: Attack/Magic +N · Draw 2 cards · Gain N Block.,ランダムに1つ:攻撃力/魔法力+ N ・カードを2枚引く・ブロック N 。,cards.효과문
+길한 방향,Lucky Direction,吉方位,cards.이름
+아군 전체 카드 1장씩 뽑기,All allies draw 1 card.,味方全員がカードを1枚ずつ引く。,cards.효과문
+낫 베기,Scythe Slash,鎌斬り,cards.이름
+웃으며 버티기,Grin and Bear It,笑って耐える,cards.이름
+"방어도 N, 이번 턴 공격받을 때마다 M 반격","Gain N Block. This turn, deal M damage back when attacked.",ブロック N を得る。このターン攻撃を受けるたび M 反撃。,cards.효과문
+큰 낫 휘두르기,Great Scythe Swing,大鎌振り,cards.이름
+"피해 N, 약화 2",Deal N damage. Apply 2 Weak.,N ダメージ。弱体2。,cards.효과문
+대신 서기,Stand In,身代わりに立つ,cards.이름
+이번 턴 대상을 노린 공격을 내가 대신 받음. 자신 방어도 N,Take attacks aimed at the target this turn. Gain N Block.,このターン対象への攻撃を自分が代わりに受ける。ブロック N を得る。,cards.효과문
+사자의 몫,Reaper's Share,死神の取り分,cards.이름
+피해 N. 깎은 체력만큼 방어도를 얻음,Deal N damage. Gain Block equal to HP lost.,N ダメージ。削ったHP分のブロックを得る。,cards.효과문
+명부 집행,Death Roll Execution,冥簿執行,cards.이름
+큰 피해 N. 대상의 체력이 가득 차 있으면 피해 2배. 소멸,Deal N damage. Double if the target is at full HP. Exhaust.,N ダメージ。対象のHPが満タンならダメージ2倍。消滅。,cards.효과문
+뱀 물기,Snake Bite,蛇噛み,cards.이름
+"피해 N, 독 M",Deal N damage. Apply M Poison.,N ダメージ。毒 M 。,cards.효과문
+허물 벗기,Shed Skin,脱皮,cards.이름
+자신의 나쁜 효과를 모두 없애고 방어도 N,Remove all your debuffs. Gain N Block.,自分の悪い効果をすべて消し、ブロック N を得る。,cards.효과문
+독 안개,Poison Mist,毒霧,cards.이름
+휘감기,Coil,巻きつき,cards.이름
+"피해 N, 속도 감소 M (1바퀴)",Deal N damage. Slow M (1 round).,N ダメージ。速度低下 M (1ラウンド)。,cards.효과문
+비늘 거래,Scale Bargain,鱗の取引,cards.이름
+"가장 강한 적과 2바퀴 동안 계약, 카드 1장 뽑기",Form a Pact with the strongest enemy for 2 rounds. Draw 1 card.,最も強い敵と2ラウンド契約。カードを1枚引く。,cards.효과문
+이무기의 원한,Imugi's Grudge,イムギの怨み,cards.이름
+"무작위 적 1명에게 피해 N을 4번, 맞을 때마다 독 1. 소멸",Deal N damage to a random enemy 4 times. Apply 1 Poison per hit. Exhaust.,ランダムな敵1体に N ダメージを4回、命中ごとに毒1。消滅。,cards.효과문
+거울 치기,Mirror Strike,鏡打ち,cards.이름
+"피해 N, 1바퀴 동안 반격",Deal N damage. Counter for 1 round.,N ダメージ。1ラウンドの間反撃。,cards.효과문
+명두 들기,Raise Myeongdu,明図を掲げる,cards.이름
+"방어도 N, 1바퀴 동안 보강",Gain N Block. Fortify for 1 round.,ブロック N を得る。1ラウンドの間補強。,cards.효과문
+빛 퍼뜨리기,Spread Light,光を放つ,cards.이름
+"피해 N, 취약 2",Deal N damage. Apply 2 Vulnerable.,N ダメージ。脆弱2。,cards.효과문
+되비추기,Reflect,照り返し,cards.이름
+"방어도 N, 2바퀴 동안 반격",Gain N Block. Counter for 2 rounds.,ブロック N を得る。2ラウンドの間反撃。,cards.효과문
+청동의 벽,Bronze Wall,青銅の壁,cards.이름
+"이번 턴 대상을 노린 공격을 내가 대신 받음. 자신 방어도 N, 1바퀴 동안 반격",Take attacks aimed at the target this turn. Gain N Block. Counter for 1 round.,このターン対象への攻撃を自分が代わりに受ける。ブロック N 、1ラウンドの間反撃。,cards.효과문
+거울 깨기,Mirror Break,鏡割り,cards.이름
+지금 내 방어도만큼 피해. 소멸,Deal damage equal to your Block. Exhaust.,現在の自分のブロック分のダメージ。消滅。,cards.효과문
+방울 소리,Bell Chime,鈴の音,cards.이름
+넋 부르기,Call the Soul,魂呼び,cards.이름
+"마법력 +1 (이번 전투), 카드 1장 뽑기",Magic +1 (this battle). Draw 1 card.,魔法力+1(この戦闘中)。カードを1枚引く。,cards.효과문
+방울 울림,Bell Toll,鈴の響き,cards.이름
+"피해 N, 1바퀴 동안 마법 저항 무시",Deal N damage. Ignore Magic Resistance for 1 round.,N ダメージ。1ラウンドの間魔法耐性無視。,cards.효과문
+혼 흔들기,Soul Shake,魂揺さぶり,cards.이름
+넋 빼기,Soul Drain,魂抜き,cards.이름
+"피해 N, 약화 2, 속도 감소 2 (1바퀴)",Deal N damage. Apply 2 Weak and Slow 2 (1 round).,N ダメージ。弱体2、速度低下2(1ラウンド)。,cards.효과문
+만방울,Myriad Bells,万鈴,cards.이름
+큰 피해 N. 소멸,Deal N damage. Exhaust.,N ダメージ。消滅。,cards.효과문
+깃대 찌르기,Flagpole Thrust,旗竿突き,cards.이름
+하양 깃발,White Flag,白の旗,cards.이름
+보호막 N,Give N Shield.,シールド N 。,cards.효과문
+노랑 깃발,Yellow Flag,黄の旗,cards.이름
+"체력 N 회복, 나쁜 효과를 모두 없앰",Heal N HP. Remove all debuffs.,HPを N 回復。悪い効果をすべて消す。,cards.효과문
+빨강 깃발,Red Flag,赤の旗,cards.이름
+검정 깃발,Black Flag,黒の旗,cards.이름
+오방진,Five Directions Array,五方陣,cards.이름
+"아군 전체 보호막 N, 체력 M 회복. 소멸",All allies gain N Shield and heal M HP. Exhaust.,味方全体にシールド N 、HPを M 回復。消滅。,cards.효과문
+아군 방어,Guard Ally,味方防御,cards.이름
+아군 1명에게 방어도 N,Give an ally N Block.,味方1人にブロック N 。,cards.효과문
+공격 방어,Strike and Guard,攻防,cards.이름
+"N 피해, 자신 방어도 M",Deal N damage. Gain M Block.,N ダメージ。ブロック M を得る。,cards.효과문
+반격,Counter,反撃,cards.이름
+이번 턴 공격받을 때마다 N 반격,"This turn, deal N damage back when attacked.",このターン攻撃を受けるたび N 反撃。,cards.효과문
+보호막,Shield,シールド,cards.이름
+아군 1명에게 보호막 N (다음 바퀴에 방어도로 바뀜),Give an ally N Shield. (Turns into Block next round.),味方1人にシールド N 。(次のラウンドにブロックになる),cards.효과문
+철벽,Iron Wall,鉄壁,cards.이름
+방어도 N (크게),Gain N Block. (Large),ブロック N を得る。(大),cards.효과문
+대신 맞기,Take the Hit,身代わり,cards.이름
+이번 턴 대상을 노린 공격을 내가 대신 받음,Take attacks aimed at the target this turn.,このターン対象への攻撃を自分が代わりに受ける。,cards.효과문
+몸통 박치기,Body Slam,体当たり,cards.이름
+지금 내 방어도만큼 피해,Deal damage equal to your Block.,現在の自分のブロック分のダメージ。,cards.효과문
+강타,Bash,強打,cards.이름
+"N 피해, 약화 M [데모 제외]",Deal N damage. Apply M Weak. [Not in demo],N ダメージ。弱体 M 。[デモ除外],cards.효과문
+베기,Slash,斬り,cards.이름
+N 피해,Deal N damage.,N ダメージ。,cards.효과문
+연속 베기,Double Slash,連続斬り,cards.이름
+N 피해 2번,Deal N damage twice.,N ダメージを2回。,cards.효과문
+휩쓸기,Sweep,薙ぎ払い,cards.이름
+힘 모으기,Gather Strength,力を溜める,cards.이름
+공격력/마법력 +N (이번 전투),Attack/Magic +N (this battle).,攻撃力/魔法力+ N (この戦闘中)。,cards.효과문
+출혈 공격,Bleeding Strike,出血攻撃,cards.이름
+"N 피해, 출혈 M [데모 제외]",Deal N damage. Apply M Bleed. [Not in demo],N ダメージ。出血 M 。[デモ除外],cards.효과문
+돌진,Charge,突進,cards.이름
+N 피해 (근거리지만 뒷줄도 노릴 수 있음),"Deal N damage. (Melee, but can target the back row.)",N ダメージ。(近距離だが後列も狙える),cards.효과문
+마무리,Finisher,とどめ,cards.이름
+"N 피해, 대상에게 해로운 상태이상이 있으면 2배 [데모 제외]",Deal N damage. Double if the target has a debuff. [Not in demo],N ダメージ。対象に有害な状態異常があれば2倍。[デモ除外],cards.효과문
+틈 노리기,Seize the Gap,隙を突く,cards.이름
+N 피해. 대상 체력이 가득이면 피해 2배,Deal N damage. Double if the target is at full HP.,N ダメージ。対象のHPが満タンならダメージ2倍。,cards.효과문
+조준 사격,Aimed Shot,狙撃,cards.이름
+후방 공격,Rear Strike,後方攻撃,cards.이름
+N 피해 (조준 사격보다 큼),Deal N damage. (More than Aimed Shot.),N ダメージ。(狙撃より大きい),cards.효과문
+광역 공격,Area Attack,範囲攻撃,cards.이름
+숨 고르기,Steady Breath,呼吸を整える,cards.이름
+"방어도 N, 카드 1장 뽑기",Gain N Block. Draw 1 card.,ブロック N を得る。カードを1枚引く。,cards.효과문
+연사,Rapid Fire,連射,cards.이름
+무작위 적 1명에게 N 피해를 3번,Deal N damage to a random enemy 3 times.,ランダムな敵1体に N ダメージを3回。,cards.효과문
+약점 표시,Mark Weakness,弱点マーク,cards.이름
+취약 N (피해 없음) [데모 제외],Apply N Vulnerable. (No damage) [Not in demo],脆弱 N 。(ダメージなし)[デモ除外],cards.효과문
+화염 공격,Flame Strike,火炎攻撃,cards.이름
+"N 피해, 화상 M [데모 제외]",Deal N damage. Apply M Burn. [Not in demo],N ダメージ。火傷 M 。[デモ除外],cards.효과문
+대물 사격,Big Game Shot,大物撃ち,cards.이름
+N 피해. 대상이 엘리트 · 보스면 피해 2배,Deal N damage. Double vs. Elites and Bosses.,N ダメージ。対象がエリート・ボスならダメージ2倍。,cards.효과문
+회복,Heal,回復,cards.이름
+보호,Protect,保護,cards.이름
+방어도 N,Gain N Block.,ブロック N を得る。,cards.효과문
+강화,Empower,強化,cards.이름
+대상의 공격력/마법력 +N (대상 유형에 맞춰),Target gets Attack/Magic +N (by its type).,対象の攻撃力/魔法力+ N (タイプに応じて)。,cards.효과문
+정화,Purify,浄化,cards.이름
+해로운 상태이상 N개 제거 [데모 제외],Remove N debuffs. [Not in demo],有害な状態異常を N 個除去。[デモ除外],cards.효과문
+약화 공격,Weakening Strike,弱体攻撃,cards.이름
+에너지 전달,Energy Transfer,エネルギー伝達,cards.이름
+대상 아군의 다음 행동 때 에너지 +1,Target ally gets +1 Energy on its next action.,対象の味方の次の行動時にエネルギー+1。,cards.효과문
+전체 보호,Mass Protect,全体保護,cards.이름
+응급 처치,First Aid,応急処置,cards.이름
+"체력 N 회복, 나는 카드 1장 뽑기",Heal N HP. You draw 1 card.,HPを N 回復。自分はカードを1枚引く。,cards.효과문
+아군 1명과 자신에게 방어도 N,Give an ally and yourself N Block.,味方1人と自分にブロック N 。,card_upgrades.효과문
+N 피해 · 자신 방어도 M,Deal N damage. Gain M Block.,N ダメージ。ブロック M を得る。,card_upgrades.효과문
+이번 턴 공격받을 때마다 N 반격 · 방어도 M,"This turn, deal N damage back when attacked. Gain M Block.",このターン攻撃を受けるたび N 反撃。ブロック M を得る。,card_upgrades.효과문
+아군 1명에게 보호막 N,Give an ally N Shield.,味方1人にシールド N 。,card_upgrades.효과문
+아군 전체에게 보호막 N,All allies gain N Shield.,味方全体にシールド N 。,card_upgrades.효과문
+이번 턴 대상을 노린 공격을 내가 대신 받음 · 방어도 M,Take attacks aimed at the target this turn. Gain M Block.,このターン対象への攻撃を自分が代わりに受ける。ブロック M を得る。,card_upgrades.효과문
+이번 턴 다른 아군 전체를 노린 공격을 내가 대신 받음,Take attacks aimed at all other allies this turn.,このターン他の味方全員への攻撃を自分が代わりに受ける。,card_upgrades.효과문
+N 피해 3번,Deal N damage 3 times.,N ダメージを3回。,card_upgrades.효과문
+공격력/마법력 +N (이번 전투) · 카드 1장 뽑기,Attack/Magic +N (this battle). Draw 1 card.,攻撃力/魔法力+ N (この戦闘中)。カードを1枚引く。,card_upgrades.효과문
+N 피해 · 처치하면 에너지 1 회복,"Deal N damage. If this kills, regain 1 Energy.",N ダメージ。倒したらエネルギー1回復。,card_upgrades.효과문
+방어도 N · 카드 1장 뽑기,Gain N Block. Draw 1 card.,ブロック N を得る。カードを1枚引く。,card_upgrades.효과문
+방어도 N · 카드 2장 뽑기,Gain N Block. Draw 2 cards.,ブロック N を得る。カードを2枚引く。,card_upgrades.효과문
+무작위 적 1명에게 N 피해를 4번,Deal N damage to a random enemy 4 times.,ランダムな敵1体に N ダメージを4回。,card_upgrades.효과문
+N 피해. 대상이 엘리트 · 보스면 피해 2배 · 카드 1장 뽑기,Deal N damage. Double vs. Elites and Bosses. Draw 1 card.,N ダメージ。対象がエリート・ボスならダメージ2倍。カードを1枚引く。,card_upgrades.효과문
+대상의 공격력/마법력 +N,Target gets Attack/Magic +N.,対象の攻撃力/魔法力+ N 。,card_upgrades.효과문
+아군 전체 공격력/마법력 +N,All allies get Attack/Magic +N.,味方全体の攻撃力/魔法力+ N 。,card_upgrades.효과문
+대상 아군의 다음 행동 때 에너지 +2 · 소멸,Target ally gets +2 Energy on its next action. Exhaust.,対象の味方の次の行動時にエネルギー+2。消滅。,card_upgrades.효과문
+체력 N 회복 · 나는 카드 1장 뽑기,Heal N HP. You draw 1 card.,HPを N 回復。自分はカードを1枚引く。,card_upgrades.효과문
+박규혁,Gyuhyeok Park,パク・ギュヒョク,character_info.이름
+천명의 리더 · 최연장,Leader of the Cheonmyeong · The Eldest,天命のリーダー · 最年長,character_info.별칭
+남성 · 37세 · 삼지창,Male · 37 · Trident,男性 · 37歳 · 三叉槍,character_info.정보
+…또 밤이냐. 해 좀 보고 죽자.,…Night again? Let me see the sun before I die.,…また夜か。死ぬ前に一度くらい日の光を拝ませてくれ。,character_info.대사
+원래 북방의 군관이었다. 원귀에게 부대를 잃고 홀로 살아남은 뒤 신병을 앓다 무당이 되었다. 그래서 동료를 잃는 일에 누구보다 예민하다.,"Once an officer on the northern frontier. After losing his unit to a vengeful ghost and surviving alone, he suffered spirit sickness and became a mudang. That is why no one feels the loss of a comrade more keenly.",かつては北方の軍官だった。怨鬼に部隊を奪われ、ただ一人生き残った後、神病を患って巫堂となった。そのため、仲間を失うことに誰よりも敏感だ。,character_info.소개
+신지현,Jihyeon Shin,シン・ジヒョン,character_info.이름
+리더의 오른팔 · 월도의 무인,The Leader's Right Hand · Moon Blade Warrior,リーダーの右腕 · 月刀の武人,character_info.별칭
+여성 · 27세 · 곡도,Female · 27 · Curved Sword,女性 · 27歳 · 曲刀,character_info.정보
+약속은 지키라고 있는 거예요. 원귀랑 한 약속만 빼고요.,Promises are meant to be kept. Except the ones made with vengeful ghosts.,約束は守るためにあるんです。怨鬼との約束以外はね。,character_info.대사
+"몰락한 무관 가문의 딸로, 집안에서 월도 무예를 익혔다. 무당 집안이 아닌데도 귀신을 보는 눈을 타고나 스스로 무당이 되었다.","The daughter of a fallen military family, she learned the art of the moon blade at home. Though not born into a shaman family, she was gifted with eyes that see ghosts and became a mudang of her own accord.",没落した武官家の娘で、家で月刀の武芸を身につけた。巫堂の家系ではないが、幽霊を見る目を持って生まれ、自ら巫堂となった。,character_info.소개
+소담희,Damhui So,ソ・ダムヒ,character_info.이름
+웃는 대낫,The Smiling Scythe,笑う大鎌,character_info.별칭
+여성 · 26세 · 대낫,Female · 26 · Great Scythe,女性 · 26歳 · 大鎌,character_info.정보
+주원 님이 시킨 일이니까요. 금방 끝낼게요.,Lord Juwon asked me to. I'll be done in no time.,ジュウォン様のご命令ですから。すぐに終わらせますね。,character_info.대사
+"저승사자의 낫을 손에 넣은 무당. 어린 시절 원귀에게서 한주원이 구해 준 아이였고, 그 빚을 갚으려 그의 곁에 선다. 평소엔 다정하고 잘 웃지만, 한주원의 일이라면 웃는 얼굴 그대로 망설임 없이 낫을 휘두른다.","A mudang who obtained a grim reaper's scythe. As a child, she was saved from a vengeful ghost by Juwon Han, and she stands at his side to repay that debt. Usually gentle and quick to smile, she will swing her scythe without hesitation for his sake, still smiling.",冥府の使者の鎌を手に入れた巫堂。幼い頃、怨鬼からハン・ジュウォンに救われた子どもで、その恩を返すため彼のそばに立つ。普段は優しくよく笑うが、ハン・ジュウォンのためなら笑顔のまま迷わず鎌を振るう。,character_info.소개
+몸보다 큰 대낫으로 앞을 막아서는 수호. 웃으며 버티다 되받아쳐요.,"A Guardian who blocks the front with a scythe bigger than she is. She holds on with a smile, then strikes back.",体より大きな大鎌で前線を塞ぐ守護。笑顔で耐えて反撃します。,character_info.전투
+하영,Yeong Ha,ハ・ヨン,character_info.이름
+막내 · 한주원의 빈자리를 이은 천명,The Youngest · Cheonmyeong Who Filled Juwon Han's Seat,末っ子 · ハン・ジュウォンの空席を継いだ天命,character_info.별칭
+여성 · 21세 · 사인검,Female · 21 · Sain Sword,女性 · 21歳 · 四寅剣,character_info.정보
+늦었습니다. 해 지기 반 각 전까지 오기로 하지 않았습니까.,You're late. Weren't we to meet shortly before sundown?,遅いですね。日が沈む少し前までに来る約束ではありませんでしたか。,character_info.대사
+"명문 무당집 장녀로, 가부장적인 부모 밑에서 자랐다. 뛰어난 재능으로 현인시험에 응시해 [인명]의 직책을 받았으며, 한주원이 사라진 뒤 그 빈자리를 이어 [천명]에 올랐다.","Eldest daughter of a prestigious shaman family, raised by patriarchal parents. Her outstanding talent earned her a post in [Inmyeong] through the Sage Examination, and after Juwon Han vanished, she filled his empty seat and rose to [Cheonmyeong].",名門巫堂家の長女で、家父長的な両親のもとで育った。優れた才能で賢人試験を受けて[人命]の職を得て、ハン・ジュウォンが姿を消した後、その空席を継いで[天命]に上った。,character_info.소개
+임훈,Hun Lim,イム・フン,character_info.이름
+막내 라인 · 기병,The Younger Crew · Cavalryman,年少組 · 騎兵,character_info.별칭
+남성 · 23세 · 창,Male · 23 · Spear,男性 · 23歳 · 槍,character_info.정보
+제가 갈게요! …근데 어디로 가면 돼요?,"I'll go! …Wait, where am I going?",俺が行きます！…で、どこに行けばいいんですか？,character_info.대사
+어릴 적 마마(천연두)가 마을을 휩쓸었을 때 살아남은 아이. 그 뒤 기병으로 자라 말과 창을 다루게 되었다.,"A child who survived when smallpox swept through his village. He later grew up to be a cavalryman, skilled with horse and spear.",幼い頃、天然痘が村を襲った時に生き残った子ども。その後騎兵に育ち、馬と槍を扱うようになった。,character_info.소개
+최환조,Hwanjo Choi,チェ・ファンジョ,character_info.이름
+조선 제일의 궁수 · 도령,Joseon's Finest Archer · The Young Master,朝鮮一の弓手 · 若様,character_info.별칭
+남성 · 24세 · 활,Male · 24 · Bow,男性 · 24歳 · 弓,character_info.정보
+계획 좋네. 근데 화살은 바람대로 날아가. 그 칸은 내가 고칠게.,Nice plan. But arrows fly where the wind takes them. I'll fix that spot.,いい作戦だね。でも矢は風のままに飛ぶ。そのマスは俺が直すよ。,character_info.대사
+사냥꾼 집안에서 각궁과 편전을 익혔다. 무과를 준비하던 중 신내림을 받아 과거 대신 무당의 길을 갔다. 아직 장가를 안 간 ‘도령’.,"Raised in a family of hunters, he mastered the horn bow and short arrows. While preparing for the military exam, he received the Spirit Descent and chose the path of a mudang over the exam. Still an unmarried 'young master.'",狩人の家で角弓と片箭を身につけた。武科の準備中に神降ろしを受け、科挙ではなく巫堂の道を選んだ。まだ独り身の「若様」。,character_info.소개
+구원,Won Gu,ク・ウォン,character_info.이름
+뱀을 부리는 사내,The Snake Charmer,蛇を操る男,character_info.별칭
+남성 · 31세 · 뱀 소환,Male · 31 · Snake Summoning,男性 · 31歳 · 蛇召喚,character_info.정보
+시험이야 떨어졌지. 그래도 뱀들은 내 말을 참 잘 듣던데?,"Sure, I failed the exam. But the snakes listen to me just fine, don't they?",試験には落ちたさ。でも蛇たちは俺の言うことをよく聞くんだよな？,character_info.대사
+"이무기가 되지 못한 큰 뱀들을 부리는 무당. 현인시험에서 떨어진 뒤 나라를 원망했고, 한주원의 말에 가장 먼저 넘어갔다. 늘 웃는 얼굴로 거짓말을 하며, 한주원의 오른팔을 자처한다.","A mudang who commands great serpents that never became imugi. After failing the Sage Examination, he came to resent the kingdom and was the first to be swayed by Juwon Han. He lies with a constant smile and calls himself Juwon Han's right hand.",イムギになれなかった大蛇たちを操る巫堂。賢人試験に落ちてから国を恨み、ハン・ジュウォンの言葉に真っ先になびいた。いつも笑顔で嘘をつき、ハン・ジュウォンの右腕を自任する。,character_info.소개
+뱀을 불러 적을 휘감고 무는 공격수. 웃는 얼굴로 끝까지 물고 늘어져요.,"An Attacker who summons snakes to coil around and bite enemies. Smiling all the while, he never lets go.",蛇を呼んで敵に巻きつき噛みつくアタッカー。笑顔のまま最後まで食らいつきます。,character_info.전투
+한주원,Juwon Han,ハン・ジュウォン,character_info.이름
+아무 말 없이 사라진 천명,The Cheonmyeong Who Vanished Without a Word,何も言わずに消えた天命,character_info.별칭
+남성 · 32세 · 부적,Male · 32 · Talismans,男性 · 32歳 · 護符,character_info.정보
+밤이 끝나면 너희는 다시 ‘무당 것들’이다. 그래도 해가 뜨길 바라나?,"When the night ends, you'll all be 'shaman scum' again. Still hoping for the sunrise?",夜が明ければ、お前たちはまた「巫堂風情」だ。それでも日が昇るのを望むか？,character_info.대사
+"열넷 무렵 신내림을 받아 무당이 되었고, 조선에서 가장 뛰어난 무당 일곱 자리인 ‘천명’에 올랐다. 그러나 조정이 무당을 쓰고 버리는 것을 보며 마음에 금이 갔고, 어느 날 아무 말 없이 사라졌다.","He received the Spirit Descent around fourteen and became a mudang, rising to the 'Cheonmyeong,' the seven finest mudang in Joseon. But watching the court use mudang and cast them aside cracked something in him, and one day he vanished without a word.",十四歳の頃に神降ろしを受けて巫堂となり、朝鮮で最も優れた七人の巫堂「天命」に上り詰めた。しかし朝廷が巫堂を使い捨てにするのを見て心にひびが入り、ある日何も言わずに姿を消した。,character_info.소개
+심여레,Yeore Sim,シム・ヨレ,character_info.이름
+모두의 누나 · 산신의 손녀,Everyone's Big Sister · Granddaughter of the Mountain Spirit,みんなのお姉さん · 山神の孫娘,character_info.별칭
+여성 · 29세 · 부채,Female · 29 · Fan,女性 · 29歳 · 扇,character_info.정보
+밥은 먹고 싸워야지. 원귀도 밥 먹고 오는데.,Eat before you fight. Even vengeful ghosts eat first.,ご飯は食べてから戦わなきゃ。怨鬼だってご飯食べてから来るんだから。,character_info.대사
+산골에서 산신을 모시던 할머니 손에 자랐다. 약초와 바람으로 부정을 씻는 법을 배웠다.,Raised deep in the mountains by a grandmother who served the mountain spirit. She learned to cleanse impurity with herbs and wind.,山奥で山神を祀る祖母に育てられた。薬草と風で穢れを祓う術を学んだ。,character_info.소개
+이아라,Ara Lee,イ・アラ,character_info.이름
+최연소 · 칠성의 아이,The Youngest · Child of the Seven Stars,最年少 · 七星の子,character_info.별칭
+여성 · 20세 · 신칼,Female · 20 · Spirit Knife,女性 · 20歳 · 神刀,character_info.정보
+"오늘 운세… 흉. 아, 하영 언니 말고 저요.","Today's fortune… bad. Oh, not yours, Yeong. Mine.",今日の運勢…凶。あ、ヨンお姉ちゃんじゃなくて私のです。,character_info.대사
+태어날 때부터 점괘가 맞아 ‘칠성의 아이’로 길러졌다. 얼굴을 보이면 점이 흐려진다 하여 어려서부터 칠성옷으로 얼굴을 가렸다.,"Her readings came true from birth, so she was raised as the 'Child of the Seven Stars.' Told that showing her face would cloud her visions, she has hidden it beneath Seven Stars robes since childhood.",生まれた時から占いが当たり、「七星の子」として育てられた。顔を見せると占いが曇るとされ、幼い頃から七星の衣で顔を隠してきた。,character_info.소개
+백진만,Jinman Baek,ペク・チンマン,character_info.이름
+흰 거울의 지명,Jimyeong of the White Mirror,白い鏡の地命,character_info.별칭
+남성 · 28세 · 청동 거울,Male · 28 · Bronze Mirror,男性 · 28歳 · 青銅鏡,character_info.정보
+거울은 거짓말을 하지 않습니다. 당신이 무엇인지 비춰 드리지요.,A mirror does not lie. Allow me to show you what you truly are.,鏡は嘘をつきません。あなたが何者か、映して差し上げましょう。,character_info.대사
+지명 무당 가운데 손꼽히는 수호 무당. 신을 모시는 둥근 청동 거울로 삿된 기운을 막아 내고 그대로 되비춘다.,"One of the foremost Guardian mudang of the Jimyeong. With the round bronze mirror that enshrines his god, he wards off evil energy and reflects it right back.",地命の巫堂の中でも指折りの守護巫堂。神を祀る丸い青銅鏡で邪気を防ぎ、そのまま跳ね返す。,character_info.소개
+청동 거울로 공격을 막고 되비추는 수호. 일행을 감싸 지켜요.,A Guardian who blocks attacks with a bronze mirror and reflects them back. He shields the whole party.,青銅鏡で攻撃を防ぎ跳ね返す守護。仲間を包み込んで守ります。,character_info.전투
+최랑,Rang Choi,チェ・ラン,character_info.이름
+방울 소리의 지명,Jimyeong of the Ringing Bells,鈴の音の地命,character_info.별칭
+여성 · 25세 · 방울,Female · 25 · Bells,女性 · 25歳 · 鈴,character_info.정보
+"방울이 울리면, 신이 대답한 거예요.","When the bells ring, the gods have answered.",鈴が鳴ったら、神様が答えてくれたってことですよ。,character_info.대사
+방울 소리로 신을 불러 그 힘을 빌리는 지명 무당. 그녀의 방울이 울리는 곳에서는 원귀가 오래 버티지 못한다.,"A Jimyeong mudang who calls the gods with the sound of her bells and borrows their power. Wherever her bells ring, vengeful ghosts cannot last long.",鈴の音で神を呼び、その力を借りる地命の巫堂。彼女の鈴が鳴る場所では、怨鬼は長く持ちこたえられない。,character_info.소개
+방울 소리에 기운을 실어 적을 몰아치는 공격수.,An Attacker who channels power into her ringing bells to overwhelm enemies.,鈴の音に力を込めて敵を攻め立てるアタッカー。,character_info.전투
+안동기,Donggi Ahn,アン・ドンギ,character_info.이름
+오방기를 든 신입,The Rookie with the Five-Direction Flags,五方旗を持つ新入り,character_info.별칭
+남성 · 19세 · 오방기,Male · 19 · Five-Direction Flags,男性 · 19歳 · 五方旗,character_info.정보
+"누나, 이번엔 저도 데려가요! 깃발 잘 흔들 수 있어요.","Sis, take me with you this time! I'm really good at waving flags.",姉さん、今度は僕も連れてってください！旗を振るのは得意なんです。,character_info.대사
+"하영과 함께 인명이 된 동기. 하영을 친누나처럼 따른다. 아직 서툴지만, 다섯 색 깃발로 동료의 기운을 북돋운다.","He joined the Inmyeong alongside Yeong Ha and looks up to her like a real big sister. Still clumsy, but he lifts his comrades' spirits with flags of five colors.",ハ・ヨンと共に人命になった同期。ハ・ヨンを実の姉のように慕っている。まだ不慣れだが、五色の旗で仲間の気力を奮い立たせる。,character_info.소개
+"오방기를 흔들어 동료를 북돋우고, 깃대로 직접 때리기도 하는 지원.","A Support who waves the five-direction flags to rally allies, and sometimes whacks enemies with the flagpole.",五方旗を振って仲間を鼓舞し、旗竿で直接叩くこともある支援。,character_info.전투
+"일행을 이끄는 리더. 땅을 찍어 적을 막고, 몰릴수록 단단해져요.",The leader of the party. He strikes the ground to hold enemies back and grows sturdier the harder he's pressed.,一行を率いるリーダー。地面を突いて敵を食い止め、追い詰められるほど硬くなります。,characters.설명
+"맡은 자리는 끝까지 지키는 의리파. 만월 베기로 정면을 뚫고, 적을 쓰러뜨리면 기운을 되찾아요.",A loyal fighter who holds her post to the end. She breaks through the front with Full Moon Slash and regains strength whenever she fells an enemy.,任された場所は最後まで守る義理堅い人。満月斬りで正面を突破し、敵を倒すと気力を取り戻します。,characters.설명
+"몸보다 큰 대낫으로 앞을 막아서는 수호. 맞을수록 단단해지고, 웃으며 되받아쳐요.","A Guardian who blocks the front with a scythe bigger than she is. The more she's hit, the tougher she gets, and she strikes back with a smile.",体より大きな大鎌で前線を塞ぐ守護。打たれるほど硬くなり、笑顔で反撃します。,characters.설명
+칼바람과 검무로 적진을 가르는 검객. 벽사의 일섬으로 귀신을 베어 내요.,A sword fighter who cuts through enemy lines with blade wind and sword dance. Her evil-warding Flash Strike cleaves through ghosts.,剣風と剣舞で敵陣を切り裂く剣客。破邪の一閃で幽霊を斬り伏せます。,characters.설명
+생각보다 몸이 먼저 나가는 창잡이. 큰 적일수록 더 매섭게 몰아쳐요.,"A spearman whose body moves before his mind. The bigger the enemy, the fiercer his attacks.",考えるより先に体が動く槍使い。敵が大きいほど激しく攻め立てます。,characters.설명
+계산이 빠른 부적술사. 수호부와 기운 부적을 나눠 주어 일행을 단단하고 세게 만들어요.,A quick-thinking talisman master. Hands out guardian and power talismans to make the party tougher and stronger.,計算の速い護符術師。守護符と気力の護符を配り、一行を硬く強くします。,characters.설명
+바람을 읽는 조선 제일의 궁수. 화살비와 꿰뚫는 화살로 멀리서 적을 쓸어 내요.,"Joseon's finest archer, who reads the wind. He sweeps enemies away from afar with arrow rain and piercing arrows.",風を読む朝鮮一の弓手。矢の雨と貫く矢で遠くから敵を一掃します。,characters.설명
+뱀을 불러 적을 휘감고 무는 공격수. 독과 계약으로 끝까지 물고 늘어져요.,"An Attacker who summons snakes to coil around and bite enemies. With poison and pacts, he never lets go.",蛇を呼んで敵に巻きつき噛みつくアタッカー。毒と契約で最後まで食らいつきます。,characters.설명
+"모두의 누나이자 산신의 손녀. 꽃잎 춤과 바람벽으로 일행을 지키고, 밥까지 챙겨요.","Everyone's big sister and the mountain spirit's granddaughter. She protects the party with petal dances and wind walls, and makes sure everyone eats.",みんなのお姉さんで山神の孫娘。花びらの舞と風の壁で一行を守り、ご飯まで用意してくれます。,characters.설명
+"장난기 많은 최연소 점쟁이. 점괘로 길흉을 보고, 신칼을 던져 기운 센 적을 노려요.",The playful youngest fortune-teller. She reads omens through divination and throws spirit knives at the strongest enemies.,いたずら好きな最年少の占い師。占いで吉凶を見て、神刀を投げて手強い敵を狙います。,characters.설명
+쿵,Kung,クン,combos.이름
+덕,Deok,ドク,combos.이름
+기덕,Gideok,ギドク,combos.이름
+덩,Deong,ドン,combos.이름
+더러러러,Deoreoreo,ドロロロ,combos.이름
+굿거리 첫가락,Gutgeori Opening,グッコリ 序,combos.이름
+굿거리 가락,Gutgeori Phrase,グッコリ 節,combos.이름
+굿거리 이음,Gutgeori Link,グッコリ 繋ぎ,combos.이름
+굿거리 되돌이,Gutgeori Return,グッコリ 返し,combos.이름
+굿거리 뒷가락,Gutgeori Closing,グッコリ 後節,combos.이름
+휘모리 첫가락,Hwimori Opening,フィモリ 序,combos.이름
+휘모리 가락,Hwimori Phrase,フィモリ 節,combos.이름
+휘모리 엇가락,Hwimori Offbeat,フィモリ 裏節,combos.이름
+휘모리 끝가락,Hwimori Finale,フィモリ 結び,combos.이름
+자진모리 첫가락,Jajinmori Opening,チャジンモリ 序,combos.이름
+자진모리 가락,Jajinmori Phrase,チャジンモリ 節,combos.이름
+몽달귀,Mongdal Ghost,モンダル鬼,enemies.이름
+달걀귀신,Egg Ghost,たまご幽霊,enemies.이름
+손각시,Songaksi,ソンガクシ,enemies.이름
+아귀,Hungry Ghost,餓鬼,enemies.이름
+물귀신,Water Ghost,水鬼,enemies.이름
+역귀,Plague Ghost,疫鬼,enemies.이름
+창귀,Changgwi,倀鬼,enemies.이름
+객귀,Wandering Ghost,客鬼,enemies.이름
+그슨대,Geuseundae,クスンデ,enemies.이름
+야광귀,Yagwang Ghost,夜光鬼,enemies.이름
+큰 지네,Giant Centipede,大ムカデ,enemies.이름
+큰 뱀,Giant Serpent,大蛇,enemies.이름
+여우 요괴,Fox Yokai,狐の妖怪,enemies.이름
+저승 까마귀,Underworld Crow,冥府のカラス,enemies.이름
+도깨비불,Dokkaebi Fire,鬼火,enemies.이름
+어린 억쇠,Young Eoksoe,若きオクセ,enemies.이름
+장산범,Jangsan Tiger,萇山虎(チャンサンボム),enemies.이름
+구미호,Gumiho,九尾狐,enemies.이름
+불가사리,Bulgasari,プルガサリ,enemies.이름
+손톱 먹은 쥐,Nail-Eating Rat,爪を食べたネズミ,enemies.이름
+억쇠,Eoksoe,オクセ,enemies.이름
+할퀴기,Scratch,引っかき,enemy_actions.이름
+웅크리기,Hunker Down,うずくまる,enemy_actions.이름
+굴러 오기,Roll In,転がり込む,enemy_actions.이름
+원한의 손길,Grudging Grasp,怨みの手,enemy_actions.이름
+단단해지기,Harden,硬くなる,enemy_actions.이름
+감싸 주기,Shelter,かばう,enemy_actions.이름
+굶주린 물기,Starving Bite,飢えた噛みつき,enemy_actions.이름
+입 벌리기,Gape,大口を開ける,enemy_actions.이름
+먹어 치우기,Devour,平らげる,enemy_actions.이름
+끌어당기기,Drag Down,引きずり込む,enemy_actions.이름
+물 뿌리기,Splash,水撒き,enemy_actions.이름
+역병,Pestilence,疫病,enemy_actions.이름
+열병,Fever,熱病,enemy_actions.이름
+졸개 찌르기,Minion Stab,手下の突き,enemy_actions.이름
+범을 부르는 소리,Tiger's Call,虎を呼ぶ声,enemy_actions.이름
+떠돌이 손톱,Wanderer's Claws,さすらいの爪,enemy_actions.이름
+그림자 덮치기,Shadow Pounce,影の襲撃,enemy_actions.이름
+그림자에 숨기,Hide in Shadow,影に潜む,enemy_actions.이름
+신발 훔치기,Steal Shoes,履物盗み,enemy_actions.이름
+달아나기,Flee,逃げ出す,enemy_actions.이름
+독니,Venom Fang,毒牙,enemy_actions.이름
+백 개의 다리,Hundred Legs,百本の脚,enemy_actions.이름
+물기,Bite,噛みつき,enemy_actions.이름
+홀리기,Bewitch,化かす,enemy_actions.이름
+여우불,Foxfire,狐火,enemy_actions.이름
+둔갑해 숨기,Shapeshift and Hide,化けて隠れる,enemy_actions.이름
+쪼기,Peck,ついばむ,enemy_actions.이름
+날개 치기,Wing Beat,羽ばたき,enemy_actions.이름
+일렁이기,Flicker,揺らめく,enemy_actions.이름
+불꽃 터뜨리기,Burst of Flame,火花の炸裂,enemy_actions.이름
+방망이 내려치기,Club Smash,棍棒振り下ろし,enemy_actions.이름
+금 나와라 뚝딱,"Gold, Come Out! Ttukttak",金よ出ろ、トントン,enemy_actions.이름
+배지기,Belly Throw,腹投げ,enemy_actions.이름
+흉내 소리,Mimic Voice,声真似,enemy_actions.이름
+덮치기,Pounce,飛びかかり,enemy_actions.이름
+여우구슬 빼앗기,Steal Fox Bead,狐玉奪い,enemy_actions.이름
+아홉 꼬리,Nine Tails,九つの尾,enemy_actions.이름
+쇠 먹기,Eat Iron,鉄喰らい,enemy_actions.이름
+들이받기,Ram,体当たり,enemy_actions.이름
+짓밟기,Trample,踏みつけ,enemy_actions.이름
+둔갑,Shapeshift,変化,enemy_actions.이름
+원귀 부르기,Summon Vengeful Ghost,怨鬼呼び,enemy_actions.이름
+땅 꺼짐,Sinkhole,陥没,enemy_actions.이름
+녹슨 엽전검,Rusty Coin Sword,錆びた銭剣,equipment.이름
+전투 시작에 공격력 · 마법력 +N,"At battle start, Attack · Magic power +N",戦闘開始時、攻撃力 · 魔法力 +N,equipment.효과문
+나무 신칼,Wooden Spirit Knife,木の神刀,equipment.이름
+첫 차례 첫 공격 카드 피해 +N,First Attack card on turn 1 deals +N damage,最初のターンの最初の攻撃カード ダメージ +N,equipment.효과문
+칠성검,Seven Stars Sword,七星剣,equipment.이름
+삼불제석 방울,Sambuljeseok Bells,三仏帝釈の鈴,equipment.이름
+전투 시작에 공격력 · 마법력 +N · 첫 차례 에너지 +M,"At battle start, Attack · Magic power +N · Energy +M on turn 1",戦闘開始時、攻撃力 · 魔法力 +N · 最初のターン エネルギー +M,equipment.효과문
+무명 저고리,Cotton Jeogori,木綿のチョゴリ,equipment.이름
+최대 체력 +N,Max HP +N,最大HP +N,equipment.효과문
+짚신,Straw Sandals,わらじ,equipment.이름
+전투 시작에 보호막 N (첫 바퀴부터 방어도로),"At battle start, Shield N (as Block from round 1)",戦闘開始時、シールド N (最初のラウンドからブロックとして),equipment.효과문
+두정갑,Studded Armor,頭釘甲,equipment.이름
+최대 체력 +N · 전투 시작에 보호막 M,Max HP +N · Shield M at battle start,最大HP +N · 戦闘開始時、シールド M,equipment.효과문
+용포 조각,Royal Robe Scrap,竜袍の切れ端,equipment.이름
+최대 체력 +N · 저항 4종 +M%,Max HP +N · All 4 resistances +M%,最大HP +N · 耐性4種 +M%,equipment.효과문
+엽전 꾸러미,Coin Bundle,葉銭の束,equipment.이름
+속도 +N,Speed +N,速度 +N,equipment.효과문
+복주머니,Lucky Pouch,福袋,equipment.이름
+전투에서 이기면 체력 N 회복,Heal N HP after winning a battle,戦闘に勝利すると HP を N 回復,equipment.효과문
+노리개,Norigae Charm,ノリゲ,equipment.이름
+속도 +N · 첫 차례 카드 M장 더 뽑기,Speed +N · Draw M extra cards on turn 1,速度 +N · 最初のターン カードを M 枚追加で引く,equipment.효과문
+여의주 구슬,Dragon Pearl,如意宝珠,equipment.이름
+첫 차례 에너지 +N · 카드 M장 더 뽑기,Energy +N on turn 1 · Draw M extra cards,最初のターン エネルギー +N · カードを M 枚追加で引く,equipment.효과문
+부엉이 부적,Owl Talisman,フクロウの護符,equipment.이름
+저항 4종 +N%,All 4 resistances +N%,耐性4種 +N%,equipment.효과문
+삼재 부적,Samjae Talisman,三災の護符,equipment.이름
+첫 차례 카드 N장 더 뽑기,Draw N extra cards on turn 1,最初のターン カードを N 枚追加で引く,equipment.효과문
+호랑이 부적,Tiger Talisman,虎の護符,equipment.이름
+전투 시작에 공격력 · 마법력 +N · 저항 4종 +M%,"At battle start, Attack · Magic power +N · All 4 resistances +M%",戦闘開始時、攻撃力 · 魔法力 +N · 耐性4種 +M%,equipment.효과문
+산신 부적,Mountain Spirit Talisman,山神の護符,equipment.이름
+전투에서 이기면 체력 N 회복 · 저항 4종 +M%,Heal N HP after winning a battle · All 4 resistances +M%,戦闘に勝利すると HP を N 回復 · 耐性4種 +M%,equipment.효과문
+체력,HP,HP,shinnaerim.이름
+공격력/마법력,Attack/Magic power,攻撃力/魔法力,shinnaerim.이름
+속도,Speed,速度,shinnaerim.이름
+시작 에너지,Starting Energy,初期エネルギー,shinnaerim.이름
+저항,Resistance,耐性,shinnaerim.이름
+시작 방어도,Starting Block,初期ブロック,shinnaerim.이름
+패시브,Passive,パッシブ,shinnaerim.이름
+궁극기,Ultimate,奥義,shinnaerim.이름
+리더의 힘,Leader's Strength,リーダーの力,skills.기술이름
+체력이 50% 아래로 내려가면 방어도 15와 보강 2바퀴를 얻어요. (전투마다 1번),"When HP drops below 50%, gain 15 Block and Fortify for 2 rounds. (Once per battle)",HPが50%を下回ると、ブロック15と補強2ラウンドを得ます。(戦闘ごとに1回),skills.글
+체력이 50% 아래로 내려가면 방어도 18과 보강 2바퀴를 얻어요. (전투마다 1번),"When HP drops below 50%, gain 18 Block and Fortify for 2 rounds. (Once per battle)",HPが50%を下回ると、ブロック18と補強2ラウンドを得ます。(戦闘ごとに1回),skills.글
+방어도 15 → 18,Block 15 → 18,ブロック 15 → 18,skills.바뀐점
+체력이 50% 아래로 내려가면 방어도 22와 보강 3바퀴를 얻어요. (전투마다 1번),"When HP drops below 50%, gain 22 Block and Fortify for 3 rounds. (Once per battle)",HPが50%を下回ると、ブロック22と補強3ラウンドを得ます。(戦闘ごとに1回),skills.글
+"방어도 18 → 22, 보강 2 → 3바퀴","Block 18 → 22, Fortify 2 → 3 rounds",ブロック 18 → 22、補強 2 → 3ラウンド,skills.바뀐점
+리더의 방어,Leader's Defense,リーダーの守り,skills.기술이름
+아군 전체에게 방어도 10과 보강 2바퀴.,All allies gain 10 Block and Fortify for 2 rounds.,味方全体にブロック10と補強2ラウンド。,skills.글
+아군 전체에게 방어도 12와 보강 2바퀴.,All allies gain 12 Block and Fortify for 2 rounds.,味方全体にブロック12と補強2ラウンド。,skills.글
+방어도 10 → 12,Block 10 → 12,ブロック 10 → 12,skills.바뀐점
+아군 전체에게 방어도 15와 보강 3바퀴.,All allies gain 15 Block and Fortify for 3 rounds.,味方全体にブロック15と補強3ラウンド。,skills.글
+"방어도 12 → 15, 보강 2 → 3바퀴","Block 12 → 15, Fortify 2 → 3 rounds",ブロック 12 → 15、補強 2 → 3ラウンド,skills.바뀐점
+월도의 저항,Moon Blade Resistance,月刀の耐性,skills.기술이름
+아군 전체의 저항 4종이 12% 올라가요.,All allies' 4 resistances increase by 12%.,味方全体の耐性4種が12%上がります。,skills.글
+아군 전체의 저항 4종이 15% 올라가요.,All allies' 4 resistances increase by 15%.,味方全体の耐性4種が15%上がります。,skills.글
+저항 12% → 15%,Resistance 12% → 15%,耐性 12% → 15%,skills.바뀐점
+"아군 전체의 저항 4종이 20% 올라가고, 전투를 시작할 때 방어도 5를 얻어요.","All allies' 4 resistances increase by 20%, and they gain 5 Block at the start of battle.",味方全体の耐性4種が20%上がり、戦闘開始時にブロック5を得ます。,skills.글
+"저항 15% → 20%, 전투를 시작할 때 방어도 5","Resistance 15% → 20%, 5 Block at the start of battle",耐性 15% → 20%、戦闘開始時にブロック5,skills.바뀐점
+만월 저항,Full Moon Resistance,満月の耐性,skills.기술이름
+아군 전체에게 2바퀴 동안 상태이상 저항 25%.,All allies gain 25% status resistance for 2 rounds.,味方全体に2ラウンドの間、状態異常耐性25%。,skills.글
+아군 전체에게 2바퀴 동안 상태이상 저항 30%.,All allies gain 30% status resistance for 2 rounds.,味方全体に2ラウンドの間、状態異常耐性30%。,skills.글
+상태이상 저항 25% → 30%,Status resistance 25% → 30%,状態異常耐性 25% → 30%,skills.바뀐점
+아군 전체에게 3바퀴 동안 상태이상 저항 35%.,All allies gain 35% status resistance for 3 rounds.,味方全体に3ラウンドの間、状態異常耐性35%。,skills.글
+"상태이상 저항 30% → 35%, 2 → 3바퀴","Status resistance 30% → 35%, 2 → 3 rounds",状態異常耐性 30% → 35%、2 → 3ラウンド,skills.바뀐점
+거울의 반격,Mirror's Counter,鏡の反撃,skills.기술이름
+전투를 시작하면 3바퀴 동안 반격(맞은 피해의 50%를 돌려줌).,"At the start of battle, Counter for 3 rounds (returns 50% of damage taken).",戦闘開始時、3ラウンドの間反撃(受けたダメージの50%を返す)。,skills.글
+전투를 시작하면 4바퀴 동안 반격.,"At the start of battle, Counter for 4 rounds.",戦闘開始時、4ラウンドの間反撃。,skills.글
+반격 3 → 4바퀴,Counter 3 → 4 rounds,反撃 3 → 4ラウンド,skills.바뀐점
+전투를 시작하면 4바퀴 동안 반격. 반격으로 준 피해만큼 보호막을 얻어요.,"At the start of battle, Counter for 4 rounds. Gain Shield equal to the damage dealt by Counter.",戦闘開始時、4ラウンドの間反撃。反撃で与えたダメージ分のシールドを得ます。,skills.글
+반격으로 준 피해만큼 보호막을 얻어요,Gain Shield equal to the damage dealt by Counter,反撃で与えたダメージ分のシールドを得ます,skills.바뀐점
+빛나는 순간,Shining Moment,輝く瞬間,skills.기술이름
+"방어도 30을 얻고, 3바퀴 동안 아군을 노린 적의 공격을 모두 대신 맞아요.","Gain 30 Block, and take every enemy attack aimed at allies for 3 rounds.",ブロック30を得て、3ラウンドの間、味方を狙った敵の攻撃をすべて代わりに受けます。,skills.글
+"방어도 30과 보강 3바퀴를 얻고, 3바퀴 동안 아군 대신 맞아요.","Gain 30 Block and Fortify for 3 rounds, and take hits for allies for 3 rounds.",ブロック30と補強3ラウンドを得て、3ラウンドの間、味方の代わりに攻撃を受けます。,skills.글
+보강 3바퀴를 더 얻어요,Also gain Fortify for 3 rounds,さらに補強3ラウンドを得ます,skills.바뀐점
+"방어도 40과 보강 3바퀴를 얻고, 3바퀴 동안 아군 대신 맞아요.","Gain 40 Block and Fortify for 3 rounds, and take hits for allies for 3 rounds.",ブロック40と補強3ラウンドを得て、3ラウンドの間、味方の代わりに攻撃を受けます。,skills.글
+방어도 30 → 40,Block 30 → 40,ブロック 30 → 40,skills.바뀐점
+사자와 계약,Pact with the Reaper,冥府の使者との契約,skills.기술이름
+"전투를 시작하면 적 1명을 무작위로 지정해요. 그 적에게 맞으면 피해가 50% 줄고, 줄어든 피해만큼 보호막을 얻어요. (한 차례에 1번)","At the start of battle, mark 1 random enemy. Hits from that enemy deal 50% less damage, and you gain Shield equal to the damage reduced. (Once per turn)",戦闘開始時、敵1体をランダムに指定します。その敵から攻撃を受けるとダメージが50%減り、減ったダメージ分のシールドを得ます。(1ターンに1回),skills.글
+"적 전체가 지정돼요. 맞으면 피해가 50% 줄고, 줄어든 피해만큼 보호막을 얻어요. (한 차례에 2번)","All enemies are marked. Hits deal 50% less damage, and you gain Shield equal to the damage reduced. (Twice per turn)",敵全体が指定されます。攻撃を受けるとダメージが50%減り、減ったダメージ分のシールドを得ます。(1ターンに2回),skills.글
+적 전체가 지정돼요. 한 차례에 1 → 2번,All enemies are marked. Times per turn 1 → 2,敵全体が指定されます。1ターンに 1 → 2回,skills.바뀐점
+"적 전체가 지정돼요. 맞으면 피해가 50% 줄고, 원래 받을 피해만큼 보호막을 얻어요. (한 차례에 2번)","All enemies are marked. Hits deal 50% less damage, and you gain Shield equal to the original damage. (Twice per turn)",敵全体が指定されます。攻撃を受けるとダメージが50%減り、本来受けるダメージ分のシールドを得ます。(1ターンに2回),skills.글
+보호막: 줄어든 피해만큼 → 원래 받을 피해만큼,Shield: damage reduced → original damage,シールド: 減ったダメージ分 → 本来受けるダメージ分,skills.바뀐점
+흡혈의 낫,Bloodsucking Scythe,吸血の鎌,skills.기술이름
+적 전체에게 피해 10. 깎은 체력만큼 방어도를 얻어요. 다음 바퀴 속도 -2.,Deal 10 damage to all enemies. Gain Block equal to HP removed. Speed -2 next round.,敵全体に10ダメージ。削ったHP分のブロックを得ます。次のラウンド速度-2。,skills.글
+적 전체에게 피해 15. 깎은 체력만큼 방어도를 얻어요. 다음 바퀴 속도 -2.,Deal 15 damage to all enemies. Gain Block equal to HP removed. Speed -2 next round.,敵全体に15ダメージ。削ったHP分のブロックを得ます。次のラウンド速度-2。,skills.글
+피해 10 → 15,Damage 10 → 15,ダメージ 10 → 15,skills.바뀐점
+적 전체에게 피해 15. 깎은 체력만큼 방어도를 얻어요.,Deal 15 damage to all enemies. Gain Block equal to HP removed.,敵全体に15ダメージ。削ったHP分のブロックを得ます。,skills.글
+속도 -2 벌칙이 없어져요,The Speed -2 penalty is removed,速度-2のペナルティがなくなります,skills.바뀐점
+천연두의 저항,Smallpox Resistance,天然痘の耐性,skills.기술이름
+"체력이 30% 아래로 내려가면 체력 20을 회복하고, 다음에 낼 카드 비용 -1. (전투마다 2번)","When HP drops below 30%, heal 20 HP, and the next card you play costs -1. (Twice per battle)",HPが30%を下回るとHPを20回復し、次に出すカードのコスト-1。(戦闘ごとに2回),skills.글
+"체력이 30% 아래로 내려가면 체력 30을 회복하고, 다음에 낼 카드 비용 -1. (전투마다 2번)","When HP drops below 30%, heal 30 HP, and the next card you play costs -1. (Twice per battle)",HPが30%を下回るとHPを30回復し、次に出すカードのコスト-1。(戦闘ごとに2回),skills.글
+회복 20 → 30,Heal 20 → 30,回復 20 → 30,skills.바뀐점
+"체력이 30% 아래로 내려가면 체력 30을 회복하고, 다음에 낼 카드 비용 -2. (전투마다 2번)","When HP drops below 30%, heal 30 HP, and the next card you play costs -2. (Twice per battle)",HPが30%を下回るとHPを30回復し、次に出すカードのコスト-2。(戦闘ごとに2回),skills.글
+다음 카드 비용 -1 → -2,Next card cost -1 → -2,次のカードのコスト -1 → -2,skills.바뀐점
+임훈 궁극기,Hun Lim's Ultimate,イム・フンの奥義,skills.기술이름
+적 전체에게 피해 5를 3번. 깎은 체력만큼 회복해요.,Deal 5 damage to all enemies 3 times. Heal for the HP removed.,敵全体に5ダメージを3回。削ったHP分回復します。,skills.글
+적 전체에게 피해 7을 3번. 깎은 체력만큼 회복해요.,Deal 7 damage to all enemies 3 times. Heal for the HP removed.,敵全体に7ダメージを3回。削ったHP分回復します。,skills.글
+피해 5 → 7,Damage 5 → 7,ダメージ 5 → 7,skills.바뀐점
+적 전체에게 피해 7을 3번. 방어도에 막힌 피해까지 회복해요.,Deal 7 damage to all enemies 3 times. Also heal for damage stopped by Block.,敵全体に7ダメージを3回。ブロックに防がれたダメージ分も回復します。,skills.글
+방어도에 막힌 피해까지 회복해요,Also heal for damage stopped by Block,ブロックに防がれたダメージ分も回復します,skills.바뀐점
+명사수,Sharpshooter,名射手,skills.기술이름
+"멀리 있는 적일수록 피해가 늘어요. (지나는 캐릭터 수만큼, 최대 +3, 한 차례에 1번)","Deals more damage to farther enemies. (+1 per character in between, up to +3, once per turn)",遠くの敵ほどダメージが増えます。(間にいるキャラクターの数だけ、最大+3、1ターンに1回),skills.글
+"멀리 있는 적일수록 피해가 늘어요. (최대 +5, 한 차례에 1번)","Deals more damage to farther enemies. (Up to +5, once per turn)",遠くの敵ほどダメージが増えます。(最大+5、1ターンに1回),skills.글
+최대 +3 → +5,Max +3 → +5,最大 +3 → +5,skills.바뀐점
+"멀리 있는 적일수록 피해가 늘어요. (최대 +5, 한 차례에 2번)","Deals more damage to farther enemies. (Up to +5, twice per turn)",遠くの敵ほどダメージが増えます。(最大+5、1ターンに2回),skills.글
+한 차례에 1 → 2번,Times per turn 1 → 2,1ターンに 1 → 2回,skills.바뀐점
+백호의 저격,White Tiger's Snipe,白虎の狙撃,skills.기술이름
+적 전체에게 피해 10과 출혈 5. 적의 보강을 없애요.,Deal 10 damage and 5 Bleed to all enemies. Remove enemy Fortify.,敵全体に10ダメージと出血5。敵の補強を消します。,skills.글
+적 전체에게 피해 14와 출혈 5. 적의 보강을 없애요.,Deal 14 damage and 5 Bleed to all enemies. Remove enemy Fortify.,敵全体に14ダメージと出血5。敵の補強を消します。,skills.글
+피해 10 → 14,Damage 10 → 14,ダメージ 10 → 14,skills.바뀐점
+적 전체에게 피해 14와 출혈 7. 적의 보강을 없애요.,Deal 14 damage and 7 Bleed to all enemies. Remove enemy Fortify.,敵全体に14ダメージと出血7。敵の補強を消します。,skills.글
+출혈 5 → 7,Bleed 5 → 7,出血 5 → 7,skills.바뀐점
+완벽주의,Perfectionist,完璧主義,skills.기술이름
+"콤보에 성공하면 에너지 +1, 공격력 +2. (한 차례에 1번)","On a successful combo, Energy +1 and Attack +2. (Once per turn)",コンボに成功するとエネルギー+1、攻撃力+2。(1ターンに1回),skills.글
+"콤보에 성공하면 에너지 +1, 공격력 +3. (한 차례에 1번)","On a successful combo, Energy +1 and Attack +3. (Once per turn)",コンボに成功するとエネルギー+1、攻撃力+3。(1ターンに1回),skills.글
+공격력 +2 → +3,Attack +2 → +3,攻撃力 +2 → +3,skills.바뀐점
+"콤보에 성공하면 에너지 +1, 공격력 +3, 카드 1장 뽑기. (한 차례에 1번)","On a successful combo, Energy +1, Attack +3, and draw 1 card. (Once per turn)",コンボに成功するとエネルギー+1、攻撃力+3、カードを1枚引く。(1ターンに1回),skills.글
+카드 1장 뽑기가 더해져요,Also draw 1 card,カードを1枚引く効果が追加されます,skills.바뀐점
+이번 차례에 콤보를 성공한 뒤에만 쓸 수 있어요. 적 전체에게 일섬(피해 20).,Usable only after landing a combo this turn. Flash Strike all enemies (20 damage).,このターンにコンボを成功させた後でのみ使えます。敵全体に一閃(20ダメージ)。,skills.글
+이번 차례에 콤보를 성공한 뒤에만 쓸 수 있어요. 공격력 +3을 얻고 적 전체에게 일섬(피해 20).,Usable only after landing a combo this turn. Gain Attack +3 and Flash Strike all enemies (20 damage).,このターンにコンボを成功させた後でのみ使えます。攻撃力+3を得て、敵全体に一閃(20ダメージ)。,skills.글
+쓸 때 공격력 +3을 얻어요,Gain Attack +3 on use,使用時に攻撃力+3を得ます,skills.바뀐점
+공격력 +3을 얻고 적 전체에게 일섬(피해 20).,Gain Attack +3 and Flash Strike all enemies (20 damage).,攻撃力+3を得て、敵全体に一閃(20ダメージ)。,skills.글
+콤보를 하지 않아도 쓸 수 있어요,Usable without a combo,コンボなしでも使えます,skills.바뀐점
+뱀의 계약,Serpent's Pact,蛇の契約,skills.기술이름
+아군이 쓰러지면 그 자리에 뱀을 불러요. (전투마다 최대 2번),"When an ally goes down, summon a Snake in their place. (Up to 2 times per battle)",味方がダウンすると、その場所にヘビを呼びます。(戦闘ごとに最大2回),skills.글
+아군이 쓰러지면 그 자리에 뱀을 불러요. (전투마다 최대 3번),"When an ally goes down, summon a Snake in their place. (Up to 3 times per battle)",味方がダウンすると、その場所にヘビを呼びます。(戦闘ごとに最大3回),skills.글
+최대 2 → 3번,Max 2 → 3 times,最大 2 → 3回,skills.바뀐점
+아군이 쓰러지면 그 자리에 뱀을 불러요. 뱀은 그 바퀴에 바로 행동해요. (최대 3번),"When an ally goes down, summon a Snake in their place. The Snake acts immediately that round. (Up to 3 times)",味方がダウンすると、その場所にヘビを呼びます。ヘビはそのラウンドにすぐ行動します。(最大3回),skills.글
+뱀이 그 바퀴에 바로 행동해요,The Snake acts immediately that round,ヘビがそのラウンドにすぐ行動します,skills.바뀐점
+독사의 힘,Viper's Power,毒蛇の力,skills.기술이름
+가장 강한 적 1명과 3바퀴 동안 계약해요. 계약한 적을 때리면 깎은 체력만큼 회복해요.,Form a Pact with the strongest enemy for 3 rounds. Hitting the Pact enemy heals you for the HP removed.,最も強い敵1体と3ラウンドの間契約します。契約した敵を攻撃すると、削ったHP分回復します。,skills.글
+가장 강한 적 1명과 4바퀴 동안 계약해요.,Form a Pact with the strongest enemy for 4 rounds.,最も強い敵1体と4ラウンドの間契約します。,skills.글
+계약 3 → 4바퀴,Pact 3 → 4 rounds,契約 3 → 4ラウンド,skills.바뀐점
+적 전체와 4바퀴 동안 계약해요.,Form a Pact with all enemies for 4 rounds.,敵全体と4ラウンドの間契約します。,skills.글
+가장 강한 적 1명 → 적 전체,Strongest enemy → All enemies,最も強い敵1体 → 敵全体,skills.바뀐점
+마법방울,Magic Bells,魔法の鈴,skills.기술이름
+전투를 시작할 때 마법 아군 전체가 마법력 +2를 얻어요.,"At the start of battle, all Magic allies gain Magic power +2.",戦闘開始時、魔法タイプの味方全体が魔法力+2を得ます。,skills.글
+전투를 시작할 때 마법 아군 전체가 마법력 +3을 얻어요.,"At the start of battle, all Magic allies gain Magic power +3.",戦闘開始時、魔法タイプの味方全体が魔法力+3を得ます。,skills.글
+마법력 +2 → +3,Magic power +2 → +3,魔法力 +2 → +3,skills.바뀐점
+전투를 시작할 때 마법 아군 전체가 마법력 +3을 얻어요. 적의 마법 저항 -5%.,"At the start of battle, all Magic allies gain Magic power +3. Enemy Magic resistance -5%.",戦闘開始時、魔法タイプの味方全体が魔法力+3を得ます。敵の魔法耐性-5%。,skills.글
+적의 마법 저항 -5%,Enemy Magic resistance -5%,敵の魔法耐性-5%,skills.바뀐점
+넋,Soul,魂,skills.기술이름
+적 전체가 2바퀴 동안 마법 저항을 무시당해요. 다음 바퀴 속도 +2.,All enemies' Magic resistance is ignored for 2 rounds. Speed +2 next round.,2ラウンドの間、敵全体の魔法耐性を無視します。次のラウンド速度+2。,skills.글
+적 전체가 2바퀴 동안 마법 저항을 무시당해요. 다음 바퀴 속도 +3.,All enemies' Magic resistance is ignored for 2 rounds. Speed +3 next round.,2ラウンドの間、敵全体の魔法耐性を無視します。次のラウンド速度+3。,skills.글
+다음 바퀴 속도 +2 → +3,Next round Speed +2 → +3,次のラウンド速度 +2 → +3,skills.바뀐점
+적 전체가 3바퀴 동안 마법 저항을 무시당해요. 다음 바퀴 속도 +3.,All enemies' Magic resistance is ignored for 3 rounds. Speed +3 next round.,3ラウンドの間、敵全体の魔法耐性を無視します。次のラウンド速度+3。,skills.글
+2 → 3바퀴,2 → 3 rounds,2 → 3ラウンド,skills.바뀐점
+밥심,Fueled by Rice,ご飯パワー,skills.기술이름
+매 바퀴 아군 전체 체력 3 회복.,"Every round, all allies heal 3 HP.",毎ラウンド、味方全体のHPを3回復。,skills.글
+매 바퀴 아군 전체 체력 5 회복.,"Every round, all allies heal 5 HP.",毎ラウンド、味方全体のHPを5回復。,skills.글
+회복 3 → 5,Heal 3 → 5,回復 3 → 5,skills.바뀐점
+매 바퀴 아군 전체 체력 8 회복.,"Every round, all allies heal 8 HP.",毎ラウンド、味方全体のHPを8回復。,skills.글
+회복 5 → 8,Heal 5 → 8,回復 5 → 8,skills.바뀐점
+산신약초,Mountain Spirit Herbs,山神の薬草,skills.기술이름
+아군 전체에게 재생 5와 체력 10 회복.,All allies gain 5 regeneration and heal 10 HP.,味方全体に再生5とHP10回復。,skills.글
+아군 전체에게 재생 8과 체력 15 회복.,All allies gain 8 regeneration and heal 15 HP.,味方全体に再生8とHP15回復。,skills.글
+"재생 5 → 8, 회복 10 → 15","Regeneration 5 → 8, Heal 10 → 15",再生 5 → 8、回復 10 → 15,skills.바뀐점
+"아군 전체에게 재생 8, 부정한 효과 제거, 체력 18 회복.","All allies gain 8 regeneration, remove negative effects, and heal 18 HP.",味方全体に再生8、不浄な効果を除去、HP18回復。,skills.글
+"부정한 효과 제거, 회복 15 → 18","Remove negative effects, Heal 15 → 18",不浄な効果を除去、回復 15 → 18,skills.바뀐점
+칠성점괘,Seven Stars Divination,七星占い,skills.기술이름
+홀수 바퀴마다 점괘: 길(50%) 아군 재생 +1 · 흉(20%) 적 속도 -1 · 대길(25%) 아군 회복 +2 · 대흉(5%) 적 속도 -3.,Divine every odd round: Good (50%) ally regeneration +1 · Bad (20%) enemy Speed -1 · Great (25%) ally heal +2 · Dire (5%) enemy Speed -3.,奇数ラウンドごとに占い: 吉(50%) 味方の再生+1 · 凶(20%) 敵の速度-1 · 大吉(25%) 味方の回復+2 · 大凶(5%) 敵の速度-3。,skills.글
+홀수 바퀴마다 점괘: 길 재생 +2 · 흉 적 속도 -2 · 대길 회복 +4 · 대흉 적 속도 -5.,Divine every odd round: Good regeneration +2 · Bad enemy Speed -2 · Great heal +4 · Dire enemy Speed -5.,奇数ラウンドごとに占い: 吉 再生+2 · 凶 敵の速度-2 · 大吉 回復+4 · 大凶 敵の速度-5。,skills.글
+길 재생 +1 → +2 · 흉 적 속도 -1 → -2 · 대길 회복 +2 → +4 · 대흉 적 속도 -3 → -5,Good regeneration +1 → +2 · Bad enemy Speed -1 → -2 · Great heal +2 → +4 · Dire enemy Speed -3 → -5,吉 再生 +1 → +2 · 凶 敵の速度 -1 → -2 · 大吉 回復 +2 → +4 · 大凶 敵の速度 -3 → -5,skills.바뀐점
+매 바퀴 점괘: 길 재생 +2 · 흉 적 속도 -2 · 대길 회복 +4 · 대흉 적 속도 -5.,Divine every round: Good regeneration +2 · Bad enemy Speed -2 · Great heal +4 · Dire enemy Speed -5.,毎ラウンド占い: 吉 再生+2 · 凶 敵の速度-2 · 大吉 回復+4 · 大凶 敵の速度-5。,skills.글
+홀수 바퀴마다 → 매 바퀴,Every odd round → Every round,奇数ラウンドごと → 毎ラウンド,skills.바뀐점
+대길,Great Fortune,大吉,skills.기술이름
+가장 강한 아군에게 공격력/마법력 +5와 체력 10 회복.,The strongest ally gains Attack/Magic power +5 and heals 10 HP.,最も強い味方に攻撃力/魔法力+5とHP10回復。,skills.글
+가장 강한 아군에게 공격력/마법력 +7과 체력 10 회복.,The strongest ally gains Attack/Magic power +7 and heals 10 HP.,最も強い味方に攻撃力/魔法力+7とHP10回復。,skills.글
+공격력/마법력 +5 → +7,Attack/Magic power +5 → +7,攻撃力/魔法力 +5 → +7,skills.바뀐점
+가장 강한 아군에게 공격력/마법력 +7과 체력 15 회복.,The strongest ally gains Attack/Magic power +7 and heals 15 HP.,最も強い味方に攻撃力/魔法力+7とHP15回復。,skills.글
+회복 10 → 15,Heal 10 → 15,回復 10 → 15,skills.바뀐점
+배반자,Traitor,裏切り者,skills.기술이름
+혼자 살아남으면 공격 직업군이 되고 마법력 +5.,"If he is the last one standing, he becomes an Attacker and gains Magic power +5.",一人だけ生き残るとアタッカーになり、魔法力+5。,skills.글
+혼자 살아남으면 공격 직업군이 되고 마법력 +7.,"If he is the last one standing, he becomes an Attacker and gains Magic power +7.",一人だけ生き残るとアタッカーになり、魔法力+7。,skills.글
+마법력 +5 → +7,Magic power +5 → +7,魔法力 +5 → +7,skills.바뀐점
+혼자 살아남으면 공격 직업군이 되고 마법력 +7. 파티에 천명이 없으면 직업군을 고를 수 있어요.,"If he is the last one standing, he becomes an Attacker and gains Magic power +7. If the party has no Cheonmyeong, you can choose his class.",一人だけ生き残るとアタッカーになり、魔法力+7。パーティーに天命がいなければ職業を選べます。,skills.글
+파티에 천명이 없으면 직업군을 고를 수 있어요,"If the party has no Cheonmyeong, you can choose his class",パーティーに天命がいなければ職業を選べます,skills.바뀐점
+부적,Talisman,護符,skills.기술이름
+아군 전체 체력 3 회복. 적 전체 기절 1바퀴와 취약 4.,All allies heal 3 HP. Stun all enemies for 1 round and apply 4 Vulnerable.,味方全体のHPを3回復。敵全体に気絶1ラウンドと脆弱4。,skills.글
+아군 전체 체력 5 회복. 적 전체 기절 1바퀴와 취약 4.,All allies heal 5 HP. Stun all enemies for 1 round and apply 4 Vulnerable.,味方全体のHPを5回復。敵全体に気絶1ラウンドと脆弱4。,skills.글
+아군 전체 체력 8 회복. 적 전체 기절 1바퀴와 취약 6.,All allies heal 8 HP. Stun all enemies for 1 round and apply 6 Vulnerable.,味方全体のHPを8回復。敵全体に気絶1ラウンドと脆弱6。,skills.글
+"회복 5 → 8, 취약 4 → 6","Heal 5 → 8, Vulnerable 4 → 6",回復 5 → 8、脆弱 4 → 6,skills.바뀐점
+오방기 기운,Five Flags' Power,五方旗の気,skills.기술이름
+짝수 바퀴마다 오방기(각 20%): 빨강 에너지 1 · 파랑 카드 1장 · 하양 보호막 3 · 검정 방어도 5 · 노랑 회복 3.,"Every even round, a five-direction flag (20% each): Red 1 Energy · Blue 1 card · White 3 Shield · Black 5 Block · Yellow heal 3.",偶数ラウンドごとに五方旗(各20%): 赤 エネルギー1 · 青 カード1枚 · 白 シールド3 · 黒 ブロック5 · 黄 回復3。,skills.글
+짝수 바퀴마다 오방기: 빨강 에너지 1 · 파랑 카드 2장 · 하양 보호막 5 · 검정 방어도 8 · 노랑 회복 5.,"Every even round, a five-direction flag: Red 1 Energy · Blue 2 cards · White 5 Shield · Black 8 Block · Yellow heal 5.",偶数ラウンドごとに五方旗: 赤 エネルギー1 · 青 カード2枚 · 白 シールド5 · 黒 ブロック8 · 黄 回復5。,skills.글
+파랑 카드 1 → 2장 · 하양 보호막 3 → 5 · 검정 방어도 5 → 8 · 노랑 회복 3 → 5,Blue cards 1 → 2 · White Shield 3 → 5 · Black Block 5 → 8 · Yellow heal 3 → 5,青 カード 1 → 2枚 · 白 シールド 3 → 5 · 黒 ブロック 5 → 8 · 黄 回復 3 → 5,skills.바뀐점
+매 바퀴 오방기: 빨강 에너지 1 · 파랑 카드 2장 · 하양 보호막 5 · 검정 방어도 8 · 노랑 회복 5.,"Every round, a five-direction flag: Red 1 Energy · Blue 2 cards · White 5 Shield · Black 8 Block · Yellow heal 5.",毎ラウンド五方旗: 赤 エネルギー1 · 青 カード2枚 · 白 シールド5 · 黒 ブロック8 · 黄 回復5。,skills.글
+짝수 바퀴마다 → 매 바퀴,Every even round → Every round,偶数ラウンドごと → 毎ラウンド,skills.바뀐점
+오방기,Five-Direction Flags,五方旗,skills.기술이름
+아군 전체의 부정한 효과를 모두 없애고 체력 6 회복.,Remove all negative effects from all allies and heal 6 HP.,味方全体の不浄な効果をすべて消し、HPを6回復。,skills.글
+아군 전체의 부정한 효과를 모두 없애고 체력 8 회복.,Remove all negative effects from all allies and heal 8 HP.,味方全体の不浄な効果をすべて消し、HPを8回復。,skills.글
+체력 회복 6 → 8,HP heal 6 → 8,HP回復 6 → 8,skills.바뀐점
+"아군 전체의 부정한 효과를 모두 없애고 체력 8 회복, 다음 바퀴 속도 +1.","Remove all negative effects from all allies, heal 8 HP, and gain Speed +1 next round.",味方全体の不浄な効果をすべて消し、HPを8回復、次のラウンド速度+1。,skills.글
+다음 바퀴 속도 +1,Speed +1 next round,次のラウンド速度+1,skills.바뀐점
+수호,Guardian,守護,enum
+공격,Attacker,アタッカー,enum
+지원,Support,支援,enum
+물리,Physical,物理,enum
+마법,Magic,魔法,enum
+스킬,Skill,スキル,enum
+지속,Power,持続,enum
+선두,Front,先頭,enum
+후방,Back,後方,enum
+지정,Target,指定,enum
+무작위,Random,ランダム,enum
+전체,All,全体,enum
+자신,Self,自分,enum
+지정 아군,Target ally,指定の味方,enum
+아군 전체,All allies,味方全体,enum
+아군 전체(자신 제외),All allies (except self),味方全体(自分以外),enum
+쓰러진 아군,Downed ally,ダウンした味方,enum
+가장 강한 아군,Strongest ally,最も強い味方,enum
+가장 강한 적,Strongest enemy,最も強い敵,enum
+일반,Common,ノーマル,enum
+희귀,Rare,レア,enum
+영웅,Epic,エピック,enum
+전설,Legendary,レジェンド,enum
+초월,Transcendent,超越,enum
+확정,Confirmed,確定,enum
+추천안,Proposed,提案,enum
+엘리트,Elite,エリート,enum
+보스,Boss,ボス,enum
+앞,Front,前,enum
+뒤,Back,後,enum
+근거리,Melee,近距離,enum
+원거리,Ranged,遠距離,enum
+체력 최저,Lowest HP,HP最低,enum
+동료 전체,All allies,仲間全体,enum
+무기,Weapon,武器,enum
+방어구,Armor,防具,enum
+장신구,Accessory,装身具,enum
+카드 상점,Card shop,カードショップ,enum
+장비 상점,Equipment shop,装備ショップ,enum
+휴식,Rest,休憩,enum
+보강,Fortify,補強,fx
+흡혈,Lifesteal,吸血,fx
+저항 무시,Ignore Resistance,耐性無視,fx
+속도 증가,Haste,速度上昇,fx
+저항 증가,Resistance Up,耐性上昇,fx
+상태이상 저항,Status Resistance,状態異常耐性,fx
+출혈,Bleed,出血,fx
+독,Poison,毒,fx
+화상,Burn,火傷,fx
+기절,Stun,気絶,fx
+공격 봉인,Attack Seal,攻撃封印,fx
+회복 봉인,Heal Seal,回復封印,fx
+약화,Weak,弱体,fx
+취약,Vulnerable,脆弱,fx
+회복 감소,Heal Down,回復減少,fx
+속도 감소,Slow,速度低下,fx
+마법 저항 무시,Ignore Magic Resistance,魔法耐性無視,fx
+계약,Pact,契約,fx
+천명,Cheonmyeong,天命,group
+인명,Inmyeong,人命,group
+지명,Jimyeong,地命,group
+호연파,Hoyeon Faction,ホヨン派,group
+먼저 손패 {0}장을 버려야 함,Discard {0} card(s) from your hand first,先に手札を{0}枚捨ててください,code:Battle.cs
+손패에 없는 카드,That card is not in your hand,手札にないカードです,code:Battle.cs
+대상을 골라야 함,Choose a target,対象を選んでください,code:Battle.cs
+{0}: 「{1}」 (에너지 {2}),{0}: '{1}' (Energy {2}),{0}: 「{1}」(エネルギー {2}),code:Battle.cs
+  콤보! 「{0}」 — 수치 {1}%,  Combo! '{0}' — power {1}%,  コンボ!「{0}」— 効果 {1}%,code:Battle.cs
+지금은 버릴 차례가 아님,It's not time to discard,今は捨てる時ではありません,code:Battle.cs
+{0}장을 골라야 함,Choose {0} card(s),{0}枚選んでください,code:Battle.cs
+같은 카드를 두 번 고름,Same card chosen twice,同じカードを二度選びました,code:Battle.cs
+{0}: 차례 끝,{0}: Turn end,{0}: ターン終了,code:Battle.cs
+궁극기 게이지가 아직 차지 않음,Ultimate gauge is not full yet,奥義ゲージがまだ溜まっていません,code:Battle.cs
+이번 차례에 콤보를 먼저 성공해야 함,You must land a combo this turn first,このターン中に先にコンボを成功させてください,code:Battle.cs
+"에너지 부족 (필요 {0}, 있음 {1})","Not enough Energy (need {0}, have {1})",エネルギー不足(必要 {0}、所持 {1}),code:Battle.cs
+공격 봉인: 공격 카드를 쓸 수 없음,Attack sealed: cannot play Attack cards,攻撃封印: 攻撃カードを使えません,code:Battle.cs
+회복 봉인: 회복 · 재생 카드를 쓸 수 없음,Heal sealed: cannot play heal · regeneration cards,回復封印: 回復 · 再生カードを使えません,code:Battle.cs
+전투가 끝남,The battle is over,戦闘は終了しました,code:Battle.cs
+지금은 이 캐릭터의 차례가 아님,It's not this character's turn,今はこのキャラクターのターンではありません,code:Battle.cs
+적의 차례,Enemy turn,敵のターン,code:Battle.cs
+없는 대상,Invalid target,存在しない対象です,code:Battle.cs
+살아 있는 적을 골라야 함,Choose a living enemy,生きている敵を選んでください,code:Battle.cs
+살아 있는 아군을 골라야 함,Choose a living ally,生きている味方を選んでください,code:Battle.cs
+쓰러진 아군을 골라야 함,Choose a downed ally,ダウンした味方を選んでください,code:Battle.cs
+── {0}번째 바퀴 ──,── Round {0} ──,── 第{0}ラウンド ──,code:Battle.cs
+"{0}: 차례 시작 (에너지 {1}, 손패 {2})","{0}: Turn start (Energy {1}, hand {2})",{0}: ターン開始(エネルギー {1}、手札 {2}),code:Battle.cs
+"승리 ({0}바퀴, 성적 {1})","Victory ({0} rounds, grade {1})",勝利({0}ラウンド、評価 {1}),code:Battle.cs
+전멸,Party wiped out,全滅,code:Battle.cs
+  {0} 부활 (체력 {1}),  {0} revived (HP {1}),  {0} 復活(HP {1}),code:CardEffects.cs
+  운세: {0} 힘 +{1},  Fortune: {0} power +{1},  運勢: {0} 力 +{1},code:CardEffects.cs
+  운세: {0} 카드 2장,  Fortune: {0} draws 2 cards,  運勢: {0} カード2枚,code:CardEffects.cs
+  운세: {0} 방어도 +{1},  Fortune: {0} Block +{1},  運勢: {0} ブロック +{1},code:CardEffects.cs
+  {0} 쓰러짐,  {0} is down,  {0} ダウン,code:Damage.cs
+"  {0} → {1}: 피해 {2} (방어도 {3} 막음, 체력 -{4}) 남은 체력 {5}","  {0} → {1}: {2} damage ({3} blocked, HP -{4}) HP left {5}",  {0} → {1}: ダメージ {2}(ブロック {3} で防御、HP -{4})残りHP {5},code:Damage.cs
+  {0}: 체력 +{1} → {2},  {0}: HP +{1} → {2},  {0}: HP +{1} → {2},code:Damage.cs
+{0}: 2단계! 부른 원귀를 먹고 커짐 (한 바퀴에 2번 행동),{0}: Phase 2! Devours the summoned vengeful ghost and grows (acts twice per round),{0}: 第2段階!呼んだ怨鬼を喰らい巨大化(1ラウンドに2回行動),code:EnemyAI.cs
+{0}: 공격 봉인 — 「{1}」을 못 함,{0}: Attack sealed — cannot use '{1}',{0}: 攻撃封印 —「{1}」が使えない,code:EnemyAI.cs
+  {0}: 방어도 · 보호막이 모두 없어짐,  {0}: All Block · Shield removed,  {0}: ブロック · シールドがすべて消えた,code:EnemyAI.cs
+  {0}: 다음 차례 에너지 -{1},  {0}: Energy -{1} next turn,  {0}: 次のターンのエネルギー -{1},code:EnemyAI.cs
+  {0}: 옥구슬 {1}을 훔침 (모두 {2}),  {0}: Stole {1} Jade (total {2}),  {0}: 翡翠玉を{1}個盗んだ(合計 {2}),code:EnemyAI.cs
+  {0}: 옥구슬 {1}을 들고 도망침,  {0}: Fled with {1} Jade,  {0}: 翡翠玉{1}個を持って逃げた,code:EnemyAI.cs
+  {0}: 방어도 +{1},  {0}: Block +{1},  {0}: ブロック +{1},code:EnemyAI.cs
+  {0}: 보호막 +{1},  {0}: Shield +{1},  {0}: シールド +{1},code:EnemyAI.cs
+  적 전체: 방어도 +{0},  All enemies: Block +{0},  敵全体: ブロック +{0},code:EnemyAI.cs
+  적 전체: 보호막 +{0},  All enemies: Shield +{0},  敵全体: シールド +{0},code:EnemyAI.cs
+  적 전체: {0} +{1},  All enemies: {0} +{1},  敵全体: {0} +{1},code:EnemyAI.cs
+  {0}: 체력 {1}로 부활,  {0}: Revived with {1} HP,  {0}: HP {1} で復活,code:EnemyAI.cs
+공격력,Attack,攻撃力,code:EnemyAI.cs
+마법력,Magic power,魔法力,code:EnemyAI.cs
+  {0}이(가) 나타남,  {0} appeared,  {0}が現れた,code:EnemyAI.cs
+{0}: {1}(으)로 둔갑!,{0}: Transforms into {1}!,{0}: {1}に化けた!,code:EnemyAI.cs
+기본 공격,Basic attack,通常攻撃,code:EnemyIntent.cs
+{0}: 「사자와 계약」 지정 → ,{0}: 'Pact with the Reaper' marks → ,{0}: 「冥府の使者との契約」指定 → ,code:Passives.cs
+{0}: 점괘 — 길 (아군 재생 +{1}),{0}: Divination — Good (ally regeneration +{1}),{0}: 占い — 吉(味方の再生 +{1}),code:Passives.cs
+{0}: 점괘 — 흉 (적 속도 -{1}),{0}: Divination — Bad (enemy Speed -{1}),{0}: 占い — 凶(敵の速度 -{1}),code:Passives.cs
+{0}: 점괘 — 대길 (아군 회복 +{1}),{0}: Divination — Great (ally heal +{1}),{0}: 占い — 大吉(味方の回復 +{1}),code:Passives.cs
+{0}: 점괘 — 대흉 (적 속도 -{1}),{0}: Divination — Dire (enemy Speed -{1}),{0}: 占い — 大凶(敵の速度 -{1}),code:Passives.cs
+{0}: 오방기 — 빨강 (에너지 +{1}),{0}: Five-Direction Flag — Red (Energy +{1}),{0}: 五方旗 — 赤(エネルギー +{1}),code:Passives.cs
+{0}: 오방기 — 파랑 (카드 {1}장 더),{0}: Five-Direction Flag — Blue ({1} more card(s)),{0}: 五方旗 — 青(カード +{1}枚),code:Passives.cs
+{0}: 오방기 — 하양 (보호막 {1}),{0}: Five-Direction Flag — White (Shield {1}),{0}: 五方旗 — 白(シールド {1}),code:Passives.cs
+{0}: 오방기 — 검정 (방어도 {1}),{0}: Five-Direction Flag — Black (Block {1}),{0}: 五方旗 — 黒(ブロック {1}),code:Passives.cs
+{0}: 오방기 — 노랑 (회복 {1}),{0}: Five-Direction Flag — Yellow (heal {1}),{0}: 五方旗 — 黄(回復 {1}),code:Passives.cs
+  {0}: 「명사수」 +{1},  {0}: 'Sharpshooter' +{1},  {0}: 「名射手」 +{1},code:Passives.cs
+"  {0}: 「사자와 계약」 피해 {1} → {2}, 보호막 +{3}","  {0}: 'Pact with the Reaper' damage {1} → {2}, Shield +{3}",  {0}: 「冥府の使者との契約」ダメージ {1} → {2}、シールド +{3},code:Passives.cs
+  {0}: 「리더의 힘」,  {0}: 'Leader's Strength',  {0}: 「リーダーの力」,code:Passives.cs
+  {0}: 「천연두의 저항」,  {0}: 'Smallpox Resistance',  {0}: 「天然痘の耐性」,code:Passives.cs
+"  {0}: 「배반자」 — 공격 직업군, 마법력 +{1}","  {0}: 'Traitor' — Attacker class, Magic power +{1}",  {0}: 「裏切り者」— アタッカー、魔法力 +{1},code:Passives.cs
+"  {0}: 「완벽주의」 에너지 +{1}, 공격력 +{2}","  {0}: 'Perfectionist' Energy +{1}, Attack +{2}",  {0}: 「完璧主義」エネルギー +{1}、攻撃力 +{2},code:Passives.cs
+뱀,Snake,ヘビ,code:Passives.cs
+  {0} 자리에 뱀이 나타남 (속도 {1}),  A Snake appears in {0}'s place (Speed {1}),  {0}の位置にヘビが現れた(速度 {1}),code:Passives.cs
+  {0}: {1}에 걸리지 않음 (상태이상 저항),  {0}: Resisted {1} (status resistance),  {0}: {1}にかからない(状態異常耐性),code:StatusEffects.cs
+ ({0}바퀴), ({0} rounds), ({0}ラウンド),code:StatusEffects.cs
+  {0}: 부정한 효과가 모두 사라짐,  {0}: All negative effects removed,  {0}: 悪い効果がすべて消えた,code:StatusEffects.cs
+  {0}: {1} 사라짐,  {0}: {1} wore off,  {0}: {1}が消えた,code:StatusEffects.cs
+  {0}: {1} 피해 {2} → 체력 {3},  {0}: {1} damage {2} → HP {3},  {0}: {1}ダメージ {2} → HP {3},code:StatusEffects.cs
+ (쓰러짐), (down), (ダウン),code:StatusEffects.cs
+  {0}: 궁극기 게이지 {1}/{2},  {0}: Ultimate gauge {1}/{2},  {0}: 奥義ゲージ {1}/{2},code:Ultimate.cs
+  {0}: 궁극기 「{1}」 준비됨,  {0}: Ultimate '{1}' ready,  {0}: 奥義「{1}」準備完了,code:Ultimate.cs
+저장한 판의 파티가 이상해요,The saved run's party is invalid.,保存したランのパーティーに問題があります。,code:LobbyState.cs
+방에 없는 사람,Player not in the room,部屋にいない人です,code:LobbyState.cs
+없는 자리,Invalid seat,存在しない席です,code:LobbyState.cs
+다른 사람이 맡은 자리예요,That seat is taken by someone else.,他の人が担当している席です。,code:LobbyState.cs
+지금 인원에서는 한 사람이 {0}자리까지 맡을 수 있어요,"With the current players, one person can take up to {0} seats.",今の人数では、1人 {0}席まで担当できます。,code:LobbyState.cs
+내 자리가 아니에요,That's not your seat.,あなたの席ではありません。,code:LobbyState.cs
+저장한 판을 이어 해서 캐릭터는 바꿀 수 없어요,"You're continuing a saved run, so characters can't be changed.",保存したランの続きなので、キャラクターは変更できません。,code:LobbyState.cs
+없는 캐릭터,Invalid character,存在しないキャラクターです,code:LobbyState.cs
+다른 사람 자리에 있는 캐릭터예요,That character is in someone else's seat.,他の人の席にいるキャラクターです。,code:LobbyState.cs
+사람이 너무 많아요,Too many players.,人数が多すぎます。,code:LobbyState.cs
+모든 사람이 자리를 하나 이상 맡아야 해요,Everyone must take at least one seat.,全員が1つ以上の席を担当してください。,code:LobbyState.cs
+게임 정보가 없는 접속이에요.,This connection has no game info.,ゲーム情報のない接続です。,code:NetVersion.cs
+천명 : 무당 접속이 아니에요.,This is not a CheonMyeong : Mudang connection.,天命：ムーダンの接続ではありません。,code:NetVersion.cs
+"게임 버전이 달라요. (방장 {0}, 내 버전 {1}) 같은 버전으로 맞춰 주세요.","Game versions differ. (Host {0}, yours {1}) Please use the same version.",ゲームのバージョンが違います。(ホスト {0}、あなた {1})同じバージョンに合わせてください。,code:NetVersion.cs
+해금한 캐릭터만 올릴 수 있음,Only unlocked characters can be upgraded,解放したキャラクターのみ強化できます,code:MetaData.cs
+더 올릴 수 없음,Cannot upgrade further,これ以上強化できません,code:MetaData.cs
+"엽전이 모자람 (필요 {0}, 있음 {1})","Not enough Coins (need {0}, have {1})",葉銭が足りません(必要 {0}、所持 {1}),code:MetaData.cs
+아직 준비 중인 캐릭터,Character not available yet,まだ準備中のキャラクターです,code:MetaData.cs
+이미 해금함,Already unlocked,解放済みです,code:MetaData.cs
+빈 명령,Empty command,空のコマンド,code:RunHost.cs
+지금은 칸을 고를 때가 아님,Not the time to choose a node,今はマスを選ぶ時ではありません,code:RunHost.cs
+갈 수 없는 칸,Cannot move to that node,行けないマスです,code:RunHost.cs
+지금은 준비할 때가 아님,Not the time to prepare,今は準備する時ではありません,code:RunHost.cs
+상점이 아님,Not in a shop,ショップではありません,code:RunHost.cs
+없는 물건,Item does not exist,存在しない商品です,code:RunHost.cs
+내 캐릭터 카드가 아님,Not your character's card,自分のキャラクターのカードではありません,code:RunHost.cs
+내 캐릭터가 아님,Not your character,自分のキャラクターではありません,code:RunHost.cs
+없는 갈래,Invalid branch,存在しない分岐です,code:RunHost.cs
+없는 장비 칸,Invalid equipment slot,存在しない装備スロットです,code:RunHost.cs
+전투 중이 아님,Not in battle,戦闘中ではありません,code:RunHost.cs
+버릴 카드가 이상함,Invalid discard selection,捨てるカードが不正です,code:RunHost.cs
+내 차례가 아님,Not your turn,自分のターンではありません,code:RunHost.cs
+모르는 명령,Unknown command,不明なコマンド,code:RunHost.cs
+첫 칸이 일반 전투가 아님,First node is not a Battle,最初のマスが通常戦闘ではありません,code:RunMap.cs
+첫 칸이 1개가 아님,There is not exactly one first node,最初のマスが1つではありません,code:RunMap.cs
+{0}층에 엘리트,Elite on floor {0},{0}階にエリート,code:RunMap.cs
+{0}층에 엘리트 길과 다른 길이 함께 있지 않음,Floor {0} lacks both an Elite path and another path,{0}階にエリートの道と他の道が両方ありません,code:RunMap.cs
+{0} → {1}: 상점 · 휴식 · 엘리트가 연달아 나옴,{0} → {1}: shop · Rest · Elite appear back to back,{0} → {1}: ショップ · 休憩 · エリートが連続しています,code:RunMap.cs
+{0}층 안에 휴식 칸이 없음,No Rest node within floor {0},{0}階以内に休憩マスがありません,code:RunMap.cs
+{0}을 안 만나는 길이 있음,A path exists that never meets a {0},{0}を通らない道があります,code:RunMap.cs
+저장한 판 이어하기,Continuing saved run,保存したランを再開,code:RunSave.cs
+빈 파일,Empty file,空のファイル,code:RunSave.cs
+이 게임의 저장 파일이 아님,Not a save file for this game,このゲームのセーブファイルではありません,code:RunSave.cs
+"저장 형식이 다름 (파일 {0}, 게임 {1})","Save format differs (file {0}, game {1})",セーブ形式が違います(ファイル {0}、ゲーム {1}),code:RunSave.cs
+옥구슬 · 오색천 · 엽전이 음수,Jade · Cloth · Coins is negative,翡翠玉 · 五色布 · 葉銭が負の値です,code:RunSave.cs
+층 수가 이상함,Invalid floor count,階数に問題があります,code:RunSave.cs
+지도가 이상함,Invalid map,地図に問題があります,code:RunSave.cs
+지도 칸이 비어 있음,Map node is empty,地図のマスが空です,code:RunSave.cs
+지도 칸 종류가 이상함,Invalid map node type,地図のマスの種類に問題があります,code:RunSave.cs
+지도 층이 이상함,Invalid map floor,地図の階に問題があります,code:RunSave.cs
+지도 길이 이상함,Invalid map path,地図の道に問題があります,code:RunSave.cs
+보스 칸이 없음,No Boss node,ボスマスがありません,code:RunSave.cs
+지금 칸이 이상함,Invalid current node,現在のマスに問題があります,code:RunSave.cs
+이미 끝난 판,Run already over,すでに終了したランです,code:RunSave.cs
+지나온 칸이 이상함,Invalid visited nodes,通過したマスに問題があります,code:RunSave.cs
+파티 인원이 이상함,Invalid party size,パーティー人数に問題があります,code:RunSave.cs
+파티 자리가 겹침,Party seats overlap,パーティーの席が重複しています,code:RunSave.cs
+파티 자리가 이상함,Invalid party seat,パーティーの席に問題があります,code:RunSave.cs
+체력이 이상함,Invalid HP,HPに問題があります,code:RunSave.cs
+덱이 이상함,Invalid deck,デッキに問題があります,code:RunSave.cs
+없는 카드 「{0}」,Unknown card '{0}',存在しないカード「{0}」,code:RunSave.cs
+장비가 이상함,Invalid equipment,装備に問題があります,code:RunSave.cs
+없는 장비 「{0}」,Unknown equipment '{0}',存在しない装備「{0}」,code:RunSave.cs
+같은 종류 장비가 둘,Two items of the same equipment type,同じ種類の装備が2つあります,code:RunSave.cs
+같은 캐릭터가 둘,Same character twice,同じキャラクターが2人います,code:RunSave.cs
+카드 상점이 아님,Not a Card shop,カードショップではありません,code:RunShop.cs
+이미 팔림,Already sold,売り切れです,code:RunShop.cs
+"옥구슬이 모자람 (필요 {0}, 있음 {1})","Not enough Jade (need {0}, have {1})",翡翠玉が足りません(必要 {0}、所持 {1}),code:RunShop.cs
+{0}: 「{1}」 삼 (옥구슬 -{2}),{0}: Bought '{1}' (Jade -{2}),{0}: 「{1}」を購入(翡翠玉 -{2}),code:RunShop.cs
+없는 카드,Card does not exist,存在しないカードです,code:RunShop.cs
+덱은 {0}장보다 적어질 수 없음,Deck cannot go below {0} cards,デッキは{0}枚未満にできません,code:RunShop.cs
+{0}: 「{1}」 팖 (옥구슬 +{2}),{0}: Sold '{1}' (Jade +{2}),{0}: 「{1}」を売却(翡翠玉 +{2}),code:RunShop.cs
+강화할 수 없는 카드 (고유 카드 · 이미 강화한 카드 · 없는 갈래),Cannot upgrade this card (unique card · already upgraded · invalid branch),強化できないカードです(固有カード · 強化済み · 存在しない分岐),code:RunShop.cs
+{0}: 「{1}」({2})로 강화 (옥구슬 -{3}),{0}: Upgraded to '{1}' ({2}) (Jade -{3}),{0}: 「{1}」({2})に強化(翡翠玉 -{3}),code:RunShop.cs
+장비 상점이 아님,Not an Equipment shop,装備ショップではありません,code:RunShop.cs
+"오색천이 모자람 (필요 {0}, 있음 {1})","Not enough Cloth (need {0}, have {1})",五色布が足りません(必要 {0}、所持 {1}),code:RunShop.cs
+{0}: 「{1}」 삼 (오색천 -{2}),{0}: Bought '{1}' (Cloth -{2}),{0}: 「{1}」を購入(五色布 -{2}),code:RunShop.cs
+그 칸에 장비가 없음,No equipment in that slot,そのスロットに装備がありません,code:RunShop.cs
+{0}: 「{1}」 팖 (오색천 +{2}),{0}: Sold '{1}' (Cloth +{2}),{0}: 「{1}」を売却(五色布 +{2}),code:RunShop.cs
+더 올릴 수 없는 장비,This equipment cannot be upgraded further,これ以上強化できない装備です,code:RunShop.cs
+{0}: 「{1}」({2})로 강화 (오색천 -{3}),{0}: Upgraded to '{1}' ({2}) (Cloth -{3}),{0}: 「{1}」({2})に強化(五色布 -{3}),code:RunShop.cs
+판 시작,Run start,ラン開始,code:RunState.cs
+전투가 아직 안 끝남,Battle is not over yet,戦闘がまだ終わっていません,code:RunState.cs
+전멸 — 판 끝,Party wiped out — run over,全滅 — ラン終了,code:RunState.cs
+보스 처치 — 판 클리어!,Boss defeated — run cleared!,ボス撃破 — ランクリア!,code:RunState.cs
+"승리: 성적 {0}, 옥구슬 +{1}","Victory: grade {0}, Jade +{1}",勝利: 評価 {0}、翡翠玉 +{1},code:RunState.cs
+ (도둑맞음 -{0}), (stolen -{0}), (盗まれた -{0}),code:RunState.cs
+", 오색천 +{0}, 엽전 +{1}",", Cloth +{0}, Coins +{1}",、五色布 +{0}、葉銭 +{1},code:RunState.cs
+지금은 보상을 고를 때가 아님,Not the time to choose a reward,今は報酬を選ぶ時ではありません,code:RunState.cs
+이미 골랐음,Already chosen,選択済みです,code:RunState.cs
+없는 보상,Reward does not exist,存在しない報酬です,code:RunState.cs
+{0}: 보상 「{1}」,{0}: Reward '{1}',{0}: 報酬「{1}」,code:RunState.cs
+{0}: 보상 건너뜀,{0}: Reward skipped,{0}: 報酬をスキップ,code:RunState.cs
+휴식 칸이 아님,Not a Rest node,休憩マスではありません,code:RunState.cs
+휴식: 체력 {0}% 회복,Rest: healed {0}% HP,休憩: HPを{0}%回復,code:RunState.cs
+빈 판,Empty run,空のラン,code:RunView.cs
+단계가 이상함,Invalid phase,段階に問題があります,code:RunView.cs
+판 모습이 이상함: ,Invalid run state: ,ランの状態に問題があります: ,code:RunView.cs
+칸:일반,Battle,通常戦闘,지도 칸 이름 (희귀도 「일반」과 구별)

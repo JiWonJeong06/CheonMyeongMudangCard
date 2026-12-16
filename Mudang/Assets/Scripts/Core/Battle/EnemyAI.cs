@@ -102,7 +102,7 @@ namespace Mudang.Core.Battle
                     minion.Hp = 0;
                     minion.Downed = true;
                 }
-                Log.Add($"{e.Name}: 2단계! 부른 원귀를 먹고 커짐 (한 바퀴에 2번 행동)");
+                Log.Add(L.F("{0}: 2단계! 부른 원귀를 먹고 커짐 (한 바퀴에 2번 행동)", e.Name));
                 if (eaten > 0) Heal(e, eaten);
                 SetNextIntent(e);
             }
@@ -127,7 +127,7 @@ namespace Mudang.Core.Battle
             bool attack = HasDamage(a.Effects);
             if (attack && e.Has(Fx.AttackSeal))
             {
-                Log.Add($"{e.Name}: 공격 봉인 — 「{a.Name}」을 못 함");
+                Log.Add(L.F("{0}: 공격 봉인 — 「{1}」을 못 함", e.Name, a.Name));
                 EmitBuff(e, "sealed", 0);
                 SetNextIntent(e);
                 return;
@@ -175,34 +175,34 @@ namespace Mudang.Core.Battle
                     foreach (var t in PartyTargets(intent))
                     {
                         t.Block = 0; t.Shield = 0;
-                        Log.Add($"  {t.Name}: 방어도 · 보호막이 모두 없어짐");
+                        Log.Add(L.F("  {0}: 방어도 · 보호막이 모두 없어짐", t.Name));
                     }
                     break;
                 case "drain_energy":
                     foreach (var t in PartyTargets(intent).OfType<AllyUnit>())
                     {
                         t.PendingEnergy -= V(0);
-                        Log.Add($"  {t.Name}: 다음 차례 에너지 -{V(0)}");
+                        Log.Add(L.F("  {0}: 다음 차례 에너지 -{1}", t.Name, V(0)));
                     }
                     break;
                 case "steal_gold":
                     e.StolenJade += V(0);
-                    Log.Add($"  {e.Name}: 옥구슬 {V(0)}을 훔침 (모두 {e.StolenJade})");
+                    Log.Add(L.F("  {0}: 옥구슬 {1}을 훔침 (모두 {2})", e.Name, V(0), e.StolenJade));
                     break;
                 case "flee":
                     e.Fled = true;
                     e.Downed = true;
                     JadeStolen += e.StolenJade;
-                    Log.Add($"  {e.Name}: 옥구슬 {e.StolenJade}을 들고 도망침");
+                    Log.Add(L.F("  {0}: 옥구슬 {1}을 들고 도망침", e.Name, e.StolenJade));
                     break;
-                case "block_self": e.Block += V(0); Log.Add($"  {e.Name}: 방어도 +{V(0)}"); break;
-                case "shield_self": e.Shield += V(0); Log.Add($"  {e.Name}: 보호막 +{V(0)}"); break;
+                case "block_self": e.Block += V(0); Log.Add(L.F("  {0}: 방어도 +{1}", e.Name, V(0))); break;
+                case "shield_self": e.Shield += V(0); Log.Add(L.F("  {0}: 보호막 +{1}", e.Name, V(0))); break;
                 case "power_self": e.AddPower(a.Kind, V(0)); Log.Add($"  {e.Name}: {PowerName(a.Kind)} +{V(0)}"); break;
                 case "heal_self": Heal(e, V(0)); break;
                 case "undying_self": e.Undying = true; break;
-                case "block_allies": foreach (var f in foes) f.Block += V(0); Log.Add($"  적 전체: 방어도 +{V(0)}"); break;
-                case "shield_allies": foreach (var f in foes) f.Shield += V(0); Log.Add($"  적 전체: 보호막 +{V(0)}"); break;
-                case "power_allies": foreach (var f in foes) f.AddPower(a.Kind, V(0)); Log.Add($"  적 전체: {PowerName(a.Kind)} +{V(0)}"); break;
+                case "block_allies": foreach (var f in foes) f.Block += V(0); Log.Add(L.F("  적 전체: 방어도 +{0}", V(0))); break;
+                case "shield_allies": foreach (var f in foes) f.Shield += V(0); Log.Add(L.F("  적 전체: 보호막 +{0}", V(0))); break;
+                case "power_allies": foreach (var f in foes) f.AddPower(a.Kind, V(0)); Log.Add(L.F("  적 전체: {0} +{1}", PowerName(a.Kind), V(0))); break;
                 case "heal_allies": foreach (var f in foes) Heal(f, V(0)); break;
                 case "heal_lowest_ally":
                     Heal(foes.OrderBy(f => (double)f.Hp / f.MaxHp).First(), V(0));
@@ -215,7 +215,7 @@ namespace Mudang.Core.Battle
                     r.Downed = false;
                     r.Hp = Math.Max(1, Percent(r.MaxHp, V(0)));
                     r.Block = 0; r.Shield = 0;
-                    Log.Add($"  {r.Name}: 체력 {r.Hp}로 부활");
+                    Log.Add(L.F("  {0}: 체력 {1}로 부활", r.Name, r.Hp));
                     EmitRevive(r);
                     SetNextIntent(r);
                     break;
@@ -235,7 +235,7 @@ namespace Mudang.Core.Battle
             }
         }
 
-        static string PowerName(AttackKind k) => k == AttackKind.Physical ? "공격력" : "마법력";
+        static string PowerName(AttackKind k) => k == AttackKind.Physical ? L.T("공격력") : L.T("마법력");
 
         // ================= 원귀 부르기 =================
 
@@ -261,7 +261,7 @@ namespace Mudang.Core.Battle
                 var minion = new EnemyUnit(nextUnitId++, def, nextEnemyOrder++) { SummonedBy = boss };
                 Enemies.Add(minion);
                 SetNextIntent(minion);
-                Log.Add($"  {minion.Name}이(가) 나타남");
+                Log.Add(L.F("  {0}이(가) 나타남", minion.Name));
             }
         }
 
@@ -281,7 +281,7 @@ namespace Mudang.Core.Battle
             e.ActionIndex = 0;
             e.MimicActions = db.Cards.Values.Where(c => c.OwnerCharacterId == ch.Id)
                 .OrderBy(c => c.Id).Select(c => MimicAction(c, ch)).Where(x => x != null).ToList();
-            Log.Add($"{e.Name}: {ch.Name}(으)로 둔갑!");
+            Log.Add(L.F("{0}: {1}(으)로 둔갑!", e.Name, ch.Name));
         }
 
         /// <summary>아군 카드 → 적 행동. 적에게 뜻이 없는 효과(뽑기 · 에너지 등)는 빼고, 남는 게 없으면 null.</summary>

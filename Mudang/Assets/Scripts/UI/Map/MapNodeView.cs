@@ -38,7 +38,7 @@ namespace Mudang.UI.Map
         {
             Node = node;
             onClick = click;
-            if (label != null) label.text = Korean.Name(node.Type);
+            if (label != null) label.text = Texts.TrCtx("칸", Korean.Name(node.Type));
             int t = (int)node.Type;
             if (icon != null && t < typeIcons.Length && typeIcons[t] != null) icon.sprite = typeIcons[t];
         }

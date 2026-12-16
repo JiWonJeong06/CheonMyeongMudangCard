@@ -206,7 +206,7 @@ namespace Mudang.UI.Battle
             else if (u is EnemyUnit e)
             {
                 if (energyRoot != null) energyRoot.SetActive(false);
-                infoText.text = Core.Data.Korean.Name(e.Disguise != null ? e.Disguise.Role : e.Def.Class) + " · "
+                infoText.text = Texts.Tr(Core.Data.Korean.Name(e.Disguise != null ? e.Disguise.Role : e.Def.Class)) + " · "
                                 + (e.Row == Core.Data.EnemyRow.Front ? Texts.T("unit.10") : Texts.T("unit.11"))
                                 + (e.Disguise != null ? Texts.T("unit.12", e.Disguise.Name) : "")
                                 + (e.StolenJade > 0 ? Texts.T("unit.13", e.StolenJade) : "")

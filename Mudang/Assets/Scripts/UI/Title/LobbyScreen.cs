@@ -304,7 +304,7 @@ namespace Mudang.UI.Title
                     if (ownedLabel != null) ownedLabel.text = Texts.T("lobby.owned");
                     if (ownedCheck != null) ownedCheck.enabled = ownedOnly;
                 }
-                if (tabLabels[i] != null) tabLabels[i].text = i == 0 ? Texts.T("lobby.tab_all") : Korean.Name((ClassRole)(i - 1));
+                if (tabLabels[i] != null) tabLabels[i].text = i == 0 ? Texts.T("lobby.tab_all") : Texts.Tr(Korean.Name((ClassRole)(i - 1)));
             }
 
             var show = previewCharacter ?? (selectedSlot >= 0 ? s.Character[selectedSlot] : null);
@@ -365,7 +365,7 @@ namespace Mudang.UI.Title
         {
             string kind = d.Kind == AttackKind.Physical ? Texts.T("lobby.24") : Texts.T("lobby.25");
             return Texts.T("lobby.desc_name", d.Name) + "\n" +
-                   Texts.T("lobby.desc_role", Korean.Name(d.Role), kind) + "\n" +
+                   Texts.T("lobby.desc_role", Texts.Tr(Korean.Name(d.Role)), kind) + "\n" +
                    Texts.T("lobby.28", d.MaxHp, d.Speed, d.EnergyPerTurn, d.HandSize).TrimEnd('\n') +
                    SkillLines(db, d);
         }

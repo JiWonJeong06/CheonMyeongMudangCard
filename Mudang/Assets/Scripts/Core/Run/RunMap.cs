@@ -178,17 +178,17 @@ namespace Mudang.Core.Run
             for (int f = 1; f <= floors; f++)
             {
                 var list = map.OnFloor(f).ToList();
-                if (f == 1 && list.Any(n => n.Type != NodeType.Battle)) return "첫 칸이 일반 전투가 아님";
-                if (f == 1 && list.Count != 1) return "첫 칸이 1개가 아님";
+                if (f == 1 && list.Any(n => n.Type != NodeType.Battle)) return L.T("첫 칸이 일반 전투가 아님");
+                if (f == 1 && list.Count != 1) return L.T("첫 칸이 1개가 아님");
                 bool eliteFloor = eliteFloors.Contains(f);
-                if (!eliteFloor && list.Any(n => n.Type == NodeType.Elite)) return $"{f}층에 엘리트";
+                if (!eliteFloor && list.Any(n => n.Type == NodeType.Elite)) return L.F("{0}층에 엘리트", f);
                 if (eliteFloor && (!list.Any(n => n.Type == NodeType.Elite) || list.All(n => n.Type == NodeType.Elite)))
-                    return $"{f}층에 엘리트 길과 다른 길이 함께 있지 않음";
+                    return L.F("{0}층에 엘리트 길과 다른 길이 함께 있지 않음", f);
             }
             foreach (var n in map.Nodes.Where(n => n.Floor <= floors))
                 foreach (var next in n.Next.Select(map.Get))
-                    if (next.Floor <= floors && n.IsSpecial && next.IsSpecial) return $"{n} → {next}: 상점 · 휴식 · 엘리트가 연달아 나옴";
-            if (!map.Nodes.Any(n => n.Floor <= floors && n.Type == NodeType.Rest)) return $"{floors}층 안에 휴식 칸이 없음";
+                    if (next.Floor <= floors && n.IsSpecial && next.IsSpecial) return L.F("{0} → {1}: 상점 · 휴식 · 엘리트가 연달아 나옴", n, next);
+            if (!map.Nodes.Any(n => n.Floor <= floors && n.Type == NodeType.Rest)) return L.F("{0}층 안에 휴식 칸이 없음", floors);
 
             // 어느 길로 가도 상점을 만나는지: 「상점을 하나도 안 만나는 길」이 있는지 거꾸로 계산
             foreach (var shop in new[] { NodeType.CardShop, NodeType.EquipShop })
@@ -200,7 +200,7 @@ namespace Mudang.Core.Run
                         bool can = n.Type != shop && (f == floors || n.Next.Any(id => avoid[id]));
                         avoid[n.Id] = can;
                     }
-                if (map.OnFloor(1).Any(n => avoid[n.Id])) return $"{Korean.Name(shop)}을 안 만나는 길이 있음";
+                if (map.OnFloor(1).Any(n => avoid[n.Id])) return L.F("{0}을 안 만나는 길이 있음", Korean.Name(shop));
             }
             return null;
         }

@@ -21,7 +21,7 @@ namespace Mudang.Core.Battle
             int i = (int)f;
             if (FxInfo.IsNegative(f) && t.Has(Fx.StatusResist) && Rng.Next(100) < t.Get(Fx.StatusResist))
             {
-                Log.Add($"  {t.Name}: {FxName(f)}에 걸리지 않음 (상태이상 저항)");
+                Log.Add(L.F("  {0}: {1}에 걸리지 않음 (상태이상 저항)", t.Name, FxName(f)));
                 EmitBuff(t, "resisted", 0);
                 return false;
             }
@@ -38,7 +38,7 @@ namespace Mudang.Core.Battle
             }
             if (f == Fx.Contract && source != null) t.ContractOwner = source.UnitId;
             if (f == Fx.Stun) MoveToLast(t);
-            Log.Add($"  {t.Name}: {FxName(f)} {value}" + (rounds > 0 ? $" ({rounds}바퀴)" : ""));
+            Log.Add($"  {t.Name}: {L.T(FxName(f))} {value}" + (rounds > 0 ? L.F(" ({0}바퀴)", rounds) : ""));
             EmitBuff(t, FxInfo.Key(f), value);
             return true;
         }
@@ -56,7 +56,7 @@ namespace Mudang.Core.Battle
             if (t.Downed) return;
             for (int i = 0; i < FxInfo.Count; i++) if (FxInfo.IsNegative((Fx)i)) ClearFx(t, (Fx)i);
             if (t is AllyUnit a && a.PendingEnergy < 0) a.PendingEnergy = 0;
-            Log.Add($"  {t.Name}: 부정한 효과가 모두 사라짐");
+            Log.Add(L.F("  {0}: 부정한 효과가 모두 사라짐", t.Name));
             EmitBuff(t, "cleanse", 0);
         }
 
@@ -68,7 +68,7 @@ namespace Mudang.Core.Battle
             if (on.Count == 0) return;
             var f = Rng.Pick(on);
             ClearFx(t, f);
-            Log.Add($"  {t.Name}: {FxName(f)} 사라짐");
+            Log.Add(L.F("  {0}: {1} 사라짐", t.Name, FxName(f)));
         }
 
         /// <summary>기절: 이번 바퀴에 아직 행동하지 않았으면 맨 뒤로 보낸다 (속도 0 = 그 바퀴 맨 마지막).</summary>
@@ -129,7 +129,7 @@ namespace Mudang.Core.Battle
             if (u.Undying && u.Hp < 1) u.Hp = 1;
             bool killed = false;
             if (u.Hp <= 0) { u.Hp = 0; u.Downed = true; killed = true; }
-            Log.Add($"  {u.Name}: {FxName(f)} 피해 {dmg} → 체력 {u.Hp}" + (killed ? " (쓰러짐)" : ""));
+            Log.Add(L.F("  {0}: {1} 피해 {2} → 체력 {3}", u.Name, FxName(f), dmg, u.Hp) + (killed ? L.T(" (쓰러짐)") : ""));
             EmitHit(u, u, 0, before - u.Hp, killed);
             if (killed) OnUnitDowned(u);
             else CheckLowHp(u);

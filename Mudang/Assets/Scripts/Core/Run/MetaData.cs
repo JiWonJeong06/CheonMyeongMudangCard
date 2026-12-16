@@ -35,12 +35,12 @@ namespace Mudang.Core.Run
         /// <summary>신내림 한 단계 올리기 (해금한 캐릭터만, 엽전). 성공하면 null, 아니면 이유.</summary>
         public string BuyShin(GameDatabase db, string id, string key)
         {
-            if (!IsUnlocked(db, id)) return "해금한 캐릭터만 올릴 수 있음";
+            if (!IsUnlocked(db, id)) return L.T("해금한 캐릭터만 올릴 수 있음");
             var cur = ShinOf(id);
             int lv = cur.Get(key);
             var price = db.ShinPrice(key, lv);
-            if (price == null) return "더 올릴 수 없음";
-            if (Coins < price.Value) return $"엽전이 모자람 (필요 {price.Value}, 있음 {Coins})";
+            if (price == null) return L.T("더 올릴 수 없음");
+            if (Coins < price.Value) return L.F("엽전이 모자람 (필요 {0}, 있음 {1})", price.Value, Coins);
             Coins -= price.Value;
             cur.Set(key, lv + 1);
             var save = Shin.FirstOrDefault(s => s.Id == id);
@@ -74,10 +74,10 @@ namespace Mudang.Core.Run
         public string Unlock(GameDatabase db, string id)
         {
             var info = Info(db, id);
-            if (info == null) return "없는 캐릭터";
-            if (info.Upcoming) return "아직 준비 중인 캐릭터";
-            if (IsUnlocked(db, id)) return "이미 해금함";
-            if (Coins < info.Price) return $"엽전이 모자람 (필요 {info.Price}, 있음 {Coins})";
+            if (info == null) return L.T("없는 캐릭터");
+            if (info.Upcoming) return L.T("아직 준비 중인 캐릭터");
+            if (IsUnlocked(db, id)) return L.T("이미 해금함");
+            if (Coins < info.Price) return L.F("엽전이 모자람 (필요 {0}, 있음 {1})", info.Price, Coins);
             Coins -= info.Price;
             Unlocked.Add(id);
             return null;

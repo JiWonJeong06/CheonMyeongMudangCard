@@ -131,10 +131,10 @@ namespace Mudang.Core.Battle
         public string PlayCard(int actorUnitId, int cardInstanceId, int? targetUnitId = null)
         {
             if (!CanAct(actorUnitId, out var ally, out var error)) return error;
-            if (PendingDiscard > 0) return $"먼저 손패 {PendingDiscard}장을 버려야 함";
+            if (PendingDiscard > 0) return L.F("먼저 손패 {0}장을 버려야 함", PendingDiscard);
 
             var card = ally.Hand.FirstOrDefault(c => c.InstanceId == cardInstanceId);
-            if (card == null) return "손패에 없는 카드";
+            if (card == null) return L.T("손패에 없는 카드");
             bool ult = card.Def.IsUltimate;
             var why = CantPlay(ally, card);
             if (why != null) return why;
@@ -143,7 +143,7 @@ namespace Mudang.Core.Battle
             Unit chosen = null;
             if (NeedsChosenTarget(card.Def.Target))
             {
-                if (targetUnitId == null) return "대상을 골라야 함";
+                if (targetUnitId == null) return L.T("대상을 골라야 함");
                 chosen = FindUnit(targetUnitId.Value);
                 var targetError = CheckChosenTarget(ally, card.Def.Target, chosen);
                 if (targetError != null) return targetError;
@@ -159,7 +159,7 @@ namespace Mudang.Core.Battle
                 ally.AttacksPlayedThisTurn++;
                 if (ally.NextAttackCostDown > 0) ally.NextAttackCostDown = 0;
             }
-            Log.Add($"{ally.Name}: 「{card.Def.Name}」 (에너지 {cost})" + (chosen != null ? $" → {chosen.Name}" : ""));
+            Log.Add(L.F("{0}: 「{1}」 (에너지 {2})", ally.Name, card.Def.Name, cost) + (chosen != null ? $" → {chosen.Name}" : ""));
 
             EmitAct(ally, card.Def.Name, HasDamage(card.Def.Effects), ally.Range, chosen);
             var combo = ult ? null : PushBeat(ally, card);
@@ -167,7 +167,7 @@ namespace Mudang.Core.Battle
             {
                 ally.ComboThisTurn = true;
                 comboPercent = ComboPercent;
-                Log.Add($"  콤보! 「{combo.Name}」 — 수치 {comboPercent}%");
+                Log.Add(L.F("  콤보! 「{0}」 — 수치 {1}%", combo.Name, comboPercent));
                 EmitBuff(ally, "combo", db.Combos.IndexOf(combo));
             }
             cardHit = false; cardHealed = false; resolvingCard = true;
@@ -216,16 +216,16 @@ namespace Mudang.Core.Battle
         public string Discard(int actorUnitId, IList<int> cardInstanceIds)
         {
             if (!CanAct(actorUnitId, out var ally, out var error)) return error;
-            if (PendingDiscard == 0) return "지금은 버릴 차례가 아님";
-            if (cardInstanceIds.Count != PendingDiscard) return $"{PendingDiscard}장을 골라야 함";
+            if (PendingDiscard == 0) return L.T("지금은 버릴 차례가 아님");
+            if (cardInstanceIds.Count != PendingDiscard) return L.F("{0}장을 골라야 함", PendingDiscard);
             var cards = new List<CardInstance>();
             foreach (var id in cardInstanceIds.Distinct())
             {
                 var c = ally.Hand.FirstOrDefault(h => h.InstanceId == id);
-                if (c == null) return "손패에 없는 카드";
+                if (c == null) return L.T("손패에 없는 카드");
                 cards.Add(c);
             }
-            if (cards.Count != PendingDiscard) return "같은 카드를 두 번 고름";
+            if (cards.Count != PendingDiscard) return L.T("같은 카드를 두 번 고름");
             foreach (var c in cards) { ally.Hand.Remove(c); ally.DiscardPile.Add(c); }
             PendingDiscard = 0;
             return null;
@@ -234,9 +234,9 @@ namespace Mudang.Core.Battle
         public string EndTurn(int actorUnitId)
         {
             if (!CanAct(actorUnitId, out var ally, out var error)) return error;
-            if (PendingDiscard > 0) return $"먼저 손패 {PendingDiscard}장을 버려야 함";
+            if (PendingDiscard > 0) return L.F("먼저 손패 {0}장을 버려야 함", PendingDiscard);
 
-            Log.Add($"{ally.Name}: 차례 끝");
+            Log.Add(L.F("{0}: 차례 끝", ally.Name));
             DotTick(ally, Fx.Burn); // 화상: 차례 끝에
             FinishAllyTurn(ally);
             return null;
@@ -261,12 +261,12 @@ namespace Mudang.Core.Battle
         /// <summary>이 카드를 지금 낼 수 없는 이유 (에너지 · 봉인 · 궁극기 조건). 낼 수 있으면 null. 화면도 이걸로 어둡게 함.</summary>
         public string CantPlay(AllyUnit ally, CardInstance card)
         {
-            if (card.Def.IsUltimate && !ally.GaugeFull) return "궁극기 게이지가 아직 차지 않음";
-            if (card.Def.IsUltimate && card.Def.Effects.Any(s => s.Op == "need_combo") && !ally.ComboThisTurn) return "이번 차례에 콤보를 먼저 성공해야 함";
+            if (card.Def.IsUltimate && !ally.GaugeFull) return L.T("궁극기 게이지가 아직 차지 않음");
+            if (card.Def.IsUltimate && card.Def.Effects.Any(s => s.Op == "need_combo") && !ally.ComboThisTurn) return L.T("이번 차례에 콤보를 먼저 성공해야 함");
             int cost = CostOf(ally, card);
-            if (cost > ally.Energy) return $"에너지 부족 (필요 {cost}, 있음 {ally.Energy})";
-            if (ally.Has(Fx.AttackSeal) && IsAttackCard(card.Def)) return "공격 봉인: 공격 카드를 쓸 수 없음";
-            if (ally.Has(Fx.HealSeal) && IsHealCard(card.Def.Effects)) return "회복 봉인: 회복 · 재생 카드를 쓸 수 없음";
+            if (cost > ally.Energy) return L.F("에너지 부족 (필요 {0}, 있음 {1})", cost, ally.Energy);
+            if (ally.Has(Fx.AttackSeal) && IsAttackCard(card.Def)) return L.T("공격 봉인: 공격 카드를 쓸 수 없음");
+            if (ally.Has(Fx.HealSeal) && IsHealCard(card.Def.Effects)) return L.T("회복 봉인: 회복 · 재생 카드를 쓸 수 없음");
             return null;
         }
 
@@ -283,10 +283,10 @@ namespace Mudang.Core.Battle
         bool CanAct(int actorUnitId, out AllyUnit ally, out string error)
         {
             ally = null; error = null;
-            if (State != BattleState.Running) { error = "전투가 끝남"; return false; }
-            if (CurrentActor == null || CurrentActor.UnitId != actorUnitId) { error = "지금은 이 캐릭터의 차례가 아님"; return false; }
+            if (State != BattleState.Running) { error = L.T("전투가 끝남"); return false; }
+            if (CurrentActor == null || CurrentActor.UnitId != actorUnitId) { error = L.T("지금은 이 캐릭터의 차례가 아님"); return false; }
             ally = CurrentActor as AllyUnit;
-            if (ally == null) { error = "적의 차례"; return false; }
+            if (ally == null) { error = L.T("적의 차례"); return false; }
             return true;
         }
 
@@ -295,15 +295,15 @@ namespace Mudang.Core.Battle
 
         string CheckChosenTarget(AllyUnit actor, CardTarget t, Unit target)
         {
-            if (target == null) return "없는 대상";
+            if (target == null) return L.T("없는 대상");
             switch (t)
             {
                 case CardTarget.Chosen:
-                    return !target.IsAlly && target.Alive ? null : "살아 있는 적을 골라야 함";
+                    return !target.IsAlly && target.Alive ? null : L.T("살아 있는 적을 골라야 함");
                 case CardTarget.ChosenAlly:
-                    return target.IsAlly && target.Alive ? null : "살아 있는 아군을 골라야 함";
+                    return target.IsAlly && target.Alive ? null : L.T("살아 있는 아군을 골라야 함");
                 case CardTarget.DownedAlly:
-                    return target.IsAlly && target.Downed ? null : "쓰러진 아군을 골라야 함";
+                    return target.IsAlly && target.Downed ? null : L.T("쓰러진 아군을 골라야 함");
             }
             return null;
         }
@@ -333,7 +333,7 @@ namespace Mudang.Core.Battle
             RoundFxAfterOrder();
             PassivesAtRoundStart();
             turnIndex = -1;
-            Log.Add($"── {Round}번째 바퀴 ──");
+            Log.Add(L.F("── {0}번째 바퀴 ──", Round));
         }
 
         void AdvanceToNextActor()
@@ -397,7 +397,7 @@ namespace Mudang.Core.Battle
                 ally.NextAttackDamageUp += ally.FirstTurnAttackUp;
                 ally.FirstTurnAttackUp = 0;
                 OfferUltimate(ally);
-                Log.Add($"{ally.Name}: 차례 시작 (에너지 {ally.Energy}, 손패 {ally.Hand.Count})");
+                Log.Add(L.F("{0}: 차례 시작 (에너지 {1}, 손패 {2})", ally.Name, ally.Energy, ally.Hand.Count));
             }
             return true;
         }
@@ -436,13 +436,13 @@ namespace Mudang.Core.Battle
                     a.Downed = false;
                     a.Hp = Math.Max(1, Percent(a.MaxHp, 30));
                 }
-                Log.Add($"승리 ({Round}바퀴, 성적 {Grade})");
+                Log.Add(L.F("승리 ({0}바퀴, 성적 {1})", Round, Grade));
             }
             else if (Allies.Where(a => !a.IsSummon).All(a => a.Downed))
             {
                 State = BattleState.Lost;
                 CurrentActor = null;
-                Log.Add("전멸");
+                Log.Add(L.T("전멸"));
             }
         }
 

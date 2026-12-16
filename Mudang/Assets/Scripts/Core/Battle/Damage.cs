@@ -57,11 +57,11 @@ namespace Mudang.Core.Battle
                     target.Downed = true;
                     result.Killed = true;
                     if (source is AllyUnit killer && !target.IsAlly) killer.KillsThisBattle++;
-                    Log.Add($"  {target.Name} 쓰러짐");
+                    Log.Add(L.F("  {0} 쓰러짐", target.Name));
                 }
                 result.HpLost = before - target.Hp;
             }
-            Log.Add($"  {source.Name} → {target.Name}: 피해 {raw} (방어도 {blocked} 막음, 체력 -{result.HpLost}) 남은 체력 {target.Hp}");
+            Log.Add(L.F("  {0} → {1}: 피해 {2} (방어도 {3} 막음, 체력 -{4}) 남은 체력 {5}", source.Name, target.Name, raw, blocked, result.HpLost, target.Hp));
             EmitHit(source, target, blocked, result.HpLost, result.Killed);
             NoteHitForGauge(source, target);
             OnHit(source, target, result);
@@ -102,7 +102,7 @@ namespace Mudang.Core.Battle
             u.Hp = Math.Max(before, Math.Min(u.MaxHp, u.Hp + amount)); // 최대 체력보다 많으면(시험용) 줄이지 않음
             int gained = u.Hp - before;
             if (gained > 0) EmitHeal(u, gained);
-            Log.Add($"  {u.Name}: 체력 +{gained} → {u.Hp}");
+            Log.Add(L.F("  {0}: 체력 +{1} → {2}", u.Name, gained, u.Hp));
             if (gained > 0 && resolvingCard) cardHealed = true;
             if (gained > 0) OnHealed(u, gained);
             return gained;
