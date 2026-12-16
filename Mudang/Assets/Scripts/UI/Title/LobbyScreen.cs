@@ -167,6 +167,11 @@ namespace Mudang.UI.Title
 
         void OnDestroy() { Close(); if (breeze != null) Destroy(breeze); }
 
+        // 엽전 · 해금 · 신내림이 바뀌면 (개발자 키 포함) 바로 다시 그림
+        void OnEnable() => MetaStore.Changed += OnMetaChanged;
+        void OnDisable() => MetaStore.Changed -= OnMetaChanged;
+        void OnMetaChanged() { if (lobby != null) Refresh(); }
+
         void ShowMessage(string m) { if (messageText != null) messageText.text = m; }
 
         /// <summary>큰 자리 칸(카드): 내 자리면 캐릭터를 바꿀 자리로 고름, 아니면 보기만.</summary>

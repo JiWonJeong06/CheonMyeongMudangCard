@@ -50,6 +50,24 @@ namespace Mudang.Run
             return error;
         }
 
+#if UNITY_EDITOR
+        /// <summary>개발자 키 (편집기에서만): 엽전 더하기 · 빼기 (0 ~ 최대 안으로).</summary>
+        public static void DevAddCoins(int delta)
+        {
+            Data.Coins = (int)Math.Max(0, Math.Min(MetaData.MaxCoins, (long)Data.Coins + delta));
+            Save(); Changed?.Invoke();
+        }
+
+        /// <summary>개발자 키 (편집기에서만): 엽전 · 해금 · 신내림 · 저장한 판을 모두 지움.</summary>
+        public static void DevReset()
+        {
+            data = new MetaData();
+            Save();
+            RunSaveStore.Delete();
+            Changed?.Invoke();
+        }
+#endif
+
         static MetaData Load()
         {
             try

@@ -95,6 +95,11 @@ namespace Mudang.UI.Title
 
         void OnDestroy() { if (breeze != null) Destroy(breeze); }
 
+        // 엽전 · 해금 · 신내림이 바뀌면 (개발자 키 포함) 바로 다시 그림
+        void OnEnable() => MetaStore.Changed += OnMetaChanged;
+        void OnDisable() => MetaStore.Changed -= OnMetaChanged;
+        void OnMetaChanged() { if (order != null) Refresh(); }
+
         public void Open(Action back)
         {
             onBack = back;
