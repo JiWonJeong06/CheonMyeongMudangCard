@@ -158,10 +158,10 @@ scene_title.04,종료,Scenes/Title.unity · Label
 scene_title.05,버전,Scenes/Title.unity · Version
 scene_title.06,깡정 KKANGJEONG,Scenes/Title.unity · Company
 scene_title.07,시작 방식,Scenes/Title.unity · Header
-scene_title.08,혼자 하기,Scenes/Title.unity · Label
-scene_title.09,방 만들기 (초대 코드),Scenes/Title.unity · Label
+scene_title.08,새로 하기,Scenes/Title.unity · SoloButton Label (싱글플레이)
+scene_title.09,방 만들기,Scenes/Title.unity · HostButton Label (멀티플레이)
 scene_title.10,초대 코드,Scenes/Title.unity · Placeholder
-scene_title.11,코드로 참가,Scenes/Title.unity · Label
+scene_title.11,참가,Scenes/Title.unity · JoinButton Label (코드 입력 옆)
 scene_title.12,Steam 친구 초대는 Steam을 붙인 뒤에 생겨요,Scenes/Title.unity · SteamNote
 scene_title.13,뒤로,Scenes/Title.unity · Label
 scene_title.14,자리,Scenes/Title.unity · Label
@@ -384,3 +384,7 @@ map.legend.2,보스\n<size=75%><color=#B8B0A8>1장 마지막</color></size>,MapS
 map.legend.3,카드 상점\n<size=75%><color=#B8B0A8>카드 사기 · 팔기 · 강화</color></size>,MapScreen.cs 표
 map.legend.4,장비 상점\n<size=75%><color=#B8B0A8>장비 사기 · 팔기</color></size>,MapScreen.cs 표
 map.legend.5,휴식\n<size=75%><color=#B8B0A8>체력 30% 회복</color></size>,MapScreen.cs 표
+scene_title.21,싱글플레이,Scenes/Title.unity · SoloBox 제목
+scene_title.22,멀티플레이,Scenes/Title.unity · MultiBox 제목
+title.new_confirm,한 번 더 누르면 새로 시작,TitleScreen.cs [새로 하기] 확인 (3초 안에)
+title.new_warn,저장한 판이 지워져요. [새로 하기]를 한 번 더 누르면 새로 시작해요.,TitleScreen.cs

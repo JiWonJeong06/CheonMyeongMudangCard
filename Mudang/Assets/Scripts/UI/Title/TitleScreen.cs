@@ -10,7 +10,9 @@ using UnityEngine.UI;
 namespace Mudang.UI.Title
 {
     /// <summary>
-    /// 타이틀 씬: 타이틀(게임 시작 · 이어 하기 · 도감 · 설정 · 종료) → 시작 방식(혼자 하기 · 방 만들기 · 코드로 참가) → 대기실 · 캐릭터 선택.
+    /// 타이틀 씬: 타이틀(게임 시작 · 설정 · 종료) → 시작 방식 [싱글플레이: 새로 하기 · 이어 하기] [멀티플레이: 닉네임 · 방 만들기 · 코드로 참가]
+    /// + 아래 [뒤로] [도감] (2026-12-16 정지원 배치) → 대기실 · 캐릭터 선택.
+    /// 방을 만들거나 들어가는 동안은 시작 방식 화면의 버튼 · 입력칸을 모두 막음 (연결 중에 다른 걸 누르면 꼬임).
     /// Steam 친구 초대는 Steamworks를 붙일 때 (지금은 초대 코드만).
     /// </summary>
     public class TitleScreen : MonoBehaviour
@@ -18,15 +20,15 @@ namespace Mudang.UI.Title
         [Header("타이틀")]
         [SerializeField] GameObject titlePanel;
         [SerializeField] Button startButton;
-        [SerializeField] Button continueButton;
         [SerializeField] Button settingsButton;
-        [SerializeField] Button codexButton;
         [SerializeField] Button quitButton;
         [SerializeField] TMP_Text versionText;
 
         [Header("시작 방식")]
         [SerializeField] GameObject modePanel;
-        [SerializeField] Button soloButton;
+        [SerializeField] Button soloButton;         // 새로 하기
+        [SerializeField] Button continueButton;     // 이어 하기 (저장한 판이 없으면 흐림)
+        [SerializeField] Button codexButton;
         [SerializeField] Button hostButton;
         [SerializeField] TMP_InputField codeInput;
         [Tooltip("멀티에서 다른 사람에게 보이는 닉네임 (이 PC에 저장)")]
@@ -42,18 +44,22 @@ namespace Mudang.UI.Title
         [SerializeField] LobbySync lobbySync;
 
         bool waitingForRoom;
+        const float NewRunConfirmTime = 3f;   // 저장한 판이 있을 때 [새로 하기]를 한 번 더 눌러야 하는 시간
+        float newRunArmedUntil = -1f;
+        TMP_Text soloLabel;
 
         void Start()
         {
             startButton.onClick.AddListener(() => Show(modePanel));
-            continueButton.onClick.AddListener(() => { var e = RunSession.Continue(); if (e != null) { versionText.text = e; Refresh(); } });
+            continueButton.onClick.AddListener(() => { var e = RunSession.Continue(); if (e != null) { modeMessage.text = e; Refresh(); } });
             settingsButton.onClick.AddListener(() => settingsScreen.Open());
-            if (codexButton != null) codexButton.onClick.AddListener(() => { titlePanel.SetActive(false); codexScreen.Open(() => Show(titlePanel)); });
+            if (codexButton != null) codexButton.onClick.AddListener(() => { modePanel.SetActive(false); codexScreen.Open(() => Show(modePanel)); });
             quitButton.onClick.AddListener(Quit);
 
-            soloButton.onClick.AddListener(() => OpenLobby(new LocalLobby(new LobbyState(GameData.Db.Characters.Keys.ToList())), () => Show(modePanel)));
-            hostButton.onClick.AddListener(() => { waitingForRoom = true; _ = SessionManager.Instance.HostAsync(); });
-            joinButton.onClick.AddListener(() => { waitingForRoom = true; _ = SessionManager.Instance.JoinAsync(codeInput.text); });
+            soloLabel = soloButton.GetComponentInChildren<TMP_Text>(true);
+            soloButton.onClick.AddListener(OnNewRun);
+            hostButton.onClick.AddListener(() => { if (Busy) return; waitingForRoom = true; _ = SessionManager.Instance.HostAsync(); Refresh(); });
+            joinButton.onClick.AddListener(() => { if (Busy) return; waitingForRoom = true; _ = SessionManager.Instance.JoinAsync(codeInput.text); Refresh(); });
             modeBackButton.onClick.AddListener(() => Show(titlePanel));
             codeInput.characterLimit = 12;
             codeInput.contentType = TMP_InputField.ContentType.Alphanumeric;
@@ -82,8 +88,33 @@ namespace Mudang.UI.Title
             if (SessionManager.Instance != null) SessionManager.Instance.Changed -= Refresh;
         }
 
+        /// <summary>방을 만들거나 들어가는 중 (이때는 모든 버튼을 막음).</summary>
+        bool Busy
+        {
+            get
+            {
+                var sm = SessionManager.Instance;
+                return waitingForRoom || (sm != null && (sm.IsBusy || sm.InSession));
+            }
+        }
+
+        /// <summary>[새로 하기]: 저장한 판이 있으면 한 번 더 눌러야 시작 (저장한 판은 새 판을 시작할 때 덮어씀).</summary>
+        void OnNewRun()
+        {
+            if (Busy) return;
+            if (RunSaveStore.Exists && Time.unscaledTime > newRunArmedUntil)
+            {
+                newRunArmedUntil = Time.unscaledTime + NewRunConfirmTime;
+                Refresh();
+                return;
+            }
+            newRunArmedUntil = -1f;
+            OpenLobby(new LocalLobby(new LobbyState(GameData.Db.Characters.Keys.ToList())), () => Show(modePanel));
+        }
+
         void Update()
         {
+            if (newRunArmedUntil > 0 && Time.unscaledTime > newRunArmedUntil) { newRunArmedUntil = -1f; Refresh(); }
             // 방에 들어가 대기실 상태를 받으면 대기실로
             if (waitingForRoom && lobbySync != null && lobbySync.IsSpawned)
             {
@@ -118,6 +149,7 @@ namespace Mudang.UI.Title
         void Show(GameObject panel)
         {
             if (panel != null) { openLobby = null; lobbyScreen.Close(); }
+            newRunArmedUntil = -1f;
             titlePanel.SetActive(panel == titlePanel);
             modePanel.SetActive(panel == modePanel);
             Refresh();
@@ -125,18 +157,25 @@ namespace Mudang.UI.Title
 
         void Refresh()
         {
-            continueButton.gameObject.SetActive(RunSaveStore.Exists);
             var sm = SessionManager.Instance;
-            bool busy = sm != null && (sm.IsBusy || sm.InSession);
-            hostButton.interactable = joinButton.interactable = soloButton.interactable = !busy;
-            if (sm != null && modePanel.activeSelf)
+            if (waitingForRoom && sm != null && !sm.IsBusy && !sm.InSession) waitingForRoom = false; // 실패
+            bool busy = Busy;
+            // 방을 만들거나 들어가는 동안은 시작 방식 화면을 모두 막음
+            soloButton.interactable = hostButton.interactable = joinButton.interactable = modeBackButton.interactable = !busy;
+            continueButton.interactable = !busy && RunSaveStore.Exists;
+            if (codexButton != null) codexButton.interactable = !busy;
+            codeInput.interactable = !busy;
+            if (nicknameInput != null) nicknameInput.interactable = !busy;
+
+            bool armed = newRunArmedUntil > 0;
+            if (soloLabel != null) soloLabel.text = Texts.T(armed ? "title.new_confirm" : "scene_title.08");
+            if (modePanel.activeSelf)
             {
-                string last = sm.Messages.Count > 0 ? sm.Messages[sm.Messages.Count - 1] : "";
-                modeMessage.text = sm.IsBusy ? Texts.T("title.02") : last;
+                string last = sm != null && sm.Messages.Count > 0 ? sm.Messages[sm.Messages.Count - 1] : "";
+                modeMessage.text = busy ? Texts.T("title.02") : armed ? Texts.T("title.new_warn") : last;
                 if (RunSaveStore.Exists && string.IsNullOrEmpty(modeMessage.text))
                     modeMessage.text = Texts.T("title.03");
             }
-            if (waitingForRoom && sm != null && !sm.IsBusy && !sm.InSession) waitingForRoom = false; // 실패
         }
 
         static void Quit()
