@@ -51,14 +51,14 @@ namespace Mudang.Tests
         public void 엽전으로_한_단계씩_올림()
         {
             var db = Db();
-            var m = new MetaData { Coins = 350 };
+            var m = new MetaData { Coins = 1050 };
             Assert.IsNotNull(m.BuyShin(db, "im_hoon", "hp"), "잠긴 캐릭터");
-            Assert.IsNull(m.BuyShin(db, "park_gyuhyuk", "hp"));       // 100
-            Assert.IsNull(m.BuyShin(db, "park_gyuhyuk", "hp"));       // 200
-            Assert.AreEqual(50, m.Coins);
+            Assert.IsNull(m.BuyShin(db, "park_gyuhyuk", "hp"));       // 300
+            Assert.IsNull(m.BuyShin(db, "park_gyuhyuk", "hp"));       // 600
+            Assert.AreEqual(150, m.Coins);
             Assert.AreEqual(2, m.ShinOf("park_gyuhyuk").Hp);
             Assert.IsNotNull(m.BuyShin(db, "park_gyuhyuk", "hp"), "엽전 모자람");
-            m.Coins = 1000;
+            m.Coins = 3000;
             Assert.IsNull(m.BuyShin(db, "park_gyuhyuk", "ult"));
             Assert.IsNull(m.BuyShin(db, "park_gyuhyuk", "ult"));
             Assert.IsNotNull(m.BuyShin(db, "park_gyuhyuk", "ult"), "최대 2단계");

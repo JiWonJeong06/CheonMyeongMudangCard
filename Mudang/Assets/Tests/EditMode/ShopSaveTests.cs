@@ -122,16 +122,15 @@ namespace Mudang.Tests
             var meta = new MetaData();
             Assert.IsTrue(meta.IsUnlocked(db, "ha_young"), "기본 캐릭터");
             Assert.IsFalse(meta.IsUnlocked(db, "im_hoon"));
-            Assert.IsFalse(meta.IsUnlocked(db, "sodam"), "준비 중");
             Assert.IsTrue(meta.Award(7, 250));
             Assert.IsFalse(meta.Award(7, 250), "같은 판 두 번");
             Assert.AreEqual(250, meta.Coins);
             Assert.IsNotNull(meta.Unlock(db, "im_hoon"), "엽전 모자람");
-            meta.Award(8, 100);
+            meta.Award(8, 1300); // 해금 1500 (2026-12-16)
             Assert.IsNull(meta.Unlock(db, "im_hoon"));
             Assert.IsTrue(meta.IsUnlocked(db, "im_hoon"));
             Assert.AreEqual(50, meta.Coins);
-            Assert.IsNotNull(meta.Unlock(db, "sodam"), "준비 중은 못 삼");
+            Assert.IsNotNull(meta.Unlock(db, "sodam"), "엽전 모자람");
             var bad = MetaData.Clean(new MetaData { Coins = -5, Unlocked = { "없는", "lee_ara" } }, db);
             Assert.AreEqual(0, bad.Coins);
             CollectionAssert.AreEqual(new[] { "lee_ara" }, bad.Unlocked);
