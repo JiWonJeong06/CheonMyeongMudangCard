@@ -22,6 +22,7 @@ namespace Mudang.UI.Title
         [SerializeField] TMP_Text headerText;  // 자리 카드만: 전방 · 중앙 · 후방 (- 닉네임)
         [SerializeField] Outline glow;         // 고른 카드 · 자리에 놓인 캐릭터
         [SerializeField] Color emptyColor = new Color(0.32f, 0.32f, 0.36f);
+        [SerializeField] GameObject lockIcon;  // 잠긴 캐릭터 자물쇠 (2026-12-16 UI 시트)
 
         public static Color RoleColor(ClassRole r) => r switch
         {
@@ -41,7 +42,10 @@ namespace Mudang.UI.Title
             nameText.text = d.Name;
             roleText.text = Korean.Name(d.Role);
             markText.text = sp != null ? "" : d.Name;
+            Lock(false);
         }
+
+        void Lock(bool on) { if (lockIcon != null) lockIcon.SetActive(on); }
 
         /// <summary>나중에 나올 캐릭터 (준비 중): 그림이 있으면 어둡게 + 「준비 중」, 없으면 「?」. 이름은 보여 줌.</summary>
         public void ShowUnknown(ClassRole role, string name = "?", string id = null)
@@ -55,6 +59,7 @@ namespace Mudang.UI.Title
             nameText.text = name;
             roleText.text = Korean.Name(role);
             markText.text = sp != null ? Texts.T("card.upcoming") : "?";
+            Lock(false);
         }
 
         /// <summary>잠긴 캐릭터 (2026-12-14 정지원): 그림을 어둡게, 가운데 「잠김 · 엽전 값」.</summary>
@@ -63,6 +68,7 @@ namespace Mudang.UI.Title
             Show(d);
             art.color = new Color(0.3f, 0.3f, 0.34f);
             markText.text = Texts.T("card.locked", price);
+            Lock(true);
         }
 
         public void ShowEmpty(string text)
@@ -73,6 +79,7 @@ namespace Mudang.UI.Title
             nameText.text = "";
             roleText.text = "";
             markText.text = text;
+            Lock(false);
         }
 
         void Plate(bool on) => nameText.transform.parent.gameObject.SetActive(on); // 이름 · 직업군 판

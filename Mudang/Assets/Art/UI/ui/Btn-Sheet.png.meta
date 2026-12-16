@@ -134,13 +134,13 @@ TextureImporter:
       name: Btn-Sheet_0
       rect:
         serializedVersion: 2
-        x: 0
-        y: 192
-        width: 128
-        height: 64
+        x: 14
+        y: 202
+        width: 100
+        height: 43
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
-      border: {x: 22, y: 19, z: 22, w: 19}
+      border: {x: 14, y: 14, z: 14, w: 14}
       customData: 
       outline: []
       physicsShape: []
@@ -156,13 +156,13 @@ TextureImporter:
       name: Btn-Sheet_1
       rect:
         serializedVersion: 2
-        x: 128
-        y: 192
-        width: 128
-        height: 64
+        x: 141
+        y: 201
+        width: 102
+        height: 45
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
-      border: {x: 22, y: 19, z: 22, w: 19}
+      border: {x: 15, y: 15, z: 15, w: 15}
       customData: 
       outline: []
       physicsShape: []
@@ -178,13 +178,13 @@ TextureImporter:
       name: Btn-Sheet_2
       rect:
         serializedVersion: 2
-        x: 0
-        y: 128
-        width: 128
-        height: 64
+        x: 14
+        y: 138
+        width: 100
+        height: 43
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
-      border: {x: 22, y: 19, z: 22, w: 19}
+      border: {x: 14, y: 14, z: 14, w: 14}
       customData: 
       outline: []
       physicsShape: []
@@ -200,13 +200,13 @@ TextureImporter:
       name: Btn-Sheet_3
       rect:
         serializedVersion: 2
-        x: 128
-        y: 128
-        width: 128
-        height: 64
+        x: 141
+        y: 137
+        width: 102
+        height: 45
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
-      border: {x: 22, y: 19, z: 22, w: 19}
+      border: {x: 15, y: 15, z: 15, w: 15}
       customData: 
       outline: []
       physicsShape: []
@@ -222,13 +222,13 @@ TextureImporter:
       name: Btn-Sheet_4
       rect:
         serializedVersion: 2
-        x: 0
-        y: 64
-        width: 128
-        height: 64
+        x: 14
+        y: 74
+        width: 100
+        height: 43
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
-      border: {x: 22, y: 19, z: 22, w: 19}
+      border: {x: 14, y: 14, z: 14, w: 14}
       customData: 
       outline: []
       physicsShape: []

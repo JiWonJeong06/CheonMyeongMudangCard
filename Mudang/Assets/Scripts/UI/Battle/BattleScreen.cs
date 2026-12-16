@@ -47,6 +47,7 @@ namespace Mudang.UI.Battle
 
         [Header("글 · 버튼")]
         [SerializeField] TMP_Text roundText;
+        [SerializeField] RectTransform roundScroll; // 「N번째 바퀴」 뒤 두루마리 (2026-12-16 정지원)
         [SerializeField] float roundGap = 24f;             // 「N번째 바퀴」와 첫 순서 카드 사이
         [Tooltip("차례 끝 버튼 안 동그라미: 남은 에너지 숫자만 (2026-12-14 정지원)")]
         [SerializeField] TMP_Text energyText;
@@ -445,6 +446,13 @@ namespace Mudang.UI.Battle
                 roundText.alignment = TextAlignmentOptions.Right;
                 var left = first.TransformPoint(new Vector3(first.rect.xMin - roundGap, first.rect.center.y, 0));
                 rt.position = left;
+                if (roundScroll != null)
+                {
+                    rt.anchoredPosition -= new Vector2(64f, 0f); // 두루마리 오른쪽 축 자리
+                    roundScroll.anchorMin = rt.anchorMin; roundScroll.anchorMax = rt.anchorMax; roundScroll.pivot = rt.pivot;
+                    roundScroll.anchoredPosition = rt.anchoredPosition + new Vector2(58f, 0f);
+                    roundScroll.sizeDelta = new Vector2(roundText.preferredWidth + 116f, rt.rect.height + 24f);
+                }
             }
         }
 

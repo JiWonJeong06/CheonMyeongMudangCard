@@ -161,7 +161,7 @@ TextureImporter:
         height: 128
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
-      border: {x: 27, y: 28, z: 28, w: 27}
+      border: {x: 24, y: 24, z: 24, w: 24}
       customData: 
       outline: []
       physicsShape: []
@@ -177,13 +177,13 @@ TextureImporter:
       name: Frame-Sheet_1
       rect:
         serializedVersion: 2
-        x: 128
-        y: 384
-        width: 128
-        height: 128
+        x: 152
+        y: 408
+        width: 80
+        height: 80
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
-      border: {x: 32, y: 32, z: 32, w: 32}
+      border: {x: 10, y: 10, z: 10, w: 10}
       customData: 
       outline: []
       physicsShape: []
@@ -221,10 +221,10 @@ TextureImporter:
       name: Frame-Sheet_3
       rect:
         serializedVersion: 2
-        x: 384
-        y: 384
-        width: 128
-        height: 128
+        x: 408
+        y: 408
+        width: 80
+        height: 80
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -243,10 +243,10 @@ TextureImporter:
       name: Frame-Sheet_4
       rect:
         serializedVersion: 2
-        x: 512
-        y: 384
-        width: 128
-        height: 128
+        x: 536
+        y: 408
+        width: 80
+        height: 80
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -265,10 +265,10 @@ TextureImporter:
       name: Frame-Sheet_5
       rect:
         serializedVersion: 2
-        x: 640
-        y: 384
-        width: 128
-        height: 128
+        x: 664
+        y: 408
+        width: 80
+        height: 80
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -288,12 +288,12 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 784
-        y: 384
+        y: 430
         width: 96
-        height: 128
+        height: 36
       alignment: 9
       pivot: {x: 0, y: 0.5}
-      border: {x: 47, y: 54, z: 25, w: 54}
+      border: {x: 36, y: 6, z: 6, w: 6}
       customData: 
       outline: []
       physicsShape: []
@@ -419,10 +419,10 @@ TextureImporter:
       name: Frame-Sheet_12
       rect:
         serializedVersion: 2
-        x: 0
-        y: 128
-        width: 128
-        height: 128
+        x: 54
+        y: 179
+        width: 20
+        height: 26
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -441,13 +441,13 @@ TextureImporter:
       name: Frame-Sheet_13
       rect:
         serializedVersion: 2
-        x: 0
-        y: 0
-        width: 128
-        height: 128
+        x: 7
+        y: 40
+        width: 114
+        height: 46
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
-      border: {x: 23, y: 48, z: 23, w: 51}
+      border: {x: 10, y: 10, z: 10, w: 10}
       customData: 
       outline: []
       physicsShape: []

@@ -161,13 +161,13 @@ TextureImporter:
       name: Bar-Sheet_0
       rect:
         serializedVersion: 2
-        x: 0
-        y: 192
-        width: 128
-        height: 64
+        x: 6
+        y: 211
+        width: 116
+        height: 26
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
-      border: {x: 14, y: 26, z: 14, w: 26}
+      border: {x: 7, y: 7, z: 7, w: 7}
       customData: 
       outline: []
       physicsShape: []
@@ -183,13 +183,13 @@ TextureImporter:
       name: Bar-Sheet_1
       rect:
         serializedVersion: 2
-        x: 128
-        y: 192
-        width: 128
-        height: 64
+        x: 134
+        y: 211
+        width: 116
+        height: 26
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
-      border: {x: 14, y: 26, z: 14, w: 26}
+      border: {x: 7, y: 7, z: 7, w: 7}
       customData: 
       outline: []
       physicsShape: []
@@ -485,6 +485,8 @@ TextureImporter:
       Bar-Sheet_1: -8727746829108598055
       Bar-Sheet_10: 5031070002989762499
       Bar-Sheet_11: 7136807906081813345
+      Bar-Sheet_12: 1151405100944829047
+      Bar-Sheet_13: 1718048342203863194
       Bar-Sheet_2: -8646264257031599339
       Bar-Sheet_3: 1682999388870521588
       Bar-Sheet_4: 36508283306303822
@@ -493,8 +495,6 @@ TextureImporter:
       Bar-Sheet_7: -1321408875296876390
       Bar-Sheet_8: -3326988774213733486
       Bar-Sheet_9: 3991553541084360133
-      Bar-Sheet_12: 1151405100944829047
-      Bar-Sheet_13: 1718048342203863194
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

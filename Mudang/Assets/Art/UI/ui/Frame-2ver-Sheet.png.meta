@@ -312,13 +312,13 @@ TextureImporter:
       name: Frame-2ver-Sheet_7
       rect:
         serializedVersion: 2
-        x: 1792
-        y: 256
-        width: 256
-        height: 256
+        x: 1802
+        y: 338
+        width: 237
+        height: 92
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
+      border: {x: 22, y: 12, z: 22, w: 12}
       customData: 
       outline: []
       physicsShape: []

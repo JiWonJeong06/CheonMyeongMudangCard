@@ -270,7 +270,7 @@ namespace Mudang.UI.Title
                     bool takenByOther = s.Owner[i] != LobbyState.NoPlayer && s.Owner[i] != me;
                     selectButtons[i].interactable = !takenByOther;
                     bool mine = s.Owner[i] == me;
-                    selectButtons[i].image.color = mine ? new Color(0.62f, 0.3f, 0.25f) : new Color(0.27f, 0.25f, 0.33f);
+                    selectButtons[i].image.color = mine ? Color.white : new Color(0.62f, 0.6f, 0.58f);   // 크림 버튼 그림에 곱하는 색 (2026-12-16 UI 시트)
                     selectLabels[i].text = mine ? Texts.T("lobby.unselect") : takenByOther ? Texts.T("lobby.taken") : Texts.T("lobby.select");
                 }
             }
