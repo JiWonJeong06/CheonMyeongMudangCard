@@ -1,24 +1,24 @@
 ﻿아이디,종류,층_최소,층_최대,적,가중치,메모
-n01,일반,1,2,mongdalgwi|dalgyalgwisin,10,첫 칸 · 초반
-n02,일반,1,2,mongdalgwi|mulgwisin,10,
-n03,일반,1,2,gaekgwi|gaekgwi|gaekgwi,8,객귀 무리
-n04,일반,1,2,songaksi,6,
-n05,일반,1,2,jeoseung_kkamagwi|dalgyalgwisin,6,
-n06,일반,3,7,agwi|mulgwisin,10,
-n07,일반,3,7,songaksi|yeokgwi,10,
-n08,일반,3,7,changgwi|changgwi|mongdalgwi,8,
-n09,일반,3,7,geuseundae|dokkaebibul,8,
-n10,일반,3,7,yagwanggwi|mongdalgwi|dalgyalgwisin,6,야광귀
-n11,일반,3,7,gaekgwi|gaekgwi|gaekgwi|gaekgwi,6,객귀 무리
-n12,일반,3,7,keun_jine|yeou_yogoe,8,
-n13,일반,8,12,keun_baem|yeou_yogoe|jeoseung_kkamagwi,10,
-n14,일반,8,12,agwi|songaksi|yeokgwi,10,
-n15,일반,8,12,keun_jine|geuseundae|dokkaebibul,10,
-n16,일반,8,12,changgwi|changgwi|agwi|mulgwisin,8,
-n17,일반,8,12,yagwanggwi|keun_baem|dokkaebibul,6,야광귀
-e01,엘리트,1,12,eorin_eoksoe,10,
-e02,엘리트,1,12,jangsanbeom,10,
-e03,엘리트,1,12,gumiho,10,
-e04,엘리트,1,12,bulgasari,10,
-e05,엘리트,1,12,sontop_jwi,10,
+n01,일반,1,3,mongdalgwi|dalgyalgwisin,10,"첫 칸 · 초반 · 층 범위 16층에 맞춤 (2026-12-16, 임시)"
+n02,일반,1,3,mongdalgwi|mulgwisin,10,
+n03,일반,1,3,gaekgwi|gaekgwi|gaekgwi,8,객귀 무리
+n04,일반,1,3,songaksi,6,
+n05,일반,1,3,jeoseung_kkamagwi|dalgyalgwisin,6,
+n06,일반,4,9,agwi|mulgwisin,10,"층 범위 16층에 맞춤 (2026-12-16, 임시)"
+n07,일반,4,9,songaksi|yeokgwi,10,
+n08,일반,4,9,changgwi|changgwi|mongdalgwi,8,
+n09,일반,4,9,geuseundae|dokkaebibul,8,
+n10,일반,4,9,yagwanggwi|mongdalgwi|dalgyalgwisin,6,야광귀
+n11,일반,4,9,gaekgwi|gaekgwi|gaekgwi|gaekgwi,6,객귀 무리
+n12,일반,4,9,keun_jine|yeou_yogoe,8,
+n13,일반,10,16,keun_baem|yeou_yogoe|jeoseung_kkamagwi,10,"층 범위 16층에 맞춤 (2026-12-16, 임시)"
+n14,일반,10,16,agwi|songaksi|yeokgwi,10,
+n15,일반,10,16,keun_jine|geuseundae|dokkaebibul,10,
+n16,일반,10,16,changgwi|changgwi|agwi|mulgwisin,8,
+n17,일반,10,16,yagwanggwi|keun_baem|dokkaebibul,6,야광귀
+e01,엘리트,1,16,eorin_eoksoe,10,"층 범위 16층에 맞춤 (2026-12-16, 임시)"
+e02,엘리트,1,16,jangsanbeom,10,
+e03,엘리트,1,16,gumiho,10,
+e04,엘리트,1,16,bulgasari,10,
+e05,엘리트,1,16,sontop_jwi,10,
 b01,보스,1,99,eoksoe,10,

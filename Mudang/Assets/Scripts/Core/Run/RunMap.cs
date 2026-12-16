@@ -51,7 +51,7 @@ namespace Mudang.Core.Run
 
         static RunMap TryGenerate(GameDatabase db, Rng rng)
         {
-            int floors = db.Setting("지도_층수", 12);
+            int floors = db.Setting("지도_층수", 16);
             int min = db.Setting("지도_갈래_최소", 2), max = db.Setting("지도_갈래_최대", 4);
             var eliteFloors = EliteFloors(db);
             var map = new RunMap { Floors = floors };
@@ -164,7 +164,7 @@ namespace Mudang.Core.Run
         public static HashSet<int> EliteFloors(GameDatabase db)
         {
             var set = new HashSet<int>();
-            var s = db.Settings.TryGetValue("지도_엘리트층", out var v) ? v : "3|6|9|12";
+            var s = db.Settings.TryGetValue("지도_엘리트층", out var v) ? v : "4|8|12|16";
             foreach (var p in s.Split('|')) if (int.TryParse(p, out var f)) set.Add(f);
             return set;
         }
@@ -186,7 +186,7 @@ namespace Mudang.Core.Run
             foreach (var n in map.Nodes.Where(n => n.Floor <= floors))
                 foreach (var next in n.Next.Select(map.Get))
                     if (next.Floor <= floors && n.IsSpecial && next.IsSpecial) return $"{n} → {next}: 상점 · 휴식 · 엘리트가 연달아 나옴";
-            if (!map.Nodes.Any(n => n.Floor <= floors && n.Type == NodeType.Rest)) return "12층 안에 휴식 칸이 없음";
+            if (!map.Nodes.Any(n => n.Floor <= floors && n.Type == NodeType.Rest)) return $"{floors}층 안에 휴식 칸이 없음";
 
             // 어느 길로 가도 상점을 만나는지: 「상점을 하나도 안 만나는 길」이 있는지 거꾸로 계산
             foreach (var shop in new[] { NodeType.CardShop, NodeType.EquipShop })
