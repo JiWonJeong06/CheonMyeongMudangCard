@@ -377,3 +377,10 @@ settings.reset_confirm,한 번 더 누르면 초기화,SettingsScreen.cs 기타 
 settings.close,닫기,SettingsScreen.cs
 settings.row.reset,설정 초기화,SettingsScreen.cs 기타
 settings.misc_note,<color=#9A9AA6>설정만 처음 값으로 돌아가요. 엽전 · 해금 · 신내림 · 저장한 판은 그대로예요.</color>,SettingsScreen.cs 기타 아래 설명
+map.legend.title,칸 종류,MapScreen.cs 지도 옆 표 제목
+map.legend.0,일반 전투,MapScreen.cs 표
+map.legend.1,엘리트\n<size=75%><color=#B8B0A8>강한 적 · 좋은 보상 (피할 수 있음)</color></size>,MapScreen.cs 표
+map.legend.2,보스\n<size=75%><color=#B8B0A8>1장 마지막</color></size>,MapScreen.cs 표
+map.legend.3,카드 상점\n<size=75%><color=#B8B0A8>카드 사기 · 팔기 · 강화</color></size>,MapScreen.cs 표
+map.legend.4,장비 상점\n<size=75%><color=#B8B0A8>장비 사기 · 팔기</color></size>,MapScreen.cs 표
+map.legend.5,휴식\n<size=75%><color=#B8B0A8>체력 30% 회복</color></size>,MapScreen.cs 표

@@ -40,6 +40,10 @@ namespace Mudang.UI.Map
         [SerializeField] ScrollRect scroll;
 
         [Header("글")]
+        [Header("칸 종류 표 (2026-12-16): 아이콘 옆 글은 ui_texts map.legend.*")]
+        [SerializeField] TMP_Text legendTitle;
+        [SerializeField] TMP_Text[] legendTexts = new TMP_Text[6];   // 일반 · 엘리트 · 보스 · 카드 상점 · 장비 상점 · 휴식
+
         [SerializeField] TMP_Text moneyText;
         [SerializeField] TMP_Text partyText;
         [SerializeField] TMP_Text messageText;
@@ -61,6 +65,8 @@ namespace Mudang.UI.Map
 
         void Start()
         {
+            if (legendTitle != null) legendTitle.text = Texts.T("map.legend.title");
+            for (int i = 0; i < legendTexts.Length; i++) if (legendTexts[i] != null) legendTexts[i].text = Texts.T("map.legend." + i);
             restButton.onClick.AddListener(() => RunSession.Do(RunCommand.Ready()));
             restLabel = restButton.GetComponentInChildren<TMP_Text>();
             deckButton.onClick.AddListener(() => deckScreen.Open(run));
