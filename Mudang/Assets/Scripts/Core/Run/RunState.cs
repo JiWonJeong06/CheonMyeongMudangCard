@@ -233,13 +233,15 @@ namespace Mudang.Core.Run
         {
             int count = Db.Setting("보상_고를수", 3);
             int equipChance = Db.Setting("보상_장비확률", 20);
+            // 보상은 카드만 또는 장비만 (2026-12-16 정지원): 장비 확률로 한 번 정하고, 그 종류로만 채움.
+            // 장비가 하나도 안 남았으면 카드.
+            bool equip = Rng.Next(100) < equipChance;
             var list = new List<RewardOption>();
             for (int tries = 0; list.Count < count && tries < 50; tries++)
             {
-                RewardOption o = Rng.Next(100) < equipChance
-                    ? PickEquipment(m, elite, list)
-                    : PickCard(m, elite, list);
+                RewardOption o = equip ? PickEquipment(m, elite, list) : PickCard(m, elite, list);
                 if (o != null) list.Add(o);
+                else if (equip && list.Count == 0) equip = false;
             }
             return list;
         }

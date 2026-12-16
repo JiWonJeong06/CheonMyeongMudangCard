@@ -29,11 +29,40 @@ namespace Mudang.Tests
             return h;
         }
 
+        /// <summary>1층 (칸 1개) 전투를 이기고 보상을 넘겨 2층 고르기로.</summary>
+        static void ClearFirstFloor(RunHost h)
+        {
+            var first = h.Run.Choices()[0];
+            h.Apply(0, RunCommand.VoteNode(first.Id)); h.Apply(1, RunCommand.VoteNode(first.Id));
+            foreach (var e in h.Battle.Enemies) e.Hp = 1;
+            for (int step = 0; step < 200 && h.Battle.State == BattleState.Running; step++)
+            {
+                var b = h.Battle;
+                var a = (AllyUnit)b.CurrentActor;
+                int owner = a.Slot == 2 ? 1 : 0;
+                var attack = a.Hand.FirstOrDefault(c => c.Def.Type == CardType.Attack && b.CantPlay(a, c) == null);
+                if (attack == null) { h.Apply(owner, RunCommand.EndTurn(a.UnitId)); continue; }
+                int target = attack.Def.Target == CardTarget.Chosen ? b.LivingEnemies()[0].UnitId : -1;
+                if (h.Apply(owner, RunCommand.PlayCard(a.UnitId, attack.InstanceId, target)) != null) h.Apply(owner, RunCommand.EndTurn(a.UnitId));
+            }
+            Assert.AreEqual(BattleState.Won, h.Battle.State);
+            h.Apply(0, RunCommand.Ready()); h.Apply(1, RunCommand.Ready());
+            for (int m = 0; m < 3; m++) h.Apply(m == 2 ? 1 : 0, RunCommand.TakeReward(m, -1));
+            Assert.AreEqual(RunPhase.ChooseNode, h.Run.Phase);
+        }
+
         [Test]
         public void 모두_투표해야_칸이_정해지고_동률이면_방장()
         {
-            var h = TwoPlayers(Db());
-            var c = h.Run.Choices();
+            var db = Db();
+            RunHost h = null;
+            for (int s = 1; s < 100 && h == null; s++)
+            {
+                var t = TwoPlayers(db, s);
+                if (t.Run.Choices()[0].Next.Select(t.Run.Map.Get).Count(n => n.Type == NodeType.Battle) >= 2) h = t;   // 2층에 전투 칸 2개
+            }
+            ClearFirstFloor(h);   // 첫 칸은 1개라 2층에서 투표 (2026-12-16)
+            var c = h.Run.Choices().Where(n => n.Type == NodeType.Battle).ToList();
             Assert.IsNull(h.Apply(0, RunCommand.VoteNode(c[0].Id)));
             Assert.AreEqual(RunPhase.ChooseNode, h.Run.Phase);
             Assert.IsNull(h.Apply(1, RunCommand.VoteNode(c[1].Id)));

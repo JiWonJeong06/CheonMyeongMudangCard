@@ -36,7 +36,8 @@ namespace Mudang.Tests
                 for (int f = 1; f <= map.Floors; f++)
                 {
                     int n = map.OnFloor(f).Count();
-                    Assert.That(n, Is.InRange(2, 4), $"seed {s} {f}층 칸 수");
+                    if (f == 1) Assert.AreEqual(1, n, $"seed {s} 첫 칸은 1개");
+                    else Assert.That(n, Is.InRange(2, 4), $"seed {s} {f}층 칸 수");
                 }
                 // 모든 칸은 들어오는 길과 나가는 길이 있음
                 foreach (var node in map.Nodes.Where(x => x.Floor < map.Floors + 2)) Assert.IsNotEmpty(node.Next, node.ToString());
@@ -54,6 +55,42 @@ namespace Mudang.Tests
             Assert.AreEqual(RunPhase.ChooseNode, run.Phase);
             Assert.IsNull(run.Choose(run.Choices()[0].Id));
             Assert.AreEqual(RunPhase.Battle, run.Phase, "첫 칸은 일반 전투");
+        }
+
+        [Test]
+        public void 첫_칸은_1개_그다음은_갈래()
+        {
+            var db = Db();
+            for (int s = 0; s < 30; s++)
+            {
+                var map = MapGenerator.Generate(db, new Rng(s));
+                Assert.AreEqual(1, map.OnFloor(1).Count(), $"seed {s}");
+                Assert.AreEqual(map.OnFloor(2).Count(), map.OnFloor(1).First().Next.Count, "첫 칸에서 다음 층 모든 칸으로");
+            }
+        }
+
+        [Test]
+        public void 보상은_카드만_또는_장비만()
+        {
+            var db = Db();
+            bool sawCards = false, sawEquip = false;
+            for (int s = 0; s < 40; s++)
+            {
+                var run = new RunState(db, Party, s);
+                run.Choose(run.Choices()[0].Id);
+                var b = run.CreateBattle();
+                b.Start();
+                foreach (var e in b.Enemies) { e.Hp = 0; e.Downed = true; }
+                typeof(BattleCore).GetMethod("CheckBattleEnd", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance).Invoke(b, null);
+                Assert.IsNull(run.FinishBattle(b));
+                foreach (var o in run.Reward.Options)
+                {
+                    bool allCards = o.All(x => x.Card != null), allEquip = o.All(x => x.Equipment != null);
+                    Assert.IsTrue(allCards || allEquip, $"seed {s}: 섞임");
+                    sawCards |= allCards; sawEquip |= allEquip;
+                }
+            }
+            Assert.IsTrue(sawCards && sawEquip, "둘 다 나와야 함");
         }
 
         [Test]

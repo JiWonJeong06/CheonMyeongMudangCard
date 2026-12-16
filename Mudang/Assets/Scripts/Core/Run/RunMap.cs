@@ -60,7 +60,8 @@ namespace Mudang.Core.Run
             var byFloor = new List<List<MapNode>>();
             for (int f = 1; f <= floors; f++)
             {
-                int count = min + rng.Next(max - min + 1);
+                // 첫 칸은 무조건 1개, 그다음 층부터 갈래 (2026-12-16 정지원)
+                int count = f == 1 ? 1 : min + rng.Next(max - min + 1);
                 var list = new List<MapNode>();
                 for (int i = 0; i < count; i++)
                 {
@@ -178,6 +179,7 @@ namespace Mudang.Core.Run
             {
                 var list = map.OnFloor(f).ToList();
                 if (f == 1 && list.Any(n => n.Type != NodeType.Battle)) return "첫 칸이 일반 전투가 아님";
+                if (f == 1 && list.Count != 1) return "첫 칸이 1개가 아님";
                 bool eliteFloor = eliteFloors.Contains(f);
                 if (!eliteFloor && list.Any(n => n.Type == NodeType.Elite)) return $"{f}층에 엘리트";
                 if (eliteFloor && (!list.Any(n => n.Type == NodeType.Elite) || list.All(n => n.Type == NodeType.Elite)))
