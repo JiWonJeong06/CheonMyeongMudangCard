@@ -305,7 +305,7 @@ namespace Mudang.Tests
         }
 
         [Test]
-        public void 소담_지정한_적에게_맞으면_절반_원래피해만큼_보호막()
+        public void 소담_지정한_적에게_맞으면_절반_줄어든피해만큼_보호막()
         {
             var db = Db();
             Fake(db, "sodam", "소담", ClassRole.Guardian, AttackKind.Physical, 10);
@@ -313,9 +313,29 @@ namespace Mudang.Tests
             var sd = Cur(b);
             b.DealDamage(E(b), sd, 20, AttackRange.Melee, AttackKind.Physical);
             Assert.AreEqual(60 - 10, sd.Hp);
-            Assert.AreEqual(20, sd.Shield);
+            Assert.AreEqual(10, sd.Shield, "0단계: 줄어든 피해만큼 (원본)");
             b.DealDamage(E(b), sd, 20, AttackRange.Melee, AttackKind.Physical);
-            Assert.AreEqual(60 - 10 - 20, sd.Hp, "한 차례에 1번");
+            Assert.AreEqual(60 - 10 - 20, sd.Hp, "한 차례에 1번 (보호막은 다음 바퀴에 방어도가 됨)");
+        }
+
+        [Test]
+        public void 소담_신내림2는_원래피해만큼_보호막()
+        {
+            var db = Db();
+            Fake(db, "sodam", "소담", ClassRole.Guardian, AttackKind.Physical, 10);
+            var b = New(db, new[] { "sodam" }, passiveLevel: 2);
+            var sd = Cur(b);
+            b.DealDamage(E(b), sd, 20, AttackRange.Melee, AttackKind.Physical);
+            Assert.AreEqual(60 - 10, sd.Hp);
+            Assert.AreEqual(20, sd.Shield);
+        }
+
+        [Test]
+        public void 기술_1_2단계는_바뀐점이_있음()
+        {
+            var db = Db();
+            foreach (var s in db.Skills.Values)
+                if (s.Level > 0) Assert.IsFalse(string.IsNullOrEmpty(s.Change), s.CharacterId + " " + s.Kind + " " + s.Level);
         }
 
         [Test]

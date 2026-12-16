@@ -130,7 +130,7 @@ namespace Mudang.Core.Data
                 var at = $"skills.csv {row.LineNumber}번째 줄 ({row["캐릭터"]} {row["종류"]} {row["단계"]})";
                 var s = new SkillDef
                 {
-                    CharacterId = row["캐릭터"], Name = row["기술이름"], Text = row["글"], Memo = row["메모"],
+                    CharacterId = row["캐릭터"], Name = row["기술이름"], Text = row["글"], Change = row["바뀐점"], Memo = row["메모"],
                     Level = Int(row, "단계", at, r),
                 };
                 if (!db.HeroInfos.Exists(h => h.Id == s.CharacterId)) r.Errors.Add($"{at}: character_info에 없는 캐릭터");

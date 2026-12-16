@@ -140,6 +140,7 @@ namespace Mudang.Core.Data
     public sealed class SkillDef
     {
         public string CharacterId, Name, Text, Memo;
+        public string Change;   // 1 · 2단계: 앞 단계에서 바뀐 점만 (도감 기술 쪽, 2026-12-16 정지원)
         public SkillKind Kind;
         public int Level;
         /// <summary>패시브 값 (예: hp=50;block=15 → hp: 50, block: 15).</summary>

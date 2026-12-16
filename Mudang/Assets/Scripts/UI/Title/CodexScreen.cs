@@ -162,7 +162,9 @@ namespace Mudang.UI.Title
                 {
                     var s = db.Skills.TryGetValue(SkillDef.Key(info.Id, kind, lv), out var d) ? d : null;
                     if (s == null) continue;
-                    string line = Texts.T("codex.skill.line", lv, s.Text);
+                    // 0단계는 전체 글, 1 · 2단계는 바뀐 점만 (2026-12-16 정지원)
+                    string body = lv > 0 && !string.IsNullOrEmpty(s.Change) ? s.Change : s.Text;
+                    string line = Texts.T("codex.skill.line", lv, body);
                     sb.Append(lv == now ? $"<color=#{ColorUtility.ToHtmlStringRGB(skillNowColor)}><b>{line}</b></color>" : $"<color=#777>{line}</color>").Append("\n");
                 }
             }

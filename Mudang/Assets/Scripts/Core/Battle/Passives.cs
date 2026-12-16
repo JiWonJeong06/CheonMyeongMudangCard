@@ -172,15 +172,17 @@ namespace Mudang.Core.Battle
                 }
             }
 
-            // 소담 「사자와 계약」: 지정한 적에게 맞으면 피해 -50%, 원래 받을 피해만큼 보호막. 한 차례에 1번 (신내림 1: 2번)
+            // 소담 「사자와 계약」 (원본 · 2026-12-16 정지원 「소담 패시브 오류」): 지정한 적에게 맞으면 피해 -50%, 받은(줄어든) 피해만큼 보호막.
+            // 한 차례에 1번. 신내림 1 = 적 전체 지정 · 2번, 신내림 2 = 보호막이 원래 받을 피해만큼 (full=1)
             if (target is AllyUnit sd && Is(sd, "sodam") && !source.IsAlly && sodamMarked.Contains(source.UnitId)
                 && Count(sd, "turn") < sd.Passive.P("times", 1))
             {
                 Bump(sd, "turn");
-                sd.Shield += raw;
-                EmitBuff(sd, "shield", raw);
                 int cut = Percent(raw, 100 - sd.Passive.P("cut", 50));
-                Log.Add($"  {sd.Name}: 「사자와 계약」 피해 {raw} → {cut}, 보호막 +{raw}");
+                int shield = sd.Passive.P("full") > 0 ? raw : cut;
+                sd.Shield += shield;
+                EmitBuff(sd, "shield", shield);
+                Log.Add($"  {sd.Name}: 「사자와 계약」 피해 {raw} → {cut}, 보호막 +{shield}");
                 raw = cut;
             }
             return raw;
