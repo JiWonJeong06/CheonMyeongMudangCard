@@ -1,44 +1,204 @@
-﻿using Mudang.Run;
+﻿using System;
+using Mudang.Run;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
 namespace Mudang.UI.Title
 {
-    /// <summary>설정: 소리 크기 · 전체 화면 · 해상도. 바꾸는 즉시 저장.</summary>
+    /// <summary>
+    /// 설정 (2026-12-16 정지원): 위 탭 4개 [그래픽 · 사운드 · 게임플레이 · 기타]. 바꾸는 즉시 저장.
+    /// 줄마다 왼쪽 이름 · 오른쪽 [◀ 값 ▶] 또는 막대. 글은 ui_texts.csv (settings.*).
+    /// </summary>
     public class SettingsScreen : MonoBehaviour
     {
-        [SerializeField] Slider volumeSlider;
-        [SerializeField] TMP_Text volumeText;
-        [SerializeField] Toggle fullscreenToggle;
-        [SerializeField] Button resolutionPrev;
-        [SerializeField] Button resolutionNext;
-        [SerializeField] TMP_Text resolutionText;
+        [Serializable]
+        public class Choice
+        {
+            public Button prev, next;
+            public TMP_Text value;
+        }
+
+        [Serializable]
+        public class Bar
+        {
+            public Slider slider;
+            public TMP_Text value;
+        }
+
+        [SerializeField] TMP_Text headerText;
+        [SerializeField] Button[] tabButtons = new Button[4];
+        [SerializeField] TMP_Text[] tabLabels = new TMP_Text[4];
+        [SerializeField] GameObject[] pages = new GameObject[4];
+        [SerializeField] Color tabOn = new Color(0.85f, 0.65f, 0.3f);
+        [SerializeField] Color tabOff = new Color(0.25f, 0.24f, 0.3f);
+
+        [Header("줄 이름 (글 키와 같은 순서)")]
+        [SerializeField] TMP_Text[] rowLabels;
+        [SerializeField] string[] rowKeys;
+
+        [Header("그래픽")]
+        [SerializeField] Choice screenMode;
+        [SerializeField] Choice resolution;
+        [SerializeField] Choice vsync;
+        [SerializeField] Choice maxFps;
+        [SerializeField] Choice shake;
+        [SerializeField] TMP_Text graphicsNote;
+
+        [Header("사운드")]
+        [SerializeField] Bar master;
+        [SerializeField] Bar music;
+        [SerializeField] Bar sfx;
+        [SerializeField] Choice mute;
+        [SerializeField] TMP_Text soundNote;
+
+        [Header("게임플레이")]
+        [SerializeField] Choice comboHelp;
+        [SerializeField] Choice numbers;
+        [SerializeField] TMP_Text keysText;
+
+        [Header("기타")]
+        [SerializeField] Choice language;
+        [SerializeField] TMP_Text versionText;
+        [SerializeField] Button resetButton;
+        [SerializeField] TMP_Text resetLabel;
+
         [SerializeField] Button closeButton;
+        [SerializeField] TMP_Text closeLabel;
+
+        const float ResetWindow = 2f;   // 설정 초기화: 두 번째 누름까지
+        int page;
+        float resetArmedUntil = -1f;
 
         void Awake()
         {
-            volumeSlider.minValue = 0; volumeSlider.maxValue = 1;
-            volumeSlider.onValueChanged.AddListener(v => { GameSettings.Volume = v; Refresh(); });
-            fullscreenToggle.onValueChanged.AddListener(v => GameSettings.Fullscreen = v);
-            resolutionPrev.onClick.AddListener(() => { GameSettings.ResolutionIndex--; Refresh(); });
-            resolutionNext.onClick.AddListener(() => { GameSettings.ResolutionIndex++; Refresh(); });
-            closeButton.onClick.AddListener(() => gameObject.SetActive(false));
+            for (int i = 0; i < tabButtons.Length; i++)
+            {
+                int p = i;
+                if (tabButtons[i] != null) tabButtons[i].onClick.AddListener(() => { page = p; Refresh(); });
+            }
+
+            Flip(screenMode, () => GameSettings.Fullscreen = !GameSettings.Fullscreen);
+            Step(resolution, d => GameSettings.ResolutionIndex -= d);   // ◀ = 더 큰 해상도 (목록 앞쪽)
+            Flip(vsync, () => GameSettings.VSync = !GameSettings.VSync);
+            Step(maxFps, d => GameSettings.FrameRateIndex += d);
+            Flip(shake, () => GameSettings.ScreenShake = !GameSettings.ScreenShake);
+
+            Slide(master, v => GameSettings.Volume = v);
+            Slide(music, v => GameSettings.MusicVolume = v);
+            Slide(sfx, v => GameSettings.SfxVolume = v);
+            Flip(mute, () => GameSettings.Mute = !GameSettings.Mute);
+
+            Flip(comboHelp, () => GameSettings.ComboHelpAtStart = !GameSettings.ComboHelpAtStart);
+            Flip(numbers, () => GameSettings.DamageNumbers = !GameSettings.DamageNumbers);
+
+            if (language != null) { language.prev.interactable = false; language.next.interactable = false; }   // 한국어만
+            if (resetButton != null) resetButton.onClick.AddListener(OnReset);
+            if (closeButton != null) closeButton.onClick.AddListener(() => gameObject.SetActive(false));
+        }
+
+        void Flip(Choice c, Action act)
+        {
+            if (c == null) return;
+            c.prev.onClick.AddListener(() => { act(); Refresh(); });
+            c.next.onClick.AddListener(() => { act(); Refresh(); });
+        }
+
+        void Step(Choice c, Action<int> act)
+        {
+            if (c == null) return;
+            c.prev.onClick.AddListener(() => { act(-1); Refresh(); });
+            c.next.onClick.AddListener(() => { act(+1); Refresh(); });
+        }
+
+        void Slide(Bar b, Action<float> act)
+        {
+            if (b == null) return;
+            b.slider.minValue = 0; b.slider.maxValue = 1;
+            b.slider.onValueChanged.AddListener(v => { act(v); Refresh(); });
+        }
+
+        void OnReset()
+        {
+            if (Time.unscaledTime <= resetArmedUntil)
+            {
+                resetArmedUntil = -1f;
+                GameSettings.ResetAll();
+            }
+            else resetArmedUntil = Time.unscaledTime + ResetWindow;
+            Refresh();
         }
 
         public void Open()
         {
             gameObject.SetActive(true);
-            volumeSlider.SetValueWithoutNotify(GameSettings.Volume);
-            fullscreenToggle.SetIsOnWithoutNotify(GameSettings.Fullscreen);
+            resetArmedUntil = -1f;
             Refresh();
         }
 
+        void Update()
+        {
+            // 초기화 확인 글이 시간이 지나면 원래대로
+            if (resetArmedUntil > 0 && Time.unscaledTime > resetArmedUntil) { resetArmedUntil = -1f; Refresh(); }
+        }
+
+        static string OnOff(bool on) => Texts.T(on ? "settings.on" : "settings.off");
+
         void Refresh()
         {
-            volumeText.text = Texts.T("settings.01", Mathf.RoundToInt(GameSettings.Volume * 100));
+            if (headerText != null) headerText.text = Texts.T("settings.title");
+            for (int i = 0; i < tabButtons.Length; i++)
+            {
+                if (tabButtons[i] != null) tabButtons[i].image.color = i == page ? tabOn : tabOff;
+                if (tabLabels[i] != null) tabLabels[i].text = Texts.T("settings.tab." + i);
+                if (pages[i] != null) pages[i].SetActive(i == page);
+            }
+            if (rowLabels != null)
+                for (int i = 0; i < rowLabels.Length && i < rowKeys.Length; i++)
+                    if (rowLabels[i] != null) rowLabels[i].text = Texts.T(rowKeys[i]);
+
+            // 그래픽
+            Set(screenMode, Texts.T(GameSettings.Fullscreen ? "settings.fullscreen" : "settings.windowed"));
             var r = GameSettings.Resolutions[GameSettings.ResolutionIndex];
-            resolutionText.text = $"{r.x} × {r.y}";
+            Set(resolution, $"{r.x} × {r.y}");
+            Set(vsync, OnOff(GameSettings.VSync));
+            int fps = GameSettings.FrameRates[GameSettings.FrameRateIndex];
+            Set(maxFps, fps == 0 ? Texts.T("settings.fps_none") : fps.ToString());
+            if (maxFps != null)
+            {
+                bool on = !GameSettings.VSync;   // 수직 동기화를 켜면 모니터에 맞춰서 최대 프레임은 안 씀
+                maxFps.prev.interactable = maxFps.next.interactable = on;
+                maxFps.value.alpha = on ? 1f : 0.4f;
+            }
+            Set(shake, OnOff(GameSettings.ScreenShake));
+            if (graphicsNote != null) graphicsNote.text = Texts.T("settings.graphics_note");
+
+            // 사운드
+            SetBar(master, GameSettings.Volume);
+            SetBar(music, GameSettings.MusicVolume);
+            SetBar(sfx, GameSettings.SfxVolume);
+            Set(mute, OnOff(GameSettings.Mute));
+            if (soundNote != null) soundNote.text = Texts.T("settings.sound_note");
+
+            // 게임플레이
+            Set(comboHelp, OnOff(GameSettings.ComboHelpAtStart));
+            Set(numbers, OnOff(GameSettings.DamageNumbers));
+            if (keysText != null) keysText.text = Texts.T("settings.keys_soon");
+
+            // 기타
+            Set(language, Texts.T("settings.lang_ko"));
+            if (versionText != null) versionText.text = Application.version;
+            if (resetLabel != null) resetLabel.text = Texts.T(resetArmedUntil > 0 ? "settings.reset_confirm" : "settings.reset");
+            if (closeLabel != null) closeLabel.text = Texts.T("settings.close");
+        }
+
+        static void Set(Choice c, string text) { if (c != null && c.value != null) c.value.text = text; }
+
+        static void SetBar(Bar b, float v)
+        {
+            if (b == null) return;
+            b.slider.SetValueWithoutNotify(v);
+            if (b.value != null) b.value.text = Mathf.RoundToInt(v * 100) + "%";
         }
     }
 }

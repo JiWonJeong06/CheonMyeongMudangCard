@@ -123,7 +123,6 @@ lobby.select_first,먼저 캐릭터를 바꿀 내 자리 카드를 눌러 주세
 lobby.sit_first,먼저 자리 아래 [선택]을 눌러 자리에 앉아 주세요,LobbyScreen.cs
 lobby.players_line,접속 {0}명   {1},LobbyScreen.cs 멀티 왼쪽 위 접속자 한 줄
 lobby.desc_role,{0} · {1},LobbyScreen.cs 설명 칸 직업군 • 물리/마법
-settings.01,소리 크기 {0}%,SettingsScreen.cs
 title.01,버전 {0},TitleScreen.cs
 title.02,연결 중…,TitleScreen.cs
 title.03,새로 시작하면 저장한 판은 지워져요.,TitleScreen.cs
@@ -345,3 +344,36 @@ combo.help_rule,카드를 뽑을 때 부적에 소리가 하나씩 붙어요. �
 combo.help_sounds,<b>소리</b>  {0},BattleScreen.cs 장단 도움말 소리 확률
 combo.help_row,<b>{0}</b>   {1},BattleScreen.cs 장단 도움말 콤보 한 줄 (이미 맞은 소리는 줄 긋기 · 다음 소리는 금색)
 combo.help_now,<color=#E8B4A0>{0}의 이번 차례 장단: {1}</color>,BattleScreen.cs 장단 도움말 아래 (지금 차례 아군)
+settings.title,설정,SettingsScreen.cs 제목
+settings.tab.0,그래픽,SettingsScreen.cs 탭
+settings.tab.1,사운드,SettingsScreen.cs 탭
+settings.tab.2,게임플레이,SettingsScreen.cs 탭
+settings.tab.3,기타,SettingsScreen.cs 탭
+settings.row.screen,화면 모드,SettingsScreen.cs 그래픽
+settings.row.resolution,해상도,SettingsScreen.cs 그래픽
+settings.row.vsync,수직 동기화,SettingsScreen.cs 그래픽
+settings.row.fps,최대 프레임,SettingsScreen.cs 그래픽 (수직 동기화를 끄면 씀)
+settings.row.shake,화면 흔들림,SettingsScreen.cs 그래픽 (세게 맞을 때 흔들림 · 멈춤)
+settings.row.master,전체 소리,SettingsScreen.cs 사운드
+settings.row.music,배경음악,SettingsScreen.cs 사운드
+settings.row.sfx,효과음,SettingsScreen.cs 사운드
+settings.row.mute,음소거,SettingsScreen.cs 사운드
+settings.row.combo_help,전투 시작 때 장단 도움말,SettingsScreen.cs 게임플레이
+settings.row.numbers,피해 숫자 표시,SettingsScreen.cs 게임플레이
+settings.row.keys,키 설정,SettingsScreen.cs 게임플레이
+settings.row.language,언어,SettingsScreen.cs 기타
+settings.row.version,버전,SettingsScreen.cs 기타
+settings.on,켬,SettingsScreen.cs
+settings.off,끔,SettingsScreen.cs
+settings.fullscreen,전체 화면,SettingsScreen.cs 화면 모드
+settings.windowed,창 모드,SettingsScreen.cs 화면 모드
+settings.fps_none,제한 없음,SettingsScreen.cs 최대 프레임
+settings.lang_ko,한국어,SettingsScreen.cs 언어 (지금은 한국어만)
+settings.graphics_note,<color=#9A9AA6>화면 모드 · 해상도는 빌드한 게임에서 적용돼요. 수직 동기화를 켜면 최대 프레임은 모니터에 맞춰요.</color>,SettingsScreen.cs 그래픽 아래 설명
+settings.sound_note,<color=#9A9AA6>배경음악 · 효과음은 소리가 들어가면 적용돼요.</color>,SettingsScreen.cs 사운드 아래 설명
+settings.keys_soon,<color=#9A9AA6>준비 중</color>,SettingsScreen.cs 키 설정 (나중에)
+settings.reset,초기화,SettingsScreen.cs 기타 버튼
+settings.reset_confirm,한 번 더 누르면 초기화,SettingsScreen.cs 기타 (2초 안에)
+settings.close,닫기,SettingsScreen.cs
+settings.row.reset,설정 초기화,SettingsScreen.cs 기타
+settings.misc_note,<color=#9A9AA6>설정만 처음 값으로 돌아가요. 엽전 · 해금 · 신내림 · 저장한 판은 그대로예요.</color>,SettingsScreen.cs 기타 아래 설명

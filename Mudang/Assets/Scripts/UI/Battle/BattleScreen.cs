@@ -110,6 +110,7 @@ namespace Mudang.UI.Battle
 
         void Start()
         {
+            comboHelpOn = Mudang.Run.GameSettings.ComboHelpAtStart;   // 설정: 전투를 시작할 때 장단 도움말 켜 두기
             endTurnButton.onClick.AddListener(OnEndTurn);
             if (comboHelpButton != null) comboHelpButton.onClick.AddListener(() => { comboHelpOn = !comboHelpOn; RefreshComboHelp(); });
             if (comboHelpPanel != null) comboHelpPanel.SetActive(false);

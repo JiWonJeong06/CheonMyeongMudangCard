@@ -292,15 +292,16 @@ namespace Mudang.UI.Battle
                     {
                         v.Flash(Color.white, 0.18f);
                         StartCoroutine(v.Knockback(knockback, knockbackTime));
-                        Number(v, e.Amount.ToString(), damageColor, damageSize, true);
+                        if (Mudang.Run.GameSettings.DamageNumbers) Number(v, e.Amount.ToString(), damageColor, damageSize, true);
                         Sparks(v, e.Killed ? 22 : 12, new Color(1f, 0.95f, 0.8f), new Color(0.95f, 0.25f, 0.2f));
-                        if (allowStop) StartCoroutine(HitStop());
-                        if (e.Amount >= bigHit || e.Killed) Shake();
+                        // 설정 「화면 흔들림」을 끄면 타격 멈춤 · 흔들림 없음 (2026-12-16)
+                        if (allowStop && Mudang.Run.GameSettings.ScreenShake) StartCoroutine(HitStop());
+                        if ((e.Amount >= bigHit || e.Killed) && Mudang.Run.GameSettings.ScreenShake) Shake();
                     }
                     else if (e.Blocked > 0)
                     {
                         v.Flash(blockedColor, 0.15f);
-                        Number(v, Texts.T("fx.blocked", e.Blocked), blockedColor, smallSize, false);
+                        if (Mudang.Run.GameSettings.DamageNumbers) Number(v, Texts.T("fx.blocked", e.Blocked), blockedColor, smallSize, false);
                         Sparks(v, 8, blockedColor, Color.white);
                     }
                     if (e.Killed) StartCoroutine(v.Fall());
@@ -308,7 +309,7 @@ namespace Mudang.UI.Battle
                 case BattleEventType.Heal:
                     v.ShowHp(e.HpAfter, false);
                     v.Flash(healColor, 0.3f);
-                    Number(v, "+" + e.Amount, healColor, smallSize + 6, false);
+                    if (Mudang.Run.GameSettings.DamageNumbers) Number(v, "+" + e.Amount, healColor, smallSize + 6, false);
                     Sparks(v, 10, healColor, Color.white, upward: true);
                     break;
                 case BattleEventType.Buff:
