@@ -339,6 +339,7 @@ namespace Mudang.Tests
                 new[] { "shin_jihyun", "im_hoon", "lee_ara" },
                 new[] { "han_juwon", "choi_hwanjo", "sim_yeore" },
                 new[] { "sodam", "gu_yeonghyeok", "lee_ara" },   // 2026-12-16 소담 · 구영혁
+                new[] { "baek_jinman", "choi_rang", "an_donggi" }, // 2026-12-16 백진만 · 최랑 · 안동기
             };
             int finished = 0;
             for (int seed = 1; seed <= 30; seed++)
