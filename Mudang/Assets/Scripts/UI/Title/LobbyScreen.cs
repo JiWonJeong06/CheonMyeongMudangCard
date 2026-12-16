@@ -321,7 +321,7 @@ namespace Mudang.UI.Title
                 }
                 else art = null;
                 illustrationText.text = art != null ? "" : Texts.T("lobby.13", d.Name);
-                descriptionText.paragraphSpacing = 14;
+                descriptionText.paragraphSpacing = 4; // 패시브 · 궁극기 글이 들어가 촘촘하게 (2026-12-16)
                 descriptionText.text = Describe(db, d);
             }
             else
@@ -361,8 +361,20 @@ namespace Mudang.UI.Title
             string kind = d.Kind == AttackKind.Physical ? Texts.T("lobby.24") : Texts.T("lobby.25");
             return Texts.T("lobby.desc_name", d.Name) + "\n" +
                    Texts.T("lobby.desc_role", Korean.Name(d.Role), kind) + "\n" +
-                   Texts.T("lobby.28", d.MaxHp, d.Speed, d.EnergyPerTurn, d.HandSize).TrimEnd('\n') + "\n" +
-                   d.Description;
+                   Texts.T("lobby.28", d.MaxHp, d.Speed, d.EnergyPerTurn, d.HandSize).TrimEnd('\n') +
+                   SkillLines(db, d);
+        }
+
+        /// <summary>패시브 · 궁극기: 이 PC 신내림의 지금 단계 설명만 (2026-12-16 정지원, 캐릭터 설명 대신).</summary>
+        static string SkillLines(GameDatabase db, CharacterDef d)
+        {
+            var shin = MetaStore.Shin(d.Id);
+            string s = "";
+            var passive = db.GetSkill(d.Id, SkillKind.Passive, shin.Passive);
+            if (passive != null) s += "\n" + Texts.T("lobby.passive", passive.Name, passive.Level, passive.Text);
+            var ult = db.GetSkill(d.Id, SkillKind.Ultimate, shin.Ult);
+            if (ult != null) s += "\n" + Texts.T("lobby.ult", ult.Name, ult.Level, ult.Text, ult.GaugeMax);
+            return s;
         }
     }
 }
