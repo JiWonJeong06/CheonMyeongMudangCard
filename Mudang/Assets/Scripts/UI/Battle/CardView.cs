@@ -23,8 +23,9 @@ namespace Mudang.UI.Battle
         [Header("희귀도 테두리 색 (일반 · 희귀 · 영웅 · 전설 · 초월)")]
         [SerializeField] Color[] rarityColors =
         {
-            new Color(0.92f, 0.92f, 0.92f), new Color(0.35f, 0.8f, 0.4f), new Color(0.65f, 0.4f, 0.9f),
-            new Color(0.95f, 0.8f, 0.25f), new Color(0.9f, 0.25f, 0.25f),
+            // 카드 바탕색 = 희귀도 (2026-12-16: 일반은 정지원 그림의 황금빛)
+            new Color(0.83f, 0.63f, 0.14f), new Color(0.31f, 0.64f, 0.72f), new Color(0.61f, 0.42f, 0.82f),
+            new Color(0.88f, 0.44f, 0.23f), new Color(0.78f, 0.2f, 0.2f),
         };
 
         [Header("낼 수 없을 때 투명도")]
@@ -124,35 +125,26 @@ namespace Mudang.UI.Battle
             inner.anchoredPosition = new Vector2(0, selected ? selectedLift : 0);
         }
 
-        TMP_Text soundText; // 장단 소리 글자 (부적 가운데 도장처럼). 이름 글자를 본떠 실행 중에 만듦
+        [Header("오른쪽 위 동그라미: 장단 소리 (2026-12-16 정지원 카드 모양)")]
+        [SerializeField] GameObject soundCircle;
+        [SerializeField] TMP_Text soundText;   // 글자가 길면(더러러러) 자동으로 작아지고 두 줄로 — 동그라미 밖으로 안 나감
 
-        /// <summary>장단 소리 (2026-12-16 정지원 A안: 부적 위에 한글 글자). -1이면 숨김.</summary>
+        /// <summary>장단 소리. -1이면 동그라미째 숨김.</summary>
         void SetSound(int sound)
         {
             var sounds = Mudang.Data.GameData.Db.Sounds;
             bool on = sound >= 0 && sound < sounds.Count;
-            if (soundText == null)
-            {
-                if (!on) return;
-                soundText = Instantiate(nameText, nameText.transform.parent, false);
-                soundText.name = "Sound";
-                var rt = soundText.rectTransform;
-                rt.anchorMin = rt.anchorMax = new Vector2(0.5f, 0.5f);
-                rt.anchoredPosition = soundAt;
-                rt.sizeDelta = new Vector2(150, 56);
-                soundText.alignment = TextAlignmentOptions.Center;
-                soundText.enableAutoSizing = true; soundText.fontSizeMin = 14; soundText.fontSizeMax = 40;
-                soundText.color = soundColor;
-                soundText.fontStyle = FontStyles.Bold;
-                soundText.raycastTarget = false;
-            }
-            soundText.gameObject.SetActive(on);
-            if (on) soundText.text = sounds[sound].name;
+            if (soundCircle != null) soundCircle.SetActive(on);
+            if (on && soundText != null) soundText.text = SoundLabel(sounds[sound].name);
         }
 
-        [Header("장단 소리 글자")]
-        [SerializeField] Vector2 soundAt = new Vector2(0, 48);
-        [SerializeField] Color soundColor = new Color(0.92f, 0.22f, 0.16f, 0.92f); // 부적 인주 빛
+        /// <summary>동그라미 안 글: 3글자 이상(더러러러)은 반씩 두 줄로 — 글자가 덜 작아짐. 자동 크기라 밖으로 안 나감.</summary>
+        public static string SoundLabel(string name)
+        {
+            if (string.IsNullOrEmpty(name) || name.Length < 3) return name;
+            int half = (name.Length + 1) / 2;
+            return name.Substring(0, half) + "\n" + name.Substring(half);
+        }
 
         /// <summary>효과문의 N · M 자리에 실제 숫자를 넣는다.</summary>
         public static string FillNumbers(CardDef d)
