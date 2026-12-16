@@ -15,6 +15,7 @@ namespace Mudang.Core.Battle
             public Unit Chosen;
             public HashSet<int> AttackedBeforeThisCard;
             public bool KilledAny;   // 바로 앞 피해 조각으로 적을 쓰러뜨렸는지
+            public Unit RandomPick;  // 「무작위」 카드: 카드를 낼 때 한 번 고른 적 1명 (2026-12-16 정지원: 여러 번 때려도 그 적에게만)
         }
 
         static bool IsModifier(string op) =>
@@ -217,17 +218,7 @@ namespace Mudang.Core.Battle
                 }
             }
 
-            if (ctx.Def.Target == CardTarget.Random)
-            {
-                for (int h = 0; h < hits; h++)
-                {
-                    var alive = LivingEnemies();
-                    if (alive.Count == 0) break;
-                    Hit(Rng.Pick(alive), h);
-                }
-                return;
-            }
-
+            // 무작위 여러 번도 고른 적 1명에게만, 쓰러지면 남은 타격은 버림 (2026-12-16 정지원)
             foreach (var t in EnemyTargets(ctx))
                 for (int h = 0; h < hits && t.Alive; h++) Hit(t, h);
         }
@@ -301,6 +292,9 @@ namespace Mudang.Core.Battle
                 case CardTarget.Back: return new List<Unit> { alive[alive.Count - 1] }; // 후방: 살아 있는 가장 뒤
                 case CardTarget.Chosen: return ctx.Chosen != null && ctx.Chosen.Alive ? new List<Unit> { ctx.Chosen } : new List<Unit>();
                 case CardTarget.AllEnemies: return alive;
+                case CardTarget.Random:
+                    if (ctx.RandomPick == null) ctx.RandomPick = Rng.Pick(alive);
+                    return ctx.RandomPick.Alive ? new List<Unit> { ctx.RandomPick } : new List<Unit>();
                 case CardTarget.StrongestEnemy: return new List<Unit> { Strongest(alive) };
                 default: return new List<Unit>();
             }

@@ -165,17 +165,7 @@ namespace Mudang.Core.Battle
                 {
                     int dmg = V(0);
                     int hits = step.Args.Count > 1 ? V(1) : 1;
-                    if (intent.TargetType == EnemyTarget.Random && hits > 1)
-                    {
-                        // 무작위 여러 번: 때릴 때마다 새로 고름
-                        for (int h = 0; h < hits && e.Alive; h++)
-                        {
-                            var t = PickAllyTarget(EnemyTarget.Random);
-                            if (t == null) break;
-                            DealDamage(e, t, dmg + e.PowerFor(a.Kind), a.Range, a.Kind);
-                        }
-                        break;
-                    }
+                    // 무작위 여러 번도 예고한 아군 1명에게만, 쓰러지면 남은 타격은 버림 (2026-12-16 정지원)
                     foreach (var t in PartyTargets(intent))
                         for (int h = 0; h < hits && t.Alive && e.Alive; h++)
                             DealDamage(e, t, dmg + e.PowerFor(a.Kind), a.Range, a.Kind);

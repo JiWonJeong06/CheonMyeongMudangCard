@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using Mudang.Core.Battle;
@@ -60,6 +60,36 @@ namespace Mudang.Tests
             var a = Cur(b);
             a.Energy = 10;
             Assert.IsNull(b.PlayCard(a.UnitId, Give(b, c).InstanceId, target));
+        }
+
+        // ---------- 무작위 여러 번 (2026-12-16 정지원) ----------
+
+        [Test]
+        public void 무작위_여러번은_적_1명에게만()
+        {
+            var db = Db();
+            for (int seed = 0; seed < 8; seed++)
+            {
+                var b = New(db, new[] { "ha_young" }, new[] { "dummy", "dummy2", "dummy" });
+                var c = Card(db, "t_rand" + seed, CardType.Attack, CardTarget.Random, 1, "dmg:N:6 ; fx:poison:1", 2);
+                Play(b, c);
+                var hit = b.Enemies.Where(e => e.Hp < e.MaxHp).ToList();
+                Assert.AreEqual(1, hit.Count, "한 명만 맞음");
+                Assert.IsTrue(hit[0].Has(Fx.Poison), "독도 같은 적에게");
+                Assert.AreEqual(1, b.Enemies.Count(e => e.Has(Fx.Poison)));
+            }
+        }
+
+        [Test]
+        public void 무작위_여러번_대상이_쓰러지면_남은_타격은_버림()
+        {
+            var db = Db();
+            db.Enemies["weak"] = new EnemyDef { Id = "weak", Name = "약한 허수아비", Tier = EnemyTier.Normal, MaxHp = 3, Speed = 1, Row = EnemyRow.Front, Resist = new Resistances(0, 0, 0, 0) };
+            var b = New(db, new[] { "ha_young" }, new[] { "weak", "weak" });
+            var c = Card(db, "t_rand_kill", CardType.Attack, CardTarget.Random, 1, "dmg:N:6", 2);
+            Play(b, c);
+            Assert.AreEqual(1, b.Enemies.Count(e => !e.Alive));
+            Assert.AreEqual(1, b.Enemies.Count(e => e.Alive && e.Hp == e.MaxHp), "다른 적은 안 맞음");
         }
 
         // ---------- 게이지 ----------
