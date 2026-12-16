@@ -371,7 +371,7 @@ settings.fps_none,제한 없음,Unlimited,無制限,SettingsScreen.cs 최대 프
 settings.lang_ko,한국어,한국어,한국어,SettingsScreen.cs 언어 (지금은 한국어만)
 settings.graphics_note,<color=#9A9AA6>화면 모드 · 해상도는 빌드한 게임에서 적용돼요. 수직 동기화를 켜면 최대 프레임은 모니터에 맞춰요.</color>,"<color=#9A9AA6>Display mode and resolution apply in the built game. With V-Sync on, max frame rate matches your monitor.</color>",<color=#9A9AA6>画面モード・解像度はビルドしたゲームで適用されます。垂直同期をオンにすると、最大フレームレートはモニターに合わせます。</color>,SettingsScreen.cs 그래픽 아래 설명
 settings.sound_note,<color=#9A9AA6>배경음악 · 효과음은 소리가 들어가면 적용돼요.</color>,<color=#9A9AA6>Music and sound effects will apply once audio is added.</color>,<color=#9A9AA6>BGM・効果音はサウンドが追加されると適用されます。</color>,SettingsScreen.cs 사운드 아래 설명
-settings.keys_soon,<color=#9A9AA6>준비 중</color>,<color=#9A9AA6>Coming soon</color>,<color=#9A9AA6>準備中</color>,SettingsScreen.cs 키 설정 (나중에)
+settings.keys_soon,<color=#9A9AA6>「조작」 탭에서 바꿔요</color>,<color=#9A9AA6>Change in the Controls tab</color>,<color=#9A9AA6>「操作」タブで変更</color>,SettingsScreen.cs 게임플레이 → 조작 탭 안내
 settings.reset,초기화,Reset,初期化,SettingsScreen.cs 기타 버튼
 settings.reset_confirm,한 번 더 누르면 초기화,Press again to reset,もう一度押すと初期化,SettingsScreen.cs 기타 (2초 안에)
 settings.close,닫기,Close,閉じる,SettingsScreen.cs
@@ -404,3 +404,36 @@ shop.talk_equip.3,주판알은 거짓말을 안 하오.\n값은 못 깎소!,The 
 shop.talk_equip.4,오색천이 휘날리면\n좋은 장이 선다는 뜻이오.,"When the five-color cloth flies,\nit means a good market's open.",五色布がはためいたら\nいい市が立つって印さ。,"ShopKeeperView.cs 아저씨를 누르면 (이스터에그, 임시)"
 shop.talk_equip.5,귀신 베는 칼도\n귀신 막는 갑옷도 다 있소.,"Swords that cut ghosts,\narmor that stops 'em—got it all.",幽霊を斬る刀も\n幽霊を防ぐ鎧も全部あるぜ。,"ShopKeeperView.cs 아저씨를 누르면 (이스터에그, 임시)"
 unit.17,\n장비 {0},\nGear {0},\n装備 {0},UnitView.cs
+settings.tab.4,조작,Controls,操作,SettingsScreen.cs 탭 (2026-12-16 키 설정)
+pause.title,일시정지,Paused,一時停止,PauseMenu.cs
+pause.continue,계속하기,Resume,続ける,PauseMenu.cs
+pause.retry,다시하기,Retry,やり直す,"PauseMenu.cs (이 전투를 처음부터, 혼자 할 때만)"
+pause.settings,설정,Settings,設定,PauseMenu.cs
+pause.exit,나가기,Quit to title,タイトルへ,PauseMenu.cs
+pause.yes,예,Yes,はい,확인 창
+pause.no,아니오,No,いいえ,확인 창
+pause.retry_ask,이 전투를 처음부터 다시 할까요?,Restart this battle from the beginning?,この戦闘を最初からやり直しますか？,PauseMenu.cs
+pause.exit_ask,타이틀로 나갈까요?\n<color=#9A9AA6>판은 저장돼요. 「이어 하기」로 이 칸을 고르기 전부터 다시 해요.</color>,Quit to the title?\n<color=#9A9AA6>Your run is saved. Continue resumes from before this node.</color>,タイトルに戻りますか？\n<color=#9A9AA6>ランは保存されます。「続きから」でこのマスを選ぶ前から再開します。</color>,PauseMenu.cs 혼자
+pause.exit_ask_multi,방에서 나갈까요?\n<color=#9A9AA6>방장이 나가면 모두의 판이 끝나요.</color>,"Leave the room?\n<color=#9A9AA6>If the host leaves, the run ends for everyone.</color>",ルームから退出しますか？\n<color=#9A9AA6>ホストが退出すると全員のランが終了します。</color>,PauseMenu.cs 멀티
+title.quit_ask,게임을 종료할까요?,Quit the game?,ゲームを終了しますか？,TitleScreen.cs Esc · 종료
+battle.key_again,「{0}」 같은 키를 한 번 더 누르거나 Space · Enter로 사용 (Esc: 취소),'{0}': press the same key again or Space / Enter to play (Esc: cancel),「{0}」同じキーをもう一度、または Space・Enter で使用(Esc:キャンセル),BattleScreen.cs 키보드로 고른 카드
+keys.press,키를 누르세요…,Press a key…,キーを押してください…,SettingsScreen.cs 조작 (Esc: 취소)
+keys.reset,기본 키로,Defaults,初期設定に戻す,SettingsScreen.cs 조작
+keys.note,<color=#9A9AA6>키 칸을 누르고 새 키를 누르세요. 이미 쓰는 키면 서로 바뀌어요. Esc(뒤로 · 일시정지)와 Enter(사용)는 고정이에요.</color>,"<color=#9A9AA6>Click a key box, then press a new key. Keys already in use are swapped. Esc (back / pause) and Enter (play) are fixed.</color>",<color=#9A9AA6>キー欄を押してから新しいキーを押してください。使用中のキーは入れ替わります。Esc(戻る・一時停止)と Enter(使用)は固定です。</color>,SettingsScreen.cs 조작 아래 설명
+keys.row.Card1,카드 1,Card 1,カード 1,SettingsScreen.cs 조작 (손패 왼쪽부터)
+keys.row.Card2,카드 2,Card 2,カード 2,SettingsScreen.cs 조작 (손패 왼쪽부터)
+keys.row.Card3,카드 3,Card 3,カード 3,SettingsScreen.cs 조작 (손패 왼쪽부터)
+keys.row.Card4,카드 4,Card 4,カード 4,SettingsScreen.cs 조작 (손패 왼쪽부터)
+keys.row.Card5,카드 5,Card 5,カード 5,SettingsScreen.cs 조작 (손패 왼쪽부터)
+keys.row.Card6,카드 6,Card 6,カード 6,SettingsScreen.cs 조작 (손패 왼쪽부터)
+keys.row.Card7,카드 7,Card 7,カード 7,SettingsScreen.cs 조작 (손패 왼쪽부터)
+keys.row.Card8,카드 8,Card 8,カード 8,SettingsScreen.cs 조작 (손패 왼쪽부터)
+keys.row.Card9,카드 9,Card 9,カード 9,SettingsScreen.cs 조작 (손패 왼쪽부터)
+keys.row.Card10,카드 10,Card 10,カード 10,SettingsScreen.cs 조작 (손패 왼쪽부터)
+keys.row.Card11,카드 11,Card 11,カード 11,SettingsScreen.cs 조작 (손패 왼쪽부터)
+keys.row.Card12,카드 12,Card 12,カード 12,SettingsScreen.cs 조작 (손패 왼쪽부터)
+keys.row.TargetLeft,대상 왼쪽,Target left,対象を左へ,SettingsScreen.cs 조작
+keys.row.TargetRight,대상 오른쪽,Target right,対象を右へ,SettingsScreen.cs 조작
+keys.row.Confirm,사용,Play,使用,SettingsScreen.cs 조작 (Enter도)
+keys.row.EndTurn,차례 끝,End turn,ターン終了,SettingsScreen.cs 조작
+keys.row.ComboHelp,장단 도움말,Jangdan help,チャンダンのヘルプ,SettingsScreen.cs 조작

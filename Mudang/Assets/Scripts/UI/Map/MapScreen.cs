@@ -58,6 +58,8 @@ namespace Mudang.UI.Map
         [SerializeField] TMP_Text resultText;
         [SerializeField] Button newRunButton;
         [SerializeField] Button titleButton;
+        [Tooltip("일시정지 (왼쪽 위 버튼 · Esc)")]
+        [SerializeField] PauseMenu pauseMenu;
 
         RunState run;
         readonly Dictionary<int, MapNodeView> views = new Dictionary<int, MapNodeView>();
@@ -77,6 +79,12 @@ namespace Mudang.UI.Map
             shopScreen.gameObject.SetActive(false);
             deckScreen.gameObject.SetActive(false);
             NewRunIfNeeded();
+            // Esc: 덱 보기 → 닫기, 그 밖에는 일시정지 (2026-12-16 정지원)
+            BackStack.Push(this, () =>
+            {
+                if (deckScreen.gameObject.activeSelf) deckScreen.gameObject.SetActive(false);
+                else if (pauseMenu != null) pauseMenu.Open();
+            });
             RunSession.Changed += OnChanged;
             RunSession.Message += Show;
             if (run == null) { Show(Texts.T("map.01")); return; }

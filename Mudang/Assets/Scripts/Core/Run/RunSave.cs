@@ -55,9 +55,12 @@ namespace Mudang.Core.Run
         public RunSaveData ToSave()
         {
             if (!CanSave) throw new InvalidOperationException("칸을 고를 때만 저장");
+            // 저장한 씨앗으로 지금 판의 난수도 다시 시작 → 이어 하기 · 전투 다시하기가 지금 판과 똑같이 흘러감 (2026-12-16)
+            int seed = Rng.Next(int.MaxValue);
+            Rng = new Rng(seed);
             var d = new RunSaveData
             {
-                NextSeed = Rng.Next(int.MaxValue), Jade = Jade, Cloth = Cloth, Coins = Coins, RunId = RunId,
+                NextSeed = seed, Jade = Jade, Cloth = Cloth, Coins = Coins, RunId = RunId,
                 CurrentNode = Current?.Id ?? -1, Visited = Visited.ToList(),
                 UsedElites = usedElites.ToList(), LastEncounter = lastEncounter ?? "", Floors = Map.Floors,
             };

@@ -95,6 +95,24 @@ namespace Mudang.Run
             Changed?.Invoke();
         }
 
+        /// <summary>일시정지 [다시하기]를 보일지: 혼자 · 전투 중 · 저장한 판(이 전투를 고르기 직전)이 있음.</summary>
+        public static bool CanRetryBattle =>
+            !IsMulti && Host != null && Current != null && Current.Phase == RunPhase.Battle && Current.Current != null && RunSaveStore.Exists;
+
+        /// <summary>이 전투를 처음부터 (2026-12-16 정지원): 저장한 판을 다시 읽고 같은 칸을 고름 → 같은 적 · 같은 손패. 못 하면 이유.</summary>
+        public static string RetryBattle()
+        {
+            if (!CanRetryBattle) return Texts.T("lobby.05");
+            int node = Current.Current.Id;
+            var run = RunSaveStore.Load(GameData.Db, out var error);
+            if (run == null) return error ?? Texts.T("lobby.05");
+            var e = run.Choose(node);
+            if (e != null) return e;
+            StartSolo(run, false);
+            Mudang.UI.SceneFade.Go(BattleScene, () => SceneManager.LoadScene(BattleScene));
+            return null;
+        }
+
         /// <summary>판을 내려놓음 (저장 파일은 그대로).</summary>
         public static void End()
         {
@@ -132,6 +150,8 @@ namespace Mudang.Run
             Current = host.Run;
             CurrentBattle = host.Battle;
             Coop = host.Coop();
+            // 판을 시작 · 이어 할 때도 저장 (첫 전투 전에 나가도 이어 하기 · 첫 전투도 다시하기)
+            if (Current.CanSave) RunSaveStore.Save(Current);
         }
 
         static void OnHostChanged()

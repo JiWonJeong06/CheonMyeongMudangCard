@@ -65,6 +65,8 @@ namespace Mudang.UI.Battle
         [Tooltip("판 진행 중일 때 결과 화면에서 보상 · 지도로 넘어가는 버튼 (멀티: 모두 준비하면)")]
         [SerializeField] Button continueButton;
         [SerializeField] RewardScreen rewardScreen;
+        [Tooltip("일시정지 (왼쪽 위 버튼 · Esc)")]
+        [SerializeField] PauseMenu pauseMenu;
 
         [Header("연출 (공격 · 피격 · 숫자). 비우면 연출 없이 바로 바뀜")]
         [SerializeField] BattleFx fx;
@@ -95,6 +97,7 @@ namespace Mudang.UI.Battle
         readonly List<TurnOrderItem> orderItems = new List<TurnOrderItem>();
         int selectedCard = -1;                            // 대상을 고르는 중인 카드 (InstanceId)
         int hoverTarget = -1;
+        int keyTarget = -1;                               // 키보드로 고른 대상 (← →)
         readonly List<int> discardPicks = new List<int>(); // 손패 버리기로 고른 카드
         string message = "";
         TMP_Text continueLabel;
@@ -121,6 +124,7 @@ namespace Mudang.UI.Battle
             rewardScreen.gameObject.SetActive(false);
             RunSession.Changed += OnChanged;
             RunSession.Message += Show;
+            BackStack.Push(this, OnEscape);
 
             inRun = RunSession.Current != null;
             if (inRun) OnChanged();
@@ -135,10 +139,108 @@ namespace Mudang.UI.Battle
 
         void Update()
         {
-            // 오른쪽 클릭 또는 Esc: 대상 고르기 취소
-            bool cancel = (Mouse.current != null && Mouse.current.rightButton.wasPressedThisFrame)
-                          || (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame);
-            if (cancel && selectedCard >= 0) { selectedCard = -1; message = ""; SendSelection(); Refresh(); }
+            // 오른쪽 클릭: 고른 카드 취소 (Esc는 BackStack → OnEscape)
+            if (Mouse.current != null && Mouse.current.rightButton.wasPressedThisFrame && selectedCard >= 0) CancelSelection();
+            HandleKeys();
+        }
+
+        /// <summary>Esc: 고른 카드 · 버릴 카드 취소, 없으면 일시정지.</summary>
+        void OnEscape()
+        {
+            if (selectedCard >= 0) { CancelSelection(); return; }
+            if (discardPicks.Count > 0) { discardPicks.Clear(); Refresh(); return; }
+            if (pauseMenu != null) pauseMenu.Open();
+        }
+
+        void CancelSelection()
+        {
+            selectedCard = -1;
+            keyTarget = -1;
+            hoveredCard = -1;
+            message = "";
+            SendSelection();
+            Refresh();
+        }
+
+        // ================= 키보드 (2026-12-16 정지원, 설정 → 조작에서 바꿈) =================
+        // 카드 키(기본 1~0 · - · =): 손패 왼쪽부터 1~12번째 카드를 고름 → 같은 키 한 번 더 (또는 Space · Enter) = 냄
+        // 대상이 필요한 카드: ← →로 대상을 바꾼 뒤 같은 키 · Space · Enter. 버리기: 카드 키로 고르고 빼기
+
+        void HandleKeys()
+        {
+            if (battle == null || (pauseMenu != null && pauseMenu.IsOpen) || Mudang.UI.SceneFade.Busy) return;
+            if (KeyBindings.Pressed(GameKey.ComboHelp) && comboHelpButton != null) { comboHelpOn = !comboHelpOn; RefreshComboHelp(); }
+            if (playing || dragging != null || !MyTurn(out var actor)) return;
+            if (rewardScreen.gameObject.activeSelf || resultPanel.activeSelf) return;
+            if (KeyBindings.Pressed(GameKey.EndTurn)) { if (endTurnButton.interactable) OnEndTurn(); return; }
+            for (int i = 0; i <= (int)GameKey.Card12; i++)
+                if (KeyBindings.Pressed((GameKey)i))
+                {
+                    if (i < actor.Hand.Count) OnCardKey(actor, actor.Hand[i]);
+                    return;
+                }
+            if (Selected == null) return;
+            if (KeyBindings.Pressed(GameKey.TargetLeft)) MoveTarget(-1);
+            else if (KeyBindings.Pressed(GameKey.TargetRight)) MoveTarget(+1);
+            else if (KeyBindings.ConfirmPressed()) PlaySelected(actor);
+        }
+
+        void OnCardKey(AllyUnit actor, CardInstance card)
+        {
+            if (battle.PendingDiscard > 0)
+            {
+                var v = cardViews.FirstOrDefault(c => c.gameObject.activeSelf && c.Card == card);
+                if (v != null) OnCardClicked(v);
+                return;
+            }
+            if (selectedCard == card.InstanceId) { PlaySelected(actor); return; }
+            var why = battle.CantPlay(actor, card);
+            if (why != null) { message = why; Refresh(); return; }
+            selectedCard = card.InstanceId;
+            hoveredCard = card.InstanceId;   // 고른 카드를 위로 올려 보여 줌
+            keyTarget = NeedsTarget(card.Def.Target) ? NextTarget(card, -1, 0) : -1;
+            hoverTarget = keyTarget;
+            message = "";
+            SendSelection();
+            Refresh();
+        }
+
+        void PlaySelected(AllyUnit actor)
+        {
+            var card = Selected;
+            if (card == null) return;
+            int target = -1;
+            if (NeedsTarget(card.Def.Target))
+            {
+                var t = keyTarget >= 0 ? battle.FindUnit(keyTarget) : null;
+                if (t == null || !IsSelectableFor(card, t)) { MoveTarget(+1); return; }   // 대상이 없으면 먼저 고름
+                target = t.UnitId;
+            }
+            selectedCard = -1;
+            keyTarget = -1;
+            hoveredCard = -1;
+            Send(RunCommand.PlayCard(actor.UnitId, card.InstanceId, target));
+        }
+
+        void MoveTarget(int dir)
+        {
+            var card = Selected;
+            if (card == null || !NeedsTarget(card.Def.Target)) return;
+            keyTarget = NextTarget(card, keyTarget, dir);
+            hoverTarget = keyTarget;
+            SendSelection();
+            Refresh();
+        }
+
+        /// <summary>고를 수 있는 대상을 화면 왼쪽부터 줄 세워 from 다음 것 (from이 없으면 맨 왼쪽).</summary>
+        int NextTarget(CardInstance card, int from, int dir)
+        {
+            var list = unitViews.Where(v => v.Unit != null && IsSelectableFor(card, v.Unit))
+                                .OrderBy(v => v.transform.position.x).Select(v => v.Unit.UnitId).ToList();
+            if (list.Count == 0) return -1;
+            int i = list.IndexOf(from);
+            if (i < 0) return list[0];
+            return list[((i + dir) % list.Count + list.Count) % list.Count];
         }
 
         /// <summary>이 씬에서 바로 Play: Inspector 설정으로 혼자 시험 전투 (판과 상관없음).</summary>
@@ -275,9 +377,13 @@ namespace Mudang.UI.Battle
             var coop = RunSession.Coop;
             int showCard = mine ? selectedCard : (inRun ? coop.SelectedCard : -1);
             int showTarget = mine ? -1 : (inRun ? coop.SelectedTarget : -1);
+            if (selectedCard < 0) keyTarget = -1;
             if (!playing || fresh) // 막 만든 칸은 연출 중이어도 이름 · 체력을 한 번 채움
                 foreach (var v in unitViews)
+                {
                     v.Refresh(v.Unit == battle.CurrentActor, mine ? IsSelectable(v.Unit) : v.Unit.UnitId == showTarget);
+                    v.SetAimed(mine && keyTarget >= 0 && v.Unit.UnitId == keyTarget);   // 키보드로 고른 대상
+                }
             if (fresh && playing) // 막 만든 칸: 아직 연출 안 한 피해 · 회복 전 체력으로 (전투 시작 글자 동안 깎인 체력이 먼저 보이지 않게)
                 foreach (var v in unitViews)
                 {
@@ -305,6 +411,8 @@ namespace Mudang.UI.Battle
                 promptText.text = Texts.T("battle.03", RunSession.SlotOwnerName(actor.Slot), actor.Name) + (message.Length > 0 ? $"\n{message}" : "");
             else if (battle.PendingDiscard > 0)
                 promptText.text = Texts.T("battle.04", battle.PendingDiscard - discardPicks.Count);
+            else if (selectedCard >= 0 && Selected != null && !NeedsTarget(Selected.Def.Target))
+                promptText.text = Texts.T("battle.key_again", Selected.Def.Name);
             else if (selectedCard >= 0)
                 promptText.text = Texts.T("battle.05", actor?.Hand.FirstOrDefault(c => c.InstanceId == selectedCard)?.Def.Name);
             else promptText.text = message;

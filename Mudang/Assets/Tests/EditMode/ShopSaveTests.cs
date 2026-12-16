@@ -115,6 +115,27 @@ namespace Mudang.Tests
             Assert.AreEqual("eq_w1++", back.Party[0].Equipment[EquipSlot.Weapon].Id);
         }
 
+        /// <summary>일시정지 [다시하기] (2026-12-16): 저장한 판을 다시 읽어 같은 칸을 고르면 지금 판과 같은 적 · 같은 손패.</summary>
+        [Test]
+        public void 저장한_판에서_같은_칸을_고르면_같은_전투()
+        {
+            var db = Db();
+            var run = new RunState(db, Party, 7);
+            var data = JsonUtility.ToJson(run.ToSave());
+            int node = run.Choices()[0].Id;
+            Assert.IsNull(run.Choose(node));
+            var live = run.CreateBattle();
+
+            var back = RunState.FromSave(db, JsonUtility.FromJson<RunSaveData>(data), out var err);
+            Assert.IsNull(err);
+            Assert.IsNull(back.Choose(node));
+            var again = back.CreateBattle();
+            Assert.AreEqual(string.Join(",", live.Enemies.Select(e => e.Def.Id)), string.Join(",", again.Enemies.Select(e => e.Def.Id)));
+            var a = (AllyUnit)live.CurrentActor; var b = (AllyUnit)again.CurrentActor;
+            Assert.AreEqual(a?.Name, b?.Name);
+            if (a != null) Assert.AreEqual(string.Join(",", a.Hand.Select(c => c.Def.Id)), string.Join(",", b.Hand.Select(c => c.Def.Id)));
+        }
+
         [Test]
         public void 엽전_한_판에_한_번_해금은_엽전으로()
         {

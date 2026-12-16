@@ -42,6 +42,8 @@ namespace Mudang.UI.Title
         [SerializeField] SettingsScreen settingsScreen;
         [SerializeField] CodexScreen codexScreen;
         [SerializeField] LobbySync lobbySync;
+        [Tooltip("「게임을 종료할까요?」 창 (Esc · 종료 버튼)")]
+        [SerializeField] ConfirmDialog quitDialog;
 
         bool waitingForRoom;
         const float NewRunConfirmTime = 3f;   // 저장한 판이 있을 때 [새로 하기]를 한 번 더 눌러야 하는 시간
@@ -54,7 +56,7 @@ namespace Mudang.UI.Title
             continueButton.onClick.AddListener(() => { var e = RunSession.Continue(); if (e != null) { modeMessage.text = e; Refresh(); } });
             settingsButton.onClick.AddListener(() => settingsScreen.Open());
             if (codexButton != null) codexButton.onClick.AddListener(() => { modePanel.SetActive(false); codexScreen.Open(() => Show(modePanel)); });
-            quitButton.onClick.AddListener(Quit);
+            quitButton.onClick.AddListener(AskQuit);
 
             soloLabel = soloButton.GetComponentInChildren<TMP_Text>(true);
             soloButton.onClick.AddListener(OnNewRun);
@@ -80,7 +82,24 @@ namespace Mudang.UI.Title
             settingsScreen.gameObject.SetActive(false);
             lobbyScreen.gameObject.SetActive(false);
             if (codexScreen != null) codexScreen.gameObject.SetActive(false);
+            if (quitDialog != null) quitDialog.gameObject.SetActive(false);
             Show(titlePanel);
+            BackStack.Push(this, OnEscape);   // 설정 · 확인 창은 열릴 때 따로 위에 쌓임
+        }
+
+        /// <summary>Esc (2026-12-16 정지원): 도감 · 대기실 → 앞 화면, 시작 방식 → 타이틀, 타이틀 → 「게임을 종료할까요?」.</summary>
+        void OnEscape()
+        {
+            if (codexScreen != null && codexScreen.gameObject.activeSelf) { codexScreen.Back(); return; }
+            if (lobbyScreen.gameObject.activeSelf) { lobbyScreen.Back(); return; }
+            if (modePanel.activeSelf) { if (modeBackButton.interactable) Show(titlePanel); return; }
+            AskQuit();
+        }
+
+        void AskQuit()
+        {
+            if (quitDialog == null) { Quit(); return; }
+            quitDialog.Open(Texts.T("title.quit_ask"), Texts.T("pause.yes"), Texts.T("pause.no"), Quit);
         }
 
         void OnDestroy()

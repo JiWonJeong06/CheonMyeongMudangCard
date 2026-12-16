@@ -229,6 +229,21 @@ namespace Mudang.UI.Battle
             button.interactable = selectable;
         }
 
+        [Header("키보드로 고른 대상 (2026-12-16): 빛 색 · 크기")]
+        [SerializeField] Color aimedGlow = new Color(1f, 0.82f, 0.25f, 0.6f);
+        [SerializeField] float aimedScale = 1.08f;
+        Color? glowHome;
+
+        /// <summary>키보드(← →)로 고른 대상: 빛을 금색으로 크게.</summary>
+        public void SetAimed(bool on)
+        {
+            if (targetGlow == null) return;
+            if (glowHome == null) glowHome = targetGlow.color;
+            targetGlow.color = on ? aimedGlow : glowHome.Value;
+            targetGlow.rectTransform.localScale = Vector3.one * (on ? aimedScale : 1f);
+            if (on) targetGlow.enabled = true;
+        }
+
         Vector2? infoHome;
 
         /// <summary>아군: 이름 위 (에너지 칸과 안 겹치게) 한 줄 — 궁극기 게이지 · 장단. 적: 원래 자리 (앞줄 · 뒷줄).</summary>

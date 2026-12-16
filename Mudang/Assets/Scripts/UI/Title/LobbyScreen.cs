@@ -139,6 +139,9 @@ namespace Mudang.UI.Title
             ShowMessage(lobby.Lock(party) ?? Texts.T("lobby.06"));
         }
 
+        /// <summary>Esc = [뒤로] (2026-12-16).</summary>
+        public void Back() { if (backButton.interactable) backButton.onClick.Invoke(); }
+
         public void Open(ILobby lobby, Action back)
         {
             if (this.lobby != null) { this.lobby.Changed -= Refresh; this.lobby.Refused -= ShowMessage; }

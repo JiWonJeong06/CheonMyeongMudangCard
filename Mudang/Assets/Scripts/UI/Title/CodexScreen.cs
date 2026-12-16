@@ -100,6 +100,9 @@ namespace Mudang.UI.Title
         void OnDisable() => MetaStore.Changed -= OnMetaChanged;
         void OnMetaChanged() { if (order != null) Refresh(); }
 
+        /// <summary>Esc = [뒤로] (2026-12-16).</summary>
+        public void Back() { if (backButton.interactable) backButton.onClick.Invoke(); }
+
         public void Open(Action back)
         {
             onBack = back;

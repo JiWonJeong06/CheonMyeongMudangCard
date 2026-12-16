@@ -50,7 +50,7 @@ namespace Mudang.Core.Run
     public sealed partial class RunState
     {
         public readonly GameDatabase Db;
-        public readonly Rng Rng;
+        public Rng Rng { get; private set; }   // 저장할 때 새 씨앗으로 다시 시작 (RunSave.ToSave)
         public readonly RunMap Map;
         public readonly List<PartyMember> Party = new List<PartyMember>();
         /// <summary>판 안 재화 (2026-12-14 정지원): 옥구슬 = 카드 사기 · 강화, 오색천 = 장비 사기 · 강화. 파티 공용.</summary>
