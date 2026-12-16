@@ -36,7 +36,7 @@ namespace Mudang.Core.Battle
             if (raw <= 0 || target.Downed) return result;
 
             raw = Weakened(source, raw);
-            raw = BeforeHit(source, target, raw);   // 패시브 (소담 등)
+            raw = BeforeHit(source, target, raw);   // 패시브 (소담희 등)
             if (raw <= 0) return result;
 
             int blocked = Math.Min(target.Block, raw);

@@ -39,7 +39,7 @@ namespace Mudang.Tests
         public void 캐릭터_13명_수호4_공격5_지원4()
         {
             var db = Load().Database;
-            Assert.AreEqual(13, db.Characters.Count); // 2026-12-16 소담 · 구영혁 · 백진만 · 최랑 · 안동기 열림
+            Assert.AreEqual(13, db.Characters.Count); // 2026-12-16 소담희 · 구원 · 백진만 · 최랑 · 안동기 열림
             var expected = new System.Collections.Generic.Dictionary<ClassRole, int>
                 { { ClassRole.Guardian, 4 }, { ClassRole.Attack, 5 }, { ClassRole.Support, 4 } };
             foreach (var kv in expected)

@@ -14,10 +14,10 @@ namespace Mudang.Core.Battle
         /// <summary>최랑 신내림 2단계: 적 마법 저항 -%.</summary>
         int enemyMagicResistDown;
 
-        /// <summary>소담 「사자와 계약」으로 지정한 적 (UnitId).</summary>
+        /// <summary>소담희 「사자와 계약」으로 지정한 적 (UnitId).</summary>
         readonly HashSet<int> sodamMarked = new HashSet<int>();
 
-        /// <summary>구영혁 「뱀의 계약」으로 부른 뱀 수.</summary>
+        /// <summary>구원 「뱀의 계약」으로 부른 뱀 수.</summary>
         int snakesSummoned;
 
         static bool Is(AllyUnit a, string id) => a != null && a.Def.Id == id && a.Passive != null && !a.IsSummon;
@@ -48,7 +48,7 @@ namespace Mudang.Core.Battle
                 enemyMagicResistDown = rang.Passive.P("enemy_magic_resist");
             }
 
-            // 소담 「사자와 계약」: 적 1명(신내림 1부터 전체) 지정
+            // 소담희 「사자와 계약」: 적 1명(신내림 1부터 전체) 지정
             var sodam = Holder("sodam");
             if (sodam != null)
             {
@@ -172,7 +172,7 @@ namespace Mudang.Core.Battle
                 }
             }
 
-            // 소담 「사자와 계약」 (원본 · 2026-12-16 정지원 「소담 패시브 오류」): 지정한 적에게 맞으면 피해 -50%, 받은(줄어든) 피해만큼 보호막.
+            // 소담희 「사자와 계약」 (원본 · 2026-12-16 정지원 「소담희 패시브 오류」): 지정한 적에게 맞으면 피해 -50%, 받은(줄어든) 피해만큼 보호막.
             // 한 차례에 1번. 신내림 1 = 적 전체 지정 · 2번, 신내림 2 = 보호막이 원래 받을 피해만큼 (full=1)
             if (target is AllyUnit sd && Is(sd, "sodam") && !source.IsAlly && sodamMarked.Contains(source.UnitId)
                 && Count(sd, "turn") < sd.Passive.P("times", 1))
@@ -232,7 +232,7 @@ namespace Mudang.Core.Battle
             }
         }
 
-        /// <summary>누가 쓰러졌을 때: 한주원 「배반자」 · 구영혁 「뱀의 계약」.</summary>
+        /// <summary>누가 쓰러졌을 때: 한주원 「배반자」 · 구원 「뱀의 계약」.</summary>
         void OnUnitDowned(Unit u)
         {
             if (!(u is AllyUnit down) || down.IsSummon) return;
@@ -248,7 +248,7 @@ namespace Mudang.Core.Battle
                 Log.Add($"  {han.Name}: 「배반자」 — 공격 직업군, 마법력 +{han.Passive.P("spell")}");
             }
 
-            // 구영혁 「뱀의 계약」: 쓰러진 아군 자리에 뱀 (최대 2번, 신내림 1: 3번)
+            // 구원 「뱀의 계약」: 쓰러진 아군 자리에 뱀 (최대 2번, 신내림 1: 3번)
             var gu = Holder("gu_yeonghyeok");
             if (gu != null && snakesSummoned < gu.Passive.P("max", 2)) SummonSnake(down, gu.Passive.P("act_now") > 0);
         }
@@ -269,7 +269,7 @@ namespace Mudang.Core.Battle
             Log.Add($"  {a.Name}: 「완벽주의」 에너지 +{p.P("energy")}, 공격력 +{p.P("power")}");
         }
 
-        // ================= 구영혁의 뱀 =================
+        // ================= 구원의 뱀 =================
 
         /// <summary>「임시」 뱀 (16번 요약 3): 체력 20 · 저항 0 · 마법 · 맨 앞 적에게 피해 5. 근거리로 둠 (원본에 없음).</summary>
         public const int SnakeHp = 20, SnakeDamage = 5;

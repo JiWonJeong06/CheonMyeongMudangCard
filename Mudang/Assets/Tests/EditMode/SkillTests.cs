@@ -305,10 +305,10 @@ namespace Mudang.Tests
         }
 
         [Test]
-        public void 소담_지정한_적에게_맞으면_절반_줄어든피해만큼_보호막()
+        public void 소담희_지정한_적에게_맞으면_절반_줄어든피해만큼_보호막()
         {
             var db = Db();
-            Fake(db, "sodam", "소담", ClassRole.Guardian, AttackKind.Physical, 10);
+            Fake(db, "sodam", "소담희", ClassRole.Guardian, AttackKind.Physical, 10);
             var b = New(db, new[] { "sodam" });
             var sd = Cur(b);
             b.DealDamage(E(b), sd, 20, AttackRange.Melee, AttackKind.Physical);
@@ -319,10 +319,10 @@ namespace Mudang.Tests
         }
 
         [Test]
-        public void 소담_신내림2는_원래피해만큼_보호막()
+        public void 소담희_신내림2는_원래피해만큼_보호막()
         {
             var db = Db();
-            Fake(db, "sodam", "소담", ClassRole.Guardian, AttackKind.Physical, 10);
+            Fake(db, "sodam", "소담희", ClassRole.Guardian, AttackKind.Physical, 10);
             var b = New(db, new[] { "sodam" }, passiveLevel: 2);
             var sd = Cur(b);
             b.DealDamage(E(b), sd, 20, AttackRange.Melee, AttackKind.Physical);
@@ -359,10 +359,10 @@ namespace Mudang.Tests
         }
 
         [Test]
-        public void 구영혁_아군이_쓰러지면_뱀_최대2번_전투끝나면_사라짐()
+        public void 구원_아군이_쓰러지면_뱀_최대2번_전투끝나면_사라짐()
         {
             var db = Db();
-            Fake(db, "gu_yeonghyeok", "구영혁", ClassRole.Attack, AttackKind.Magic, 12);
+            Fake(db, "gu_yeonghyeok", "구원", ClassRole.Attack, AttackKind.Magic, 12);
             var b = New(db, new[] { "park_gyuhyuk", "ha_young", "gu_yeonghyeok" });
             var park = b.Allies[0];
             b.DealDamage(E(b), park, 999, AttackRange.Melee, AttackKind.Physical);

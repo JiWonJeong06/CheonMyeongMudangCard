@@ -29,7 +29,7 @@ namespace Mudang.Core.Data
         HealDown,      // 회복 감소: 1중첩당 받는 회복 -5%, 최대 10, 바퀴마다 -2
         SpeedDown,     // 속도 감소 (값, 기간)
         MagicExposed,  // 마법 저항 무시당함: 이 대상이 받는 마법 피해는 저항 0 (바퀴) — 최랑 궁극기
-        Contract,      // 계약: 계약한 쪽(ContractOwner)이 때리면 흡혈 (바퀴) — 구영혁 궁극기
+        Contract,      // 계약: 계약한 쪽(ContractOwner)이 때리면 흡혈 (바퀴) — 구원 궁극기
     }
 
     public enum FxKind
