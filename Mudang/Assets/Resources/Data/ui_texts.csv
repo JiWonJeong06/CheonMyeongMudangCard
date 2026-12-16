@@ -394,3 +394,13 @@ shop.tab_sell_card,내 덱 (팔기 · 강화),ShopScreen.cs 탭
 shop.tab_sell_equip,내 장비 (팔기 · 등급 올리기),ShopScreen.cs 탭
 shop.greet_card,어서 오게.\n좋은 부적 있다오.,ShopKeeperView.cs 할머니 말풍선 (임시)
 shop.greet_equip,좋은 물건 있소!,ShopKeeperView.cs 아저씨 말풍선 (임시)
+shop.talk_card.1,"아이고, 늙은이 그리 콕콕 찌르지 마시게.","ShopKeeperView.cs 할머니를 누르면 (이스터에그, 임시)"
+shop.talk_card.2,이 붉은 건 물감이 아니라\n경면주사라오. 귀한 거여.,"ShopKeeperView.cs 할머니를 누르면 (이스터에그, 임시)"
+shop.talk_card.3,이 붓으로 쓴 부적은\n귀신도 읽고 줄행랑친다네.,"ShopKeeperView.cs 할머니를 누르면 (이스터에그, 임시)"
+shop.talk_card.4,부적은 정성이여.\n한 장 쓰는 데 밤을 꼬박 샌다오.,"ShopKeeperView.cs 할머니를 누르면 (이스터에그, 임시)"
+shop.talk_card.5,"살 거면 사고, 안 살 거면\n덱이나 좀 추리게.","ShopKeeperView.cs 할머니를 누르면 (이스터에그, 임시)"
+shop.talk_equip.1,"허허, 지게 건드리지 마시오!\n다 쏟아지오!","ShopKeeperView.cs 아저씨를 누르면 (이스터에그, 임시)"
+shop.talk_equip.2,팔도를 다 돌았지만\n이만한 물건은 없소.,"ShopKeeperView.cs 아저씨를 누르면 (이스터에그, 임시)"
+shop.talk_equip.3,주판알은 거짓말을 안 하오.\n값은 못 깎소!,"ShopKeeperView.cs 아저씨를 누르면 (이스터에그, 임시)"
+shop.talk_equip.4,오색천이 휘날리면\n좋은 장이 선다는 뜻이오.,"ShopKeeperView.cs 아저씨를 누르면 (이스터에그, 임시)"
+shop.talk_equip.5,귀신 베는 칼도\n귀신 막는 갑옷도 다 있소.,"ShopKeeperView.cs 아저씨를 누르면 (이스터에그, 임시)"
