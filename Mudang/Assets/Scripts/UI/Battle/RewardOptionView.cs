@@ -1,4 +1,5 @@
 ﻿using System;
+using Mudang.Core.Battle;
 using Mudang.Core.Data;
 using Mudang.Core.Run;
 using TMPro;
@@ -15,6 +16,8 @@ namespace Mudang.UI.Battle
         [SerializeField] TMP_Text kindText;
         [SerializeField] TMP_Text bodyText;
         [SerializeField] Button button;
+        [Header("카드는 손패와 같은 카드 모양으로 (2026-12-16). 장비는 네모 칸 그대로")]
+        [SerializeField] CardView cardFace;
 
         [Header("희귀도 · 등급 테두리 색 (일반 · 희귀 · 영웅 · 전설 · 초월)")]
         [SerializeField] Color[] rarityColors =
@@ -30,7 +33,14 @@ namespace Mudang.UI.Battle
         public void Bind(RewardOption o, Action click)
         {
             onClick = click;
-            if (o.Card != null)
+            bool card = o.Card != null && cardFace != null;
+            if (cardFace != null) cardFace.gameObject.SetActive(card);
+            frame.gameObject.SetActive(!card);
+            if (card)
+            {
+                cardFace.Bind(new CardInstance(0, o.Card), o.Card.Cost, true, false, _ => onClick?.Invoke());
+            }
+            else if (o.Card != null)
             {
                 var c = o.Card;
                 titleText.text = $"{c.Name}  ({c.Cost})";

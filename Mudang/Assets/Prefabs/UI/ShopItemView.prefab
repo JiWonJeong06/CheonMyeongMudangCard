@@ -1608,13 +1608,14 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 3069010058882076474}
   - {fileID: 7671039483817461174}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 300, y: 330}
+  m_SizeDelta: {x: 300, y: 350}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &6061847010479756119
 MonoBehaviour:
@@ -1642,6 +1643,15 @@ MonoBehaviour:
   - {fileID: 502120602697722321}
   - {fileID: 2994426509545870705}
   soldMark: {fileID: 624095530115776710}
+  cardFace: {fileID: 1157332476214253477}
+  boxOnly:
+  - {fileID: 830014614101771820}
+  - {fileID: 5720115057037626411}
+  - {fileID: 6814970401706603845}
+  cardKindPos: {x: 0, y: 158}
+  cardPricePos: {x: 0, y: -120}
+  cardBuyPos: {x: 0, y: -155}
+  cardSoldPos: {x: 0, y: 25}
   rarityColors:
   - {r: 0.92, g: 0.92, b: 0.92, a: 1}
   - {r: 0.35, g: 0.8, b: 0.4, a: 1}
@@ -1799,3 +1809,116 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Mudang.LocalizedText
   key: shop.05
+--- !u!1001 &855580188600614251
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1347144490437835111}
+    m_Modifications:
+    - target: {fileID: 2398432631623709265, guid: 050845e41e87e0f42bf42c5c7e45218b, type: 3}
+      propertyPath: m_Pivot.x
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2398432631623709265, guid: 050845e41e87e0f42bf42c5c7e45218b, type: 3}
+      propertyPath: m_Pivot.y
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2398432631623709265, guid: 050845e41e87e0f42bf42c5c7e45218b, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2398432631623709265, guid: 050845e41e87e0f42bf42c5c7e45218b, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2398432631623709265, guid: 050845e41e87e0f42bf42c5c7e45218b, type: 3}
+      propertyPath: m_AnchorMin.x
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2398432631623709265, guid: 050845e41e87e0f42bf42c5c7e45218b, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2398432631623709265, guid: 050845e41e87e0f42bf42c5c7e45218b, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 180
+      objectReference: {fileID: 0}
+    - target: {fileID: 2398432631623709265, guid: 050845e41e87e0f42bf42c5c7e45218b, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 250
+      objectReference: {fileID: 0}
+    - target: {fileID: 2398432631623709265, guid: 050845e41e87e0f42bf42c5c7e45218b, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2398432631623709265, guid: 050845e41e87e0f42bf42c5c7e45218b, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2398432631623709265, guid: 050845e41e87e0f42bf42c5c7e45218b, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2398432631623709265, guid: 050845e41e87e0f42bf42c5c7e45218b, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2398432631623709265, guid: 050845e41e87e0f42bf42c5c7e45218b, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2398432631623709265, guid: 050845e41e87e0f42bf42c5c7e45218b, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2398432631623709265, guid: 050845e41e87e0f42bf42c5c7e45218b, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2398432631623709265, guid: 050845e41e87e0f42bf42c5c7e45218b, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2398432631623709265, guid: 050845e41e87e0f42bf42c5c7e45218b, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 25
+      objectReference: {fileID: 0}
+    - target: {fileID: 2398432631623709265, guid: 050845e41e87e0f42bf42c5c7e45218b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2398432631623709265, guid: 050845e41e87e0f42bf42c5c7e45218b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2398432631623709265, guid: 050845e41e87e0f42bf42c5c7e45218b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5186770499151112927, guid: 050845e41e87e0f42bf42c5c7e45218b, type: 3}
+      propertyPath: m_Name
+      value: CardFace
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 050845e41e87e0f42bf42c5c7e45218b, type: 3}
+--- !u!114 &1157332476214253477 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2004113273181481678, guid: 050845e41e87e0f42bf42c5c7e45218b, type: 3}
+  m_PrefabInstance: {fileID: 855580188600614251}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d5c0d74e74b79c14eada6be43526e01d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Mudang.UI.Battle.CardView
+--- !u!224 &3069010058882076474 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 2398432631623709265, guid: 050845e41e87e0f42bf42c5c7e45218b, type: 3}
+  m_PrefabInstance: {fileID: 855580188600614251}
+  m_PrefabAsset: {fileID: 0}

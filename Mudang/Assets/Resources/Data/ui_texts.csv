@@ -388,3 +388,9 @@ scene_title.21,싱글플레이,Scenes/Title.unity · SoloBox 제목
 scene_title.22,멀티플레이,Scenes/Title.unity · MultiBox 제목
 title.new_confirm,한 번 더 누르면 새로 시작,TitleScreen.cs [새로 하기] 확인 (3초 안에)
 title.new_warn,저장한 판이 지워져요. [새로 하기]를 한 번 더 누르면 새로 시작해요.,TitleScreen.cs
+﻿키,글,메모
+shop.tab_buy,사기,ShopScreen.cs 탭
+shop.tab_sell_card,내 덱 (팔기 · 강화),ShopScreen.cs 탭
+shop.tab_sell_equip,내 장비 (팔기 · 등급 올리기),ShopScreen.cs 탭
+shop.greet_card,어서 오게.\n좋은 부적 있다오.,ShopKeeperView.cs 할머니 말풍선 (임시)
+shop.greet_equip,좋은 물건 있소!,ShopKeeperView.cs 아저씨 말풍선 (임시)

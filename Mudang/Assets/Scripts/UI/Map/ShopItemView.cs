@@ -1,4 +1,5 @@
-using System;
+﻿using System;
+using Mudang.Core.Battle;
 using Mudang.Core.Data;
 using Mudang.Core.Run;
 using Mudang.UI.Battle;
@@ -20,6 +21,16 @@ namespace Mudang.UI.Map
         [SerializeField] TMP_Text[] buyLabels = new TMP_Text[3];
         [SerializeField] GameObject soldMark;
 
+        [Header("카드는 손패와 같은 카드 모양으로 (2026-12-16). 장비는 네모 칸 그대로")]
+        [SerializeField] CardView cardFace;
+        [SerializeField] GameObject[] boxOnly;          // 장비일 때만 보이는 것 (안쪽 판 · 이름 · 효과)
+        [SerializeField] Vector2 cardKindPos = new Vector2(0, 158);
+        [SerializeField] Vector2 cardPricePos = new Vector2(0, -120);
+        [SerializeField] Vector2 cardBuyPos = new Vector2(0, -155);
+        [SerializeField] Vector2 cardSoldPos = new Vector2(0, 25);
+        Vector2 boxKindPos, boxPricePos, boxBuyPos, boxSoldPos;
+        bool saved;
+
         [Header("희귀도 · 등급 테두리 색 (일반 · 희귀 · 영웅 · 전설 · 초월)")]
         [SerializeField] Color[] rarityColors =
         {
@@ -31,6 +42,7 @@ namespace Mudang.UI.Map
 
         void Awake()
         {
+            SavePositions();
             for (int i = 0; i < buyButtons.Length; i++)
             {
                 int k = i;
@@ -39,9 +51,39 @@ namespace Mudang.UI.Map
         }
 
         /// <summary>buyers: (버튼 글, 누르면 할 일). 카드면 1개, 장비면 파티 인원만큼.</summary>
+        void SavePositions()
+        {
+            if (saved) return;
+            saved = true;
+            boxKindPos = kindText.rectTransform.anchoredPosition;
+            boxPricePos = priceText.rectTransform.anchoredPosition;
+            boxBuyPos = ((RectTransform)buyButtons[0].transform).anchoredPosition;
+            boxSoldPos = ((RectTransform)soldMark.transform).anchoredPosition;
+        }
+
+        void SetLook(bool card)
+        {
+            SavePositions();
+            if (cardFace != null) cardFace.gameObject.SetActive(card);
+            foreach (var g in boxOnly) if (g != null) g.SetActive(!card);
+            frame.enabled = !card;
+            kindText.rectTransform.anchoredPosition = card ? cardKindPos : boxKindPos;
+            priceText.rectTransform.anchoredPosition = card ? cardPricePos : boxPricePos;
+            ((RectTransform)buyButtons[0].transform).anchoredPosition = card ? cardBuyPos : boxBuyPos;
+            ((RectTransform)soldMark.transform).anchoredPosition = card ? cardSoldPos : boxSoldPos;
+        }
+
         public void Bind(RunState run, ShopItem item, string currency, params (string label, Action act)[] buyers)
         {
-            if (item.Card != null)
+            bool card = item.Card != null && cardFace != null;
+            SetLook(card);
+            if (card)
+            {
+                var c = item.Card;
+                kindText.text = run.Party[item.MemberIndex].Def.Name;   // 누구 카드인지
+                cardFace.Bind(new CardInstance(0, c), c.Cost, !item.Sold, false, null);
+            }
+            else if (item.Card != null)
             {
                 var c = item.Card;
                 titleText.text = $"{c.Name}  ({c.Cost})";

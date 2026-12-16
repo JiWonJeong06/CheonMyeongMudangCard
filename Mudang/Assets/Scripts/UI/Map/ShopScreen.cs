@@ -10,7 +10,8 @@ using UnityEngine.UI;
 namespace Mudang.UI.Map
 {
     /// <summary>
-    /// 카드 상점 · 장비 상점 화면 (지도 씬 안의 덮개). 왼쪽 = 파는 물건, 오른쪽 = 덱 · 장비.
+    /// 카드 상점 · 장비 상점 화면 (지도 씬 안의 덮개).
+    /// 2026-12-16 정지원: 오른쪽에 상점 주인(카드 = 할머니, 장비 = 아저씨), 왼쪽은 탭 [사기] [팔기 · 강화].
     /// 멀티: 각자 자기 캐릭터 것만 사고팔기 · 강화 (공용 옥구슬 · 오색천은 먼저 쓰는 사람이), 나가기는 투표.
     /// </summary>
     public class ShopScreen : MonoBehaviour
@@ -23,6 +24,14 @@ namespace Mudang.UI.Map
         [SerializeField] DeckList deckList;
         [SerializeField] Button leaveButton;
 
+        [Header("탭: 사기 / 내 덱 · 장비 (팔기 · 강화)")]
+        [SerializeField] Button buyTab;
+        [SerializeField] Button sellTab;
+        [SerializeField] Color tabOn = new Color(0.85f, 0.65f, 0.3f);
+        [SerializeField] Color tabOff = new Color(0.3f, 0.3f, 0.35f);
+        [SerializeField] ShopKeeperView keeper;
+        bool selling;
+
         RunState run;
         readonly List<ShopItemView> views = new List<ShopItemView>();
         TMP_Text leaveLabel;
@@ -31,6 +40,8 @@ namespace Mudang.UI.Map
         {
             leaveButton.onClick.AddListener(() => RunSession.Do(RunCommand.VoteLeaveShop()));
             leaveLabel = leaveButton.GetComponentInChildren<TMP_Text>();
+            if (buyTab != null) buyTab.onClick.AddListener(() => { selling = false; ShowTab(); });
+            if (sellTab != null) sellTab.onClick.AddListener(() => { selling = true; ShowTab(); });
         }
 
         void OnEnable() => RunSession.Message += Result;
@@ -42,13 +53,26 @@ namespace Mudang.UI.Map
             bool first = !gameObject.activeSelf;
             this.run = run;
             gameObject.SetActive(true);
-            if (first) messageText.text = "";
             bool cards = run.Shop.IsCardShop;
+            if (first) { messageText.text = ""; selling = false; }
+            if (keeper != null) keeper.Show(cards);
+            if (sellTab != null) sellTab.GetComponentInChildren<TMP_Text>().text = Texts.T(cards ? "shop.tab_sell_card" : "shop.tab_sell_equip");
+            if (buyTab != null) buyTab.GetComponentInChildren<TMP_Text>().text = Texts.T("shop.tab_buy");
             titleText.text = cards
                 ? Texts.T("shop.01", run.UpgradePrice)
                 : Texts.T("shop.02");
             deckList.Bind(run, cards ? DeckListMode.CardShop : DeckListMode.EquipShop);
             Refresh();
+            ShowTab();
+        }
+
+        void ShowTab()
+        {
+            if (buyTab == null || sellTab == null) return;
+            itemsArea.gameObject.SetActive(!selling);
+            deckList.gameObject.SetActive(selling);
+            buyTab.image.color = selling ? tabOff : tabOn;
+            sellTab.image.color = selling ? tabOn : tabOff;
         }
 
         void Refresh()
