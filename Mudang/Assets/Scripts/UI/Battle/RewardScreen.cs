@@ -19,7 +19,7 @@ namespace Mudang.UI.Battle
         [Tooltip("지금은 쓰지 않음: 모두 고르면 자동으로 지도로 넘어감")]
         [SerializeField] Button continueButton;
         [SerializeField] TMP_Text messageText;
-        [Tooltip("카드 보상 = 할머니, 장비 보상 = 아저씨 (섞이면 많은 쪽)")]
+        [Tooltip("카드 보상 = 할머니, 장비 보상 = 아저씨 (전투 하나의 보상은 모두 같은 종류)")]
         [SerializeField] ShopKeeperView keeper;
 
         string shownKey; // 같은 보상이면 다시 만들지 않음 (손님 PC는 판 모습마다 새 객체라 등급 · 선택지로 비교)

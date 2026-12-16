@@ -217,9 +217,14 @@ namespace Mudang.Core.Run
             Cloth += cloth;
             Reward = new BattleReward { Grade = grade, Jade = jade, Cloth = cloth, Coins = coins, JadeStolen = stolen };
             bool elite = Current.Type == NodeType.Elite;
-            foreach (var m in Party)
+            // 보상 종류는 전투마다 한 번: 카드면 모두 카드, 장비면 모두 장비 (2026-12-16 정지원).
+            // 장비를 못 받는 캐릭터가 있으면 모두 카드.
+            bool equip = Rng.Next(100) < Db.Setting("보상_장비확률", 20);
+            var offers = Party.Select(m => MakeOffer(m, elite, equip)).ToList();
+            if (equip && offers.Any(o => o.Count == 0)) offers = Party.Select(m => MakeOffer(m, elite, false)).ToList();
+            foreach (var o in offers)
             {
-                Reward.Options.Add(MakeOffer(m, elite));
+                Reward.Options.Add(o);
                 Reward.Done.Add(false);
             }
             Log.Add($"승리: 성적 {grade}, 옥구슬 +{jade}" + (stolen > 0 ? $" (도둑맞음 -{stolen})" : "") + $", 오색천 +{cloth}, 엽전 +{coins}");
@@ -229,19 +234,16 @@ namespace Mudang.Core.Run
 
         // ================= 보상 =================
 
-        List<RewardOption> MakeOffer(PartyMember m, bool elite)
+        /// <summary>한 캐릭터의 보상 (equip이면 장비만, 아니면 카드만). 장비를 하나도 못 고르면 빈 목록.</summary>
+        List<RewardOption> MakeOffer(PartyMember m, bool elite, bool equip)
         {
             int count = Db.Setting("보상_고를수", 3);
-            int equipChance = Db.Setting("보상_장비확률", 20);
-            // 보상은 카드만 또는 장비만 (2026-12-16 정지원): 장비 확률로 한 번 정하고, 그 종류로만 채움.
-            // 장비가 하나도 안 남았으면 카드.
-            bool equip = Rng.Next(100) < equipChance;
             var list = new List<RewardOption>();
             for (int tries = 0; list.Count < count && tries < 50; tries++)
             {
                 RewardOption o = equip ? PickEquipment(m, elite, list) : PickCard(m, elite, list);
                 if (o != null) list.Add(o);
-                else if (equip && list.Count == 0) equip = false;
+                else if (equip) break;
             }
             return list;
         }

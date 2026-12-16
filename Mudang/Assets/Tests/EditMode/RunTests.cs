@@ -83,12 +83,11 @@ namespace Mudang.Tests
                 foreach (var e in b.Enemies) { e.Hp = 0; e.Downed = true; }
                 typeof(BattleCore).GetMethod("CheckBattleEnd", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance).Invoke(b, null);
                 Assert.IsNull(run.FinishBattle(b));
-                foreach (var o in run.Reward.Options)
-                {
-                    bool allCards = o.All(x => x.Card != null), allEquip = o.All(x => x.Equipment != null);
-                    Assert.IsTrue(allCards || allEquip, $"seed {s}: 섞임");
-                    sawCards |= allCards; sawEquip |= allEquip;
-                }
+                // 전투 하나의 보상 전체가 카드만 또는 장비만 (캐릭터마다 다르지 않음)
+                var all = run.Reward.Options.SelectMany(o => o).ToList();
+                bool allCards = all.All(x => x.Card != null), allEquip = all.All(x => x.Equipment != null);
+                Assert.IsTrue(allCards || allEquip, $"seed {s}: 섞임");
+                sawCards |= allCards; sawEquip |= allEquip;
             }
             Assert.IsTrue(sawCards && sawEquip, "둘 다 나와야 함");
         }
