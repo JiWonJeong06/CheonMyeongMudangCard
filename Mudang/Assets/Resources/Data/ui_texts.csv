@@ -211,11 +211,11 @@ fx.intro.battle,전투 시작,Battle start,戦闘開始,BattleFx.cs 전투 시�
 fx.intro.elite,엘리트 전투,Elite battle,エリート戦,BattleFx.cs 전투 시작 글자
 fx.intro.boss,보스 전투,Boss battle,ボス戦,BattleFx.cs 전투 시작 글자
 lobby.owned,보유 중,Owned,所持中,LobbyScreen.cs
-lobby.locked,잠김 — 타이틀 [캐릭터]에서 엽전 {1}으로 해금,Locked — unlock in [Characters] on the title screen for {1} Coins,ロック中 — タイトルの[キャラクター]で葉銭 {1} で解放,LobbyScreen.cs
+lobby.locked,잠김 — 타이틀 [명부]에서 엽전 {1}으로 해금,Locked — unlock in [Roster] on the title screen for {1} Coins,ロック中 — タイトルの[名簿]で葉銭 {1} で解放,LobbyScreen.cs
 card.upcoming,<size=40%>준비 중</size>,<size=40%>Coming soon</size>,<size=40%>準備中</size>,CharacterCardView.cs
 card.locked,<size=40%>잠김\n엽전 {0}</size>,<size=40%>Locked\n{0} Coins</size>,<size=40%>ロック中\n葉銭 {0}</size>,CharacterCardView.cs
-title.codex,캐릭터,Characters,キャラクター,TitleScreen 버튼
-codex.title,캐릭터,Characters,キャラクター,CodexScreen.cs
+title.codex,명부,Roster,名簿,TitleScreen 버튼
+codex.title,명부,Roster,名簿,CodexScreen.cs
 codex.coins,엽전 {0},Coins {0},葉銭 {0},CodexScreen.cs
 codex.name,{0}  <size=60%><color=#888>{1}</color></size>,{0}  <size=60%><color=#888>{1}</color></size>,{0}  <size=60%><color=#888>{1}</color></size>,CodexScreen.cs
 codex.info,<b>{0}</b>\n<color=#666>{1}</color>,<b>{0}</b>\n<color=#666>{1}</color>,<b>{0}</b>\n<color=#666>{1}</color>,CodexScreen.cs

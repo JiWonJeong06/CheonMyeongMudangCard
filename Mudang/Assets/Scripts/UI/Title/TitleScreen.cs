@@ -11,7 +11,7 @@ namespace Mudang.UI.Title
 {
     /// <summary>
     /// 타이틀 씬: 타이틀(게임 시작 · 설정 · 종료) → 시작 방식 [싱글플레이: 새로 하기 · 이어 하기] [멀티플레이: 닉네임 · 방 만들기 · 코드로 참가]
-    /// + 아래 [뒤로] [도감] (2026-12-16 정지원 배치) → 대기실 · 캐릭터 선택.
+    /// + 아래 [뒤로] [명부] (2026-12-16 정지원 배치) → 대기실 · 캐릭터 선택.
     /// 방을 만들거나 들어가는 동안은 시작 방식 화면의 버튼 · 입력칸을 모두 막음 (연결 중에 다른 걸 누르면 꼬임).
     /// Steam 친구 초대는 Steamworks를 붙일 때 (지금은 초대 코드만).
     /// </summary>
@@ -87,7 +87,7 @@ namespace Mudang.UI.Title
             BackStack.Push(this, OnEscape);   // 설정 · 확인 창은 열릴 때 따로 위에 쌓임
         }
 
-        /// <summary>Esc (2026-12-16 정지원): 도감 · 대기실 → 앞 화면, 시작 방식 → 타이틀, 타이틀 → 「게임을 종료할까요?」.</summary>
+        /// <summary>Esc (2026-12-16 정지원): 명부 · 대기실 → 앞 화면, 시작 방식 → 타이틀, 타이틀 → 「게임을 종료할까요?」.</summary>
         void OnEscape()
         {
             if (codexScreen != null && codexScreen.gameObject.activeSelf) { codexScreen.Back(); return; }

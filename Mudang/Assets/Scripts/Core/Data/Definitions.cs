@@ -140,7 +140,7 @@ namespace Mudang.Core.Data
     public sealed class SkillDef
     {
         public string CharacterId, Name, Text, Memo;
-        public string Change;   // 1 · 2단계: 앞 단계에서 바뀐 점만 (도감 기술 쪽, 2026-12-16 정지원)
+        public string Change;   // 1 · 2단계: 앞 단계에서 바뀐 점만 (명부 기술 쪽, 2026-12-16 정지원)
         public SkillKind Kind;
         public int Level;
         /// <summary>패시브 값 (예: hp=50;block=15 → hp: 50, block: 15).</summary>
@@ -200,24 +200,24 @@ namespace Mudang.Core.Data
         public EquipmentDef Next;
     }
 
-    /// <summary>캐릭터 소개 · 해금 (character_info.csv 한 줄). 도감 · 대기실에서 씀.</summary>
+    /// <summary>캐릭터 소개 · 해금 (character_info.csv 한 줄). 명부 · 대기실에서 씀.</summary>
     public sealed class HeroInfo
     {
         public string Id, Name, Title, Profile, Quote, Story;
-        /// <summary>도감 「전투:」 한 줄. characters.csv에 없는 캐릭터(준비 중)만 씀, 있으면 그쪽 설명.</summary>
+        /// <summary>명부 「전투:」 한 줄. characters.csv에 없는 캐릭터(준비 중)만 씀, 있으면 그쪽 설명.</summary>
         public string Play;
         public ClassRole Role;
         /// <summary>물리 · 마법. 비어 있으면 아직 미정 (이름 미정 캐릭터).</summary>
         public AttackKind? Kind;
         /// <summary>소속 (스토리): 천명 · 인명 · 지명 · 호연파.</summary>
         public string Group;
-        /// <summary>이름이 아직 없는 캐릭터 (「???」). 대기실에는 안 보이고 도감에만.</summary>
+        /// <summary>이름이 아직 없는 캐릭터 (「???」). 대기실에는 안 보이고 명부에만.</summary>
         public bool Unnamed => Name == "???";
         /// <summary>0 = 처음부터 열림, 0보다 크면 엽전 값, -1 = 준비 중 (아직 못 삼).</summary>
         public int Price;
         public bool Upcoming => Price < 0;
         public bool Default => Price == 0;
-        public static readonly string[] Groups = { "천명", "인명", "지명", "호연파" }; // 도감 소속 탭 순서 (2026-12-14 정지원)
+        public static readonly string[] Groups = { "천명", "인명", "지명", "호연파" }; // 명부 소속 탭 순서 (2026-12-14 정지원)
     }
 
     public static class EquipStats
