@@ -188,7 +188,7 @@ namespace Mudang.UI.Map
                 line.color = onPath ? pathColor : lineColor;
             }
 
-            moneyText.text = Texts.T("map.04", run.Jade, run.Cloth, run.Coins);
+            moneyText.text = Texts.T("map.04", run.Coins, run.Cloth);
             partyText.text = string.Join("\n", run.Party.Select(m =>
                 Texts.T("map.05", m.Def.Name, (RunSession.IsMulti ? $" ({RunSession.SlotOwnerName(m.Slot)})" : ""), m.Hp, m.MaxHp, m.Deck.Count) +
                 (m.Equipment.Count > 0 ? Texts.T("map.06") + string.Join(", ", m.Equipment.Values.Select(e => e.Name)) : "")));
@@ -204,11 +204,19 @@ namespace Mudang.UI.Map
             titleButton.gameObject.SetActive(run.CanSave || RunSession.IsMulti);
             if (RunSession.IsMulti && run.Phase == RunPhase.ChooseNode)
                 Show(coop.VotePlayers.Contains(RunSession.LocalPlayer) ? Texts.T("map.08", RunSession.CountText(coop.VotePlayers)) : Texts.T("map.09"));
-            // 판이 끝나면 이 PC에 엽전 (멀티도 각자, 한 판에 한 번)
-            if (run.Phase == RunPhase.Won || run.Phase == RunPhase.Lost) MetaStore.AwardRun(run.RunId, run.Coins);
-            if (run.Phase == RunPhase.Won) resultText.text = Texts.T("map.10", run.Coins, MetaStore.Coins);
-            else if (run.Phase == RunPhase.Lost) resultText.text = Texts.T("map.11", run.Current.Floor, run.Coins, MetaStore.Coins);
+            // 판이 끝나면 이 PC에 영력 (멀티도 각자, 내가 조종한 캐릭터만, 한 판에 한 번)
+            if (run.Phase == RunPhase.Won || run.Phase == RunPhase.Lost)
+            {
+                var award = MetaStore.AwardRun(run);
+                if (award != null) lastAward = award;
+                string extra = lastAward == null ? "" : Texts.T("map.spirit", lastAward.Value.score)
+                    + string.Concat(lastAward.Value.unlocked.Select(id => Texts.T("map.unlocked", GameData.Db.Characters[id].Name)));
+                if (run.Phase == RunPhase.Won) resultText.text = Texts.T("map.10") + extra;
+                else resultText.text = Texts.T("map.11", run.Current.Floor) + extra;
+            }
         }
+
+        (int score, List<string> unlocked)? lastAward;
 
         void ScrollToCurrent()
         {

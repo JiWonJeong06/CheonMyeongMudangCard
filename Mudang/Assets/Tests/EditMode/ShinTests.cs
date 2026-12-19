@@ -48,23 +48,33 @@ namespace Mudang.Tests
         }
 
         [Test]
-        public void 엽전으로_한_단계씩_올림()
+        public void 영력_포인트로_한_단계씩_올리고_초기화()
         {
             var db = Db();
-            var m = new MetaData { Coins = 1050 };
+            var m = new MetaData();
+            Assert.AreEqual(0, MetaData.LevelOf(199));
+            Assert.AreEqual(1, MetaData.LevelOf(200));
+            Assert.AreEqual(2, MetaData.LevelOf(200 + 224));
+            Assert.AreEqual(30, MetaData.LevelOf(99999999));
+            Assert.AreEqual(2, MetaData.PlusOf(10));
             Assert.IsNotNull(m.BuyShin(db, "im_hoon", "hp"), "잠긴 캐릭터");
-            Assert.IsNull(m.BuyShin(db, "park_gyuhyuk", "hp"));       // 300
-            Assert.IsNull(m.BuyShin(db, "park_gyuhyuk", "hp"));       // 600
-            Assert.AreEqual(150, m.Coins);
-            Assert.AreEqual(2, m.ShinOf("park_gyuhyuk").Hp);
-            Assert.IsNotNull(m.BuyShin(db, "park_gyuhyuk", "hp"), "엽전 모자람");
-            m.Coins = 3000;
+            m.Heroes.Add(new MetaData.HeroSave { Id = "park_gyuhyuk", Score = 0 });
+            Assert.IsNotNull(m.BuyShin(db, "park_gyuhyuk", "hp"), "포인트 없음");
+            int score = 0; for (int lv = 1; lv <= 10; lv++) score += MetaData.Need(lv);
+            m.Heroes[0].Score = score;                                 // 10레벨: 포인트 10, 포인트+ 2
+            Assert.IsNull(m.BuyShin(db, "park_gyuhyuk", "hp"));       // 1
+            Assert.IsNull(m.BuyShin(db, "park_gyuhyuk", "hp"));       // 3
+            Assert.IsNull(m.BuyShin(db, "park_gyuhyuk", "hp"));       // 5 → 모두 9
+            Assert.AreEqual((1, 2), m.Free(db, "park_gyuhyuk"));
+            Assert.IsNotNull(m.BuyShin(db, "park_gyuhyuk", "hp"), "포인트 모자람 (7)");
             Assert.IsNull(m.BuyShin(db, "park_gyuhyuk", "ult"));
             Assert.IsNull(m.BuyShin(db, "park_gyuhyuk", "ult"));
-            Assert.IsNotNull(m.BuyShin(db, "park_gyuhyuk", "ult"), "최대 2단계");
+            Assert.IsNotNull(m.BuyShin(db, "park_gyuhyuk", "passive"), "포인트+ 모자람");
             var again = MetaData.Clean(JsonUtility.FromJson<MetaData>(JsonUtility.ToJson(m)), db);
             Assert.AreEqual(2, again.ShinOf("park_gyuhyuk").Ult);
-            Assert.AreEqual(2, again.ShinOf("park_gyuhyuk").Hp);
+            Assert.AreEqual(3, again.ShinOf("park_gyuhyuk").Hp);
+            again.ResetPoints("park_gyuhyuk");
+            Assert.AreEqual((10, 2), again.Free(db, "park_gyuhyuk"));
         }
 
         [Test]

@@ -13,7 +13,7 @@ namespace Mudang.Core.Run
     public sealed class RewardSnap
     {
         public string Grade = "";
-        public int Jade, Cloth, Coins, JadeStolen;
+        public int Coins, Cloth, CoinsStolen;
         public List<OptionList> Options = new List<OptionList>();
         public List<bool> Done = new List<bool>();
     }
@@ -76,7 +76,7 @@ namespace Mudang.Core.Run
             if (Reward != null)
             {
                 v.HasReward = true;
-                v.Reward = new RewardSnap { Grade = Reward.Grade, Jade = Reward.Jade, Cloth = Reward.Cloth, Coins = Reward.Coins, JadeStolen = Reward.JadeStolen, Done = Reward.Done.ToList() };
+                v.Reward = new RewardSnap { Grade = Reward.Grade, Coins = Reward.Coins, Cloth = Reward.Cloth, CoinsStolen = Reward.CoinsStolen, Done = Reward.Done.ToList() };
                 foreach (var list in Reward.Options)
                     v.Reward.Options.Add(new OptionList
                     {
@@ -105,7 +105,7 @@ namespace Mudang.Core.Run
         {
             var d = new RunSaveData
             {
-                NextSeed = 0, Jade = Jade, Cloth = Cloth, Coins = Coins, RunId = RunId, CurrentNode = Current?.Id ?? -1, Visited = Visited.ToList(),
+                NextSeed = 0, Coins = Coins, Cloth = Cloth, RunId = RunId, Record = Record.Copy(), CurrentNode = Current?.Id ?? -1, Visited = Visited.ToList(),
                 UsedElites = new List<string>(), LastEncounter = "", Floors = Map.Floors,
             };
             foreach (var m in Party)
@@ -138,7 +138,7 @@ namespace Mudang.Core.Run
                 if (!string.IsNullOrEmpty(v.Encounter)) run.CurrentEncounter = db.Encounters.FirstOrDefault(e => e.Id == v.Encounter);
                 if (v.HasReward)
                 {
-                    var r = new BattleReward { Grade = v.Reward.Grade, Jade = v.Reward.Jade, Cloth = v.Reward.Cloth, Coins = v.Reward.Coins, JadeStolen = v.Reward.JadeStolen };
+                    var r = new BattleReward { Grade = v.Reward.Grade, Coins = v.Reward.Coins, Cloth = v.Reward.Cloth, CoinsStolen = v.Reward.CoinsStolen };
                     foreach (var o in v.Reward.Options)
                         r.Options.Add(o.Cards.Select((c, i) => c != ""
                             ? new RewardOption { Card = db.GetCard(c) ?? throw new ArgumentException(c) }

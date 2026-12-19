@@ -24,7 +24,7 @@ namespace Mudang.Core.Run
     }
 
     /// <summary>
-    /// 카드 상점 (옥구슬): 카드 사기 · 덱에서 팔기 · 직업군 공통 카드 강화.
+    /// 카드 상점 (엽전): 카드 사기 · 덱에서 팔기.
     /// 장비 상점 (오색천): 장비 사기 · 팔기 · 등급 올리기 (2026-12-14 정지원).
     /// 가격 · 진열 수는 shop_settings.csv (「임시」).
     /// </summary>
@@ -74,11 +74,11 @@ namespace Mudang.Core.Run
             if (itemIndex < 0 || itemIndex >= Shop.Items.Count) return L.T("없는 물건");
             var item = Shop.Items[itemIndex];
             if (item.Sold) return L.T("이미 팔림");
-            if (Jade < item.Price) return L.F("옥구슬이 모자람 (필요 {0}, 있음 {1})", item.Price, Jade);
-            Jade -= item.Price;
+            if (Coins < item.Price) return L.F("엽전이 모자람 (필요 {0}, 있음 {1})", item.Price, Coins);
+            Coins -= item.Price;
             item.Sold = true;
             Party[item.MemberIndex].Deck.Add(item.Card.Id);
-            Log.Add(L.F("{0}: 「{1}」 삼 (옥구슬 -{2})", Party[item.MemberIndex].Def.Name, item.Card.Name, item.Price));
+            Log.Add(L.F("{0}: 「{1}」 삼 (엽전 -{2})", Party[item.MemberIndex].Def.Name, item.Card.Name, item.Price));
             return null;
         }
 
@@ -89,8 +89,8 @@ namespace Mudang.Core.Run
             if (m.Deck.Count <= MinDeck) return L.F("덱은 {0}장보다 적어질 수 없음", MinDeck);
             var name = Db.GetCard(m.Deck[deckIndex]).Name;
             m.Deck.RemoveAt(deckIndex);
-            Jade += CardSellPrice;
-            Log.Add(L.F("{0}: 「{1}」 팖 (옥구슬 +{2})", m.Def.Name, name, CardSellPrice));
+            Coins += CardSellPrice;
+            Log.Add(L.F("{0}: 「{1}」 팖 (엽전 +{2})", m.Def.Name, name, CardSellPrice));
             return null;
         }
 
@@ -104,10 +104,10 @@ namespace Mudang.Core.Run
             if (!ValidDeckIndex(memberIndex, deckIndex, out var m)) return L.T("없는 카드");
             var choice = UpgradeChoices(m.Deck[deckIndex]).FirstOrDefault(c => c.UpgradePath == path);
             if (choice == null) return L.T("강화할 수 없는 카드 (고유 카드 · 이미 강화한 카드 · 없는 갈래)");
-            if (Jade < UpgradePrice) return L.F("옥구슬이 모자람 (필요 {0}, 있음 {1})", UpgradePrice, Jade);
-            Jade -= UpgradePrice;
+            if (Coins < UpgradePrice) return L.F("엽전이 모자람 (필요 {0}, 있음 {1})", UpgradePrice, Coins);
+            Coins -= UpgradePrice;
             m.Deck[deckIndex] = choice.Id;
-            Log.Add(L.F("{0}: 「{1}」({2})로 강화 (옥구슬 -{3})", m.Def.Name, choice.Name, path, UpgradePrice));
+            Log.Add(L.F("{0}: 「{1}」({2})로 강화 (엽전 -{3})", m.Def.Name, choice.Name, path, UpgradePrice));
             return null;
         }
 

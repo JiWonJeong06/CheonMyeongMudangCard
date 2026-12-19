@@ -7,7 +7,7 @@ battle.05,「{0}」 대상을 고르세요 (오른쪽 클릭 / Esc: 취소),Choo
 battle.06,준비 취소,Cancel ready,準備取消,BattleScreen.cs
 battle.07,계속,Continue,続ける,BattleScreen.cs
 battle.08,승리!\n{0}바퀴 · 성적 {1},Victory!\n{0} rounds · Grade {1},勝利!\n{0}ラウンド · 評価 {1},BattleScreen.cs
-battle.09,\n도둑맞은 옥구슬 {0},\nJade stolen: {0},\n盗まれた翡翠玉 {0},BattleScreen.cs
+battle.09,\n도둑맞은 엽전 {0},\nCoins stolen: {0},\n盗まれた葉銭 {0},BattleScreen.cs
 battle.10,전멸…\n성적 F,Wiped out…\nGrade F,全滅…\n評価 F,BattleScreen.cs
 card.01, · 소멸, · Exhaust, · 消滅,CardView.cs
 card.02,공격,Attack,攻撃,CardView.cs
@@ -27,15 +27,15 @@ rewardcolumn.01,골랐어요,Chosen,選択済み,RewardColumn.cs
 rewardcolumn.02,{0} 고르는 중,{0} is choosing,{0}が選択中,RewardColumn.cs
 rewardoption.01,카드 · {0} · {1} · {2},Card · {0} · {1} · {2},カード · {0} · {1} · {2},RewardOptionView.cs
 rewardoption.02,장비 · {0} · {1},Equipment · {0} · {1},装備 · {0} · {1},RewardOptionView.cs
-reward.01,성적 {0}   옥구슬 +{1},Grade {0}   Jade +{1},評価 {0}   翡翠玉 +{1},RewardScreen.cs
+reward.01,성적 {0}   엽전 +{1},Grade {0}   Coins +{1},評価 {0}   葉銭 +{1},RewardScreen.cs
 reward.02, (도둑맞음 -{0}), (Stolen -{0}), (盗まれた -{0}),RewardScreen.cs
-reward.03,   오색천 +{0}   엽전 +{1} (판이 끝나면),   Cloth +{0}   Coins +{1} (at run end),   五色布 +{0}   葉銭 +{1} (ラン終了時),RewardScreen.cs
+reward.03,   오색천 +{0},   Cloth +{0},   五色布 +{0},RewardScreen.cs
 turnorderitem.speed,속도 {0},Speed {0},速度 {0},TurnOrderItem.cs 순서 카드 아래
 unit.01,쓰러짐,Down,ダウン,UnitView.cs
 unit.10,앞줄,Front row,前列,UnitView.cs
 unit.11,뒷줄,Back row,後列,UnitView.cs
 unit.12,\n{0}(으)로 둔갑,\nDisguised as {0},\n{0}に化けた,UnitView.cs
-unit.13,\n훔친 옥구슬 {0},\nStolen Jade {0},\n盗んだ翡翠玉 {0},UnitView.cs
+unit.13,\n훔친 엽전 {0},\nStolen Coins {0},\n盗んだ葉銭 {0},UnitView.cs
 unit.14,\n2단계 (에너지 +6),\nPhase 2 (Energy +6),\n第2段階 (エネルギー +6),UnitView.cs
 unit.15,도망침,Fled,逃走,UnitView.cs
 unit.16,적 전체,All enemies,敵全体,UnitView.cs
@@ -67,20 +67,20 @@ decklist.06,{0}로 강화 -{1},Upgrade to {0} -{1},{0}に強化 -{1},DeckList.cs
 map.01,방장에게서 판을 받는 중…,Receiving run from host…,ホストからランを受信中…,MapScreen.cs
 map.02,저장한 판을 이어서 해요,Continuing saved run,保存したランを続けます,MapScreen.cs
 map.03,저장 파일을 쓸 수 없어 새 판을 시작해요: ,"Can't use save file, starting a new run: ",セーブファイルを使えないため新しいランを始めます:,MapScreen.cs
-map.04,옥구슬 {0}   오색천 {1}   엽전 +{2},Jade {0}   Cloth {1}   Coins +{2},翡翠玉 {0}   五色布 {1}   葉銭 +{2},MapScreen.cs
+map.04,엽전 {0}   오색천 {1},Coins {0}   Cloth {1},葉銭 {0}   五色布 {1},MapScreen.cs
 map.05,{0}{1}  체력 {2}/{3}  덱 {4}장,{0}{1}  HP {2}/{3}  Deck {4},{0}{1}  HP {2}/{3}  デッキ {4}枚,MapScreen.cs
 map.06,  장비: ,  Gear: ,  装備:,MapScreen.cs
 map.07,휴식하기,Rest,休憩する,MapScreen.cs
 map.08,투표했어요{0} — 다른 칸을 눌러 바꿀 수 있어요,Voted{0} — click another node to change,投票しました{0} — 他のマスを押すと変更できます,MapScreen.cs
 map.09,갈 칸에 투표해 주세요 (동률이면 방장),Vote for the next node (host breaks ties),進むマスに投票してください(同票ならホスト),MapScreen.cs
-map.10,억쇠를 봉인했다!\n판 클리어\n엽전 +{0} (가진 엽전 {1}),Eoksoe sealed!\nRun cleared\nCoins +{0} (total {1}),オクセを封印した!\nランクリア\n葉銭 +{0} (所持 {1}),MapScreen.cs
-map.11,전멸…\n{0}층에서 판이 끝났어요\n엽전 +{1} (가진 엽전 {2}),Wiped out…\nRun ended on floor {0}\nCoins +{1} (total {2}),全滅…\n{0}階でランが終わりました\n葉銭 +{1} (所持 {2}),MapScreen.cs
-shop.01,"카드 상점 — 사기 · 팔기 · 강화 (직업군 공통 카드만, 강화 {0})","Card shop — Buy · Sell · Upgrade (common class cards only, Upgrade {0})",カードショップ — 購入 · 売却 · 強化 (職業共通カードのみ、強化 {0}),ShopScreen.cs
+map.10,억쇠를 봉인했다!\n판 클리어,Eoksoe sealed!\nRun cleared,オクセを封印した!\nランクリア,MapScreen.cs
+map.11,전멸…\n{0}층에서 판이 끝났어요,Wiped out…\nRun ended on floor {0},全滅…\n{0}階でランが終わりました,MapScreen.cs
+shop.01,카드 상점 — 사기 · 팔기,Card shop — Buy · Sell,カードショップ — 購入 · 売却,ShopScreen.cs
 shop.02,장비 상점 — 사기 · 팔기 · 등급 올리기 (같은 종류는 교체),Equipment shop — Buy · Sell · Upgrade tier (same type replaces),装備ショップ — 購入 · 売却 · 等級アップ (同じ種類は入れ替え),ShopScreen.cs
 shop.03,나가기 취소,Stay,退店取消,ShopScreen.cs
 shop.04,상점 나가기,Leave shop,ショップを出る,ShopScreen.cs
 shop.05,사기,Buy,購入,ShopScreen.cs
-shop.06,옥구슬,Jade,翡翠玉,ShopScreen.cs
+shop.06,엽전,Coins,葉銭,ShopScreen.cs
 shop.07,오색천,Cloth,五色布,ShopScreen.cs
 lobby.01,전방,Front,前衛,LobbyScreen.cs
 lobby.02,중앙,Middle,中衛,LobbyScreen.cs
@@ -170,7 +170,7 @@ scene_title.17,소리 크기,Volume,音量,Scenes/Title.unity · VolumeText
 scene_title.18,전체 화면,Fullscreen,フルスクリーン,Scenes/Title.unity · Label
 scene_title.19,해상도 · 전체 화면은 빌드한 게임에서 적용돼요,Resolution · fullscreen apply in the built game,解像度 · フルスクリーンはビルド版で適用されます,Scenes/Title.unity · Note
 scene_title.20,닫기,Close,閉じる,Scenes/Title.unity · Label
-scene_map.01,돈 0   옥구슬 0,Coins 0   Jade 0,葉銭 0   翡翠玉 0,Scenes/Map.unity · MoneyText
+scene_map.01,엽전 0   오색천 0,Coins 0   Cloth 0,葉銭 0   五色布 0,Scenes/Map.unity · MoneyText
 scene_map.02,"빛나는 칸을 눌러 이동\n(1층이 아래, 보스가 맨 위)","Click a glowing node to move\n(Floor 1 at bottom, boss at top)",光るマスを押して移動\n(1階が下、ボスが一番上),Scenes/Map.unity · HelpText
 scene_map.03,휴식\n모두 체력 30% 회복,Rest\nAll heal 30% HP,休憩\n全員HPを30%回復,Scenes/Map.unity · Text
 scene_map.04,쉬기,Rest,休む,Scenes/Map.unity · Label
@@ -211,18 +211,17 @@ fx.intro.battle,전투 시작,Battle start,戦闘開始,BattleFx.cs 전투 시�
 fx.intro.elite,엘리트 전투,Elite battle,エリート戦,BattleFx.cs 전투 시작 글자
 fx.intro.boss,보스 전투,Boss battle,ボス戦,BattleFx.cs 전투 시작 글자
 lobby.owned,보유 중,Owned,所持中,LobbyScreen.cs
-lobby.locked,잠김 — 타이틀 [명부]에서 엽전 {1}으로 해금,Locked — unlock in [Roster] on the title screen for {1} Coins,ロック中 — タイトルの[名簿]で葉銭 {1} で解放,LobbyScreen.cs
+lobby.locked,잠김 — {1},Locked — {1},ロック中 — {1},LobbyScreen.cs
 card.upcoming,<size=40%>준비 중</size>,<size=40%>Coming soon</size>,<size=40%>準備中</size>,CharacterCardView.cs
-card.locked,<size=40%>잠김\n엽전 {0}</size>,<size=40%>Locked\n{0} Coins</size>,<size=40%>ロック中\n葉銭 {0}</size>,CharacterCardView.cs
+card.locked,<size=40%>잠김</size>,<size=40%>Locked</size>,<size=40%>ロック中</size>,CharacterCardView.cs
 title.codex,명부,Roster,名簿,TitleScreen 버튼
 codex.title,명부,Roster,名簿,CodexScreen.cs
-codex.coins,엽전 {0},Coins {0},葉銭 {0},CodexScreen.cs
 codex.name,{0}  <size=60%><color=#888>{1}</color></size>,{0}  <size=60%><color=#888>{1}</color></size>,{0}  <size=60%><color=#888>{1}</color></size>,CodexScreen.cs
 codex.info,<b>{0}</b>\n<color=#666>{1}</color>,<b>{0}</b>\n<color=#666>{1}</color>,<b>{0}</b>\n<color=#666>{1}</color>,CodexScreen.cs
 codex.quote,<i>“{0}”</i>,<i>“{0}”</i>,<i>「{0}」</i>,CodexScreen.cs
 codex.play,<color=#555>전투: {0}</color>,<color=#555>Combat: {0}</color>,<color=#555>戦闘：{0}</color>,CodexScreen.cs
-codex.sinnaerim,신내림,Spirit Descent,神降ろし,CodexScreen.cs
-codex.sin_note,엽전으로 한 단계씩 올려요. 단계 값은 더하지 않고 그 값으로 바뀌어요.,Raise one level at a time with Coins. Level values don't stack; each level replaces the last.,葉銭で1段階ずつ上げます。段階の値は加算されず、その値に置き換わります。,CodexScreen.cs 신내림 쪽 아래 (해금한 캐릭터)
+codex.sinnaerim,영력,Spirit,霊力,CodexScreen.cs
+codex.sin_note,"스탯은 영력 포인트, 패시브 · 궁극기는 영력 포인트+로 올려요. 단계 값은 더하지 않고 그 값으로 바뀌어요. 초기화는 무료예요.","Raise stats with Spirit Points, and Passive / Ultimate with Spirit Points+. Level values replace the last. Resetting is free.",ステータスは霊力ポイント、パッシブ・奥義は霊力ポイント+で上げます。段階の値は加算されず置き換わります。リセットは無料です。,CodexScreen.cs 신내림 쪽 아래 (해금한 캐릭터)
 codex.unlock,해금 — 엽전 {0},Unlock — {0} Coins,解放 — 葉銭 {0},CodexScreen.cs
 codex.unlocked,해금됨,Unlocked,解放済み,CodexScreen.cs
 codex.upcoming,준비 중,Coming soon,準備中,CodexScreen.cs
@@ -277,12 +276,12 @@ fx.combo,콤보! {0},Combo! {0},コンボ！ {0},BattleFx.cs 떠오르는 글 (�
 unit.beats,<size=85%><color=#E8B4A0>장단 {0}</color></size>,<size=85%><color=#E8B4A0>Jangdan {0}</color></size>,<size=85%><color=#E8B4A0>チャンダン {0}</color></size>,UnitView.cs 이번 차례에 이어 온 소리 (게이지는 머리 위 막대)
 codex.page.0,소개,Profile,紹介,CodexScreen.cs 가운데 쪽 버튼
 codex.page.1,기술,Skills,技,CodexScreen.cs 가운데 쪽 버튼 (패시브 · 궁극기)
-codex.page.2,신내림,Spirit Descent,神降ろし,CodexScreen.cs 가운데 쪽 버튼
+codex.page.2,영력,Spirit,霊力,CodexScreen.cs 가운데 쪽 버튼
 codex.skill.passive,<size=115%><b>패시브 · {0}</b></size>,<size=115%><b>Passive · {0}</b></size>,<size=115%><b>パッシブ · {0}</b></size>,CodexScreen.cs 기술 쪽 제목
 codex.skill.ult,<size=115%><b>궁극기 · {0}</b></size>  <size=80%><color=#888>게이지 {1}</color></size>,<size=115%><b>Ultimate · {0}</b></size>  <size=80%><color=#888>Gauge {1}</color></size>,<size=115%><b>奥義 · {0}</b></size>  <size=80%><color=#888>ゲージ {1}</color></size>,CodexScreen.cs 기술 쪽 제목
 codex.skill.line,<size=85%>{0}단계</size>  {1},<size=85%>Lv. {0}</size>  {1},<size=85%>{0}段階</size>  {1},CodexScreen.cs 기술 쪽 단계마다 (지금 단계는 진하게)
 codex.skill.none,아직 기술이 없어요.,No skills yet.,まだ技がありません。,CodexScreen.cs
-codex.sin_locked,해금하면 신내림을 올릴 수 있어요.,Unlock this character to raise Spirit Descent.,解放すると神降ろしを上げられます。,CodexScreen.cs 신내림 쪽 아래 (잠긴 캐릭터)
+codex.sin_locked,해금하면 영력을 올릴 수 있어요.,Unlock this character to raise Spirit.,解放すると霊力を上げられます。,CodexScreen.cs 신내림 쪽 아래 (잠긴 캐릭터)
 codex.sin_upcoming,준비 중인 캐릭터예요.,This character is coming soon.,準備中のキャラクターです。,CodexScreen.cs 신내림 쪽 아래 (준비 중)
 codex.shin.hp,체력,HP,HP,CodexScreen.cs 신내림 칸 이름
 codex.shin.attack,공격력,Attack,攻撃力,CodexScreen.cs 신내림 칸 이름 (물리 캐릭터)
@@ -303,7 +302,7 @@ codex.shin.level,{0}단계,Lv. {0},{0}段階,CodexScreen.cs 신내림 값 (패�
 codex.shin.none,없음,None,なし,CodexScreen.cs 신내림 값 (0단계)
 codex.shin.max,최대,Max,最大,CodexScreen.cs 신내림 (끝까지 올림)
 codex.shin.no_price,미정,TBD,未定,CodexScreen.cs 신내림 (가격이 비어 있음)
-codex.shin.buy,엽전 {0},{0} Coins,葉銭 {0},CodexScreen.cs 신내림 올리기 버튼
+codex.shin.buy,포인트 {0},{0} pt,ポイント {0},CodexScreen.cs 신내림 올리기 버튼
 codex.shin.row,<b>{0}</b>  <size=85%><color=#E8C27A>{1}/{2}</color></size>\n<size=85%><color=#D6CDBF>{3}  →  {4}</color></size>,<b>{0}</b>  <size=85%><color=#E8C27A>{1}/{2}</color></size>\n<size=85%><color=#D6CDBF>{3}  →  {4}</color></size>,<b>{0}</b>  <size=85%><color=#E8C27A>{1}/{2}</color></size>\n<size=85%><color=#D6CDBF>{3}  →  {4}</color></size>,CodexScreen.cs 신내림 줄: 이름 · 단계 · 지금 → 다음
 codex.shin_bought,「{0}」 {1}단계!,'{0}' Lv. {1}!,「{0}」{1}段階！,CodexScreen.cs 신내림 올렸을 때
 lobby.passive,<size=85%><b>패시브 · {0}</b> <size=80%><color=#888>{1}단계</color></size>\n<size=80%>{2}</size></size>,<size=85%><b>Passive · {0}</b> <size=80%><color=#888>Lv. {1}</color></size>\n<size=80%>{2}</size></size>,<size=85%><b>パッシブ · {0}</b> <size=80%><color=#888>{1}段階</color></size>\n<size=80%>{2}</size></size>,LobbyScreen.cs 설명 칸 패시브 (이 PC 신내림의 지금 단계만)
@@ -347,7 +346,7 @@ settings.reset,초기화,Reset,初期化,SettingsScreen.cs 기타 버튼
 settings.reset_confirm,한 번 더 누르면 초기화,Press again to reset,もう一度押すと初期化,SettingsScreen.cs 기타 (2초 안에)
 settings.close,닫기,Close,閉じる,SettingsScreen.cs
 settings.row.reset,설정 초기화,Reset settings,設定の初期化,SettingsScreen.cs 기타
-settings.misc_note,<color=#9A9AA6>설정만 처음 값으로 돌아가요. 엽전 · 해금 · 신내림 · 저장한 판은 그대로예요.</color>,"<color=#9A9AA6>Only settings return to defaults. Coins, unlocks, Spirit Descent and saved runs are kept.</color>",<color=#9A9AA6>設定だけが初期値に戻ります。葉銭・解放・神降ろし・保存したランはそのままです。</color>,SettingsScreen.cs 기타 아래 설명
+settings.misc_note,<color=#9A9AA6>설정만 처음 값으로 돌아가요. 영력 · 해금 · 저장한 판은 그대로예요.</color>,"<color=#9A9AA6>Only settings return to defaults. Spirit, unlocks and saved runs are kept.</color>",<color=#9A9AA6>設定だけが初期値に戻ります。霊力・解放・保存したランはそのままです。</color>,SettingsScreen.cs 기타 아래 설명
 map.legend.title,칸 종류,Node types,マスの種類,MapScreen.cs 지도 옆 표 제목
 map.legend.0,일반 전투,Battle,通常戦闘,MapScreen.cs 표
 map.legend.1,엘리트\n<size=75%><color=#B8B0A8>강한 적 · 좋은 보상 (피할 수 있음)</color></size>,Elite\n<size=75%><color=#B8B0A8>Strong enemies · better rewards (avoidable)</color></size>,エリート\n<size=75%><color=#B8B0A8>強い敵・良い報酬(回避可能)</color></size>,MapScreen.cs 표
@@ -360,7 +359,7 @@ scene_title.22,멀티플레이,Multiplayer,マルチプレイ,Scenes/Title.unity
 title.new_confirm,한 번 더 누르면 새로 시작,Press again to start new,もう一度押すと新しく開始,TitleScreen.cs [새로 하기] 확인 (3초 안에)
 title.new_warn,저장한 판이 지워져요. [새로 하기]를 한 번 더 누르면 새로 시작해요.,Your saved run will be deleted. Press [New game] again to start over.,保存したランが消えます。[ニューゲーム]をもう一度押すと新しく始めます。,TitleScreen.cs
 shop.tab_buy,사기,Buy,購入,ShopScreen.cs 탭
-shop.tab_sell_card,내 덱 (팔기 · 강화),My deck (sell · upgrade),自分のデッキ(売却・強化),ShopScreen.cs 탭
+shop.tab_sell_card,내 덱 (팔기),My deck (sell),自分のデッキ(売却),ShopScreen.cs 탭
 shop.tab_sell_equip,내 장비 (팔기 · 등급 올리기),My gear (sell · upgrade),自分の装備(売却・等級上げ),ShopScreen.cs 탭
 shop.greet_card,어서 오게.\n좋은 부적 있다오.,"Welcome, dearie.\nI've fine talismans here.",いらっしゃい。\nいい護符があるよ。,ShopKeeperView.cs 할머니 말풍선 (임시)
 shop.greet_equip,좋은 물건 있소!,Got good stuff here!,いい品があるぜ！,ShopKeeperView.cs 아저씨 말풍선 (임시)
@@ -479,3 +478,21 @@ fx.talisman,부적 {0},Talisman {0},符 {0},BattleFx.cs 떠오르는 글
 status.talisman,<b>부적 {0}</b>\n3이 되면 1바퀴 속박되고 0이 돼요.,"<b>Talisman {0}</b>\nAt 3, becomes Bound for 1 round and resets to 0.",<b>符 {0}</b>\n3になると1ラウンド束縛され、0に戻ります。,UnitView.cs 효과 아이콘 설명 (수치 임시)
 fx.break,파훼,Disrupt,看破,BattleFx.cs 떠오르는 글 (적이 낼 카드를 없앰)
 unit.judge,\n심판: {0},\nJudgment: {0},\n審判: {0},UnitView.cs 심판으로 보이는 적 카드
+map.spirit,\n영력 +{0},\nSpirit +{0},\n霊力 +{0},MapScreen.cs 판 결과: 내가 조종한 캐릭터가 얻은 영력 점수 합
+map.unlocked,\n「{0}」 해금!,\n'{0}' unlocked!,\n「{0}」解放！,MapScreen.cs 판 결과: 퀘스트로 새로 연 캐릭터
+codex.spirit,영력 {0}레벨 ({1}),Spirit Lv. {0} ({1}),霊力 {0}レベル ({1}),CodexScreen.cs 위: 영력 레벨 · 다음 레벨까지 점수
+codex.shin.buy_plus,포인트+ {0},{0} pt+,ポイント+ {0},CodexScreen.cs 패시브 · 궁극기 올리기 버튼
+codex.reset,포인트 초기화,Reset points,ポイントリセット,CodexScreen.cs 해금한 캐릭터: 포인트 초기화 (무료)
+codex.reset_msg,「{0}」 포인트를 초기화했어요.,'{0}' points reset.,「{0}」のポイントをリセットしました。,CodexScreen.cs
+quest.shin_jihyun,해금: 박규혁이 한 번도 쓰러지지 않고 1장 클리어 ({0}/{1}),Unlock: Clear Chapter 1 with Park Gyuhyuk never falling ({0}/{1}),解放: 朴圭赫が一度も倒れずに1章クリア ({0}/{1}),CodexScreen.cs 해금 퀘스트 (21_재화_영력_해금)
+quest.im_hoon,해금: 신지현이 한 번도 쓰러지지 않고 1장 클리어 ({0}/{1}),Unlock: Clear Chapter 1 with Shin Jihyun never falling ({0}/{1}),解放: 申智賢が一度も倒れずに1章クリア ({0}/{1}),CodexScreen.cs 해금 퀘스트 (21_재화_영력_해금)
+quest.sim_yeore,해금: 1장의 모든 전투를 S로 클리어 ({0}/{1}),Unlock: Clear every battle in Chapter 1 with an S ({0}/{1}),解放: 1章の全戦闘をSでクリア ({0}/{1}),CodexScreen.cs 해금 퀘스트 (21_재화_영력_해금)
+quest.choi_hwanjo,해금: 엘리트 누적 15번 클리어 ({0}/{1}),Unlock: Defeat 15 elite battles in total ({0}/{1}),解放: エリート戦を累計15回クリア ({0}/{1}),CodexScreen.cs 해금 퀘스트 (21_재화_영력_해금)
+quest.lee_ara,해금: 일반 전투 누적 50번 클리어 ({0}/{1}),Unlock: Win 50 normal battles in total ({0}/{1}),解放: 通常戦闘を累計50回クリア ({0}/{1}),CodexScreen.cs 해금 퀘스트 (21_재화_영력_해금)
+quest.baek_jinman,해금: 수호 캐릭터가 방어도로 막은 피해 누적 5000 ({0}/{1}),Unlock: Guardians block 5000 damage in total ({0}/{1}),解放: 守護キャラがブロックで防いだダメージ累計5000 ({0}/{1}),CodexScreen.cs 해금 퀘스트 (21_재화_영력_해금)
+quest.sodam,해금: 한주원을 파티에 넣고 4장 클리어 ({0}/{1}),Unlock: Clear Chapter 4 with Han Juwon in the party ({0}/{1}),解放: 韓周元をパーティに入れて4章クリア ({0}/{1}),CodexScreen.cs 해금 퀘스트 (21_재화_영력_해금)
+quest.gu_yeonghyeok,해금: 한주원을 파티에 넣고 4장 클리어 ({0}/{1}),Unlock: Clear Chapter 4 with Han Juwon in the party ({0}/{1}),解放: 韓周元をパーティに入れて4章クリア ({0}/{1}),CodexScreen.cs 해금 퀘스트 (21_재화_영력_해금)
+quest.choi_rang,해금: 마법 캐릭터만으로 파티를 짜서 3장 클리어 ({0}/{1}),Unlock: Clear Chapter 3 with an all-magic party ({0}/{1}),解放: 魔法キャラだけのパーティで3章クリア ({0}/{1}),CodexScreen.cs 해금 퀘스트 (21_재화_영력_해금)
+quest.an_donggi,해금: 캐릭터 5명 영력 3레벨 이상 ({0}/{1}),Unlock: Get 5 characters to Spirit Lv. 3 or higher ({0}/{1}),解放: キャラ5人の霊力を3レベル以上に ({0}/{1}),CodexScreen.cs 해금 퀘스트 (21_재화_영력_해금)
+codex.sinnaerim_points,영력  <size=65%>포인트 {0}/{1} · 포인트+ {2}/{3}</size>,Spirit  <size=65%>Points {0}/{1} · Points+ {2}/{3}</size>,霊力  <size=65%>ポイント {0}/{1} · ポイント+ {2}/{3}</size>,CodexScreen.cs 영력 쪽 제목: 남은/모든 영력 포인트 · 영력 포인트+
+codex.locked_progress,잠김 ({0}/{1}),Locked ({0}/{1}),ロック中 ({0}/{1}),CodexScreen.cs 잠긴 캐릭터 버튼: 해금 퀘스트 진행도

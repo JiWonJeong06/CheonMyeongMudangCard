@@ -75,7 +75,7 @@ namespace Mudang.Core.Data
     {
         public string Key, Name;
         public readonly List<int> Values = new List<int>();   // [단계-1]
-        public readonly List<int?> Prices = new List<int?>();  // 엽전 (비어 있으면 미정)
+        public readonly List<int?> Prices = new List<int?>();  // 영력 포인트 (비어 있으면 미정)
         public int MaxLevel => Values.Count;
         public int Value(int level) => level <= 0 ? 0 : Values[System.Math.Min(level, Values.Count) - 1];
     }
@@ -209,7 +209,7 @@ namespace Mudang.Core.Data
         public string Group;
         /// <summary>이름이 아직 없는 캐릭터 (「???」). 대기실에는 안 보이고 명부에만.</summary>
         public bool Unnamed => Name == "???";
-        /// <summary>0 = 처음부터 열림, 0보다 크면 엽전 값, -1 = 준비 중 (아직 못 삼).</summary>
+        /// <summary>0 = 처음부터 열림, 1 = 해금 퀘스트로 열림, -1 = 준비 중.</summary>
         public int Price;
         public bool Upcoming => Price < 0;
         public bool Default => Price == 0;

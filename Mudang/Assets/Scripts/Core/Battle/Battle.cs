@@ -38,7 +38,7 @@ namespace Mudang.Core.Battle
         public Func<EnemyUnit, EnemyIntent> EnemyBrain;
 
         /// <summary>이 전투에서 도망친 적이 가져간 돈 (판 진행에서 뺀다).</summary>
-        public int JadeStolen { get; private set; }
+        public int CoinsStolen { get; private set; }
 
         readonly GameDatabase db;
 
@@ -77,6 +77,7 @@ namespace Mudang.Core.Battle
                 foreach (var id in a.DeckCardIds) ally.DrawPile.Add(new CardInstance(nextCardId++, db.GetCard(id)));
                 Rng.Shuffle(ally.DrawPile);
                 Allies.Add(ally);
+                if (ally.Downed) EverDowned.Add(ally.Def.Id);
             }
             int order = 0;
             foreach (var id in WithEscorts(enemyIds)) Enemies.Add(new EnemyUnit(nextUnitId++, db.Enemies[id], order++, RollEnemyGear(db.Enemies[id])));

@@ -6,13 +6,13 @@ namespace Mudang.Run
 {
     /// <summary>
     /// 개발자 키 (2026-12-16 정지원, Unity 편집기 Play에서만 · 빌드에는 안 들어감):
-    /// F1 = 엽전 +1000, F2 = 엽전 -1000 (0 아래로는 안 내려감),
-    /// F12 = 게임 데이터 초기화 (엽전 · 해금 · 신내림 · 저장한 판). 실수 막기: 1초 안에 두 번 눌러야 함.
+    /// F1 = 해금한 캐릭터 모두 영력 점수 +1000, F2 = -1000 (0 아래로는 안 내려감),
+    /// F12 = 게임 데이터 초기화 (영력 · 해금 · 저장한 판). 실수 막기: 1초 안에 두 번 눌러야 함.
     /// 편집기와 빌드는 같은 저장 폴더를 써서, 초기화하면 빌드한 게임의 기록도 지워짐.
     /// </summary>
     public class DevKeys : MonoBehaviour
     {
-        const int CoinStep = 1000;
+        const int ScoreStep = 1000;
         const float ResetWindow = 1f;   // 초기화: 두 번째 누름까지 시간
         const float ToastTime = 2f;
 
@@ -36,13 +36,13 @@ namespace Mudang.Run
             if (k == null) return;
             if (k.f1Key.wasPressedThisFrame)
             {
-                MetaStore.DevAddCoins(CoinStep);
-                Show($"[개발자] 엽전 +{CoinStep} → {MetaStore.Coins}");
+                MetaStore.DevAddScore(ScoreStep);
+                Show($"[개발자] 영력 점수 +{ScoreStep} (해금한 캐릭터 모두)");
             }
             if (k.f2Key.wasPressedThisFrame)
             {
-                MetaStore.DevAddCoins(-CoinStep);
-                Show($"[개발자] 엽전 -{CoinStep} → {MetaStore.Coins}");
+                MetaStore.DevAddScore(-ScoreStep);
+                Show($"[개발자] 영력 점수 -{ScoreStep} (해금한 캐릭터 모두)");
             }
             if (k.f12Key.wasPressedThisFrame)
             {
@@ -50,7 +50,7 @@ namespace Mudang.Run
                 {
                     resetArmedUntil = -1f;
                     MetaStore.DevReset();
-                    Show("[개발자] 게임 데이터 초기화 (엽전 · 해금 · 신내림 · 저장한 판)");
+                    Show("[개발자] 게임 데이터 초기화 (영력 · 해금 · 저장한 판)");
                 }
                 else
                 {

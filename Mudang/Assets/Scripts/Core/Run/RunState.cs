@@ -33,11 +33,11 @@ namespace Mudang.Core.Run
         public string Name => Card != null ? Card.Name : Equipment.Name;
     }
 
-    /// <summary>전투 결과 보상: 공용 옥구슬 · 오색천 + 판이 끝나면 받을 엽전 + 캐릭터마다 3개 중 1개.</summary>
+    /// <summary>전투 결과 보상: 공용 엽전 · 오색천 + 캐릭터마다 3개 중 1개.</summary>
     public sealed class BattleReward
     {
         public string Grade;
-        public int Jade, Cloth, Coins, JadeStolen;
+        public int Coins, Cloth, CoinsStolen;
         public readonly List<List<RewardOption>> Options = new List<List<RewardOption>>(); // 파티 순서대로
         public readonly List<bool> Done = new List<bool>();
         public bool AllDone => Done.All(d => d);
@@ -53,11 +53,11 @@ namespace Mudang.Core.Run
         public Rng Rng { get; private set; }   // 저장할 때 새 씨앗으로 다시 시작 (RunSave.ToSave)
         public readonly RunMap Map;
         public readonly List<PartyMember> Party = new List<PartyMember>();
-        /// <summary>판 안 재화 (2026-12-14 정지원): 옥구슬 = 카드 사기 · 강화, 오색천 = 장비 사기 · 강화. 파티 공용.</summary>
-        public int Jade, Cloth;
-        /// <summary>판이 끝나면(이기든 지든) 받는 엽전. 각자 자기 PC에 쌓여 캐릭터 해금 · 신내림에 씀.</summary>
-        public int Coins;
-        /// <summary>판 번호 (엽전을 한 판에 한 번만 받게). 판을 새로 시작할 때 정함.</summary>
+        /// <summary>판 안 재화 (2026-12-19 정지원): 엽전 = 카드 사기 · 팔기, 오색천 = 장비 사기 · 강화. 파티 공용. 옥구슬은 없앰.</summary>
+        public int Coins, Cloth;
+        /// <summary>영력 점수 · 해금 퀘스트용 기록.</summary>
+        public RunRecord Record = new RunRecord();
+        /// <summary>판 번호 (영력을 한 판에 한 번만 받게). 판을 새로 시작할 때 정함.</summary>
         public int RunId;
         public MapNode Current { get; private set; }
         public RunPhase Phase { get; private set; } = RunPhase.ChooseNode;
@@ -89,6 +89,7 @@ namespace Mudang.Core.Run
                 Party.Add(m);
             }
             Map = MapGenerator.Generate(db, Rng);
+            Record.Begin(this);
             RunId = (Guid.NewGuid().GetHashCode() & int.MaxValue) | 1;
             Log.Add(L.T("판 시작"));
         }
@@ -175,7 +176,7 @@ namespace Mudang.Core.Run
             return new BattleCore(Db, setups, CurrentEncounter.EnemyIds, Rng.Next(int.MaxValue), Current?.Floor ?? 1);
         }
 
-        /// <summary>끝난 전투를 판에 반영: 체력, 옥구슬 · 오색천 · 엽전, 보상 만들기.</summary>
+        /// <summary>끝난 전투를 판에 반영: 체력, 엽전 · 오색천 · 영력 기록, 보상 만들기.</summary>
         public string FinishBattle(BattleCore battle)
         {
             if (Phase != RunPhase.Battle) return L.T("전투 중이 아님");
@@ -201,21 +202,21 @@ namespace Mudang.Core.Run
             }
 
             var grade = battle.Grade;
-            var (jade, cloth, coins) = Db.BattleRewards.TryGetValue(grade, out var v) ? v : (0, 0, 0);
-            Coins += coins;
+            var (coins, cloth) = Db.BattleRewards.TryGetValue(grade, out var v) ? v : (0, 0);
+            Record.BattleWon(this, battle, Current.Type);
 
             if (Current.Type == NodeType.Boss)
             {
-                Coins += Db.Setting("엽전_클리어", 100);
+                Record.ChapterCleared(this);
                 Phase = RunPhase.Won;
                 Log.Add(L.T("보스 처치 — 판 클리어!"));
                 return null;
             }
 
-            int stolen = Math.Min(Jade + jade, battle.JadeStolen);
-            Jade += jade - stolen;
+            int stolen = Math.Min(Coins + coins, battle.CoinsStolen);
+            Coins += coins - stolen;
             Cloth += cloth;
-            Reward = new BattleReward { Grade = grade, Jade = jade, Cloth = cloth, Coins = coins, JadeStolen = stolen };
+            Reward = new BattleReward { Grade = grade, Coins = coins, Cloth = cloth, CoinsStolen = stolen };
             bool elite = Current.Type == NodeType.Elite;
             // 보상 종류는 전투마다 한 번: 카드면 모두 카드, 장비면 모두 장비 (2026-12-16 정지원).
             // 장비를 못 받는 캐릭터가 있으면 모두 카드.
@@ -227,7 +228,7 @@ namespace Mudang.Core.Run
                 Reward.Options.Add(o);
                 Reward.Done.Add(false);
             }
-            Log.Add(L.F("승리: 성적 {0}, 옥구슬 +{1}", grade, jade) + (stolen > 0 ? L.F(" (도둑맞음 -{0})", stolen) : "") + L.F(", 오색천 +{0}, 엽전 +{1}", cloth, coins));
+            Log.Add(L.F("승리: 성적 {0}, 엽전 +{1}", grade, coins) + (stolen > 0 ? L.F(" (도둑맞음 -{0})", stolen) : "") + L.F(", 오색천 +{0}", cloth));
             Phase = RunPhase.Reward;
             return null;
         }

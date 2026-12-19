@@ -164,10 +164,10 @@ namespace Mudang.Tests
         {
             var db = Db();
             var b = New(db, "yagwanggwi");
-            b.EnemyBrain = e => new EnemyIntent(e.StolenJade == 0 ? Action(db, "yagwanggwi", "신발 훔치기") : Action(db, "yagwanggwi", "달아나기"));
+            b.EnemyBrain = e => new EnemyIntent(e.StolenCoins == 0 ? Action(db, "yagwanggwi", "신발 훔치기") : Action(db, "yagwanggwi", "달아나기"));
             b.Start();
             Pass(b, () => b.Enemies[0].Fled);
-            Assert.AreEqual(15, b.JadeStolen);
+            Assert.AreEqual(15, b.CoinsStolen);
             Assert.AreEqual(BattleState.Won, b.State, "도망치면 남은 적이 없어서 승리");
         }
 

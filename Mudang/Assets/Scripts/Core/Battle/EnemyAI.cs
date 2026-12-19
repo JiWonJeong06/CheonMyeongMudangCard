@@ -78,7 +78,7 @@ namespace Mudang.Core.Battle
                 {
                     case "summon": if (Enemies.Count(x => x.Alive) >= MaxEnemies || SummonPool().Count == 0) return false; break;
                     case "revive_ally": if (!Enemies.Any(x => x != e && x.Downed && !x.Fled)) return false; break;
-                    case "flee": if (e.StolenJade <= 0) return false; break;
+                    case "flee": if (e.StolenCoins <= 0) return false; break;
                     case "mimic": return false;
                 }
             }
@@ -271,14 +271,14 @@ namespace Mudang.Core.Battle
                     }
                     break;
                 case "steal_gold":
-                    e.StolenJade += V(0);
-                    Log.Add(L.F("  {0}: 옥구슬 {1}을 훔침 (모두 {2})", e.Name, V(0), e.StolenJade));
+                    e.StolenCoins += V(0);
+                    Log.Add(L.F("  {0}: 엽전 {1}을 훔침 (모두 {2})", e.Name, V(0), e.StolenCoins));
                     break;
                 case "flee":
                     e.Fled = true;
                     e.Downed = true;
-                    JadeStolen += e.StolenJade;
-                    Log.Add(L.F("  {0}: 옥구슬 {1}을 들고 도망침", e.Name, e.StolenJade));
+                    CoinsStolen += e.StolenCoins;
+                    Log.Add(L.F("  {0}: 엽전 {1}을 들고 도망침", e.Name, e.StolenCoins));
                     break;
                 case "block_self": e.Block += V(0); Log.Add(L.F("  {0}: 방어도 +{1}", e.Name, V(0))); break;
                 case "shield_self": GainShield(e, V(0)); Log.Add(L.F("  {0}: 보호막 +{1}", e.Name, V(0))); break;

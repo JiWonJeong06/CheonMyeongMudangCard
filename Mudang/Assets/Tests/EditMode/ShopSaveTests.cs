@@ -31,7 +31,7 @@ namespace Mudang.Tests
                 if (shop == null) continue;
                 run.Choose(run.Map.OnFloor(1).First(n => n.Next.Contains(shop.Id)).Id);
                 typeof(RunState).GetProperty("Phase").SetValue(run, RunPhase.ChooseNode);
-                run.Jade = 1000; run.Cloth = 1000;
+                run.Coins = 1000; run.Cloth = 1000;
                 Assert.IsNull(run.Choose(shop.Id));
                 return run;
             }
@@ -56,7 +56,7 @@ namespace Mudang.Tests
             int deck = m.Deck.Count;
             Assert.IsNull(run.BuyCard(0));
             Assert.AreEqual(deck + 1, m.Deck.Count);
-            Assert.AreEqual(1000 - item.Price, run.Jade);
+            Assert.AreEqual(1000 - item.Price, run.Coins);
             Assert.IsNotNull(run.BuyCard(0), "같은 물건 두 번");
 
             var tank = run.Party[0];
@@ -125,24 +125,48 @@ namespace Mudang.Tests
         }
 
         [Test]
-        public void 엽전_한_판에_한_번_해금은_엽전으로()
+        public void 영력_한_판에_한_번_내가_조종한_캐릭터만()
         {
             var db = Db();
             var meta = new MetaData();
             Assert.IsTrue(meta.IsUnlocked(db, "ha_young"), "기본 캐릭터");
             Assert.IsFalse(meta.IsUnlocked(db, "im_hoon"));
-            Assert.IsTrue(meta.Award(7, 250));
-            Assert.IsFalse(meta.Award(7, 250), "같은 판 두 번");
-            Assert.AreEqual(250, meta.Coins);
-            Assert.IsNotNull(meta.Unlock(db, "im_hoon"), "엽전 모자람");
-            meta.Award(8, 1300); // 해금 1500 (2026-12-16)
-            Assert.IsNull(meta.Unlock(db, "im_hoon"));
-            Assert.IsTrue(meta.IsUnlocked(db, "im_hoon"));
-            Assert.AreEqual(50, meta.Coins);
-            Assert.IsNotNull(meta.Unlock(db, "sodam"), "엽전 모자람");
-            var bad = MetaData.Clean(new MetaData { Coins = -5, Unlocked = { "없는", "lee_ara" } }, db);
-            Assert.AreEqual(0, bad.Coins);
+            var rec = new RunRecord { Heroes = { "park_gyuhyuk", "ha_young" }, Score = { 120, 80 }, Downed = { false, true }, Normals = 3, Elites = 1 };
+            var kinds = new[] { AttackKind.Magic, AttackKind.Physical };
+            var r = meta.ApplyRun(db, 7, rec, kinds, i => i == 0);
+            Assert.IsNotNull(r);
+            Assert.AreEqual(120, r.Value.score);
+            Assert.IsNull(meta.ApplyRun(db, 7, rec, kinds, i => true), "같은 판 두 번");
+            Assert.AreEqual(120, meta.Score("park_gyuhyuk"));
+            Assert.AreEqual(0, meta.Score("ha_young"), "남이 조종한 캐릭터");
+            Assert.AreEqual(3, meta.Normals);
+            Assert.AreEqual(1, meta.Elites);
+            var bad = MetaData.Clean(new MetaData { Normals = -5, Unlocked = { "없는", "lee_ara" } }, db);
+            Assert.AreEqual(0, bad.Normals);
             CollectionAssert.AreEqual(new[] { "lee_ara" }, bad.Unlocked);
+        }
+
+        [Test]
+        public void 해금_퀘스트_안쓰러지고_1장_클리어와_누적()
+        {
+            var db = Db();
+            var meta = new MetaData();
+            var kinds = new[] { AttackKind.Magic };
+            var downed = new RunRecord { Heroes = { "park_gyuhyuk" }, Score = { 0 }, Downed = { true }, ClearedChapter = 1, AllS = false };
+            meta.ApplyRun(db, 1, downed, kinds, i => true);
+            Assert.IsFalse(meta.IsUnlocked(db, "shin_jihyun"), "쓰러짐");
+            var clean = new RunRecord { Heroes = { "park_gyuhyuk" }, Score = { 0 }, Downed = { false }, ClearedChapter = 1, AllS = false };
+            var r = meta.ApplyRun(db, 2, clean, kinds, i => true);
+            Assert.IsTrue(meta.IsUnlocked(db, "shin_jihyun"));
+            CollectionAssert.Contains(r.Value.unlocked, "shin_jihyun");
+            Assert.AreEqual(100, meta.Score("park_gyuhyuk"), "1장 첫 클리어 +100");
+            meta.ApplyRun(db, 3, clean, kinds, i => true);
+            Assert.AreEqual(100, meta.Score("park_gyuhyuk"), "첫 클리어는 한 번");
+            Assert.AreEqual((0, 15), meta.QuestProgress(db, "choi_hwanjo"));
+            meta.ApplyRun(db, 4, new RunRecord { Heroes = { "park_gyuhyuk" }, Score = { 0 }, Downed = { false }, Elites = 15 }, kinds, i => true);
+            Assert.IsTrue(meta.IsUnlocked(db, "choi_hwanjo"), "엘리트 누적 15");
+            meta.ApplyRun(db, 5, new RunRecord { Heroes = { "park_gyuhyuk" }, Score = { 0 }, Downed = { false }, ClearedChapter = 1, AllS = true }, kinds, i => true);
+            Assert.IsTrue(meta.IsUnlocked(db, "sim_yeore"), "1장 모두 S");
         }
 
         [Test]
@@ -150,12 +174,12 @@ namespace Mudang.Tests
         {
             var db = Db();
             var run = AtShop(db, NodeType.CardShop);
-            run.UpgradeCard(0, run.Party[0].Deck.IndexOf("tk2"), "A");
             run.LeaveShop();
             var json = JsonUtility.ToJson(run.ToSave());
             var back = RunState.FromSave(db, JsonUtility.FromJson<RunSaveData>(json), out var err);
             Assert.IsNull(err);
-            Assert.AreEqual(run.Jade, back.Jade);
+            Assert.AreEqual(run.Coins, back.Coins);
+            CollectionAssert.AreEqual(run.Record.Score, back.Record.Score);
             Assert.AreEqual(run.Current.Id, back.Current.Id);
             CollectionAssert.AreEqual(run.Party[0].Deck, back.Party[0].Deck);
             CollectionAssert.AreEqual(run.Choices().Select(n => n.Id), back.Choices().Select(n => n.Id));

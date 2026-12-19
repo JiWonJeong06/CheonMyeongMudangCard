@@ -219,7 +219,7 @@ namespace Mudang.UI.Battle
                 infoText.text = Texts.Tr(Core.Data.Korean.Name(e.Disguise != null ? e.Disguise.Role : e.Def.Class)) + " · "
                                 + (e.Row == Core.Data.EnemyRow.Front ? Texts.T("unit.10") : Texts.T("unit.11"))
                                 + (e.Disguise != null ? Texts.T("unit.12", e.Disguise.Name) : "")
-                                + (e.StolenJade > 0 ? Texts.T("unit.13", e.StolenJade) : "")
+                                + (e.StolenCoins > 0 ? Texts.T("unit.13", e.StolenCoins) : "")
                                 + (e.Phase == 2 ? Texts.T("unit.14") : "")
                                 // 심판: 낼 카드를 앞에서부터 중첩 수만큼 보여 줌 (2026-12-19)
                                 + (e.Has(Core.Data.Fx.Judge) && e.Planned.Count > 0

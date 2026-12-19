@@ -221,7 +221,7 @@ namespace Mudang.UI.Title
             var id = order[index].Id;
             previewCharacter = id;
             messageText.text = "";
-            if (!MetaStore.IsUnlocked(id)) ShowMessage(Texts.T("lobby.locked", order[index].Name, order[index].Price, MetaStore.Coins));
+            if (!MetaStore.IsUnlocked(id)) ShowMessage(Texts.T("lobby.locked", order[index].Name, CodexScreen.QuestText(id)));
             else if (selectedSlot < 0) ShowMessage(Array.IndexOf(lobby.State.Owner, lobby.LocalPlayer) >= 0 ? Texts.T("lobby.select_first") : Texts.T("lobby.sit_first"));
             else if (lobby.State.Owner[selectedSlot] == lobby.LocalPlayer) lobby.Pick(selectedSlot, id);
             else ShowMessage(Texts.T("lobby.07"));
@@ -294,7 +294,7 @@ namespace Mudang.UI.Title
                 var c = db.Characters[order[i].Id];
                 int inSlot = Array.IndexOf(s.Character, c.Id);
                 if (MetaStore.IsUnlocked(c.Id)) card.Show(c);
-                else card.ShowLocked(c, order[i].Price);
+                else card.ShowLocked(c);
                 card.SetGlow(inSlot >= 0, inSlot == selectedSlot ? selectedColor : inPartyColor);
             }
             for (int i = 0; i < tabButtons.Length; i++)

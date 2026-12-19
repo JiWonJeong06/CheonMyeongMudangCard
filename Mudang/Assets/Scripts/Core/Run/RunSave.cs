@@ -14,7 +14,8 @@ namespace Mudang.Core.Run
         public int Version = RunState.SaveVersion;
         public string Game = "mudang";
         public int NextSeed;
-        public int Jade, Cloth, Coins, RunId;
+        public int Coins, Cloth, RunId;
+        public RunRecord Record = new RunRecord();
         public int CurrentNode = -1;
         public List<int> Visited = new List<int>();
         public List<string> UsedElites = new List<string>();
@@ -48,7 +49,7 @@ namespace Mudang.Core.Run
     /// </summary>
     public sealed partial class RunState
     {
-        public const int SaveVersion = 2; // 2: 돈 → 옥구슬 · 오색천 · 엽전, 장비 강화
+        public const int SaveVersion = 3; // 2: 돈 → 옥구슬 · 오색천 · 엽전, 장비 강화 / 3: 옥구슬 → 엽전, 영력 기록, 카드 390장
 
         public bool CanSave => Phase == RunPhase.ChooseNode;
 
@@ -60,7 +61,7 @@ namespace Mudang.Core.Run
             Rng = new Rng(seed);
             var d = new RunSaveData
             {
-                NextSeed = seed, Jade = Jade, Cloth = Cloth, Coins = Coins, RunId = RunId,
+                NextSeed = seed, Coins = Coins, Cloth = Cloth, RunId = RunId, Record = Record.Copy(),
                 CurrentNode = Current?.Id ?? -1, Visited = Visited.ToList(),
                 UsedElites = usedElites.ToList(), LastEncounter = lastEncounter ?? "", Floors = Map.Floors,
             };
@@ -89,7 +90,7 @@ namespace Mudang.Core.Run
                 n.Next.AddRange(s.Next);
                 map.Nodes.Add(n);
             }
-            var run = new RunState(db, new Rng(d.NextSeed), map) { Jade = d.Jade, Cloth = d.Cloth, Coins = d.Coins, RunId = d.RunId };
+            var run = new RunState(db, new Rng(d.NextSeed), map) { Coins = d.Coins, Cloth = d.Cloth, RunId = d.RunId, Record = d.Record?.Copy() ?? new RunRecord() };
             foreach (var s in d.Party)
             {
                 var m = new PartyMember { Def = db.Characters[s.CharacterId], Slot = s.Slot };
@@ -100,6 +101,7 @@ namespace Mudang.Core.Run
                 m.Hp = Math.Min(s.Hp, m.MaxHp);
                 run.Party.Add(m);
             }
+            run.Record.Fit(run);
             run.Visited.AddRange(d.Visited);
             run.Current = d.CurrentNode >= 0 ? map.Get(d.CurrentNode) : null;
             run.usedElites = new HashSet<string>(d.UsedElites);
@@ -114,7 +116,7 @@ namespace Mudang.Core.Run
             if (d == null) return L.T("빈 파일");
             if (d.Game != "mudang") return L.T("이 게임의 저장 파일이 아님");
             if (d.Version != SaveVersion) return L.F("저장 형식이 다름 (파일 {0}, 게임 {1})", d.Version, SaveVersion);
-            if (d.Jade < 0 || d.Cloth < 0 || d.Coins < 0) return L.T("옥구슬 · 오색천 · 엽전이 음수");
+            if (d.Coins < 0 || d.Cloth < 0) return L.T("엽전 · 오색천이 음수");
             if (d.Floors < 1 || d.Floors > 50) return L.T("층 수가 이상함");
             if (d.Nodes == null || d.Nodes.Count < 3 || d.Nodes.Count > 500) return L.T("지도가 이상함");
             for (int i = 0; i < d.Nodes.Count; i++)

@@ -40,7 +40,7 @@ namespace Mudang.Core.Data
             return n == null ? 0 : n.Value(s.Get(key));
         }
 
-        /// <summary>다음 단계 엽전 (최대면 null, 가격이 비어 있어도 null).</summary>
+        /// <summary>다음 단계에 드는 영력 포인트 (패시브 · 궁극기는 영력 포인트+). 최대면 null, 비어 있어도 null.</summary>
         public int? ShinPrice(string key, int currentLevel)
         {
             var n = ShinNodes.Find(x => x.Key == key);
@@ -86,8 +86,8 @@ namespace Mudang.Core.Data
         public readonly List<HeroInfo> HeroInfos = new List<HeroInfo>();
         public readonly List<EncounterDef> Encounters = new List<EncounterDef>();
 
-        /// <summary>성적(S · A · B · C) → (옥구슬, 오색천, 엽전).</summary>
-        public readonly Dictionary<string, (int jade, int cloth, int coins)> BattleRewards = new Dictionary<string, (int, int, int)>();
+        /// <summary>성적(S · A · B · C) → (엽전, 오색천).</summary>
+        public readonly Dictionary<string, (int coins, int cloth)> BattleRewards = new Dictionary<string, (int, int)>();
 
         /// <summary>run_settings.csv: 항목 → 값 (지도 · 보상 「임시」 수치).</summary>
         public readonly Dictionary<string, string> Settings = new Dictionary<string, string>();

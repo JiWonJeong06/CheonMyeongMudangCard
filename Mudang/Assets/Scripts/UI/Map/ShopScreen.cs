@@ -12,7 +12,7 @@ namespace Mudang.UI.Map
     /// <summary>
     /// 카드 상점 · 장비 상점 화면 (지도 씬 안의 덮개).
     /// 2026-12-16 정지원: 오른쪽에 상점 주인(카드 = 할머니, 장비 = 아저씨), 왼쪽은 탭 [사기] [팔기 · 강화].
-    /// 멀티: 각자 자기 캐릭터 것만 사고팔기 · 강화 (공용 옥구슬 · 오색천은 먼저 쓰는 사람이), 나가기는 투표.
+    /// 멀티: 각자 자기 캐릭터 것만 사고팔기 · 강화 (공용 엽전 · 오색천은 먼저 쓰는 사람이), 나가기는 투표.
     /// </summary>
     public class ShopScreen : MonoBehaviour
     {
@@ -77,7 +77,7 @@ namespace Mudang.UI.Map
 
         void Refresh()
         {
-            moneyText.text = Texts.T("map.04", run.Jade, run.Cloth, run.Coins);
+            moneyText.text = Texts.T("map.04", run.Coins, run.Cloth);
             var votes = RunSession.Coop.LeaveVotes;
             leaveLabel.text = RunSession.IsMulti
                 ? (votes.Contains(RunSession.LocalPlayer) ? Texts.T("shop.03") : Texts.T("shop.04")) + RunSession.CountText(votes)

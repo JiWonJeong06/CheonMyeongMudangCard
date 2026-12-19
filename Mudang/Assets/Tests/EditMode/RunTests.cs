@@ -93,7 +93,7 @@ namespace Mudang.Tests
         }
 
         [Test]
-        public void 전투에서_이기면_성적만큼_옥구슬_오색천_엽전_보상3개()
+        public void 전투에서_이기면_성적만큼_엽전_오색천_영력_보상3개()
         {
             var db = Db();
             var run = new RunState(db, Party, 3);
@@ -106,9 +106,10 @@ namespace Mudang.Tests
             Assert.IsNull(run.FinishBattle(b));
             Assert.AreEqual(RunPhase.Reward, run.Phase);
             Assert.AreEqual("S", run.Reward.Grade);
-            Assert.AreEqual(db.BattleRewards["S"].jade, run.Jade); // 수치는 battle_rewards.csv
+            Assert.AreEqual(db.BattleRewards["S"].coins, run.Coins); // 수치는 battle_rewards.csv
             Assert.AreEqual(db.BattleRewards["S"].cloth, run.Cloth);
-            Assert.AreEqual(db.BattleRewards["S"].coins, run.Coins);
+            Assert.AreEqual(RunRecord.NormalScore + RunRecord.GradeSBonus, run.Record.Score[0], "영력: 일반 10 + S 10");
+            Assert.AreEqual(1, run.Record.Normals);
             Assert.IsTrue(run.Reward.Options.All(o => o.Count == 3));
 
             int deck0 = run.Party[0].Deck.Count;

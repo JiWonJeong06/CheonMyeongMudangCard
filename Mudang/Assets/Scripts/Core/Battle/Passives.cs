@@ -13,6 +13,8 @@ namespace Mudang.Core.Battle
     {
         /// <summary>수호 캐릭터가 방어도로 막은 피해 합계 (해금 퀘스트: 백진만).</summary>
         public int GuardianBlocked { get; private set; }
+        /// <summary>이번 전투에서 한 번이라도 쓰러진 아군 캐릭터 (영력 「안 쓰러지고 장 클리어」).</summary>
+        public readonly HashSet<string> EverDowned = new HashSet<string>();
 
         static bool Is(AllyUnit a, string id) => a != null && a.Def.Id == id && a.Passive != null && !a.IsSummon;
         AllyUnit Holder(string id) => Allies.FirstOrDefault(a => Is(a, id) && a.Alive);
@@ -219,6 +221,7 @@ namespace Mudang.Core.Battle
         /// <summary>누가 쓰러졌을 때: 명부 (소담희 전용 효과).</summary>
         void OnUnitDowned(Unit u)
         {
+            if (u is AllyUnit downed && !downed.IsSummon) EverDowned.Add(downed.Def.Id);
             if (!u.IsAlly && u.Has(Fx.Ledger))
             {
                 int v = u.Get(Fx.Ledger);

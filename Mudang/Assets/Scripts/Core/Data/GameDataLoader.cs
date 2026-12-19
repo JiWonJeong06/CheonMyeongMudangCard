@@ -71,7 +71,8 @@ namespace Mudang.Core.Data
                 var price = row["해금"].Trim();
                 if (price == "기본") c.Price = 0;
                 else if (price == "준비 중") c.Price = -1;
-                else if (!int.TryParse(price, out c.Price) || c.Price <= 0) r.Errors.Add($"{at}: 해금은 기본 / 준비 중 / 엽전 값(1 이상)");
+                else if (price == "퀘스트") c.Price = 1;
+                else r.Errors.Add($"{at}: 해금은 기본 / 퀘스트 / 준비 중");
                 if (db.Characters.TryGetValue(c.Id, out var def))
                 {
                     if (c.Upcoming) r.Errors.Add($"{at}: 이미 있는 캐릭터는 준비 중일 수 없음");
@@ -97,7 +98,7 @@ namespace Mudang.Core.Data
                 int level = Int(row, "단계", at, r);
                 if (level != n.Values.Count + 1) { r.Errors.Add($"{at}: 단계는 1부터 차례로"); continue; }
                 n.Values.Add(key == "passive" || key == "ult" ? 0 : Int(row, "값", at, r));
-                n.Prices.Add(OptionalInt(row, "엽전", at, r));
+                n.Prices.Add(OptionalInt(row, "포인트", at, r));
             }
         }
 
@@ -374,7 +375,7 @@ namespace Mudang.Core.Data
             foreach (var row in Csv.ParseWithHeader(text))
             {
                 var at = $"battle_rewards.csv {row.LineNumber}번째 줄";
-                r.Database.BattleRewards[row["성적"]] = (Int(row, "옥구슬", at, r), Int(row, "오색천", at, r), Int(row, "엽전", at, r));
+                r.Database.BattleRewards[row["성적"]] = (Int(row, "엽전", at, r), Int(row, "오색천", at, r));
             }
             foreach (var g in new[] { "S", "A", "B", "C" })
                 if (!r.Database.BattleRewards.ContainsKey(g)) r.Errors.Add($"battle_rewards.csv: 성적 {g} 줄이 없음");

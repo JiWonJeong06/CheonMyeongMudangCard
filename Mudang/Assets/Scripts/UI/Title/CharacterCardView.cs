@@ -63,11 +63,11 @@ namespace Mudang.UI.Title
         }
 
         /// <summary>잠긴 캐릭터 (2026-12-14 정지원): 그림을 어둡게, 가운데 「잠김 · 엽전 값」.</summary>
-        public void ShowLocked(CharacterDef d, int price)
+        public void ShowLocked(CharacterDef d)
         {
             Show(d);
             art.color = new Color(0.3f, 0.3f, 0.34f);
-            markText.text = Texts.T("card.locked", price);
+            markText.text = Texts.T("card.locked");
             Lock(true);
         }
 

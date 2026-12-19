@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Linq;
 using Mudang.Core.Data;
+using Mudang.Core.Run;
 using Mudang.Data;
 using Mudang.Run;
 using TMPro;
@@ -11,8 +12,8 @@ namespace Mudang.UI.Title
 {
     /// <summary>
     /// 명부 (2026-12-14 정지원): 타이틀에서 연다. 왼쪽 = 탭(직업군별: 전체 · 수호 · 공격 · 지원 / 소속별: 천명 · 인명 · 지명 · 호연파) + 캐릭터 카드(대기실과 같은 순서, 이름 미정 「???」 포함),
-    /// 가운데 = [소개 · 기술 · 신내림] 쪽 (2026-12-16): 소개 글 / 패시브 · 궁극기 단계별 설명 / 신내림 8칸 (엽전으로 한 단계씩, shinnaerim.csv),
-    /// 오른쪽 = 큰 일러스트. 잠긴 캐릭터는 [해금 — 엽전 N]으로 연다 (이 PC의 엽전, character_info.csv 값).
+    /// 가운데 = [소개 · 기술 · 영력] 쪽 (2026-12-16): 소개 글 / 패시브 · 궁극기 단계별 설명 / 영력 8칸 (스탯은 영력 포인트, 패시브 · 궁극기는 영력 포인트+, shinnaerim.csv),
+    /// 오른쪽 = 큰 일러스트. 잠긴 캐릭터는 해금 퀘스트와 진행도를 보여 준다 (2026-12-19). 해금한 캐릭터는 [포인트 초기화] (무료).
     /// </summary>
     public class CodexScreen : MonoBehaviour
     {
@@ -114,12 +115,13 @@ namespace Mudang.UI.Title
             Refresh();
         }
 
+        /// <summary>해금한 캐릭터: 포인트 초기화 (무료).</summary>
         void OnUnlock()
         {
             var info = Find(selected);
-            if (info == null) return;
-            var error = MetaStore.Unlock(info.Id);
-            messageText.text = error ?? Texts.T("codex.unlocked_msg", info.Name);
+            if (info == null || !MetaStore.IsUnlocked(info.Id)) return;
+            MetaStore.ResetPoints(info.Id);
+            messageText.text = Texts.T("codex.reset_msg", info.Name);
             Refresh();
         }
 
@@ -189,8 +191,10 @@ namespace Mudang.UI.Title
             if (page == 1 && skillText != null) skillText.text = SkillPage(info, shin);
             if (page != 2) return;
 
-            sinnaerimTitle.text = Texts.T("codex.sinnaerim");
-            sinnaerimNote.text = info.Upcoming ? Texts.T("codex.sin_upcoming") : unlocked ? Texts.T("codex.sin_note") : Texts.T("codex.sin_locked");
+            var left = MetaStore.Data.Free(GameData.Db, info.Id);
+            int lvNow = MetaStore.Data.Level(info.Id);
+            sinnaerimTitle.text = unlocked ? Texts.T("codex.sinnaerim_points", left.points, lvNow, left.plus, MetaData.PlusOf(lvNow)) : Texts.T("codex.sinnaerim");
+            sinnaerimNote.text = info.Upcoming ? Texts.T("codex.sin_upcoming") : unlocked ? Texts.T("codex.sin_note") : QuestText(info.Id);
             var db = GameData.Db;
             for (int i = 0; i < shinTexts.Length && i < ShinLevels.Keys.Length; i++)
             {
@@ -200,13 +204,15 @@ namespace Mudang.UI.Title
                 string next = lv < max ? ShinValueText(key, lv + 1) : Texts.T("codex.shin.max");
                 shinTexts[i].text = Texts.T("codex.shin.row", ShinName(key, info.Id), lv, max, ShinValueText(key, lv), next);
                 var price = db.ShinPrice(key, lv);
-                bool can = unlocked && price != null && MetaStore.Coins >= price.Value;
+                var free = MetaStore.Data.Free(db, info.Id);
+                bool plus = key == "passive" || key == "ult";
+                bool can = unlocked && price != null && (plus ? free.plus : free.points) >= price.Value;
                 shinButtons[i].interactable = can;
                 shinButtons[i].image.color = can ? tabOn : new Color(tabOff.r, tabOff.g, tabOff.b, 0.55f); // 못 올리면 흐리게
                 shinButtonLabels[i].text = info.Upcoming ? "—"
                                          : lv >= max ? Texts.T("codex.shin.max")
                                          : price == null ? Texts.T("codex.shin.no_price")
-                                         : Texts.T("codex.shin.buy", price.Value);
+                                         : Texts.T(plus ? "codex.shin.buy_plus" : "codex.shin.buy", price.Value);
             }
         }
 
@@ -220,7 +226,7 @@ namespace Mudang.UI.Title
             if (selected == null || Array.FindIndex(order, c => c.Id == selected) < 0) selected = order.Length > 0 ? order[0].Id : null;
 
             titleText.text = Texts.T("codex.title");
-            coinsText.text = Texts.T("codex.coins", MetaStore.Coins);
+
             if (ownedButton != null)
             {
                 ownedButton.image.color = ownedOnly ? tabOn : tabOff;
@@ -242,19 +248,21 @@ namespace Mudang.UI.Title
                 var c = order[i];
                 if (c.Upcoming) cards[i].ShowUnknown(c.Role, c.Name, c.Id);
                 else if (MetaStore.IsUnlocked(c.Id)) cards[i].Show(db.Characters[c.Id]);
-                else cards[i].ShowLocked(db.Characters[c.Id], c.Price);
+                else cards[i].ShowLocked(db.Characters[c.Id]);
                 cards[i].SetGlow(c.Id == selected, selectedColor);
             }
 
             var info = Find(selected);
             if (info == null) return;
             bool unlocked = !info.Upcoming && MetaStore.IsUnlocked(info.Id);
+            coinsText.text = SpiritText(info, unlocked);
             nameText.text = Texts.T("codex.name", info.Name, Texts.Tr(Korean.Name(info.Role)) + (info.Kind.HasValue ? " · " + Texts.Tr(Korean.Name(info.Kind.Value)) : "") + " · " + Texts.Tr(info.Group));
             var lines = string.IsNullOrEmpty(info.Profile) ? $"<b>{info.Title}</b>" : Texts.T("codex.info", info.Title, info.Profile);
             if (!string.IsNullOrEmpty(info.Quote)) lines += "\n\n" + Texts.T("codex.quote", info.Quote);
             lines += "\n\n" + info.Story;
             var play = db.Characters.TryGetValue(info.Id, out var def) ? def.Description : info.Play;
             if (!string.IsNullOrEmpty(play)) lines += "\n\n" + Texts.T("codex.play", play);
+            if (!info.Upcoming && !MetaStore.IsUnlocked(info.Id)) lines = $"<color=#B03030><b>{QuestText(info.Id)}</b></color>\n\n" + lines;
             infoText.text = lines;
 
             RefreshPages(info, unlocked);
@@ -275,10 +283,26 @@ namespace Mudang.UI.Title
             }
             illustrationMark.text = art == null ? "?" : "";
 
-            unlockButton.interactable = !info.Upcoming && !unlocked;
+            unlockButton.interactable = unlocked;
             unlockLabel.text = info.Upcoming ? Texts.T("codex.upcoming")
-                             : unlocked ? Texts.T("codex.unlocked")
-                             : Texts.T("codex.unlock", info.Price);
+                             : unlocked ? Texts.T("codex.reset")
+                             : Texts.T("codex.locked_progress", MetaStore.Data.QuestProgress(GameData.Db, info.Id).have, MetaStore.Data.QuestProgress(GameData.Db, info.Id).need);
+        }
+
+        /// <summary>위 칸: 영력 레벨 · 다음 레벨까지 점수 (잠긴 캐릭터는 비움).</summary>
+        static string SpiritText(HeroInfo info, bool unlocked)
+        {
+            if (info.Upcoming || !unlocked) return "";
+            int score = MetaStore.Data.Score(info.Id), lv = MetaData.LevelOf(score);
+            var (have, need) = MetaData.LevelProgress(score);
+            return Texts.T("codex.spirit", lv, need == 0 ? Texts.T("codex.shin.max") : $"{have}/{need}");
+        }
+
+        /// <summary>해금 퀘스트 글 + 진행도.</summary>
+        public static string QuestText(string id)
+        {
+            var (have, need) = MetaStore.Data.QuestProgress(GameData.Db, id);
+            return Texts.T("quest." + id, have, need);
         }
     }
 }

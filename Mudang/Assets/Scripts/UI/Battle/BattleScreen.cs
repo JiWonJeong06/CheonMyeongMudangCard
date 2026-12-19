@@ -427,7 +427,7 @@ namespace Mudang.UI.Battle
             if (continueLabel != null && inRun)
                 continueLabel.text = (RunSession.IsMulti && coop.Ready.Contains(RunSession.LocalPlayer) ? Texts.T("battle.06") : Texts.T("battle.07")) + RunSession.CountText(coop.Ready);
             if (battle.State == BattleState.Won)
-                resultText.text = Texts.T("battle.08", battle.Round, battle.Grade) + (battle.JadeStolen > 0 ? Texts.T("battle.09", battle.JadeStolen) : "");
+                resultText.text = Texts.T("battle.08", battle.Round, battle.Grade) + (battle.CoinsStolen > 0 ? Texts.T("battle.09", battle.CoinsStolen) : "");
             else if (battle.State == BattleState.Lost) resultText.text = Texts.T("battle.10");
         }
 
