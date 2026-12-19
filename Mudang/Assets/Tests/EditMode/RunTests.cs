@@ -145,7 +145,7 @@ namespace Mudang.Tests
             b.Start();
             var a = b.Allies[0];
             Assert.AreEqual(65 + 20, a.MaxHp);
-            Assert.AreEqual(12 + 2, a.Speed);
+            Assert.AreEqual(13 + 2, a.Speed);
             Assert.AreEqual(db.Characters["ha_young"].Resist.Get(AttackRange.Melee, AttackKind.Magic) + 10, a.Resist.Get(AttackRange.Melee, AttackKind.Magic));
             Assert.AreEqual(3, a.AttackPower, "하영은 물리 → 공격력");
             Assert.AreEqual(3 + 1, a.Energy);
@@ -167,7 +167,7 @@ namespace Mudang.Tests
                 run.Party[0].Hp = 10;
                 Assert.IsNull(run.Choose(rest.Id));
                 Assert.IsNull(run.Rest());
-                Assert.AreEqual(10 + BattleCore.Percent(80, 30), run.Party[0].Hp);
+                Assert.AreEqual(10 + BattleCore.Percent(run.Party[0].MaxHp, 30), run.Party[0].Hp);
                 return;
             }
             Assert.Inconclusive("2층 휴식 칸이 있는 지도를 못 찾음");

@@ -442,8 +442,7 @@ namespace Mudang.Core.Data
         }
 
         static Resistances Resist(CsvRow row, string at, Result r) => new Resistances(
-            Int(row, "저항_근거리물리", at, r), Int(row, "저항_근거리마법", at, r),
-            Int(row, "저항_원거리물리", at, r), Int(row, "저항_원거리마법", at, r));
+            Int(row, "저항_물리", at, r), Int(row, "저항_마법", at, r));
 
         static void AddUnique<T>(Dictionary<string, T> dict, string id, T value, string at, Result r)
         {

@@ -388,7 +388,7 @@ N 피해. 대상이 엘리트 · 보스면 피해 2배 · 카드 1장 뽑기,Dea
 두정갑,Studded Armor,頭釘甲,equipment.이름
 최대 체력 +N · 전투 시작에 보호막 M,Max HP +N · Shield M at battle start,最大HP +N · 戦闘開始時、シールド M,equipment.효과문
 용포 조각,Royal Robe Scrap,竜袍の切れ端,equipment.이름
-최대 체력 +N · 저항 4종 +M%,Max HP +N · All 4 resistances +M%,最大HP +N · 耐性4種 +M%,equipment.효과문
+최대 체력 +N · 물리 · 마법 저항 +M%,Max HP +N · Physical · Magic resistance +M%,最大HP +N · 物理 · 魔法耐性 +M%,equipment.효과문
 엽전 꾸러미,Coin Bundle,葉銭の束,equipment.이름
 속도 +N,Speed +N,速度 +N,equipment.효과문
 복주머니,Lucky Pouch,福袋,equipment.이름
@@ -398,13 +398,13 @@ N 피해. 대상이 엘리트 · 보스면 피해 2배 · 카드 1장 뽑기,Dea
 여의주 구슬,Dragon Pearl,如意宝珠,equipment.이름
 첫 차례 에너지 +N · 카드 M장 더 뽑기,Energy +N on turn 1 · Draw M extra cards,最初のターン エネルギー +N · カードを M 枚追加で引く,equipment.효과문
 부엉이 부적,Owl Talisman,フクロウの護符,equipment.이름
-저항 4종 +N%,All 4 resistances +N%,耐性4種 +N%,equipment.효과문
+물리 · 마법 저항 +N%,Physical · Magic resistance +N%,物理 · 魔法耐性 +N%,equipment.효과문
 삼재 부적,Samjae Talisman,三災の護符,equipment.이름
 첫 차례 카드 N장 더 뽑기,Draw N extra cards on turn 1,最初のターン カードを N 枚追加で引く,equipment.효과문
 호랑이 부적,Tiger Talisman,虎の護符,equipment.이름
-전투 시작에 공격력 · 마법력 +N · 저항 4종 +M%,"At battle start, Attack · Magic power +N · All 4 resistances +M%",戦闘開始時、攻撃力 · 魔法力 +N · 耐性4種 +M%,equipment.효과문
+전투 시작에 공격력 · 마법력 +N · 물리 · 마법 저항 +M%,"At battle start, Attack · Magic power +N · Physical · Magic resistance +M%",戦闘開始時、攻撃力 · 魔法力 +N · 物理 · 魔法耐性 +M%,equipment.효과문
 산신 부적,Mountain Spirit Talisman,山神の護符,equipment.이름
-전투에서 이기면 체력 N 회복 · 저항 4종 +M%,Heal N HP after winning a battle · All 4 resistances +M%,戦闘に勝利すると HP を N 回復 · 耐性4種 +M%,equipment.효과문
+전투에서 이기면 체력 N 회복 · 물리 · 마법 저항 +M%,Heal N HP after winning a battle · Physical · Magic resistance +M%,戦闘に勝利すると HP を N 回復 · 物理 · 魔法耐性 +M%,equipment.효과문
 체력,HP,HP,shinnaerim.이름
 공격력/마법력,Attack/Magic power,攻撃力/魔法力,shinnaerim.이름
 속도,Speed,速度,shinnaerim.이름

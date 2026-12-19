@@ -277,7 +277,7 @@ namespace Mudang.Core.Battle
         static CharacterDef SnakeDef(int speed) => new CharacterDef
         {
             Id = "snake", Name = L.T("뱀"), Role = ClassRole.Attack, Kind = AttackKind.Magic, Range = AttackRange.Melee,
-            MaxHp = SnakeHp, Speed = speed, EnergyPerTurn = 0, EnergyMax = 0, HandSize = 0, Resist = new Resistances(0, 0, 0, 0),
+            MaxHp = SnakeHp, Speed = speed, EnergyPerTurn = 0, EnergyMax = 0, HandSize = 0, Resist = new Resistances(0, 0),
         };
 
         void SummonSnake(AllyUnit fallen, bool actNow)

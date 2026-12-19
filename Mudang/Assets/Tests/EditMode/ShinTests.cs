@@ -24,7 +24,7 @@ namespace Mudang.Tests
         {
             var def = db.Characters["park_gyuhyuk"];
             var setups = new List<AllySetup> { new AllySetup { CharacterId = def.Id, Slot = 0, Hp = 999, DeckCardIds = db.BuildStarterDeck(def.Id), Shin = shin } };
-            db.Enemies["dummy"] = new EnemyDef { Id = "dummy", Name = "허수아비", Tier = EnemyTier.Normal, MaxHp = 200, Speed = 1, Row = EnemyRow.Front, Resist = new Resistances(0, 0, 0, 0) };
+            db.Enemies["dummy"] = new EnemyDef { Id = "dummy", Name = "허수아비", Tier = EnemyTier.Normal, MaxHp = 200, Speed = 1, Row = EnemyRow.Front, Resist = new Resistances(0, 0) };
             var enemy = new List<string> { "dummy" }; // 느린 허수아비: 아군이 먼저 움직임
             var b = new Battle(db, setups, enemy, 7);
             b.Start();
@@ -77,7 +77,7 @@ namespace Mudang.Tests
             var a = b.Allies[0];
             Assert.AreEqual(plain.MaxHp + 10, a.MaxHp);
             Assert.AreEqual(plain.Speed + 1, a.Speed);
-            Assert.AreEqual(plain.Resist.MeleePhysical + 2, a.Resist.MeleePhysical);
+            Assert.AreEqual(plain.Resist.Physical + 2, a.Resist.Physical);
             Assert.AreEqual(1, a.PassiveLevel);
             Assert.AreEqual(2, a.UltLevel);
             int power = def.Kind == AttackKind.Magic ? a.SpellPower - plain.SpellPower : a.AttackPower - plain.AttackPower;

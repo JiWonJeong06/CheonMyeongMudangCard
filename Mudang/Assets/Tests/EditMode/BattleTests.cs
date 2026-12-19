@@ -26,11 +26,11 @@ namespace Mudang.Tests
         {
             var db = RealDb();
             // 시험용 적: 저항 0 / 저항 25%, 속도 1 (항상 마지막에 움직임)
-            db.Enemies["dummy"] = new EnemyDef { Id = "dummy", Name = "허수아비", Tier = EnemyTier.Normal, MaxHp = 200, Speed = 1, Row = EnemyRow.Front, Resist = new Resistances(0, 0, 0, 0) };
-            db.Enemies["dummy2"] = new EnemyDef { Id = "dummy2", Name = "허수아비2", Tier = EnemyTier.Normal, MaxHp = 200, Speed = 1, Row = EnemyRow.Back, Resist = new Resistances(0, 0, 0, 0) };
-            db.Enemies["tough"] = new EnemyDef { Id = "tough", Name = "단단이", Tier = EnemyTier.Elite, MaxHp = 200, Speed = 1, Row = EnemyRow.Front, Resist = new Resistances(25, 25, 25, 25) };
-            db.Enemies["weak"] = new EnemyDef { Id = "weak", Name = "약골", Tier = EnemyTier.Normal, MaxHp = 5, Speed = 1, Row = EnemyRow.Front, Resist = new Resistances(0, 0, 0, 0) };
-            db.Enemies["fast"] = new EnemyDef { Id = "fast", Name = "날쌘이", Tier = EnemyTier.Normal, MaxHp = 200, Speed = 50, Row = EnemyRow.Front, Resist = new Resistances(0, 0, 0, 0) };
+            db.Enemies["dummy"] = new EnemyDef { Id = "dummy", Name = "허수아비", Tier = EnemyTier.Normal, MaxHp = 200, Speed = 1, Row = EnemyRow.Front, Resist = new Resistances(0, 0) };
+            db.Enemies["dummy2"] = new EnemyDef { Id = "dummy2", Name = "허수아비2", Tier = EnemyTier.Normal, MaxHp = 200, Speed = 1, Row = EnemyRow.Back, Resist = new Resistances(0, 0) };
+            db.Enemies["tough"] = new EnemyDef { Id = "tough", Name = "단단이", Tier = EnemyTier.Elite, MaxHp = 200, Speed = 1, Row = EnemyRow.Front, Resist = new Resistances(25, 25) };
+            db.Enemies["weak"] = new EnemyDef { Id = "weak", Name = "약골", Tier = EnemyTier.Normal, MaxHp = 5, Speed = 1, Row = EnemyRow.Front, Resist = new Resistances(0, 0) };
+            db.Enemies["fast"] = new EnemyDef { Id = "fast", Name = "날쌘이", Tier = EnemyTier.Normal, MaxHp = 200, Speed = 50, Row = EnemyRow.Front, Resist = new Resistances(0, 0) };
             return db;
         }
 
@@ -105,7 +105,7 @@ namespace Mudang.Tests
         public void 행동순서_속도순_같으면_아군먼저()
         {
             var db = Db();
-            db.Enemies["same"] = new EnemyDef { Id = "same", Name = "같은속도", MaxHp = 50, Speed = 12, Row = EnemyRow.Front, Resist = new Resistances(0, 0, 0, 0) };
+            db.Enemies["same"] = new EnemyDef { Id = "same", Name = "같은속도", MaxHp = 50, Speed = 12, Row = EnemyRow.Front, Resist = new Resistances(0, 0) };
             // 하영 속도 12 (공격), 신지현 10 (수호), 심여레 8 (지원) — 2026-12-14 직업군 속도
             var b = New(db, new[] { Ally(db, "shin_jihyun", 0), Ally(db, "ha_young", 1), Ally(db, "sim_yeore", 2) }, new[] { "same" });
             b.Start();

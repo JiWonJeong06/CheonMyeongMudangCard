@@ -6,12 +6,12 @@ namespace Mudang.Core.Battle
 {
     /// <summary>
     /// 궁극기 게이지 (14_새_시스템_검토 · 16번 요약 4, 2026-12-16 정지원).
-    /// 카드 한 장마다 비용 + 2, 직업군 몫 +5 (수호 = 적에게 맞음 · 공격 = 적을 때림 · 지원 = 회복함), 콤보 성공 +2.
+    /// 2026-12-19 정지원 (18번): 모든 캐릭터 게이지 20. 카드 한 장마다 1 + 비용, 콤보 성공 +3. 직업군 몫은 없앰.
     /// 차면 궁극기 카드(비용 0 · 소멸)가 손패에 들어온다. 전투가 끝나면 0 (전투마다 새로 시작).
     /// </summary>
     public sealed partial class Battle
     {
-        public const int GaugePerCard = 2, GaugeRoleBonus = 5, GaugeCombo = 2;
+        public const int GaugePerCard = 1, GaugeCombo = 3;
 
         // 카드 하나를 처리하는 동안: 적을 때렸는지 · 회복했는지 (게이지 몫)
         bool resolvingCard, cardHit, cardHealed;
@@ -45,17 +45,6 @@ namespace Mudang.Core.Battle
         void NoteHitForGauge(Unit source, Unit target)
         {
             if (resolvingCard && source == CurrentActor && source.IsAlly && !target.IsAlly) cardHit = true;
-            if (!source.IsAlly && target is AllyUnit hit) enemyActionHits.Add(hit);
-        }
-
-        readonly System.Collections.Generic.HashSet<AllyUnit> enemyActionHits = new System.Collections.Generic.HashSet<AllyUnit>();
-
-        /// <summary>적 행동 하나가 끝나면: 맞은 수호 아군 +5 (행동 하나에 한 번).</summary>
-        void GaugeAfterEnemyAction()
-        {
-            foreach (var a in enemyActionHits)
-                if (a.Alive && a.RoleNow == ClassRole.Guardian) AddGauge(a, GaugeRoleBonus);
-            enemyActionHits.Clear();
         }
     }
 }

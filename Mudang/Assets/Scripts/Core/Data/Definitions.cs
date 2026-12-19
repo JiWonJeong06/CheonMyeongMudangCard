@@ -2,24 +2,20 @@
 
 namespace Mudang.Core.Data
 {
-    /// <summary>저항 4종 (% 감소).</summary>
+    /// <summary>저항 2종: 물리 · 마법 (% 감소). 2026-12-19 정지원 (15번): 근거리 · 원거리 구분 없앰.</summary>
     public readonly struct Resistances
     {
-        public readonly int MeleePhysical, MeleeMagic, RangedPhysical, RangedMagic;
+        public readonly int Physical, Magic;
 
-        public Resistances(int meleePhysical, int meleeMagic, int rangedPhysical, int rangedMagic)
-        {
-            MeleePhysical = meleePhysical; MeleeMagic = meleeMagic;
-            RangedPhysical = rangedPhysical; RangedMagic = rangedMagic;
-        }
+        public Resistances(int physical, int magic) { Physical = physical; Magic = magic; }
 
-        /// <summary>4종 모두 +n (장비).</summary>
-        public Resistances Plus(int n) => new Resistances(MeleePhysical + n, MeleeMagic + n, RangedPhysical + n, RangedMagic + n);
+        /// <summary>2종 모두 +n (장비 · 영력).</summary>
+        public Resistances Plus(int n) => new Resistances(Physical + n, Magic + n);
 
-        public int Get(AttackRange range, AttackKind kind) =>
-            range == AttackRange.Melee
-                ? (kind == AttackKind.Physical ? MeleePhysical : MeleeMagic)
-                : (kind == AttackKind.Physical ? RangedPhysical : RangedMagic);
+        public int Get(AttackKind kind) => kind == AttackKind.Physical ? Physical : Magic;
+
+        /// <summary>사거리는 저항에 영향 없음 (예전 호출 그대로 쓰게 둠).</summary>
+        public int Get(AttackRange range, AttackKind kind) => Get(kind);
     }
 
     public sealed class CharacterDef

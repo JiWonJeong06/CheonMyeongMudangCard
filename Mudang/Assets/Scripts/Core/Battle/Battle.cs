@@ -236,15 +236,9 @@ namespace Mudang.Core.Battle
             resolvingCard = false;
             comboPercent = 100;
 
-            // 궁극기 게이지: 카드 한 장마다 (비용 + 2), 직업군 몫 +5 (공격 = 적을 때림, 지원 = 회복함). 궁극기를 쓰면 0
+            // 궁극기 게이지: 카드 한 장마다 (1 + 비용), 콤보 성공 +3. 궁극기를 쓰면 0
             if (ult) ally.Gauge = 0;
-            else
-            {
-                int gain = cost + GaugePerCard + (combo != null ? GaugeCombo : 0);
-                if (ally.RoleNow == ClassRole.Attack && cardHit) gain += GaugeRoleBonus;
-                if (ally.RoleNow == ClassRole.Support && cardHealed) gain += GaugeRoleBonus;
-                AddGauge(ally, gain);
-            }
+            else AddGauge(ally, GaugePerCard + cost + (combo != null ? GaugeCombo : 0));
 
             if (isAttack)
             {

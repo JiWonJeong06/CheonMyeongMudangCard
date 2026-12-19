@@ -17,8 +17,8 @@ namespace Mudang.Tests
             var r = GameDataLoader.Load(name => File.ReadAllText(Path.Combine(dir, name + ".csv")));
             Assert.IsTrue(r.Ok, string.Join("\n", r.Errors));
             var db = r.Database;
-            db.Enemies["dummy"] = new EnemyDef { Id = "dummy", Name = "허수아비", Tier = EnemyTier.Normal, MaxHp = 200, Speed = 1, Row = EnemyRow.Front, Resist = new Resistances(0, 0, 0, 0) };
-            db.Enemies["tough"] = new EnemyDef { Id = "tough", Name = "단단이", Tier = EnemyTier.Normal, MaxHp = 200, Speed = 1, Row = EnemyRow.Front, Resist = new Resistances(25, 25, 25, 25) };
+            db.Enemies["dummy"] = new EnemyDef { Id = "dummy", Name = "허수아비", Tier = EnemyTier.Normal, MaxHp = 200, Speed = 1, Row = EnemyRow.Front, Resist = new Resistances(0, 0) };
+            db.Enemies["tough"] = new EnemyDef { Id = "tough", Name = "단단이", Tier = EnemyTier.Normal, MaxHp = 200, Speed = 1, Row = EnemyRow.Front, Resist = new Resistances(25, 25) };
             return db;
         }
 
@@ -161,9 +161,9 @@ namespace Mudang.Tests
             var a = Cur(b);
             b.ApplyFx(a, Fx.Reflect, 2);
             int hp = a.Hp;
-            b.EndTurn(a.UnitId);                 // 허수아비가 10 (신지현 근거리물리 저항 25% + 「월도의 저항」 12% → 6.3 → 6)
-            Assert.AreEqual(hp - 6, a.Hp);
-            Assert.AreEqual(200 - 3, b.Enemies[0].Hp);
+            b.EndTurn(a.UnitId);                 // 허수아비가 10 (신지현 물리 저항 20% + 「월도의 저항」 12% → 6.8 → 7)
+            Assert.AreEqual(hp - 7, a.Hp);
+            Assert.AreEqual(200 - 4, b.Enemies[0].Hp);
         }
 
         [Test]

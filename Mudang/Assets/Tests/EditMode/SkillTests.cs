@@ -17,8 +17,8 @@ namespace Mudang.Tests
             var r = GameDataLoader.Load(name => File.ReadAllText(Path.Combine(dir, name + ".csv")));
             Assert.IsTrue(r.Ok, string.Join("\n", r.Errors));
             var db = r.Database;
-            db.Enemies["dummy"] = new EnemyDef { Id = "dummy", Name = "허수아비", Tier = EnemyTier.Normal, MaxHp = 200, Speed = 1, Row = EnemyRow.Front, Resist = new Resistances(0, 0, 0, 0) };
-            db.Enemies["dummy2"] = new EnemyDef { Id = "dummy2", Name = "허수아비2", Tier = EnemyTier.Normal, MaxHp = 200, Speed = 1, Row = EnemyRow.Back, Resist = new Resistances(0, 0, 0, 0) };
+            db.Enemies["dummy"] = new EnemyDef { Id = "dummy", Name = "허수아비", Tier = EnemyTier.Normal, MaxHp = 200, Speed = 1, Row = EnemyRow.Front, Resist = new Resistances(0, 0) };
+            db.Enemies["dummy2"] = new EnemyDef { Id = "dummy2", Name = "허수아비2", Tier = EnemyTier.Normal, MaxHp = 200, Speed = 1, Row = EnemyRow.Back, Resist = new Resistances(0, 0) };
             return db;
         }
 
@@ -84,7 +84,7 @@ namespace Mudang.Tests
         public void 무작위_여러번_대상이_쓰러지면_남은_타격은_버림()
         {
             var db = Db();
-            db.Enemies["weak"] = new EnemyDef { Id = "weak", Name = "약한 허수아비", Tier = EnemyTier.Normal, MaxHp = 3, Speed = 1, Row = EnemyRow.Front, Resist = new Resistances(0, 0, 0, 0) };
+            db.Enemies["weak"] = new EnemyDef { Id = "weak", Name = "약한 허수아비", Tier = EnemyTier.Normal, MaxHp = 3, Speed = 1, Row = EnemyRow.Front, Resist = new Resistances(0, 0) };
             var b = New(db, new[] { "ha_young" }, new[] { "weak", "weak" });
             var c = Card(db, "t_rand_kill", CardType.Attack, CardTarget.Random, 1, "dmg:N:6", 2);
             Play(b, c);
@@ -95,7 +95,7 @@ namespace Mudang.Tests
         // ---------- 게이지 ----------
 
         [Test]
-        public void 게이지_카드는_비용더하기2_공격은_때리면_5더()
+        public void 게이지_카드는_1더하기비용_직업군_몫은_없음()
         {
             var db = Db();
             var hit = Card(db, "hit", CardType.Attack, CardTarget.Front, 1, "dmg:N", 3);
@@ -103,9 +103,9 @@ namespace Mudang.Tests
             var b = New(db, new[] { "ha_young" });
             var a = Cur(b);
             Play(b, hit);
-            Assert.AreEqual(1 + 2 + 5, a.Gauge);
+            Assert.AreEqual(1 + 1, a.Gauge);
             Play(b, blk);
-            Assert.AreEqual(8 + 2 + 2, a.Gauge, "공격 직업군이라도 때리지 않으면 5는 없음");
+            Assert.AreEqual(2 + 1 + 2, a.Gauge);
         }
 
         [Test]
@@ -115,11 +115,11 @@ namespace Mudang.Tests
             var multi = Card(db, "multi", CardType.Attack, CardTarget.AllEnemies, 0, "dmg:N:3", 1);
             var b = New(db, new[] { "ha_young" }, new[] { "dummy", "dummy2" });
             Play(b, multi);
-            Assert.AreEqual(0 + 2 + 5, Cur(b).Gauge);
+            Assert.AreEqual(1 + 0, Cur(b).Gauge);
         }
 
         [Test]
-        public void 게이지_지원은_회복하면_5더_수호는_맞으면_5더()
+        public void 게이지_회복이나_맞기는_더하지_않음()
         {
             var db = Db();
             var heal = Card(db, "heal", CardType.Skill, CardTarget.Self, 1, "heal:N", 5);
@@ -130,9 +130,9 @@ namespace Mudang.Tests
             Assert.AreSame(sim, b.CurrentActor);
             sim.Hp -= 10;
             Play(b, heal);
-            Assert.AreEqual(1 + 2 + 5, sim.Gauge);
+            Assert.AreEqual(1 + 1, sim.Gauge);
             b.EndTurn(sim.UnitId);               // 허수아비가 선두(박규혁)를 때림
-            Assert.AreEqual(5, park.Gauge);
+            Assert.AreEqual(0, park.Gauge);
         }
 
         [Test]
@@ -141,9 +141,9 @@ namespace Mudang.Tests
             var db = Db();
             var b = New(db, new[] { "park_gyuhyuk", "shin_jihyun" });
             var park = b.Allies[0];
-            Assert.AreEqual(80, park.GaugeMax);
+            Assert.AreEqual(20, park.GaugeMax);
             b.AddGauge(park, 200);
-            Assert.AreEqual(80, park.Gauge);
+            Assert.AreEqual(20, park.Gauge);
             var ult = park.Hand.Single(c => c.Def.IsUltimate);
             Assert.AreEqual(0, b.CostOf(park, ult));
             park.Energy = 0;
@@ -198,13 +198,10 @@ namespace Mudang.Tests
         }
 
         [Test]
-        public void 궁극기_게이지_최대치는_원본대로()
+        public void 궁극기_게이지_최대치는_모두_20()
         {
             var db = Db();
-            int Max(string id) => db.GetSkill(id, SkillKind.Ultimate, 0).GaugeMax;
-            foreach (var id in new[] { "shin_jihyun", "sim_yeore", "lee_ara", "an_donggi" }) Assert.AreEqual(60, Max(id), id);
-            foreach (var id in new[] { "park_gyuhyuk", "baek_jinman", "sodam", "im_hoon", "choi_hwanjo", "choi_rang", "han_juwon" }) Assert.AreEqual(80, Max(id), id);
-            foreach (var id in new[] { "ha_young", "gu_yeonghyeok" }) Assert.AreEqual(100, Max(id), id);
+            foreach (var h in db.HeroInfos) Assert.AreEqual(20, db.GetSkill(h.Id, SkillKind.Ultimate, 0).GaugeMax, h.Id);
             foreach (var h in db.HeroInfos)
                 for (int l = 0; l <= 2; l++)
                 {
@@ -219,9 +216,9 @@ namespace Mudang.Tests
             var db = Db();
             var b = New(db, new[] { "park_gyuhyuk" }, null, 0, 1, 2);
             var park = Cur(b);
-            b.AddGauge(park, 33);
+            b.AddGauge(park, 13);
             var m = Battle.FromSnapshot(db, b.Snapshot());
-            Assert.AreEqual(33, m.Allies[0].Gauge);
+            Assert.AreEqual(13, m.Allies[0].Gauge);
             Assert.AreEqual(1, m.Allies[0].PassiveLevel);
             Assert.AreEqual(2, m.Allies[0].UltLevel);
         }
@@ -231,7 +228,7 @@ namespace Mudang.Tests
         /// <summary>아직 플레이할 수 없는 캐릭터(준비 중)를 시험용으로 넣음.</summary>
         static void Fake(GameDatabase db, string id, string name, ClassRole role, AttackKind kind, int speed) =>
             db.Characters[id] = new CharacterDef { Id = id, Name = name, Role = role, Kind = kind, Range = AttackRange.Melee,
-                MaxHp = 60, Speed = speed, EnergyPerTurn = 3, EnergyMax = 10, HandSize = 5, Resist = new Resistances(0, 0, 0, 0) };
+                MaxHp = 60, Speed = speed, EnergyPerTurn = 3, EnergyMax = 10, HandSize = 5, Resist = new Resistances(0, 0) };
 
         static EnemyUnit E(Battle b) => b.Enemies[0];
 
