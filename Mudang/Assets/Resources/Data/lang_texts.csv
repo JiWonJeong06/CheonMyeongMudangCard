@@ -807,3 +807,842 @@ N 피해. 대상이 엘리트 · 보스면 피해 2배 · 카드 1장 뽑기,Dea
 "{0}: 차례 시작 (에너지 {1}, 카드 {2}장)","{0}: Turn start (Energy {1}, {2} cards)",{0}：ターン開始（エネルギー {1}、カード {2}枚）,code
  (에너지 {0}), (Energy {0}),（エネルギー {0}）,code
 {0}: 장비 {1},{0}: Gear {1},{0}：装備 {1},code
+다시는 잃지 않는다,Never Again,二度と失わない,skills.기술이름
+아군 체력이 30% 아래로 내려가면 그 아군에게 방어도 10. (아군마다 전투 1번),"When an ally drops below 30% HP, that ally gains 10 Block. (Once per ally per battle)",味方のHPが30%を下回ると、その味方にブロック10。(味方ごとに戦闘1回),skills.글
+아군 체력이 30% 아래로 내려가면 그 아군에게 방어도 14. (아군마다 전투 1번),"When an ally drops below 30% HP, that ally gains 14 Block. (Once per ally per battle)",味方のHPが30%を下回ると、その味方にブロック14。(味方ごとに戦闘1回),skills.글
+방어도 10 → 14,Block 10 → 14,ブロック 10 → 14,skills.바뀐점
+아군 체력이 30% 아래로 내려가면 그 아군에게 방어도 14와 보호막 6. (아군마다 전투 1번),"When an ally drops below 30% HP, that ally gains 14 Block and 6 Shield. (Once per ally per battle)",味方のHPが30%を下回ると、その味方にブロック14とシールド6。(味方ごとに戦闘1回),skills.글
+보호막 6 더함,Adds 6 Shield,シールド6を追加,skills.바뀐점
+삼지창 진,Trident Formation,三叉槍の陣,skills.기술이름
+"아군 전체 방어도 8, 선두 적 약화 4.",All allies gain 8 Block. Apply 4 Weak to the front enemy.,味方全体にブロック8、先頭の敵に弱体4。,skills.글
+"아군 전체 방어도 10, 선두 적 약화 4.",All allies gain 10 Block. Apply 4 Weak to the front enemy.,味方全体にブロック10、先頭の敵に弱体4。,skills.글
+방어도 8 → 10,Block 8 → 10,ブロック 8 → 10,skills.바뀐점
+"아군 전체 방어도 12, 적 전체 약화 4.",All allies gain 12 Block. Apply 4 Weak to all enemies.,味方全体にブロック12、敵全体に弱体4。,skills.글
+"방어도 10 → 12, 약화가 적 전체로","Block 10 → 12, Weak hits all enemies",ブロック 10 → 12、弱体が敵全体に,skills.바뀐점
+지킨다는 약속,A Promise to Protect,守るという約束,skills.기술이름
+아군 전체 물리 · 마법 저항 +10%.,All allies gain +10% physical and magic resistance.,味方全体の物理・魔法耐性 +10%。,skills.글
+아군 전체 물리 · 마법 저항 +13%.,All allies gain +13% physical and magic resistance.,味方全体の物理・魔法耐性 +13%。,skills.글
+저항 +10% → +13%,Resistance +10% → +13%,耐性 +10% → +13%,skills.바뀐점
+아군 전체 물리 · 마법 저항 +15%. 전투 시작 때 아군 전체 보호막 5.,"All allies gain +15% physical and magic resistance. At battle start, all allies gain 5 Shield.",味方全体の物理・魔法耐性 +15%。戦闘開始時、味方全体にシールド5。,skills.글
+"저항 +13% → +15%, 전투 시작 때 보호막 5","Resistance +13% → +15%, 5 Shield at battle start",耐性 +13% → +15%、戦闘開始時にシールド5,skills.바뀐점
+만월,Full Moon,満月,skills.기술이름
+"선두 적에게 피해 8, 아군 전체 보호막 8.",Deal 8 damage to the front enemy. All allies gain 8 Shield.,先頭の敵に8ダメージ、味方全体にシールド8。,skills.글
+"선두 적에게 피해 10, 아군 전체 보호막 10.",Deal 10 damage to the front enemy. All allies gain 10 Shield.,先頭の敵に10ダメージ、味方全体にシールド10。,skills.글
+"피해 8 → 10, 보호막 8 → 10","Damage 8 → 10, Shield 8 → 10",ダメージ 8 → 10、シールド 8 → 10,skills.바뀐점
+"적 전체에게 피해 10, 아군 전체 보호막 10.",Deal 10 damage to all enemies. All allies gain 10 Shield.,敵全体に10ダメージ、味方全体にシールド10。,skills.글
+피해가 적 전체로,Damage hits all enemies,ダメージが敵全体に,skills.바뀐점
+되비춤,Reflection,照り返し,skills.기술이름
+방어도가 남아 있을 때 맞으면 때린 적에게 피해 3을 돌려줘요.,"When hit while you have Block, deal 3 damage back to the attacker.",ブロックが残っている時に攻撃を受けると、攻撃した敵に3ダメージを返します。,skills.글
+방어도가 남아 있을 때 맞으면 때린 적에게 피해 4를 돌려줘요.,"When hit while you have Block, deal 4 damage back to the attacker.",ブロックが残っている時に攻撃を受けると、攻撃した敵に4ダメージを返します。,skills.글
+반격 3 → 4,Counter 3 → 4,反撃 3 → 4,skills.바뀐점
+방어도가 남아 있을 때 맞으면 때린 적에게 피해 4를 돌려주고 표식 1.,"When hit while you have Block, deal 4 damage back to the attacker and apply 1 Mark.",ブロックが残っている時に攻撃を受けると、攻撃した敵に4ダメージを返し、印1。,skills.글
+때린 적에게 표식 1,Applies 1 Mark to the attacker,攻撃した敵に印1,skills.바뀐점
+진실을 비추다,Illuminate the Truth,真実を照らす,skills.기술이름
+"적 전체 심판 2, 자신 방어도 15.",Apply 2 Judgment to all enemies. Gain 15 Block.,敵全体に審判2、自分にブロック15。,skills.글
+"적 전체 심판 2, 자신 방어도 20.",Apply 2 Judgment to all enemies. Gain 20 Block.,敵全体に審判2、自分にブロック20。,skills.글
+방어도 15 → 20,Block 15 → 20,ブロック 15 → 20,skills.바뀐점
+"적 전체 심판 3, 자신 방어도 20, 적 전체 물리 취약 2.",Apply 3 Judgment to all enemies. Gain 20 Block. Apply 2 Physical Vulnerable to all enemies.,敵全体に審判3、自分にブロック20、敵全体に物理脆弱2。,skills.글
+"심판 2 → 3, 적 전체 물리 취약 2","Judgment 2 → 3, 2 Physical Vulnerable to all enemies",審判 2 → 3、敵全体に物理脆弱2,skills.바뀐점
+사자의 낫,Reaper's Scythe,使者の鎌,skills.기술이름
+표식이 있는 적을 때리면 방어도 3. (한 바퀴 2번),"When you hit a Marked enemy, gain 3 Block. (Twice per round)",印のある敵を攻撃するとブロック3。(1ラウンド2回),skills.글
+표식이 있는 적을 때리면 방어도 4. (한 바퀴 2번),"When you hit a Marked enemy, gain 4 Block. (Twice per round)",印のある敵を攻撃するとブロック4。(1ラウンド2回),skills.글
+방어도 3 → 4,Block 3 → 4,ブロック 3 → 4,skills.바뀐점
+표식이 있는 적을 때리면 방어도 4. (한 바퀴 3번),"When you hit a Marked enemy, gain 4 Block. (3 times per round)",印のある敵を攻撃するとブロック4。(1ラウンド3回),skills.글
+한 바퀴 2번 → 3번,Twice → 3 times per round,1ラウンド2回 → 3回,skills.바뀐점
+저승길 안내,Guide to the Underworld,冥途の案内,skills.기술이름
+적 전체에게 피해 6과 표식 2. 살아 있는 적 1명당 방어도 3.,Deal 6 damage and apply 2 Mark to all enemies. Gain 3 Block per living enemy.,敵全体に6ダメージと印2。生きている敵1体につきブロック3。,skills.글
+적 전체에게 피해 8과 표식 2. 살아 있는 적 1명당 방어도 4.,Deal 8 damage and apply 2 Mark to all enemies. Gain 4 Block per living enemy.,敵全体に8ダメージと印2。生きている敵1体につきブロック4。,skills.글
+"피해 6 → 8, 1명당 방어도 3 → 4","Damage 6 → 8, Block per enemy 3 → 4",ダメージ 6 → 8、1体あたりブロック 3 → 4,skills.바뀐점
+적 전체에게 피해 8과 표식 3. 살아 있는 적 1명당 방어도 4.,Deal 8 damage and apply 3 Mark to all enemies. Gain 4 Block per living enemy.,敵全体に8ダメージと印3。生きている敵1体につきブロック4。,skills.글
+표식 2 → 3,Mark 2 → 3,印 2 → 3,skills.바뀐점
+콤보에 성공하면 에너지 +1. (한 차례 1번),"On a combo, gain 1 Energy. (Once per turn)",コンボ成功でエネルギー+1。(1ターン1回),skills.글
+"콤보에 성공하면 에너지 +1, 이번 차례 공격력 +2. (한 차례 1번)","On a combo, gain 1 Energy and +2 Attack this turn. (Once per turn)",コンボ成功でエネルギー+1、このターン攻撃力+2。(1ターン1回),skills.글
+이번 차례 공격력 +2,+2 Attack this turn,このターン攻撃力+2,skills.바뀐점
+"콤보에 성공하면 에너지 +1, 이번 차례 공격력 +3, 카드 1장 뽑기. (한 차례 1번)","On a combo, gain 1 Energy, +3 Attack this turn, and draw 1 card. (Once per turn)",コンボ成功でエネルギー+1、このターン攻撃力+3、カードを1枚引く。(1ターン1回),skills.글
+"공격력 +2 → +3, 카드 1장","Attack +2 → +3, draw 1 card",攻撃力 +2 → +3、カード1枚,skills.바뀐점
+적 전체에게 피해 12.,Deal 12 damage to all enemies.,敵全体に12ダメージ。,skills.글
+적 전체에게 피해 15.,Deal 15 damage to all enemies.,敵全体に15ダメージ。,skills.글
+피해 12 → 15,Damage 12 → 15,ダメージ 12 → 15,skills.바뀐점
+"적 전체에게 피해 15, 물리 취약 2.",Deal 15 damage and apply 2 Physical Vulnerable to all enemies.,敵全体に15ダメージ、物理脆弱2。,skills.글
+적 전체 물리 취약 2,2 Physical Vulnerable to all enemies,敵全体に物理脆弱2,skills.바뀐점
+돌격,Charge,突撃,skills.기술이름
+"첫 바퀴에 속도 +3, 첫 공격 카드 피해 +4.","In the first round, +3 Speed and your first Attack deals +4 damage.",最初のラウンドに速度+3、最初の攻撃カードのダメージ+4。,skills.글
+"첫 바퀴에 속도 +3, 첫 공격 카드 피해 +6.","In the first round, +3 Speed and your first Attack deals +6 damage.",最初のラウンドに速度+3、最初の攻撃カードのダメージ+6。,skills.글
+피해 +4 → +6,Damage +4 → +6,ダメージ +4 → +6,skills.바뀐점
+"첫 바퀴에 속도 +3, 첫 공격 카드 피해 +6, 첫 차례 에너지 +1.","In the first round, +3 Speed, your first Attack deals +6 damage, and +1 Energy on your first turn.",最初のラウンドに速度+3、最初の攻撃カードのダメージ+6、最初のターンにエネルギー+1。,skills.글
+첫 차례 에너지 +1,+1 Energy on your first turn,最初のターンにエネルギー+1,skills.바뀐점
+마마를 이긴 창,The Spear That Beat Smallpox,疱瘡に勝った槍,skills.기술이름
+적 전체에게 피해 10. 깎은 체력만큼 회복.,Deal 10 damage to all enemies. Heal for the HP dealt.,敵全体に10ダメージ。削ったHP分回復。,skills.글
+적 전체에게 피해 12. 깎은 체력만큼 회복.,Deal 12 damage to all enemies. Heal for the HP dealt.,敵全体に12ダメージ。削ったHP分回復。,skills.글
+피해 10 → 12,Damage 10 → 12,ダメージ 10 → 12,skills.바뀐점
+적 전체에게 피해 12. 깎은 체력만큼 회복. 다음 바퀴 속도 +3.,Deal 12 damage to all enemies. Heal for the HP dealt. +3 Speed next round.,敵全体に12ダメージ。削ったHP分回復。次のラウンド速度+3。,skills.글
+다음 바퀴 속도 +3,+3 Speed next round,次のラウンド速度+3,skills.바뀐점
+후방 적을 때리면 피해 +3.,Hitting the back enemy deals +3 damage.,後方の敵を攻撃するとダメージ+3。,skills.글
+후방 적을 때리면 피해 +4.,Hitting the back enemy deals +4 damage.,後方の敵を攻撃するとダメージ+4。,skills.글
+피해 +3 → +4,Damage +3 → +4,ダメージ +3 → +4,skills.바뀐점
+"후방 적을 때리면 피해 +4, 표식 1.",Hitting the back enemy deals +4 damage and applies 1 Mark.,後方の敵を攻撃するとダメージ+4、印1。,skills.글
+표식 1,Applies 1 Mark,印1,skills.바뀐점
+"고른 적에게 피해 18, 표식 3.",Deal 18 damage to the chosen enemy and apply 3 Mark.,選んだ敵に18ダメージ、印3。,skills.글
+"고른 적에게 피해 22, 표식 3.",Deal 22 damage to the chosen enemy and apply 3 Mark.,選んだ敵に22ダメージ、印3。,skills.글
+피해 18 → 22,Damage 18 → 22,ダメージ 18 → 22,skills.바뀐점
+"고른 적에게 저항을 무시하는 피해 22, 표식 3.",Deal 22 damage that ignores Resistance to the chosen enemy and apply 3 Mark.,選んだ敵に耐性無視の22ダメージ、印3。,skills.글
+뱀독,Snake Venom,蛇毒,skills.기술이름
+독에 걸린 적을 때리면 피해 +2.,Hitting a Poisoned enemy deals +2 damage.,毒状態の敵を攻撃するとダメージ+2。,skills.글
+독에 걸린 적을 때리면 피해 +3.,Hitting a Poisoned enemy deals +3 damage.,毒状態の敵を攻撃するとダメージ+3。,skills.글
+피해 +2 → +3,Damage +2 → +3,ダメージ +2 → +3,skills.바뀐점
+"독에 걸린 적을 때리면 피해 +3, 독 1 더.",Hitting a Poisoned enemy deals +3 damage and adds 1 Poison.,毒状態の敵を攻撃するとダメージ+3、毒1追加。,skills.글
+독 1 더,Adds 1 Poison,毒1追加,skills.바뀐점
+이무기의 독,Imugi's Venom,イムギの毒,skills.기술이름
+"적 전체에게 피해 4, 독 5.",Deal 4 damage and apply 5 Poison to all enemies.,敵全体に4ダメージ、毒5。,skills.글
+"적 전체에게 피해 4, 독 7.",Deal 4 damage and apply 7 Poison to all enemies.,敵全体に4ダメージ、毒7。,skills.글
+독 5 → 7,Poison 5 → 7,毒 5 → 7,skills.바뀐점
+"적 전체에게 피해 4, 독 7, 약화 4.",Deal 4 damage and apply 7 Poison and 4 Weak to all enemies.,敵全体に4ダメージ、毒7、弱体4。,skills.글
+약화 4,Adds 4 Weak,弱体4,skills.바뀐점
+전투 시작에 마법 아군 전체 마법력 +2. (전투 내내),"At battle start, all magic allies gain +2 Magic power. (Whole battle)",戦闘開始時、魔法の味方全体に魔法力+2。(戦闘中ずっと),skills.글
+전투 시작에 마법 아군 전체 마법력 +3. (전투 내내),"At battle start, all magic allies gain +3 Magic power. (Whole battle)",戦闘開始時、魔法の味方全体に魔法力+3。(戦闘中ずっと),skills.글
+"전투 시작에 마법 아군 전체 마법력 +3 (전투 내내), 적 전체 마법 취약 2.","At battle start, all magic allies gain +3 Magic power (whole battle), and all enemies get 2 Magic Vulnerable.",戦闘開始時、魔法の味方全体に魔法力+3(戦闘中ずっと)、敵全体に魔法脆弱2。,skills.글
+적 전체 마법 취약 2,2 Magic Vulnerable to all enemies,敵全体に魔法脆弱2,skills.바뀐점
+"적 전체에게 피해 10, 마법 취약 4.",Deal 10 damage and apply 4 Magic Vulnerable to all enemies.,敵全体に10ダメージ、魔法脆弱4。,skills.글
+"적 전체에게 피해 12, 마법 취약 4.",Deal 12 damage and apply 4 Magic Vulnerable to all enemies.,敵全体に12ダメージ、魔法脆弱4。,skills.글
+"적 전체에게 피해 12, 마법 취약 6.",Deal 12 damage and apply 6 Magic Vulnerable to all enemies.,敵全体に12ダメージ、魔法脆弱6。,skills.글
+마법 취약 4 → 6,Magic Vulnerable 4 → 6,魔法脆弱 4 → 6,skills.바뀐점
+매 바퀴 체력이 가장 낮은 아군 회복 5.,"Each round, heal the ally with the lowest HP for 5.",毎ラウンド、HPが最も低い味方を5回復。,skills.글
+매 바퀴 체력이 가장 낮은 아군 회복 6.,"Each round, heal the ally with the lowest HP for 6.",毎ラウンド、HPが最も低い味方を6回復。,skills.글
+회복 5 → 6,Heal 5 → 6,回復 5 → 6,skills.바뀐점
+"매 바퀴 체력이 가장 낮은 아군 회복 6, 재생 2.","Each round, heal the ally with the lowest HP for 6 and give 2 Regen.",毎ラウンド、HPが最も低い味方を6回復、再生2。,skills.글
+재생 2,Adds 2 Regen,再生2,skills.바뀐점
+"아군 전체 회복 10, 재생 3.",Heal all allies for 10 and give 3 Regen.,味方全体を10回復、再生3。,skills.글
+"아군 전체 회복 12, 재생 3.",Heal all allies for 12 and give 3 Regen.,味方全体を12回復、再生3。,skills.글
+회복 10 → 12,Heal 10 → 12,回復 10 → 12,skills.바뀐점
+"아군 전체 회복 12, 재생 4, 나쁜 효과 전부 정화.","Heal all allies for 12, give 4 Regen, and cleanse all debuffs.",味方全体を12回復、再生4、悪い効果をすべて浄化。,skills.글
+"재생 3 → 4, 정화","Regen 3 → 4, cleanse",再生 3 → 4、浄化,skills.바뀐점
+"홀수 바퀴에 점괘. 길(70%)이면 아군 전체 축복 2, 흉(30%)이면 적 전체 약화 2.","On odd rounds, read an omen. Good (70%): all allies gain 2 Blessing. Bad (30%): all enemies get 2 Weak.",奇数ラウンドに占い。吉(70%)なら味方全体に祝福2、凶(30%)なら敵全体に弱体2。,skills.글
+"홀수 바퀴에 점괘. 길(70%)이면 아군 전체 축복 3, 흉(30%)이면 적 전체 약화 4.","On odd rounds, read an omen. Good (70%): all allies gain 3 Blessing. Bad (30%): all enemies get 4 Weak.",奇数ラウンドに占い。吉(70%)なら味方全体に祝福3、凶(30%)なら敵全体に弱体4。,skills.글
+"축복 2 → 3, 약화 2 → 4","Blessing 2 → 3, Weak 2 → 4",祝福 2 → 3、弱体 2 → 4,skills.바뀐점
+"매 바퀴 점괘. 길(70%)이면 아군 전체 축복 3, 흉(30%)이면 적 전체 약화 4.","Every round, read an omen. Good (70%): all allies gain 3 Blessing. Bad (30%): all enemies get 4 Weak.",毎ラウンド占い。吉(70%)なら味方全体に祝福3、凶(30%)なら敵全体に弱体4。,skills.글
+홀수 바퀴 → 매 바퀴,Odd rounds → every round,奇数ラウンド → 毎ラウンド,skills.바뀐점
+"아군 전체 이번 차례 공격력/마법력 +3, 축복 3.",All allies gain +3 Attack/Magic power this turn and 3 Blessing.,味方全体にこのターン攻撃力/魔法力+3、祝福3。,skills.글
+"아군 전체 이번 차례 공격력/마법력 +4, 축복 3.",All allies gain +4 Attack/Magic power this turn and 3 Blessing.,味方全体にこのターン攻撃力/魔法力+4、祝福3。,skills.글
+공격력/마법력 +3 → +4,Attack/Magic power +3 → +4,攻撃力/魔法力 +3 → +4,skills.바뀐점
+"아군 전체 이번 차례 공격력/마법력 +4, 축복 3, 카드 1장 뽑기.","All allies gain +4 Attack/Magic power this turn and 3 Blessing, and draw 1 card.",味方全体にこのターン攻撃力/魔法力+4、祝福3、カードを1枚引く。,skills.글
+아군 전체 카드 1장,All allies draw 1 card,味方全体カード1枚,skills.바뀐점
+부적술,Talisman Craft,符術,skills.기술이름
+아군의 공격력/마법력을 올려 줄 때 1 더 올려 줘요.,"When you raise an ally's Attack/Magic power, raise it by 1 more.",味方の攻撃力/魔法力を上げる時、さらに1上げます。,skills.글
+아군의 공격력/마법력을 올려 줄 때 1 더 올려 주고 그 아군 회복 3.,"When you raise an ally's Attack/Magic power, raise it by 1 more and heal that ally for 3.",味方の攻撃力/魔法力を上げる時、さらに1上げ、その味方を3回復。,skills.글
+그 아군 회복 3,Heals that ally for 3,その味方を3回復,skills.바뀐점
+아군의 공격력/마법력을 올려 줄 때 2 더 올려 주고 그 아군 회복 3.,"When you raise an ally's Attack/Magic power, raise it by 2 more and heal that ally for 3.",味方の攻撃力/魔法力を上げる時、さらに2上げ、その味方を3回復。,skills.글
++1 더 → +2 더,+1 more → +2 more,+1 → +2,skills.바뀐점
+"고른 적 1바퀴 속박, 아군 전체 회복 5.",Bind the chosen enemy for 1 round. Heal all allies for 5.,選んだ敵を1ラウンド束縛、味方全体を5回復。,skills.글
+"고른 적 1바퀴 속박, 아군 전체 회복 7.",Bind the chosen enemy for 1 round. Heal all allies for 7.,選んだ敵を1ラウンド束縛、味方全体を7回復。,skills.글
+회복 5 → 7,Heal 5 → 7,回復 5 → 7,skills.바뀐점
+"고른 적 1바퀴 속박, 아군 전체 회복 7, 적 전체 물리 · 마법 취약 2.",Bind the chosen enemy for 1 round. Heal all allies for 7. Apply 2 Physical and Magic Vulnerable to all enemies.,選んだ敵を1ラウンド束縛、味方全体を7回復、敵全体に物理・魔法脆弱2。,skills.글
+적 전체 물리 · 마법 취약 2,2 Physical and Magic Vulnerable to all enemies,敵全体に物理・魔法脆弱2,skills.바뀐점
+짝수 바퀴에 무작위 아군 1명 다음 차례 에너지 +1.,"On even rounds, a random ally gains +1 Energy next turn.",偶数ラウンドに、ランダムな味方1人の次のターンのエネルギー+1。,skills.글
+"짝수 바퀴에 무작위 아군 1명 다음 차례 에너지 +1, 회복 3.","On even rounds, a random ally gains +1 Energy next turn and heals 3.",偶数ラウンドに、ランダムな味方1人の次のターンのエネルギー+1、3回復。,skills.글
+회복 3,Heals 3,3回復,skills.바뀐점
+"짝수 바퀴에 무작위 아군 2명 다음 차례 에너지 +1, 회복 3.","On even rounds, 2 random allies gain +1 Energy next turn and heal 3.",偶数ラウンドに、ランダムな味方2人の次のターンのエネルギー+1、3回復。,skills.글
+아군 1명 → 2명,1 ally → 2 allies,味方1人 → 2人,skills.바뀐점
+"아군 전체 나쁜 효과 전부 정화, 재생 3.",Cleanse all debuffs from all allies and give 3 Regen.,味方全体の悪い効果をすべて浄化、再生3。,skills.글
+"아군 전체 나쁜 효과 전부 정화, 재생 4.",Cleanse all debuffs from all allies and give 4 Regen.,味方全体の悪い効果をすべて浄化、再生4。,skills.글
+재생 3 → 4,Regen 3 → 4,再生 3 → 4,skills.바뀐점
+"아군 전체 나쁜 효과 전부 정화, 재생 4, 다음 바퀴 속도 +2.","Cleanse all debuffs from all allies, give 4 Regen, and +2 Speed next round.",味方全体の悪い効果をすべて浄化、再生4、次のラウンド速度+2。,skills.글
+다음 바퀴 속도 +2,+2 Speed next round,次のラウンド速度+2,skills.바뀐점
+삼지창 겨누기,Trident Aim,三叉槍の構え,cards.이름
+자세 낮추기,Lower Stance,低い構え,cards.이름
+군령,Military Order,軍令,cards.이름
+막아 주기,Cover,かばう,cards.이름
+피 묻은 삼지창,Bloodied Trident,血塗れの三叉槍,cards.이름
+굳건히,Steadfast,堅固に,cards.이름
+어깨 걸기,Shoulder to Shoulder,肩を組む,cards.이름
+삼지창 밀치기,Trident Shove,三叉槍突き飛ばし,cards.이름
+앞장서기,Take the Lead,先陣を切る,cards.이름
+삼지창 휘두르기,Trident Sweep,三叉槍振り,cards.이름
+이를 악물다,Grit Teeth,歯を食いしばる,cards.이름
+방패가 되어,Become the Shield,盾となりて,cards.이름
+북방의 기억,Northern Memory,北方の記憶,cards.이름
+삼지창 진법,Trident Formation,三叉槍陣法,cards.이름
+철옹성,Iron Fortress,鉄甕城,cards.이름
+창대 휘두르기,Shaft Swing,槍柄振り,cards.이름
+마지막 보루,Last Bastion,最後の砦,cards.이름
+지휘관의 외침,Commander's Cry,指揮官の叫び,cards.이름
+버팀의 장수,Enduring General,耐える将,cards.이름
+다시는 잃지 않으리,Never Again,二度と失わぬ,cards.이름
+해 보고 죽자,Do or Die,当たって砕けろ,cards.이름
+북방의 창,Northern Spear,北方の槍,cards.이름
+철벽 진,Ironwall Formation,鉄壁陣,cards.이름
+천명의 리더,Leader of Destiny,天命の将,cards.이름
+칼끝 세우기,Raise the Blade,切っ先立て,cards.이름
+월도 고쳐 잡기,Regrip the Glaive,月刀を握り直す,cards.이름
+기합,Battle Shout,気合,cards.이름
+눈 밝히기,Sharpen Eyes,目を凝らす,cards.이름
+보호막 쌓기,Build Shield,シールド構築,cards.이름
+막아서기,Stand Guard,立ちはだかる,cards.이름
+정면 베기,Frontal Slash,正面斬り,cards.이름
+단단한 마음,Firm Heart,固い心,cards.이름
+보호막 나누기,Share Shield,シールド分け,cards.이름
+마무리 일격,Finishing Blow,とどめの一撃,cards.이름
+약속의 칼,Blade of Promise,約束の刀,cards.이름
+달무리,Lunar Halo,月暈,cards.이름
+반달 베기,Half-Moon Slash,半月斬り,cards.이름
+끝장 베기,Final Slash,決着斬り,cards.이름
+무관의 자세,Officer's Stance,武官の構え,cards.이름
+월도 난무,Glaive Frenzy,月刀乱舞,cards.이름
+지킨다는 맹세,Oath to Protect,守る誓い,cards.이름
+의리의 칼,Blade of Loyalty,義理の刀,cards.이름
+철의 의지,Iron Will,鉄の意志,cards.이름
+끝까지 간다,To the End,最後まで,cards.이름
+의리,Loyalty,義理,cards.이름
+무관의 긍지,Officer's Pride,武官の誇り,cards.이름
+보름달 아래,Under the Full Moon,満月の下,cards.이름
+달을 벤 칼,Moon-Cleaving Blade,月を斬った刀,cards.이름
+만월진,Full Moon Formation,満月陣,cards.이름
+가문의 월도,Family Glaive,家門の月刀,cards.이름
+낫 끝 겨누기,Scythe Aim,鎌先構え,cards.이름
+가벼운 낫질,Light Reap,軽い鎌払い,cards.이름
+저승 장부,Underworld Ledger,冥府の帳簿,cards.이름
+표식 새기기,Carve Mark,印刻み,cards.이름
+사자의 걸음,Reaper's Step,使者の歩み,cards.이름
+낫 걸기,Scythe Hook,鎌掛け,cards.이름
+혼 거두기,Gather Souls,魂集め,cards.이름
+낫 돌리기,Scythe Spin,鎌回し,cards.이름
+명부에 올리기,Enter in the Ledger,冥簿に記す,cards.이름
+저승 문지기,Gatekeeper of the Dead,冥府の門番,cards.이름
+낫 두 번,Double Reap,二度の鎌,cards.이름
+저승 바람,Underworld Wind,冥府の風,cards.이름
+사자의 낫질,Reaper's Swing,使者の鎌さばき,cards.이름
+사신의 미소,Death's Smile,死神の微笑み,cards.이름
+깊은 낫질,Deep Reap,深い鎌払い,cards.이름
+망자 행렬,March of the Dead,亡者の行列,cards.이름
+혼 베기,Soul Slash,魂斬り,cards.이름
+저승사자,Grim Reaper,冥府の使者,cards.이름
+영혼 수확,Soul Harvest,魂の収穫,cards.이름
+명부의 이름,Name in the Ledger,冥簿の名,cards.이름
+저승 낫,Underworld Scythe,冥府の鎌,cards.이름
+황천,Yellow Springs,黄泉,cards.이름
+사자의 심판,Reaper's Verdict,使者の裁き,cards.이름
+저승 행렬,Underworld Procession,冥府の行列,cards.이름
+명부 마감,Close the Ledger,冥簿締め,cards.이름
+명두 닦기,Polish the Myeongdu,明図磨き,cards.이름
+비춰 보기,Reflect,映して見る,cards.이름
+작은 빛,Small Light,小さな光,cards.이름
+빛 모으기,Gather Light,光集め,cards.이름
+꿰뚫어 보기,See Through,見透かす,cards.이름
+나를 봐라,Look at Me,我を見よ,cards.이름
+되받아치기,Strike Back,打ち返し,cards.이름
+진실의 눈,Eye of Truth,真実の目,cards.이름
+명두 울림,Myeongdu Ring,明図の響き,cards.이름
+거울 감옥,Mirror Prison,鏡の牢,cards.이름
+빛 되쏘기,Light Rebound,光の跳ね返し,cards.이름
+진실의 빛,Light of Truth,真実の光,cards.이름
+업보,Karma,業報,cards.이름
+청동 거울,Bronze Mirror,青銅鏡,cards.이름
+만신의 눈,Eye of the Mansin,万神の目,cards.이름
+깨진 거울 조각,Broken Mirror Shard,割れた鏡の欠片,cards.이름
+거울 속 감옥,Prison in the Mirror,鏡の中の牢,cards.이름
+일월 명두,Sun-Moon Myeongdu,日月明図,cards.이름
+꿰뚫린 거짓,Pierced Lie,見破られた嘘,cards.이름
+업보 갚기,Repay Karma,業報返し,cards.이름
+천 개의 거울,Thousand Mirrors,千の鏡,cards.이름
+해와 달의 빛,Light of Sun and Moon,日と月の光,cards.이름
+명두의 심판,Myeongdu's Judgment,明図の審判,cards.이름
+진실의 거울,Mirror of Truth,真実の鏡,cards.이름
+칼 고르기,Choose a Blade,刀選び,cards.이름
+가벼운 칼질,Light Cut,軽い太刀,cards.이름
+발 맞추기,Fall in Step,足並み揃え,cards.이름
+칼집 소리,Scabbard Click,鞘鳴り,cards.이름
+칼끝 찌르기,Blade Thrust,切っ先突き,cards.이름
+빈틈 없는 칼,Flawless Blade,隙なき刀,cards.이름
+두 번 베기,Double Slash,二段斬り,cards.이름
+완벽한 준비,Perfect Prep,完璧な準備,cards.이름
+칼춤,Blade Dance,刀舞,cards.이름
+마무리 칼,Finishing Cut,とどめの刀,cards.이름
+흐름 타기,Ride the Flow,流れに乗る,cards.이름
+그림자 베기,Shadow Slash,影斬り,cards.이름
+회오리 칼,Whirlwind Blade,旋風刀,cards.이름
+세 번 베기,Triple Slash,三段斬り,cards.이름
+칼의 흐름,Flow of the Blade,刀の流れ,cards.이름
+무결,Flawless,無欠,cards.이름
+연환,Chain Strike,連環,cards.이름
+일도양단,Single Cleave,一刀両断,cards.이름
+칼의 노래,Song of the Blade,刀の歌,cards.이름
+천 번의 연습,Thousand Drills,千回の稽古,cards.이름
+검무,Sword Dance,剣舞,cards.이름
+백 번 베기,Hundred Slashes,百回斬り,cards.이름
+완벽한 일섬,Perfect Flash Cut,完璧な一閃,cards.이름
+창끝 세우기,Raise the Spear,槍先立て,cards.이름
+앞으로,Forward,前へ,cards.이름
+피 맛,Taste of Blood,血の味,cards.이름
+돌파,Breakthrough,突破,cards.이름
+피의 창,Blood Spear,血の槍,cards.이름
+적장 겨누기,Aim at the Captain,敵将狙い,cards.이름
+질주 찌르기,Running Thrust,疾走突き,cards.이름
+질풍,Gale,疾風,cards.이름
+돌격 찌르기,Charging Thrust,突撃突き,cards.이름
+쌍창,Twin Spears,双槍,cards.이름
+뒷줄 꿰기,Skewer the Rear,後列貫き,cards.이름
+피의 회오리,Blood Whirlwind,血の旋風,cards.이름
+선봉장,Vanguard,先鋒将,cards.이름
+창 회오리,Spear Whirlwind,槍旋風,cards.이름
+장수 사냥,General Hunt,将狩り,cards.이름
+적진 돌파,Break the Lines,敵陣突破,cards.이름
+사냥꾼의 창,Hunter's Spear,狩人の槍,cards.이름
+병을 이긴 기세,Plague-Beaten Vigor,病に勝った気勢,cards.이름
+천리 돌격,Thousand-Li Charge,千里突撃,cards.이름
+창의 폭풍,Spear Storm,槍の嵐,cards.이름
+대장 사냥,Chieftain Hunt,大将狩り,cards.이름
+질풍노도,Storm and Stress,疾風怒濤,cards.이름
+마마를 꿰뚫다,Pierce the Pox,疱瘡を貫く,cards.이름
+화살 고르기,Pick an Arrow,矢選び,cards.이름
+표적 정하기,Pick a Target,標的定め,cards.이름
+짧은 활,Short Bow,短弓,cards.이름
+매의 눈,Hawk Eye,鷹の目,cards.이름
+표식 화살,Marking Arrow,印の矢,cards.이름
+몸 낮추기,Crouch,身を伏せる,cards.이름
+급소 화살,Vital Arrow,急所の矢,cards.이름
+두 대 쏘기,Double Shot,二連射,cards.이름
+겨눈 화살,Aimed Arrow,狙い矢,cards.이름
+뒷줄 표식,Rear Mark,後列の印,cards.이름
+꿰뚫는 눈,Piercing Gaze,貫く目,cards.이름
+뒷줄 노리기,Target the Rear,後列狙い,cards.이름
+약점 사격,Weak Spot Shot,弱点射撃,cards.이름
+백호의 눈,White Tiger's Eye,白虎の目,cards.이름
+숨 참기,Hold Breath,息止め,cards.이름
+장거리 사격,Long Shot,長距離射撃,cards.이름
+세 발 연속,Triple Shot,三連射,cards.이름
+저격,Snipe,狙撃,cards.이름
+화살 폭우,Arrow Downpour,矢の豪雨,cards.이름
+표적 사냥,Target Hunt,標的狩り,cards.이름
+장군 저격,General Snipe,将軍狙撃,cards.이름
+백발백중,Never Miss,百発百中,cards.이름
+한 발,One Shot,一矢,cards.이름
+백호의 눈빛,White Tiger's Glare,白虎の眼光,cards.이름
+백호의 화살,White Tiger's Arrow,白虎の矢,cards.이름
+독니 세우기,Bare Fangs,毒牙を剥く,cards.이름
+뱀 혀,Serpent Tongue,蛇の舌,cards.이름
+허물 조각,Shed Skin Scrap,脱皮の欠片,cards.이름
+숨은 독,Hidden Venom,潜む毒,cards.이름
+독침,Poison Sting,毒針,cards.이름
+독 냄새,Scent of Poison,毒の匂い,cards.이름
+옅은 독 안개,Thin Poison Mist,薄い毒霧,cards.이름
+이빨 자국,Fang Marks,牙の跡,cards.이름
+마비 독,Paralytic Venom,麻痺毒,cards.이름
+맹독,Deadly Venom,猛毒,cards.이름
+독 늪,Poison Swamp,毒沼,cards.이름
+썩은 숨,Rotten Breath,腐った息,cards.이름
+독무,Venom Dance,毒舞,cards.이름
+독 비,Poison Rain,毒の雨,cards.이름
+똬리,Coil,とぐろ,cards.이름
+썩은 이빨,Rotten Fang,腐った牙,cards.이름
+이무기 송곳니,Imugi Fang,イムギの牙,cards.이름
+독 강,Poison River,毒の川,cards.이름
+천 년의 독,Millennial Venom,千年の毒,cards.이름
+맹독 안개,Deadly Mist,猛毒の霧,cards.이름
+독 폭풍,Poison Storm,毒の嵐,cards.이름
+뱀의 저주,Serpent's Curse,蛇の呪い,cards.이름
+백 마리 뱀,Hundred Serpents,百匹の蛇,cards.이름
+이무기 승천,Imugi Ascends,イムギ昇天,cards.이름
+방울 흔들기,Shake the Bells,鈴振り,cards.이름
+작은 방울,Small Bell,小さな鈴,cards.이름
+맑은 방울,Clear Bell,澄んだ鈴,cards.이름
+방울 퍼짐,Bell Ripple,鈴の広がり,cards.이름
+방울 장단,Bell Rhythm,鈴の拍子,cards.이름
+혼 울림,Soul Echo,魂の響き,cards.이름
+넋 두드리기,Spirit Knock,魂叩き,cards.이름
+흐트러진 혼,Scattered Soul,乱れた魂,cards.이름
+넋 나눔,Spirit Share,魂分け,cards.이름
+혼 묶기,Soul Bind,魂縛り,cards.이름
+굿 장단,Rite Rhythm,巫祭の拍子,cards.이름
+방울비,Bell Rain,鈴の雨,cards.이름
+넋의 울림,Spirit Resonance,魂の共鳴,cards.이름
+혼 쫓기,Soul Chase,魂払い,cards.이름
+방울 폭풍,Bell Storm,鈴の嵐,cards.이름
+영혼 울림,Soul Resonance,霊魂の響き,cards.이름
+신명,Rapture,神明,cards.이름
+만신 방울,Mansin Bells,万神の鈴,cards.이름
+넋 깨우기,Awaken Spirit,魂起こし,cards.이름
+혼 부수기,Soul Shatter,魂砕き,cards.이름
+천 개의 방울,Thousand Bells,千の鈴,cards.이름
+넋 떨어뜨리기,Knock Out the Spirit,魂落とし,cards.이름
+넋 굿,Spirit Rite,魂の巫祭,cards.이름
+넋풀이,Spirit Release,魂解き,cards.이름
+주먹밥,Rice Ball,おにぎり,cards.이름
+따뜻한 국,Warm Soup,温かい汁,cards.이름
+부채질,Fanning,扇ぎ,cards.이름
+남은 밥,Leftover Rice,残りご飯,cards.이름
+약초 달이기,Brew Herbs,薬草煎じ,cards.이름
+숭늉,Scorched Rice Tea,おこげ湯,cards.이름
+든든한 한 끼,Hearty Meal,たっぷりの一食,cards.이름
+약밥,Sweet Rice,薬飯,cards.이름
+따뜻한 솥,Warm Pot,温かい釜,cards.이름
+잔칫상,Feast Table,宴の膳,cards.이름
+보약,Tonic,補薬,cards.이름
+산나물,Mountain Greens,山菜,cards.이름
+꽃바람,Blossom Breeze,花風,cards.이름
+산신의 숨,Mountain Breath,山神の息,cards.이름
+큰 잔치,Grand Feast,大宴会,cards.이름
+산신 바람,Mountain Spirit Wind,山神の風,cards.이름
+백숙,Chicken Broth,鶏の水炊き,cards.이름
+어머니 밥상,Mother's Table,母の食卓,cards.이름
+백년 약초,Century Herb,百年薬草,cards.이름
+산신의 숨결,Breath of the Mountain Spirit,山神の息吹,cards.이름
+다시 일어나,Rise Again,再び立て,cards.이름
+산신 잔치,Mountain Spirit Feast,山神の宴,cards.이름
+생명의 숲,Forest of Life,生命の森,cards.이름
+산신 약초밭,Mountain Spirit's Garden,山神の薬草畑,cards.이름
+백두의 약초,Baekdu Herb,白頭の薬草,cards.이름
+산가지 던지기,Cast the Sticks,算木投げ,cards.이름
+작은 축원,Small Prayer,小さな祝願,cards.이름
+길한 바람,Lucky Wind,吉の風,cards.이름
+복 빌기,Pray for Luck,福を祈る,cards.이름
+복 나누기,Share Luck,福分け,cards.이름
+신칼 세 번,Three Spirit Knives,神刀三度,cards.이름
+대길 기원,Wish for Great Luck,大吉祈願,cards.이름
+운수 대통,Fortune Flows,運数大通,cards.이름
+칠성 축원,Seven Stars Prayer,七星祝願,cards.이름
+점괘 뒤집기,Flip the Omen,占い返し,cards.이름
+신칼 비,Spirit Knife Rain,神刀の雨,cards.이름
+천운,Heaven's Luck,天運,cards.이름
+칠성 기운,Seven Stars Spirit,七星の気,cards.이름
+칠성 신칼,Seven Stars Knife,七星神刀,cards.이름
+운명 바꾸기,Change Fate,運命変え,cards.이름
+대운,Great Fortune,大運,cards.이름
+길흉화복,Weal and Woe,吉凶禍福,cards.이름
+일곱 별,Seven Stars,七つの星,cards.이름
+하늘의 운,Heaven's Fortune,天の運,cards.이름
+북두칠성,Big Dipper,北斗七星,cards.이름
+하늘의 뜻,Heaven's Will,天の意志,cards.이름
+대길 대운,Supreme Fortune,大吉大運,cards.이름
+부적 접기,Fold Talisman,符折り,cards.이름
+부적 날리기,Fling Talisman,符飛ばし,cards.이름
+발 묶는 부적,Snaring Talisman,足止めの符,cards.이름
+기세 부적,Vigor Talisman,気勢の符,cards.이름
+봉인 부적,Seal Talisman,封印の符,cards.이름
+힘 부적,Strength Talisman,力の符,cards.이름
+부적 두 장,Twin Talismans,二枚の符,cards.이름
+회복 봉인 부적,Heal Seal Talisman,回復封印の符,cards.이름
+날쌘 부적,Swift Talisman,素早い符,cards.이름
+큰 부적,Great Talisman,大きな符,cards.이름
+부적 폭발,Talisman Burst,符の爆発,cards.이름
+계산 끝,All Calculated,計算済み,cards.이름
+겹부적,Layered Talisman,重ね符,cards.이름
+속박 부적,Binding Talisman,束縛の符,cards.이름
+장군 부적,General's Talisman,将軍の符,cards.이름
+부적 비,Talisman Rain,符の雨,cards.이름
+사방 봉인,Four-Way Seal,四方封印,cards.이름
+꽁꽁 묶기,Tie Up Tight,がんじがらめ,cards.이름
+대장군 부적,Grand General's Talisman,大将軍の符,cards.이름
+신장 부적,Guardian Talisman,神将の符,cards.이름
+오방 봉인,Five-Direction Seal,五方封印,cards.이름
+천 장의 부적,Thousand Talismans,千枚の符,cards.이름
+이중 봉인,Double Seal,二重封印,cards.이름
+신장 강림,Guardian Descent,神将降臨,cards.이름
+천라지망,Inescapable Net,天羅地網,cards.이름
+깃발 흔들기,Wave the Flag,旗振り,cards.이름
+파랑 깃발,Blue Flag,青い旗,cards.이름
+깃대 툭,Pole Tap,旗竿で小突く,cards.이름
+기 나눔,Share Spirit,気分け,cards.이름
+기운 건네기,Pass Energy,気を渡す,cards.이름
+바람 깃발,Wind Flag,風の旗,cards.이름
+깃발 휘두르기,Flag Sweep,旗振り回し,cards.이름
+기운 몰아주기,Channel Spirit,気を集める,cards.이름
+초록 깃발,Green Flag,緑の旗,cards.이름
+청기 백기,"Blue Flag, White Flag",青旗白旗,cards.이름
+신명 나눔,Shared Rapture,神明分け,cards.이름
+깃대 내려치기,Pole Smash,旗竿打ち下ろし,cards.이름
+장수 깃발,General's Flag,将の旗,cards.이름
+오색 바람,Five-Color Wind,五色の風,cards.이름
+깃발 행진,Flag March,旗の行進,cards.이름
+기세 꺾기,Break Momentum,気勢を挫く,cards.이름
+기운 폭발,Spirit Burst,気の爆発,cards.이름
+오방 정화,Five-Direction Cleanse,五方浄化,cards.이름
+오방 신장,Five-Direction Guardians,五方神将,cards.이름
+대장기,Commander's Banner,大将旗,cards.이름
+오방기 대진,Grand Obang Formation,五方旗大陣,cards.이름
+천하 깃발,Banner of the Realm,天下の旗,cards.이름
+오방 깃발 춤,Obang Flag Dance,五方旗の舞,cards.이름
+오방 신명,Obang Rapture,五方神明,cards.이름
+선두 피해 3,Deal 3 damage to the front enemy.,先頭の敵に3ダメージ。,cards.효과문
+아군 1명 방어도 3,Give an ally 3 Block.,味方1人にブロック3。,cards.효과문
+결의 2. 내 체력 50% 이하면 결의 4,"Gain 2 Resolve. If your HP is 50% or less, gain 4 Resolve instead.",決意2を得る。自分のHPが50%以下なら決意4。,cards.효과문
+아군 1명 다음 차례 에너지 +1. 소멸,Give an ally +1 Energy next turn. Exhaust.,味方1人に次のターンのエネルギー+1。消滅。,cards.효과문
+선두 피해 4 + 방어도 4,Deal 4 damage to the front enemy. Gain 4 Block.,先頭の敵に4ダメージ。ブロック4を得る。,cards.효과문
+방어도 6. 내 체력 50% 이하면 2배,Gain 6 Block. Double if your HP is 50% or less.,ブロック6を得る。自分のHPが50%以下なら2倍。,cards.효과문
+아군 1명 방어도 7,Give an ally 7 Block.,味方1人にブロック7。,cards.효과문
+선두 피해 5. 내 체력 50% 이하면 2배,Deal 5 damage to the front enemy. Double if your HP is 50% or less.,先頭の敵に5ダメージ。自分のHPが50%以下なら2倍。,cards.효과문
+아군 1명 카드 2장 뽑기,An ally draws 2 cards.,味方1人がカードを2枚引く。,cards.효과문
+적 전체 피해 4 + 방어도 6,Deal 4 damage to all enemies. Gain 6 Block.,敵全体に4ダメージ。ブロック6を得る。,cards.효과문
+방어도 8 + 결의 3,Gain 8 Block and 3 Resolve.,ブロック8と決意3を得る。,cards.효과문
+아군 전체 방어도 5,Give all allies 5 Block.,味方全体にブロック5。,cards.효과문
+방어도 12 + 도발 1바퀴,Gain 12 Block. Taunt for 1 round.,ブロック12を得る。挑発(1ラウンド)。,cards.효과문
+선두 피해 6 + 약화 3,Deal 6 damage and apply 3 Weak to the front enemy.,先頭の敵に6ダメージと弱体3。,cards.효과문
+도발 1바퀴 + 방어도 12 + 아군 전체 방어도 4,Taunt for 1 round. Gain 12 Block. Give all allies 4 Block.,挑発(1ラウンド)。ブロック12を得る。味方全体にブロック4。,cards.효과문
+적 전체 피해 6 + 방어도 10,Deal 6 damage to all enemies. Gain 10 Block.,敵全体に6ダメージ。ブロック10を得る。,cards.효과문
+방어도 9 + 결의 3. 내 체력 50% 이하면 둘 다 2배,Gain 9 Block and 3 Resolve. Double both if your HP is 50% or less.,ブロック9と決意3を得る。自分のHPが50%以下なら両方2倍。,cards.효과문
+아군 1명 방어도 16,Give an ally 16 Block.,味方1人にブロック16。,cards.효과문
+방어도 18 + 보강 1바퀴,Gain 18 Block. Fortify for 1 round.,ブロック18を得る。補強(1ラウンド)。,cards.효과문
+아군 전체 방어도 9 + 선두 적 약화 4,Give all allies 9 Block. Apply 4 Weak to the front enemy.,味方全体にブロック9。先頭の敵に弱体4。,cards.효과문
+방어도 14 + 결의 5,Gain 14 Block and 5 Resolve.,ブロック14と決意5を得る。,cards.효과문
+선두 피해 10 + 방어도 10 + 약화 2,Deal 10 damage and apply 2 Weak to the front enemy. Gain 10 Block.,先頭の敵に10ダメージと弱体2。ブロック10を得る。,cards.효과문
+방어도 20. 내 체력 50% 이하면 2배,Gain 20 Block. Double if your HP is 50% or less.,ブロック20を得る。自分のHPが50%以下なら2倍。,cards.효과문
+아군 전체 방어도 8 + 카드 1장씩 뽑기,Give all allies 8 Block. Each draws 1 card.,味方全体にブロック8。それぞれカードを1枚引く。,cards.효과문
+도발 2바퀴 + 방어도 25,Taunt for 2 rounds. Gain 25 Block.,挑発(2ラウンド)。ブロック25を得る。,cards.효과문
+아군 전체 방어도 12 + 보강 1바퀴,Give all allies 12 Block and Fortify for 1 round.,味方全体にブロック12と補強(1ラウンド)。,cards.효과문
+방어도 20 + 결의 6. 내 체력 50% 이하면 방어도 2배,Gain 20 Block and 6 Resolve. Double Block if your HP is 50% or less.,ブロック20と決意6を得る。自分のHPが50%以下ならブロック2倍。,cards.효과문
+적 전체 피해 10 + 약화 4. 내 체력 50% 이하면 피해 2배,Deal 10 damage and apply 4 Weak to all enemies. Double damage if your HP is 50% or less.,敵全体に10ダメージと弱体4。自分のHPが50%以下ならダメージ2倍。,cards.효과문
+아군 전체 방어도 14 + 결의 3,Give all allies 14 Block and 3 Resolve.,味方全体にブロック14と決意3。,cards.효과문
+아군 전체 방어도 18 + 보강 2바퀴. 소멸,Give all allies 18 Block and Fortify for 2 rounds. Exhaust.,味方全体にブロック18と補強(2ラウンド)。消滅。,cards.효과문
+보호막 4,Gain 4 Shield.,シールド4を得る。,cards.효과문
+선두 피해 3. 처치하면 보호막 5,"Deal 3 damage to the front enemy. If this kills, gain 5 Shield.",先頭の敵に3ダメージ。倒したらシールド5を得る。,cards.효과문
+월광 2,Gain 2 Moonlight.,月光2を得る。,cards.효과문
+보호막 2 + 카드 1장 뽑기,Gain 2 Shield. Draw 1 card.,シールド2を得る。カードを1枚引く。,cards.효과문
+선두 피해 5 + 보호막 3,Deal 5 damage to the front enemy. Gain 3 Shield.,先頭の敵に5ダメージ。シールド3を得る。,cards.효과문
+보호막 8,Gain 8 Shield.,シールド8を得る。,cards.효과문
+아군 1명 보호막 7,Give an ally 7 Shield.,味方1人にシールド7。,cards.효과문
+선두 피해 6. 처치하면 에너지 +1,"Deal 6 damage to the front enemy. If this kills, gain +1 Energy.",先頭の敵に6ダメージ。倒したらエネルギー+1。,cards.효과문
+보호막 4 + 이번 전투에서 쓰러뜨린 적 수만큼 회복,Gain 4 Shield. Heal HP equal to the number of enemies defeated this combat.,シールド4を得る。この戦闘で倒した敵の数だけ回復。,cards.효과문
+선두 피해 8. 처치하면 보호막 8,"Deal 8 damage to the front enemy. If this kills, gain 8 Shield.",先頭の敵に8ダメージ。倒したらシールド8を得る。,cards.효과문
+보호막 8 + 월광 2,Gain 8 Shield and 2 Moonlight.,シールド8と月光2を得る。,cards.효과문
+무작위 피해 3 × 3 ~ 5번,Deal 3 damage to a random enemy 3 to 5 times.,ランダムな敵に3ダメージを3~5回。,cards.효과문
+내 보호막을 아군들에게 방어도로 나눔,Split your Shield among allies as Block.,自分のシールドを味方たちにブロックとして分ける。,cards.효과문
+선두 피해 7. 처치하면 카드 2장 뽑기,"Deal 7 damage to the front enemy. If this kills, draw 2 cards.",先頭の敵に7ダメージ。倒したらカードを2枚引く。,cards.효과문
+아군 1명 보호막 12 + 나 보호막 6,Give an ally 12 Shield. Gain 6 Shield.,味方1人にシールド12。自分にシールド6。,cards.효과문
+월광 4 + 보호막 8,Gain 4 Moonlight and 8 Shield.,月光4とシールド8を得る。,cards.효과문
+적 전체 피해 6 + 보호막 8,Deal 6 damage to all enemies. Gain 8 Shield.,敵全体に6ダメージ。シールド8を得る。,cards.효과문
+선두 피해 14. 처치하면 보호막 10,"Deal 14 damage to the front enemy. If this kills, gain 10 Shield.",先頭の敵に14ダメージ。倒したらシールド10を得る。,cards.효과문
+보호막 12 + 물리 · 마법 저항 +20% (1바퀴),Gain 12 Shield and +20% Physical · Magic resistance for 1 round.,シールド12と物理・魔法耐性+20%(1ラウンド)を得る。,cards.효과문
+무작위 피해 4 × 4번,Deal 4 damage to a random enemy 4 times.,ランダムな敵に4ダメージを4回。,cards.효과문
+아군 전체 보호막 8,Give all allies 8 Shield.,味方全体にシールド8。,cards.효과문
+선두 피해 16. 처치하면 아군 전체 보호막 6,"Deal 16 damage to the front enemy. If this kills, give all allies 6 Shield.",先頭の敵に16ダメージ。倒したら味方全体にシールド6。,cards.효과문
+보호막 12 + 월광 4 + 상태이상 저항 50% (2바퀴),"Gain 12 Shield, 4 Moonlight, and 50% Status Resist for 2 rounds.",シールド12、月光4、状態異常耐性50%(2ラウンド)を得る。,cards.효과문
+선두 피해 20. 처치하면 에너지 +2,"Deal 20 damage to the front enemy. If this kills, gain +2 Energy.",先頭の敵に20ダメージ。倒したらエネルギー+2。,cards.효과문
+아군 전체 보호막 10 + 물리 · 마법 저항 +10% (2바퀴),Give all allies 10 Shield and +10% Physical · Magic resistance for 2 rounds.,味方全体にシールド10と物理・魔法耐性+10%(2ラウンド)。,cards.효과문
+보호막 24 + 물리 · 마법 저항 +20% (2바퀴),Gain 24 Shield and +20% Physical · Magic resistance for 2 rounds.,シールド24と物理・魔法耐性+20%(2ラウンド)を得る。,cards.효과문
+아군 전체 보호막 12 + 나 월광 5,Give all allies 12 Shield. Gain 5 Moonlight.,味方全体にシールド12。自分に月光5。,cards.효과문
+선두 피해 26. 처치하면 아군 전체 보호막 10,"Deal 26 damage to the front enemy. If this kills, give all allies 10 Shield.",先頭の敵に26ダメージ。倒したら味方全体にシールド10。,cards.효과문
+아군 전체 보호막 16 + 아군 전체 월광 3,Give all allies 16 Shield and 3 Moonlight.,味方全体にシールド16と月光3。,cards.효과문
+적 전체 피해 16 + 아군 전체 보호막 15. 소멸,Deal 16 damage to all enemies. Give all allies 15 Shield. Exhaust.,敵全体に16ダメージ。味方全体にシールド15。消滅。,cards.효과문
+선두 적 표식 2,Apply 2 Mark to the front enemy.,先頭の敵に印2。,cards.효과문
+방어도 3,Gain 3 Block.,ブロック3を得る。,cards.효과문
+지정 적 명부 3 + 카드 1장 뽑기,Apply 3 Death Ledger to the chosen enemy. Draw 1 card.,指定した敵に冥簿3。カードを1枚引く。,cards.효과문
+선두 피해 3 + 표식 3,Deal 3 damage and apply 3 Mark to the front enemy.,先頭の敵に3ダメージと印3。,cards.효과문
+방어도 7,Gain 7 Block.,ブロック7を得る。,cards.효과문
+지정 피해 5 + 명부 3,Deal 5 damage and apply 3 Death Ledger to the chosen enemy.,指定した敵に5ダメージと冥簿3。,cards.효과문
+지정 피해 5. 나쁜 효과가 있으면 2배,Deal 5 damage to the chosen enemy. Double if the target has a debuff.,指定した敵に5ダメージ。対象に悪い効果があれば2倍。,cards.효과문
+적 전체 피해 5 + 표식 1,Deal 5 damage and apply 1 Mark to all enemies.,敵全体に5ダメージと印1。,cards.효과문
+지정 피해 7. 깎은 체력만큼 방어도,Deal 7 damage to the chosen enemy. Gain Block equal to HP lost.,指定した敵に7ダメージ。削った体力分のブロックを得る。,cards.효과문
+선두 피해 6 + 방어도 7,Deal 6 damage to the front enemy. Gain 7 Block.,先頭の敵に6ダメージ。ブロック7を得る。,cards.효과문
+적 전체 명부 3 + 표식 1,Apply 3 Death Ledger and 1 Mark to all enemies.,敵全体に冥簿3と印1。,cards.효과문
+도발 1바퀴 + 방어도 10,Taunt for 1 round. Gain 10 Block.,挑発(1ラウンド)。ブロック10を得る。,cards.효과문
+지정 피해 10. 체력이 가득이면 2배. 소멸,Deal 10 damage to the chosen enemy. Double if the target is at full HP. Exhaust.,指定した敵に10ダメージ。対象のHPが満タンなら2倍。消滅。,cards.효과문
+선두 피해 5 × 2번 + 표식 2,Deal 5 damage to the front enemy 2 times. Apply 2 Mark.,先頭の敵に5ダメージを2回。印2。,cards.효과문
+적 전체 피해 6 + 표식 2,Deal 6 damage and apply 2 Mark to all enemies.,敵全体に6ダメージと印2。,cards.효과문
+지정 피해 9. 나쁜 효과가 있으면 2배,Deal 9 damage to the chosen enemy. Double if the target has a debuff.,指定した敵に9ダメージ。対象に悪い効果があれば2倍。,cards.효과문
+방어도 12 + 적 전체 명부 4,Gain 12 Block. Apply 4 Death Ledger to all enemies.,ブロック12を得る。敵全体に冥簿4。,cards.효과문
+지정 피해 12 + 표식 4,Deal 12 damage and apply 4 Mark to the chosen enemy.,指定した敵に12ダメージと印4。,cards.효과문
+적 전체 피해 8 + 표식 2,Deal 8 damage and apply 2 Mark to all enemies.,敵全体に8ダメージと印2。,cards.효과문
+선두 피해 10 + 방어도 12,Deal 10 damage to the front enemy. Gain 12 Block.,先頭の敵に10ダメージ。ブロック12を得る。,cards.효과문
+지정 피해 14. 깎은 체력만큼 방어도,Deal 14 damage to the chosen enemy. Gain Block equal to HP lost.,指定した敵に14ダメージ。削った体力分のブロックを得る。,cards.효과문
+적 전체 피해 10 + 방어도 10,Deal 10 damage to all enemies. Gain 10 Block.,敵全体に10ダメージ。ブロック10を得る。,cards.효과문
+지정 적 표식 6 + 명부 10,Apply 6 Mark and 10 Death Ledger to the chosen enemy.,指定した敵に印6と冥簿10。,cards.효과문
+지정 피해 16. 나쁜 효과가 있으면 2배,Deal 16 damage to the chosen enemy. Double if the target has a debuff.,指定した敵に16ダメージ。対象に悪い効果があれば2倍。,cards.효과문
+적 전체 표식 4 + 방어도 20,Apply 4 Mark to all enemies. Gain 20 Block.,敵全体に印4。ブロック20を得る。,cards.효과문
+지정 피해 22 + 표식 5. 깎은 체력만큼 방어도,Deal 22 damage and apply 5 Mark to the chosen enemy. Gain Block equal to HP lost.,指定した敵に22ダメージと印5。削った体力分のブロックを得る。,cards.효과문
+적 전체 피해 14 + 표식 4 + 방어도 14,Deal 14 damage and apply 4 Mark to all enemies. Gain 14 Block.,敵全体に14ダメージと印4。ブロック14を得る。,cards.효과문
+적 전체 피해 18 + 표식 4 + 명부 6. 소멸,Deal 18 damage and apply 4 Mark and 6 Death Ledger to all enemies. Exhaust.,敵全体に18ダメージ、印4、冥簿6。消滅。,cards.효과문
+지정 적 심판 1,Apply 1 Judgment to the chosen enemy.,指定した敵に審判1。,cards.효과문
+거울 1 + 카드 1장 뽑기,Gain 1 Mirror. Draw 1 card.,鏡1を得る。カードを1枚引く。,cards.효과문
+선두 피해 4 + 반격 2 (1바퀴),Deal 4 damage to the front enemy. Gain 2 Counter for 1 round.,先頭の敵に4ダメージ。反撃2(1ラウンド)を得る。,cards.효과문
+방어도 5 + 거울 1,Gain 5 Block and 1 Mirror.,ブロック5と鏡1を得る。,cards.효과문
+지정 적 심판 2 + 방어도 4,Apply 2 Judgment to the chosen enemy. Gain 4 Block.,指定した敵に審判2。ブロック4を得る。,cards.효과문
+도발 1바퀴 + 방어도 5,Taunt for 1 round. Gain 5 Block.,挑発(1ラウンド)。ブロック5を得る。,cards.효과문
+반격 4 (1바퀴),Gain 4 Counter for 1 round.,反撃4(1ラウンド)を得る。,cards.효과문
+방어도 8 + 반격 3 (2바퀴),Gain 8 Block and 3 Counter for 2 rounds.,ブロック8と反撃3(2ラウンド)を得る。,cards.효과문
+적 전체 피해 4 + 심판 1,Deal 4 damage and apply 1 Judgment to all enemies.,敵全体に4ダメージと審判1。,cards.효과문
+지금 내 방어도만큼 선두 피해. 소멸,Deal damage equal to your Block to the front enemy. Exhaust.,自分のブロック分のダメージを先頭の敵に与える。消滅。,cards.효과문
+적 전체 심판 2 + 거울 1,Apply 2 Judgment to all enemies. Gain 1 Mirror.,敵全体に審判2。鏡1を得る。,cards.효과문
+방어도 8 + 반격 5 (2바퀴),Gain 8 Block and 5 Counter for 2 rounds.,ブロック8と反撃5(2ラウンド)を得る。,cards.효과문
+도발 1바퀴 + 방어도 12 + 반격 4 (1바퀴),Taunt for 1 round. Gain 12 Block and 4 Counter for 1 round.,挑発(1ラウンド)。ブロック12と反撃4(1ラウンド)を得る。,cards.효과문
+선두 피해 10 + 반격 3 (1바퀴),Deal 10 damage to the front enemy. Gain 3 Counter for 1 round.,先頭の敵に10ダメージ。反撃3(1ラウンド)を得る。,cards.효과문
+적 전체 심판 2 + 방어도 8 + 거울 1,Apply 2 Judgment to all enemies. Gain 8 Block and 1 Mirror.,敵全体に審判2。ブロック8と鏡1を得る。,cards.효과문
+반격 8 (2바퀴),Gain 8 Counter for 2 rounds.,反撃8(2ラウンド)を得る。,cards.효과문
+방어도 20 + 반격 3 (2바퀴),Gain 20 Block and 3 Counter for 2 rounds.,ブロック20と反撃3(2ラウンド)を得る。,cards.효과문
+지정 적 심판 3 + 파훼 1,Apply 3 Judgment and 1 Disrupt to the chosen enemy.,指定した敵に審判3と看破1。,cards.효과문
+적 전체 피해 8 + 반격 3 (1바퀴),Deal 8 damage to all enemies. Gain 3 Counter for 1 round.,敵全体に8ダメージ。反撃3(1ラウンド)を得る。,cards.효과문
+도발 2바퀴 + 방어도 16 + 반격 5 (2바퀴),Taunt for 2 rounds. Gain 16 Block and 5 Counter for 2 rounds.,挑発(2ラウンド)。ブロック16と反撃5(2ラウンド)を得る。,cards.효과문
+방어도 14 + 반격 5 (2바퀴) + 거울 2,"Gain 14 Block, 5 Counter for 2 rounds, and 2 Mirror.",ブロック14、反撃5(2ラウンド)、鏡2を得る。,cards.효과문
+적 전체 피해 8 + 심판 2 + 지정 적 파훼 1,Deal 8 damage and apply 2 Judgment to all enemies. Apply 1 Disrupt to the chosen enemy.,敵全体に8ダメージと審判2。指定した敵に看破1。,cards.효과문
+지금 내 방어도만큼 적 전체 피해. 소멸,Deal damage equal to your Block to all enemies. Exhaust.,自分のブロック分のダメージを敵全体に与える。消滅。,cards.효과문
+방어도 25 + 반격 5 (2바퀴) + 거울 3,"Gain 25 Block, 5 Counter for 2 rounds, and 3 Mirror.",ブロック25、反撃5(2ラウンド)、鏡3を得る。,cards.효과문
+적 전체 피해 14 + 심판 2 + 마법 취약 2,Deal 14 damage and apply 2 Judgment and 2 Magic Vulnerable to all enemies.,敵全体に14ダメージ、審判2、魔法脆弱2。,cards.효과문
+적 전체 심판 4 + 방어도 25 + 반격 6 (2바퀴),Apply 4 Judgment to all enemies. Gain 25 Block and 6 Counter for 2 rounds.,敵全体に審判4。ブロック25と反撃6(2ラウンド)を得る。,cards.효과문
+방어도 35 + 반격 10 (2바퀴) + 도발 2바퀴. 소멸,Gain 35 Block and 10 Counter for 2 rounds. Taunt for 2 rounds. Exhaust.,ブロック35と反撃10(2ラウンド)を得る。挑発(2ラウンド)。消滅。,cards.효과문
+카드 1장 뽑기,Draw 1 card.,カードを1枚引く。,cards.효과문
+선두 피해 4,Deal 4 damage to the front enemy.,先頭の敵に4ダメージ。,cards.효과문
+흐름 1,Gain 1 Flow.,流れ1を得る。,cards.효과문
+다음 차례 에너지 +1. 소멸,Gain +1 Energy next turn. Exhaust.,次のターン、エネルギー+1。消滅。,cards.효과문
+선두 피해 7. 이번 차례 3번째 공격 카드면 2배,Deal 7 damage to the front enemy. Double if this is your 3rd Attack this turn.,先頭の敵に7ダメージ。このターン3枚目の攻撃カードなら2倍。,cards.효과문
+지정 피해 7,Deal 7 damage to the chosen enemy.,指定した敵に7ダメージ。,cards.효과문
+방어도 5 + 흐름 1,Gain 5 Block and 1 Flow.,ブロック5と流れ1を得る。,cards.효과문
+카드 2장 뽑기,Draw 2 cards.,カードを2枚引く。,cards.효과문
+선두 피해 5 + 카드 1장 뽑기,Deal 5 damage to the front enemy. Draw 1 card.,先頭の敵に5ダメージ。カードを1枚引く。,cards.효과문
+적 전체 피해 7,Deal 7 damage to all enemies.,敵全体に7ダメージ。,cards.효과문
+무작위 피해 3 × 5번,Deal 3 damage to a random enemy 5 times.,ランダムな敵に3ダメージを5回。,cards.효과문
+선두 피해 6 × 2번,Deal 6 damage to the front enemy 2 times.,先頭の敵に6ダメージを2回。,cards.효과문
+선두 피해 7. 3번째 공격 카드면 2배 + 흐름 1,Deal 7 damage to the front enemy. Double if this is your 3rd Attack this turn. Gain 1 Flow.,先頭の敵に7ダメージ。3枚目の攻撃カードなら2倍。流れ1を得る。,cards.효과문
+카드 3장 뽑기,Draw 3 cards.,カードを3枚引く。,cards.효과문
+지정 피해 20,Deal 20 damage to the chosen enemy.,指定した敵に20ダメージ。,cards.효과문
+무작위 피해 4 × 6번,Deal 4 damage to a random enemy 6 times.,ランダムな敵に4ダメージを6回。,cards.효과문
+선두 피해 10. 3번째 공격 카드면 2배,Deal 10 damage to the front enemy. Double if this is your 3rd Attack this turn.,先頭の敵に10ダメージ。3枚目の攻撃カードなら2倍。,cards.효과문
+흐름 2 + 카드 1장 뽑기,Gain 2 Flow. Draw 1 card.,流れ2を得る。カードを1枚引く。,cards.효과문
+"선두 피해 14, 저항 무시",Deal 14 Pierce damage to the front enemy.,先頭の敵に14ダメージ、耐性無視。,cards.효과문
+적 전체 피해 13,Deal 13 damage to all enemies.,敵全体に13ダメージ。,cards.효과문
+선두 피해 7 × 3번,Deal 7 damage to the front enemy 3 times.,先頭の敵に7ダメージを3回。,cards.효과문
+카드 2장 뽑기 + 에너지 +2,Draw 2 cards. Gain +2 Energy.,カードを2枚引く。エネルギー+2。,cards.효과문
+흐름 3 + 카드 2장 뽑기,Gain 3 Flow. Draw 2 cards.,流れ3を得る。カードを2枚引く。,cards.효과문
+지정 피해 26,Deal 26 damage to the chosen enemy.,指定した敵に26ダメージ。,cards.효과문
+선두 피해 18. 3번째 공격 카드면 2배,Deal 18 damage to the front enemy. Double if this is your 3rd Attack this turn.,先頭の敵に18ダメージ。3枚目の攻撃カードなら2倍。,cards.효과문
+적 전체 피해 10 × 2번,Deal 10 damage to all enemies 2 times.,敵全体に10ダメージを2回。,cards.효과문
+지정 피해 36,Deal 36 damage to the chosen enemy.,指定した敵に36ダメージ。,cards.효과문
+무작위 피해 5 × 8번,Deal 5 damage to a random enemy 8 times.,ランダムな敵に5ダメージを8回。,cards.효과문
+선두 피해 8 × 5번 + 흐름 2,Deal 8 damage to the front enemy 5 times. Gain 2 Flow.,先頭の敵に8ダメージを5回。流れ2を得る。,cards.효과문
+"적 전체 피해 30, 저항 무시. 소멸",Deal 30 Pierce damage to all enemies. Exhaust.,敵全体に30ダメージ、耐性無視。消滅。,cards.효과문
+속도 +3 (1바퀴),Gain +3 Speed for 1 round.,速度+3(1ラウンド)。,cards.효과문
+속도 +2 (1바퀴) + 이겨 낸 몸 1,Gain +2 Speed for 1 round and 1 Hardened.,速度+2(1ラウンド)と克服1を得る。,cards.효과문
+흡혈 (1바퀴),Gain Lifesteal for 1 round.,吸血(1ラウンド)を得る。,cards.효과문
+선두 피해 8,Deal 8 damage to the front enemy.,先頭の敵に8ダメージ。,cards.효과문
+선두 피해 6 + 속도 +3 (1바퀴),Deal 6 damage to the front enemy. Gain +3 Speed for 1 round.,先頭の敵に6ダメージ。速度+3(1ラウンド)。,cards.효과문
+아군 1명 방어도 6 + 나 이겨 낸 몸 1,Give an ally 6 Block. Gain 1 Hardened.,味方1人にブロック6。自分に克服1。,cards.효과문
+선두 피해 6 + 흡혈,Deal 6 damage to the front enemy with Lifesteal.,先頭の敵に6ダメージ、吸血。,cards.효과문
+지정 피해 5. 엘리트 · 보스면 2배,Deal 5 damage to the chosen enemy. Double vs. Elites and Bosses.,指定した敵に5ダメージ。エリート・ボスなら2倍。,cards.효과문
+후방 피해 11,Deal 11 damage to the back enemy.,後方の敵に11ダメージ。,cards.효과문
+선두 피해 10 + 속도 +2 (1바퀴),Deal 10 damage to the front enemy. Gain +2 Speed for 1 round.,先頭の敵に10ダメージ。速度+2(1ラウンド)。,cards.효과문
+지정 피해 9. 엘리트 · 보스면 2배,Deal 9 damage to the chosen enemy. Double vs. Elites and Bosses.,指定した敵に9ダメージ。エリート・ボスなら2倍。,cards.효과문
+속도 +6 (1바퀴) + 이겨 낸 몸 2,Gain +6 Speed for 1 round and 2 Hardened.,速度+6(1ラウンド)と克服2を得る。,cards.효과문
+선두 피해 16 + 흡혈,Deal 16 damage to the front enemy with Lifesteal.,先頭の敵に16ダメージ、吸血。,cards.효과문
+선두 피해 8 × 2번,Deal 8 damage to the front enemy 2 times.,先頭の敵に8ダメージを2回。,cards.효과문
+후방 피해 16,Deal 16 damage to the back enemy.,後方の敵に16ダメージ。,cards.효과문
+적 전체 피해 8 + 흡혈,Deal 8 damage to all enemies with Lifesteal.,敵全体に8ダメージ、吸血。,cards.효과문
+속도 +6 (1바퀴) + 이번 차례 공격력 +5 + 이겨 낸 몸 1,"Gain +6 Speed for 1 round, +5 Attack this turn, and 1 Hardened.",速度+6(1ラウンド)、このターン攻撃力+5、克服1を得る。,cards.효과문
+선두 피해 20 + 속도 +4 (1바퀴),Deal 20 damage to the front enemy. Gain +4 Speed for 1 round.,先頭の敵に20ダメージ。速度+4(1ラウンド)。,cards.효과문
+적 전체 피해 12,Deal 12 damage to all enemies.,敵全体に12ダメージ。,cards.효과문
+지정 피해 12. 엘리트 · 보스면 2배,Deal 12 damage to the chosen enemy. Double vs. Elites and Bosses.,指定した敵に12ダメージ。エリート・ボスなら2倍。,cards.효과문
+선두 피해 14 + 후방 피해 14,Deal 14 damage to the front enemy and 14 damage to the back enemy.,先頭の敵に14ダメージ、後方の敵に14ダメージ。,cards.효과문
+지정 피해 16 + 흡혈. 엘리트 · 보스면 2배,Deal 16 damage to the chosen enemy with Lifesteal. Double vs. Elites and Bosses.,指定した敵に16ダメージ、吸血。エリート・ボスなら2倍。,cards.효과문
+흡혈 (2바퀴) + 이겨 낸 몸 3 + 이번 차례 공격력 +6,"Gain Lifesteal for 2 rounds, 3 Hardened, and +6 Attack this turn.",吸血(2ラウンド)、克服3、このターン攻撃力+6を得る。,cards.효과문
+선두 피해 30 + 흡혈,Deal 30 damage to the front enemy with Lifesteal.,先頭の敵に30ダメージ、吸血。,cards.효과문
+적 전체 피해 18 + 흡혈,Deal 18 damage to all enemies with Lifesteal.,敵全体に18ダメージ、吸血。,cards.효과문
+지정 피해 22. 엘리트 · 보스면 2배,Deal 22 damage to the chosen enemy. Double vs. Elites and Bosses.,指定した敵に22ダメージ。エリート・ボスなら2倍。,cards.효과문
+선두 피해 12 × 3번 + 흡혈 + 속도 +6 (1바퀴),Deal 12 damage to the front enemy 3 times with Lifesteal. Gain +6 Speed for 1 round.,先頭の敵に12ダメージを3回、吸血。速度+6(1ラウンド)。,cards.효과문
+지정 피해 30 + 흡혈 + 이겨 낸 몸 2. 엘리트 · 보스면 피해 2배. 소멸,Deal 30 damage to the chosen enemy with Lifesteal. Gain 2 Hardened. Double damage vs. Elites and Bosses. Exhaust.,指定した敵に30ダメージ、吸血。克服2を得る。エリート・ボスならダメージ2倍。消滅。,cards.효과문
+지정 적 표식 2,Apply 2 Mark to the chosen enemy.,指定した敵に印2。,cards.효과문
+후방 피해 4,Deal 4 damage to the back enemy.,後方の敵に4ダメージ。,cards.효과문
+지정 적 과녁 1,Apply 1 Bullseye to the chosen enemy.,指定した敵に的1。,cards.효과문
+지정 피해 8,Deal 8 damage to the chosen enemy.,指定した敵に8ダメージ。,cards.효과문
+후방 피해 8,Deal 8 damage to the back enemy.,後方の敵に8ダメージ。,cards.효과문
+지정 피해 4 + 표식 3,Deal 4 damage and apply 3 Mark to the chosen enemy.,指定した敵に4ダメージと印3。,cards.효과문
+방어도 6 + 카드 1장 뽑기,Gain 6 Block. Draw 1 card.,ブロック6を得る。カードを1枚引く。,cards.효과문
+지정 피해 5 + 과녁 1,Deal 5 damage and apply 1 Bullseye to the chosen enemy.,指定した敵に5ダメージと的1。,cards.효과문
+후방 피해 6 × 2번,Deal 6 damage to the back enemy 2 times.,後方の敵に6ダメージを2回。,cards.효과문
+지정 피해 12,Deal 12 damage to the chosen enemy.,指定した敵に12ダメージ。,cards.효과문
+후방 피해 7 + 표식 3,Deal 7 damage and apply 3 Mark to the back enemy.,後方の敵に7ダメージと印3。,cards.효과문
+지정 적 과녁 2 + 표식 2,Apply 2 Bullseye and 2 Mark to the chosen enemy.,指定した敵に的2と印2。,cards.효과문
+지정 피해 18,Deal 18 damage to the chosen enemy.,指定した敵に18ダメージ。,cards.효과문
+후방 피해 14 + 표식 2,Deal 14 damage and apply 2 Mark to the back enemy.,後方の敵に14ダメージと印2。,cards.효과문
+지정 피해 4 × 4번,Deal 4 damage to the chosen enemy 4 times.,指定した敵に4ダメージを4回。,cards.효과문
+지정 피해 10 + 과녁 2,Deal 10 damage and apply 2 Bullseye to the chosen enemy.,指定した敵に10ダメージと的2。,cards.효과문
+이번 차례 공격력 +6 + 카드 1장 뽑기,Gain +6 Attack this turn. Draw 1 card.,このターン攻撃力+6。カードを1枚引く。,cards.효과문
+지정 피해 24,Deal 24 damage to the chosen enemy.,指定した敵に24ダメージ。,cards.효과문
+후방 피해 20,Deal 20 damage to the back enemy.,後方の敵に20ダメージ。,cards.효과문
+지정 피해 6 × 3번 + 표식 2,Deal 6 damage to the chosen enemy 3 times. Apply 2 Mark.,指定した敵に6ダメージを3回。印2。,cards.효과문
+후방 피해 18 + 물리 취약 4,Deal 18 damage and apply 4 Physical Vulnerable to the back enemy.,後方の敵に18ダメージと物理脆弱4。,cards.효과문
+무작위 피해 4 × 8번,Deal 4 damage to a random enemy 8 times.,ランダムな敵に4ダメージを8回。,cards.효과문
+지정 피해 16 + 과녁 2 + 표식 4,Deal 16 damage and apply 2 Bullseye and 4 Mark to the chosen enemy.,指定した敵に16ダメージ、的2、印4。,cards.효과문
+"후방 피해 28, 저항 무시",Deal 28 Pierce damage to the back enemy.,後方の敵に28ダメージ、耐性無視。,cards.효과문
+지정 피해 8 × 4번,Deal 8 damage to the chosen enemy 4 times.,指定した敵に8ダメージを4回。,cards.효과문
+지정 피해 38 + 물리 취약 4,Deal 38 damage and apply 4 Physical Vulnerable to the chosen enemy.,指定した敵に38ダメージと物理脆弱4。,cards.효과문
+지정 적 과녁 4 + 이번 차례 공격력 +8 + 카드 2장 뽑기,Apply 4 Bullseye to the chosen enemy. Gain +8 Attack this turn. Draw 2 cards.,指定した敵に的4。このターン攻撃力+8。カードを2枚引く。,cards.효과문
+"후방 피해 50, 저항 무시. 소멸",Deal 50 Pierce damage to the back enemy. Exhaust.,後方の敵に50ダメージ、耐性無視。消滅。,cards.효과문
+지정 적 독 2,Apply 2 Poison to the chosen enemy.,指定した敵に毒2。,cards.효과문
+지정 피해 2 + 독 1,Deal 2 damage and apply 1 Poison to the chosen enemy.,指定した敵に2ダメージと毒1。,cards.효과문
+지정 적 이무기 독 1 + 카드 1장 뽑기,Apply 1 Imugi Venom to the chosen enemy. Draw 1 card.,指定した敵にイムギの毒1。カードを1枚引く。,cards.효과문
+지정 피해 5 + 독 3,Deal 5 damage and apply 3 Poison to the chosen enemy.,指定した敵に5ダメージと毒3。,cards.효과문
+지정 독 5,Apply 5 Poison to the chosen enemy.,指定した敵に毒5。,cards.효과문
+내 나쁜 효과 전부 정화 + 방어도 4,Cleanse all your debuffs. Gain 4 Block.,自分の悪い効果をすべて浄化。ブロック4を得る。,cards.효과문
+지정 피해 4 + 약화 3,Deal 4 damage and apply 3 Weak to the chosen enemy.,指定した敵に4ダメージと弱体3。,cards.효과문
+적 전체 독 2,Apply 2 Poison to all enemies.,敵全体に毒2。,cards.효과문
+적 전체 피해 3 + 독 3,Deal 3 damage and apply 3 Poison to all enemies.,敵全体に3ダメージと毒3。,cards.효과문
+지정 피해 6 + 독 3 + 속도 감소,Deal 6 damage and apply 3 Poison and Slow to the chosen enemy.,指定した敵に6ダメージ、毒3、速度低下。,cards.효과문
+지정 피해 4 + 독 4 + 회복 감소 2,Deal 4 damage and apply 4 Poison and 2 Heal Down to the chosen enemy.,指定した敵に4ダメージ、毒4、回復減少2。,cards.효과문
+지정 피해 8 + 흡혈,Deal 8 damage to the chosen enemy with Lifesteal.,指定した敵に8ダメージ、吸血。,cards.효과문
+지정 독 4 + 이무기 독 2,Apply 4 Poison and 2 Imugi Venom to the chosen enemy.,指定した敵に毒4とイムギの毒2。,cards.효과문
+무작위 피해 3 × 4번 + 적 전체 독 1,Deal 3 damage to a random enemy 4 times. Apply 1 Poison to all enemies.,ランダムな敵に3ダメージを4回。敵全体に毒1。,cards.효과문
+지정 독 12,Apply 12 Poison to the chosen enemy.,指定した敵に毒12。,cards.효과문
+적 전체 독 5,Apply 5 Poison to all enemies.,敵全体に毒5。,cards.효과문
+적 전체 약화 3 + 회복 감소 3,Apply 3 Weak and 3 Heal Down to all enemies.,敵全体に弱体3と回復減少3。,cards.효과문
+지정 피해 6 + 독 8 + 이무기 독 2,Deal 6 damage and apply 8 Poison and 2 Imugi Venom to the chosen enemy.,指定した敵に6ダメージ、毒8、イムギの毒2。,cards.효과문
+적 전체 피해 4 + 독 5,Deal 4 damage and apply 5 Poison to all enemies.,敵全体に4ダメージと毒5。,cards.효과문
+방어도 12 + 내 나쁜 효과 전부 정화,Gain 12 Block. Cleanse all your debuffs.,ブロック12を得る。自分の悪い効果をすべて浄化。,cards.효과문
+지정 독 8 + 이무기 독 3,Apply 8 Poison and 3 Imugi Venom to the chosen enemy.,指定した敵に毒8とイムギの毒3。,cards.효과문
+지정 피해 10 + 독 10,Deal 10 damage and apply 10 Poison to the chosen enemy.,指定した敵に10ダメージと毒10。,cards.효과문
+적 전체 독 8,Apply 8 Poison to all enemies.,敵全体に毒8。,cards.효과문
+지정 독 15 + 이무기 독 4,Apply 15 Poison and 4 Imugi Venom to the chosen enemy.,指定した敵に毒15とイムギの毒4。,cards.효과문
+적 전체 독 6 + 약화 3 + 회복 감소 3,"Apply 6 Poison, 3 Weak, and 3 Heal Down to all enemies.",敵全体に毒6、弱体3、回復減少3。,cards.효과문
+적 전체 피해 6 + 독 10,Deal 6 damage and apply 10 Poison to all enemies.,敵全体に6ダメージと毒10。,cards.효과문
+적 전체 독 6 + 이무기 독 3,Apply 6 Poison and 3 Imugi Venom to all enemies.,敵全体に毒6とイムギの毒3。,cards.효과문
+"무작위 적에게 독 3, 10번",Apply 3 Poison to a random enemy 10 times.,ランダムな敵に毒3を10回。,cards.효과문
+적 전체 피해 10 + 독 15 + 회복 감소 5. 소멸,Deal 10 damage and apply 15 Poison and 5 Heal Down to all enemies. Exhaust.,敵全体に10ダメージ、毒15、回復減少5。消滅。,cards.효과문
+지정 적 마법 취약 2,Apply 2 Magic Vulnerable to the chosen enemy.,指定した敵に魔法脆弱2。,cards.효과문
+이번 차례 마법력 +3,Gain +3 Magic power this turn.,このターン魔法力+3。,cards.효과문
+지정 피해 4,Deal 4 damage to the chosen enemy.,指定した敵に4ダメージ。,cards.효과문
+지정 적 넋 나감 1,Apply 1 Dazed to the chosen enemy.,指定した敵に放心1。,cards.효과문
+지정 피해 5 + 넋 나감 1,Deal 5 damage and apply 1 Dazed to the chosen enemy.,指定した敵に5ダメージと放心1。,cards.효과문
+적 전체 피해 4,Deal 4 damage to all enemies.,敵全体に4ダメージ。,cards.효과문
+아군 1명 공격력/마법력 +4,Give an ally +4 Attack/Magic power.,味方1人に攻撃力/魔法力+4。,cards.효과문
+지정 피해 6. 나쁜 효과가 있으면 2배,Deal 6 damage to the chosen enemy. Double if the target has a debuff.,指定した敵に6ダメージ。対象に悪い効果があれば2倍。,cards.효과문
+적 전체 피해 6 + 마법 취약 1,Deal 6 damage and apply 1 Magic Vulnerable to all enemies.,敵全体に6ダメージと魔法脆弱1。,cards.효과문
+무작위 피해 3 × 4번,Deal 3 damage to a random enemy 4 times.,ランダムな敵に3ダメージを4回。,cards.효과문
+지정 피해 10 + 마법 취약 2,Deal 10 damage and apply 2 Magic Vulnerable to the chosen enemy.,指定した敵に10ダメージと魔法脆弱2。,cards.효과문
+적 전체 마법 취약 2 + 넋 나감 1,Apply 2 Magic Vulnerable and 1 Dazed to all enemies.,敵全体に魔法脆弱2と放心1。,cards.효과문
+아군 전체 공격력/마법력 +2,Give all allies +2 Attack/Magic power.,味方全体に攻撃力/魔法力+2。,cards.효과문
+적 전체 피해 10,Deal 10 damage to all enemies.,敵全体に10ダメージ。,cards.효과문
+지정 피해 10 + 마법 취약 3 + 넋 나감 1,Deal 10 damage and apply 3 Magic Vulnerable and 1 Dazed to the chosen enemy.,指定した敵に10ダメージ、魔法脆弱3、放心1。,cards.효과문
+아군 전체 공격력/마법력 +3,Give all allies +3 Attack/Magic power.,味方全体に攻撃力/魔法力+3。,cards.효과문
+무작위 피해 4 × 5번,Deal 4 damage to a random enemy 5 times.,ランダムな敵に4ダメージを5回。,cards.효과문
+적 전체 피해 8 + 마법 취약 3,Deal 8 damage and apply 3 Magic Vulnerable to all enemies.,敵全体に8ダメージと魔法脆弱3。,cards.효과문
+적 전체 피해 12 + 마법 취약 2,Deal 12 damage and apply 2 Magic Vulnerable to all enemies.,敵全体に12ダメージと魔法脆弱2。,cards.효과문
+지정 피해 22 + 마법 취약 3,Deal 22 damage and apply 3 Magic Vulnerable to the chosen enemy.,指定した敵に22ダメージと魔法脆弱3。,cards.효과문
+아군 전체 공격력/마법력 +4 + 에너지 +1,Give all allies +4 Attack/Magic power. Gain +1 Energy.,味方全体に攻撃力/魔法力+4。エネルギー+1。,cards.효과문
+적 전체 피해 14 + 마법 취약 3,Deal 14 damage and apply 3 Magic Vulnerable to all enemies.,敵全体に14ダメージと魔法脆弱3。,cards.효과문
+아군 전체 공격력/마법력 +5 + 카드 1장씩 뽑기,Give all allies +5 Attack/Magic power. Each draws 1 card.,味方全体に攻撃力/魔法力+5。それぞれカードを1枚引く。,cards.효과문
+지정 피해 18 + 넋 나감 2. 나쁜 효과가 있으면 피해 2배,Deal 18 damage and apply 2 Dazed to the chosen enemy. Double damage if the target has a debuff.,指定した敵に18ダメージと放心2。対象に悪い効果があればダメージ2倍。,cards.효과문
+적 전체 피해 18 + 마법 취약 4,Deal 18 damage and apply 4 Magic Vulnerable to all enemies.,敵全体に18ダメージと魔法脆弱4。,cards.효과문
+적 전체 피해 14 + 넋 나감 1,Deal 14 damage and apply 1 Dazed to all enemies.,敵全体に14ダメージと放心1。,cards.효과문
+아군 전체 공격력/마법력 +8 + 적 전체 마법 취약 4,Give all allies +8 Attack/Magic power. Apply 4 Magic Vulnerable to all enemies.,味方全体に攻撃力/魔法力+8。敵全体に魔法脆弱4。,cards.효과문
+적 전체 피해 26 + 마법 취약 6. 소멸,Deal 26 damage and apply 6 Magic Vulnerable to all enemies. Exhaust.,敵全体に26ダメージと魔法脆弱6。消滅。,cards.효과문
+아군 1명 회복 4,Heal an ally for 4 HP.,味方1人を4回復。,cards.효과문
+아군 1명 재생 2,Give an ally 2 Regen.,味方1人に再生2。,cards.효과문
+지정 피해 3,Deal 3 damage to the chosen enemy.,指定した敵に3ダメージ。,cards.효과문
+아군 1명 포만 1 + 카드 1장 뽑기,Give an ally 1 Full. Draw 1 card.,味方1人に満腹1。カードを1枚引く。,cards.효과문
+아군 1명 회복 8,Heal an ally for 8 HP.,味方1人を8回復。,cards.효과문
+아군 1명 재생 4,Give an ally 4 Regen.,味方1人に再生4。,cards.효과문
+지정 피해 4 + 나 회복 3,Deal 4 damage to the chosen enemy. Heal yourself for 3 HP.,指定した敵に4ダメージ。自分を3回復。,cards.효과문
+아군 1명 재생 2 + 포만 1,Give an ally 2 Regen and 1 Full.,味方1人に再生2と満腹1。,cards.효과문
+아군 1명 회복 6 + 나쁜 효과 1개 정화,Heal an ally for 6 HP and Cleanse 1 debuff.,味方1人を6回復し、悪い効果を1つ浄化。,cards.효과문
+아군 전체 회복 5,Heal all allies for 5 HP.,味方全体を5回復。,cards.효과문
+무작위 피해 2 × 4번 + 나 재생 2,Deal 2 damage to a random enemy 4 times. Gain 2 Regen.,ランダムな敵に2ダメージを4回。自分に再生2。,cards.효과문
+아군 1명 회복 8 + 재생 3,Heal an ally for 8 HP and give 3 Regen.,味方1人を8回復し、再生3。,cards.효과문
+아군 전체 재생 3 + 포만 1,Give all allies 3 Regen and 1 Full.,味方全体に再生3と満腹1。,cards.효과문
+아군 전체 회복 7,Heal all allies for 7 HP.,味方全体を7回復。,cards.효과문
+아군 전체 재생 3 + 포만 2,Give all allies 3 Regen and 2 Full.,味方全体に再生3と満腹2。,cards.효과문
+아군 1명 회복 12 + 나쁜 효과 2개 정화,Heal an ally for 12 HP and Cleanse 2 debuffs.,味方1人を12回復し、悪い効果を2つ浄化。,cards.효과문
+적 전체 피해 5 + 아군 전체 회복 3,Deal 5 damage to all enemies. Heal all allies for 3 HP.,敵全体に5ダメージ。味方全体を3回復。,cards.효과문
+쓰러진 아군 1명 최대 체력 30%로 부활. 소멸,Revive 1 downed ally with 30% max HP. Exhaust.,倒れた味方1人を最大HPの30%で復活。消滅。,cards.효과문
+아군 전체 회복 9,Heal all allies for 9 HP.,味方全体を9回復。,cards.효과문
+아군 전체 재생 5,Give all allies 5 Regen.,味方全体に再生5。,cards.효과문
+아군 1명 회복 18 + 재생 4,Heal an ally for 18 HP and give 4 Regen.,味方1人を18回復し、再生4。,cards.효과문
+아군 전체 회복 6 + 재생 3 + 포만 2,Heal all allies for 6 HP and give 3 Regen and 2 Full.,味方全体を6回復し、再生3と満腹2。,cards.효과문
+아군 1명 회복 25 + 재생 5,Heal an ally for 25 HP and give 5 Regen.,味方1人を25回復し、再生5。,cards.효과문
+아군 전체 회복 10 + 재생 3,Heal all allies for 10 HP and give 3 Regen.,味方全体を10回復し、再生3。,cards.효과문
+쓰러진 아군 1명 최대 체력 50%로 부활. 소멸,Revive 1 downed ally with 50% max HP. Exhaust.,倒れた味方1人を最大HPの50%で復活。消滅。,cards.효과문
+아군 전체 회복 14 + 재생 4,Heal all allies for 14 HP and give 4 Regen.,味方全体を14回復し、再生4。,cards.효과문
+아군 전체 재생 6 + 포만 3,Give all allies 6 Regen and 3 Full.,味方全体に再生6と満腹3。,cards.효과문
+아군 전체 회복 16 + 나쁜 효과 전부 정화,Heal all allies for 16 HP and Cleanse all their debuffs.,味方全体を16回復し、悪い効果をすべて浄化。,cards.효과문
+아군 전체 회복 18 + 재생 6 + 쓰러진 아군 모두 최대 체력 30%로 부활. 소멸,Heal all allies for 18 HP and give 6 Regen. Revive all downed allies with 30% max HP. Exhaust.,味方全体を18回復し、再生6。倒れた味方全員を最大HPの30%で復活。消滅。,cards.효과문
+아군 1명에게 무작위 하나: 카드 1장 · 방어도 4 · 축복 2,"Give an ally one at random: draw 1 card, 4 Block, or 2 Blessing.",味方1人にランダムでひとつ：カード1枚・ブロック4・祝福2。,cards.효과문
+아군 1명 축복 2,Give an ally 2 Blessing.,味方1人に祝福2。,cards.효과문
+아군 1명 길운 1 + 공격력/마법력 +1,Give an ally 1 Fortune and +1 Attack/Magic power.,味方1人に吉運1と攻撃力/魔法力+1。,cards.효과문
+지정 피해 6 + 무작위 아군 공격력/마법력 +2,Deal 6 damage to the chosen enemy. Give a random ally +2 Attack/Magic power.,指定した敵に6ダメージ。ランダムな味方に攻撃力/魔法力+2。,cards.효과문
+지정 피해 5. 체력이 가득이면 2배,Deal 5 damage to the chosen enemy. Double if the target is at full HP.,指定した敵に5ダメージ。対象のHPが満タンなら2倍。,cards.효과문
+아군 1명에게 무작위 하나: 공격력/마법력 +4 · 카드 2장 · 축복 3,"Give an ally one at random: +4 Attack/Magic power, draw 2 cards, or 3 Blessing.",味方1人にランダムでひとつ：攻撃力/魔法力+4・カード2枚・祝福3。,cards.효과문
+아군 1명 축복 3 + 길운 1,Give an ally 3 Blessing and 1 Fortune.,味方1人に祝福3と吉運1。,cards.효과문
+아군 전체 축복 1 + 나 길운 1,Give all allies 1 Blessing. Gain 1 Fortune.,味方全体に祝福1。自分に吉運1。,cards.효과문
+적 전체 피해 5,Deal 5 damage to all enemies.,敵全体に5ダメージ。,cards.효과문
+무작위 피해 3 × 3번 + 무작위 아군 축복 1,Deal 3 damage to a random enemy 3 times. Give a random ally 1 Blessing.,ランダムな敵に3ダメージを3回。ランダムな味方に祝福1。,cards.효과문
+아군 1명 축복 4 + 공격력/마법력 +3,Give an ally 4 Blessing and +3 Attack/Magic power.,味方1人に祝福4と攻撃力/魔法力+3。,cards.효과문
+아군 1명에게 「오늘의 운세」 무작위 둘,"Give an ally two random ""Today's Fortune"" effects.",味方1人に「今日の運勢」をランダムでふたつ。,cards.효과문
+아군 전체 축복 3,Give all allies 3 Blessing.,味方全体に祝福3。,cards.효과문
+무작위 하나: 아군 전체 축복 3 · 적 전체 약화 4 · 아군 전체 공격력/마법력 +3,"One at random: give all allies 3 Blessing, apply 4 Weak to all enemies, or give all allies +3 Attack/Magic power.",ランダムでひとつ：味方全体に祝福3・敵全体に弱体4・味方全体に攻撃力/魔法力+3。,cards.효과문
+무작위 피해 3 × 6번,Deal 3 damage to a random enemy 6 times.,ランダムな敵に3ダメージを6回。,cards.효과문
+아군 1명 공격력/마법력 +5 + 길운 2,Give an ally +5 Attack/Magic power and 2 Fortune.,味方1人に攻撃力/魔法力+5と吉運2。,cards.효과문
+아군 전체 공격력/마법력 +3 + 축복 2,Give all allies +3 Attack/Magic power and 2 Blessing.,味方全体に攻撃力/魔法力+3と祝福2。,cards.효과문
+아군 전체 축복 3 + 길운 1,Give all allies 3 Blessing and 1 Fortune.,味方全体に祝福3と吉運1。,cards.효과문
+지정 피해 7 × 3번,Deal 7 damage to the chosen enemy 3 times.,指定した敵に7ダメージを3回。,cards.효과문
+「점괘 뒤집기」 무작위 둘,"Trigger two random ""Flip the Omen"" effects.",「占い返し」をランダムでふたつ。,cards.효과문
+아군 전체 공격력/마법력 +4 + 축복 2,Give all allies +4 Attack/Magic power and 2 Blessing.,味方全体に攻撃力/魔法力+4と祝福2。,cards.효과문
+아군 전체 축복 4 + 적 전체 약화 4,Give all allies 4 Blessing. Apply 4 Weak to all enemies.,味方全体に祝福4。敵全体に弱体4。,cards.효과문
+무작위 피해 4 × 7번,Deal 4 damage to a random enemy 7 times.,ランダムな敵に4ダメージを7回。,cards.효과문
+아군 1명 공격력/마법력 +12 + 축복 4,Give an ally +12 Attack/Magic power and 4 Blessing.,味方1人に攻撃力/魔法力+12と祝福4。,cards.효과문
+아군 전체 축복 4 + 길운 2,Give all allies 4 Blessing and 2 Fortune.,味方全体に祝福4と吉運2。,cards.효과문
+「점괘 뒤집기」 셋 모두,"Trigger all three ""Flip the Omen"" effects.",「占い返し」をみっつすべて。,cards.효과문
+아군 전체에게 무작위 둘: 공격력/마법력 +5 · 카드 2장 · 축복 4,"Give all allies two random effects from: +5 Attack/Magic power, draw 2 cards, 4 Blessing.",味方全体にランダムでふたつ：攻撃力/魔法力+5・カード2枚・祝福4。,cards.효과문
+아군 전체 공격력/마법력 +6 + 축복 5 + 다음 차례 에너지 +1. 소멸,"Give all allies +6 Attack/Magic power, 5 Blessing, and +1 Energy next turn. Exhaust.",味方全体に攻撃力/魔法力+6、祝福5、次のターンのエネルギー+1。消滅。,cards.효과문
+아군 1명 공격력/마법력 +2,Give an ally +2 Attack/Magic power.,味方1人に攻撃力/魔法力+2。,cards.효과문
+카드 2장 뽑고 1장 버리기,"Draw 2 cards, then discard 1.",カードを2枚引き、1枚捨てる。,cards.효과문
+지정 적 부적 1 + 속도 감소,Apply 1 Talisman and Slow to the chosen enemy.,指定した敵に符1と速度低下。,cards.효과문
+지정 피해 4 + 부적 1,Deal 4 damage and apply 1 Talisman to the chosen enemy.,指定した敵に4ダメージと符1。,cards.효과문
+아군 1명 보호막 6,Give an ally 6 Shield.,味方1人にシールド6。,cards.효과문
+아군 1명 공격력/마법력 +2 + 카드 1장 뽑기,Give an ally +2 Attack/Magic power. Draw 1 card.,味方1人に攻撃力/魔法力+2。カードを1枚引く。,cards.효과문
+지정 피해 3 + 공격 봉인,Deal 3 damage and apply Attack Seal to the chosen enemy.,指定した敵に3ダメージと攻撃封印。,cards.효과문
+아군 전체 보호막 4,Give all allies 4 Shield.,味方全体にシールド4。,cards.효과문
+"지정 피해 4 × 2번, 맞힐 때마다 부적 1",Deal 4 damage to the chosen enemy 2 times. Apply 1 Talisman per hit.,指定した敵に4ダメージを2回、命中するたびに符1。,cards.효과문
+지정 피해 5 + 회복 봉인,Deal 5 damage and apply Heal Seal to the chosen enemy.,指定した敵に5ダメージと回復封印。,cards.효과문
+아군 1명 공격력/마법력 +5 + 속도 +3 (1바퀴),Give an ally +5 Attack/Magic power and +3 Speed for 1 round.,味方1人に攻撃力/魔法力+5と速度+3(1ラウンド)。,cards.효과문
+아군 1명 공격력/마법력 +7,Give an ally +7 Attack/Magic power.,味方1人に攻撃力/魔法力+7。,cards.효과문
+적 전체 피해 6 + 약화 2,Deal 6 damage and apply 2 Weak to all enemies.,敵全体に6ダメージと弱体2。,cards.효과문
+카드 3장 뽑기 + 에너지 +1,Draw 3 cards. Gain +1 Energy.,カードを3枚引く。エネルギー+1。,cards.효과문
+지정 피해 6 + 공격 봉인 + 회복 봉인,Deal 6 damage and apply Attack Seal and Heal Seal to the chosen enemy.,指定した敵に6ダメージ、攻撃封印、回復封印。,cards.효과문
+지정 적 부적 3,Apply 3 Talisman to the chosen enemy.,指定した敵に符3。,cards.효과문
+아군 전체 공격력/마법력 +4,Give all allies +4 Attack/Magic power.,味方全体に攻撃力/魔法力+4。,cards.효과문
+적 전체 부적 1 + 약화 3,Apply 1 Talisman and 3 Weak to all enemies.,敵全体に符1と弱体3。,cards.효과문
+지정 피해 8 + 속박,Deal 8 damage and apply Bind to the chosen enemy.,指定した敵に8ダメージと束縛。,cards.효과문
+아군 1명 공격력/마법력 +12,Give an ally +12 Attack/Magic power.,味方1人に攻撃力/魔法力+12。,cards.효과문
+아군 전체 공격력/마법력 +5 + 보호막 5,Give all allies +5 Attack/Magic power and 5 Shield.,味方全体に攻撃力/魔法力+5とシールド5。,cards.효과문
+적 전체 피해 8 + 약화 4 + 속도 감소,Deal 8 damage and apply 4 Weak and Slow to all enemies.,敵全体に8ダメージ、弱体4、速度低下。,cards.효과문
+"무작위 피해 3 × 8번, 맞힐 때마다 부적 1",Deal 3 damage to a random enemy 8 times. Apply 1 Talisman per hit.,ランダムな敵に3ダメージを8回、命中するたびに符1。,cards.효과문
+지정 적 파훼 1 + 공격 봉인,Apply 1 Disrupt and Attack Seal to the chosen enemy.,指定した敵に看破1と攻撃封印。,cards.효과문
+아군 전체 공격력/마법력 +8,Give all allies +8 Attack/Magic power.,味方全体に攻撃力/魔法力+8。,cards.효과문
+적 전체 피해 10 + 속박. 소멸,Deal 10 damage and apply Bind to all enemies. Exhaust.,敵全体に10ダメージと束縛。消滅。,cards.효과문
+아군 1명 방어도 4,Give an ally 4 Block.,味方1人にブロック4。,cards.효과문
+아군 1명 나쁜 효과 1개 정화,Cleanse 1 debuff from an ally.,味方1人の悪い効果を1つ浄化。,cards.효과문
+아군 1명 오방 기운 1. 소멸,Give an ally 1 Obang Spirit. Exhaust.,味方1人に五方の気1。消滅。,cards.효과문
+지정 피해 5 + 좋은 효과 1개 삭제,Deal 5 damage to the chosen enemy and remove 1 buff.,指定した敵に5ダメージ、良い効果を1つ解除。,cards.효과문
+아군 1명 회복 5 + 나쁜 효과 1개 정화,Heal an ally for 5 HP and Cleanse 1 debuff.,味方1人を5回復し、悪い効果を1つ浄化。,cards.효과문
+아군 1명 다음 차례 에너지 +1 + 카드 1장 뽑기,Give an ally +1 Energy next turn. Draw 1 card.,味方1人に次のターンのエネルギー+1。カードを1枚引く。,cards.효과문
+아군 전체 나쁜 효과 1개씩 정화,Cleanse 1 debuff from each ally.,味方全体の悪い効果を1つずつ浄化。,cards.효과문
+적 전체 피해 4 + 좋은 효과 1개씩 삭제,Deal 4 damage to all enemies and remove 1 buff from each.,敵全体に4ダメージ、良い効果を1つずつ解除。,cards.효과문
+아군 1명 오방 기운 2,Give an ally 2 Obang Spirit.,味方1人に五方の気2。,cards.효과문
+아군 1명 나쁜 효과 전부 정화 + 상태이상 저항 50% (2바퀴),Cleanse all debuffs from an ally and give 50% Status Resist for 2 rounds.,味方1人の悪い効果をすべて浄化し、状態異常耐性50%(2ラウンド)。,cards.효과문
+아군 전체 나쁜 효과 2개씩 정화 + 회복 3,Cleanse 2 debuffs from each ally and heal all allies for 3 HP.,味方全体の悪い効果を2つずつ浄化し、3回復。,cards.효과문
+아군 전체 오방 기운 1. 소멸,Give all allies 1 Obang Spirit. Exhaust.,味方全体に五方の気1。消滅。,cards.효과문
+지정 피해 8 + 좋은 효과 전부 삭제,Deal 8 damage to the chosen enemy and remove all its buffs.,指定した敵に8ダメージ、良い効果をすべて解除。,cards.효과문
+아군 전체 보호막 6 + 나쁜 효과 1개씩 정화,Give all allies 6 Shield and Cleanse 1 debuff from each.,味方全体にシールド6、悪い効果を1つずつ浄化。,cards.효과문
+아군 1명 다음 차례 에너지 +2 + 공격력/마법력 +4,Give an ally +2 Energy next turn and +4 Attack/Magic power.,味方1人に次のターンのエネルギー+2と攻撃力/魔法力+4。,cards.효과문
+아군 전체 나쁜 효과 전부 정화 + 방어도 5,Cleanse all debuffs from all allies and give them 5 Block.,味方全体の悪い効果をすべて浄化し、ブロック5。,cards.효과문
+아군 전체 보호막 7 + 속도 +2 (1바퀴),Give all allies 7 Shield and +2 Speed for 1 round.,味方全体にシールド7と速度+2(1ラウンド)。,cards.효과문
+적 전체 좋은 효과 전부 삭제 + 약화 2,Remove all buffs from all enemies and apply 2 Weak.,敵全体の良い効果をすべて解除し、弱体2。,cards.효과문
+아군 전체 오방 기운 1 + 카드 1장씩 뽑기,Give all allies 1 Obang Spirit. Each draws 1 card.,味方全体に五方の気1。それぞれカードを1枚引く。,cards.효과문
+아군 전체 나쁜 효과 전부 정화 + 상태이상 저항 50% (2바퀴),Cleanse all debuffs from all allies and give 50% Status Resist for 2 rounds.,味方全体の悪い効果をすべて浄化し、状態異常耐性50%(2ラウンド)。,cards.효과문
+적 전체 피해 8 + 좋은 효과 전부 삭제,Deal 8 damage to all enemies and remove all their buffs.,敵全体に8ダメージ、良い効果をすべて解除。,cards.효과문
+아군 1명 다음 차례 에너지 +3 + 카드 2장 뽑기,Give an ally +3 Energy next turn. Draw 2 cards.,味方1人に次のターンのエネルギー+3。カードを2枚引く。,cards.효과문
+아군 전체 보호막 10 + 나쁜 효과 전부 정화 + 상태이상 저항 50% (2바퀴),"Give all allies 10 Shield, Cleanse all their debuffs, and give 50% Status Resist for 2 rounds.",味方全体にシールド10、悪い効果をすべて浄化、状態異常耐性50%(2ラウンド)。,cards.효과문
+아군 전체 오방 기운 2. 소멸,Give all allies 2 Obang Spirit. Exhaust.,味方全体に五方の気2。消滅。,cards.효과문
+아군 전체 공격력/마법력 +4 + 다음 차례 에너지 +1 + 나쁜 효과 전부 정화,Give all allies +4 Attack/Magic power and +1 Energy next turn. Cleanse all their debuffs.,味方全体に攻撃力/魔法力+4と次のターンのエネルギー+1。悪い効果をすべて浄化。,cards.효과문
+아군 전체 오방 기운 3 + 회복 10. 소멸,Give all allies 3 Obang Spirit and heal them for 10 HP. Exhaust.,味方全体に五方の気3を与え、10回復。消滅。,cards.효과문
+  {0}: 길운 — 한 번 더 굴림,  {0}: Fortune — rolled again,  {0}: 吉運 — もう一度振る,code:CardEffects.cs
+  {0}: 파훼 — 「{1}」을(를) 못 냄,  {0}: Disrupt — can't play '{1}',  {0}: 看破 — 「{1}」を出せない,code:CardEffects.cs
+{0}: 점괘 — 길 (아군 전체 축복 {1}),{0}: Omen — Good (all allies Blessing {1}),{0}: 占い — 吉 (味方全体に祝福 {1}),code:Passives.cs
+{0}: 점괘 — 흉 (적 전체 약화 {1}),{0}: Omen — Bad (all enemies Weak {1}),{0}: 占い — 凶 (敵全体に弱体 {1}),code:Passives.cs
+{0}: 오방기 기운 → {1} 다음 차례 에너지 +{2},{0}: Spirit of the Five Flags → {1} Energy +{2} next turn,{0}: 五方旗の気 → {1} 次のターンのエネルギー +{2},code:Passives.cs
+  {0}: 「뱀독」 +{1},  {0}: 'Snake Venom' +{1},  {0}: 「蛇毒」 +{1},code:Passives.cs
+  {0}: 「되비춤」,  {0}: 'Reflection',  {0}: 「照り返し」,code:Passives.cs
+  {0}: 「다시는 잃지 않는다」 → {1} 방어도 +{2},  {0}: 'Never Again' → {1} Block +{2},  {0}: 「二度と失わない」 → {1} ブロック +{2},code:Passives.cs
+  {0}: 명부 — 아군 전체 방어도 +{1},  {0}: Death Ledger — all allies Block +{1},  {0}: 冥簿 — 味方全体ブロック +{1},code:Passives.cs
+소환,Summon,召喚,code:Passives.cs
+  {0}: 거울 — {1}을(를) {2}에게 되돌림,  {0}: Mirror — reflects {1} back to {2},  {0}: 鏡 — {1}を{2}に跳ね返す,code:StatusEffects.cs
+  {0}: 이겨 낸 몸 — {1}을(를) 막음,  {0}: Hardened — blocks {1},  {0}: 克服 — {1}を防ぐ,code:StatusEffects.cs
+  {0}: 부적 {1}중첩 — 속박,  {0}: Talisman {1} stacks — Bound,  {0}: 符 {1}重 — 束縛,code:StatusEffects.cs
+  {0}: 상태이상 저항 {1}%,  {0}: Status Resist {1}%,  {0}: 状態異常耐性 {1}%,code:StatusEffects.cs
+  {0}: 나쁜 효과 정화 ({1}개),  {0}: Cleansed debuffs ({1}),  {0}: 悪い効果を浄化 ({1}個),code:StatusEffects.cs
+  {0}: 방어도 삭제,  {0}: Block removed,  {0}: ブロック削除,code:StatusEffects.cs
+  {0}: 보호막 삭제,  {0}: Shield removed,  {0}: シールド削除,code:StatusEffects.cs
+  {0}: 좋은 효과 삭제 ({1}개),  {0}: Buffs removed ({1}),  {0}: 良い効果を削除 ({1}個),code:StatusEffects.cs

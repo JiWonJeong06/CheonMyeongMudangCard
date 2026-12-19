@@ -19,7 +19,8 @@ namespace Mudang.Core.Battle
         }
 
         static bool IsModifier(string op) =>
-            op.StartsWith("x2_if_") || op == "ramp_per_hit" || op == "gain_block_from_hp" || op == "heal_from_hp" || op == "heal_from_hit";
+            op.StartsWith("x2_if_") || op == "ramp_per_hit" || op == "gain_block_from_hp" || op == "heal_from_hp" || op == "heal_from_hit"
+            || op == "lifesteal_hit" || op == "pierce_hit" || op == "fx_on_hit";
 
         void ResolveCard(AllyUnit actor, CardInstance card, Unit chosen)
         {
@@ -28,24 +29,118 @@ namespace Mudang.Core.Battle
                 Actor = actor, Def = card.Def, Chosen = chosen,
                 AttackedBeforeThisCard = new HashSet<int>(actor.EnemiesAttackedThisTurn),
             };
-            var steps = card.Def.Effects;
-            for (int i = 0; i < steps.Count; i++)
+            RunSteps(ctx, card.Def.Effects, 0, card.Def.Effects.Count);
+        }
+
+        /// <summary>조각 [from, to)를 차례로: 「if」는 다음 조각을 건너뛸지, 「pick」은 다음 M조각 중 K개만.</summary>
+        void RunSteps(CardContext ctx, List<EffectStep> steps, int from, int to)
+        {
+            for (int i = from; i < to; i++)
             {
-                if (IsModifier(steps[i].Op)) continue;
+                var s = steps[i];
+                if (IsModifier(s.Op)) continue;
+                if (s.Op == "if")
+                {
+                    int next = NextGroup(steps, i + 1, to);
+                    if (!Condition(ctx, s.Args[0])) i = next - 1;
+                    continue;
+                }
+                if (s.Op == "pick")
+                {
+                    int k = Val(ctx, s, 0), m = Val(ctx, s, 1);
+                    var groups = new List<(int start, int end)>();
+                    int at = i + 1;
+                    for (int g = 0; g < m && at < to; g++) { int e = NextGroup(steps, at, to); groups.Add((at, e)); at = e; }
+                    foreach (var (gs, ge) in Pick(ctx, groups, k).OrderBy(x => x.start)) RunSteps(ctx, steps, gs, ge);
+                    i = at - 1;
+                    continue;
+                }
                 var mods = new List<EffectStep>();
-                for (int j = i + 1; j < steps.Count && IsModifier(steps[j].Op); j++) mods.Add(steps[j]);
+                for (int j = i + 1; j < to && IsModifier(steps[j].Op); j++) mods.Add(steps[j]);
                 var watch = WatchStats();
-                RunStep(ctx, steps[i], mods);
+                RunStep(ctx, s, mods);
                 EmitStatChanges(watch);
                 if (State != BattleState.Running) return;
             }
         }
 
+        /// <summary>조각 하나 + 붙은 조건 조각이 끝나는 위치.</summary>
+        static int NextGroup(List<EffectStep> steps, int at, int to)
+        {
+            int j = at + 1;
+            while (j < to && IsModifier(steps[j].Op)) j++;
+            return Math.Min(j, to);
+        }
+
+        bool Condition(CardContext ctx, string cond)
+        {
+            var a = ctx.Actor;
+            switch (cond)
+            {
+                case "kill": return ctx.KilledAny;
+                case "self_hp_half": return a.Hp * 2 <= a.MaxHp;
+                case "third_attack": return a.AttacksPlayedThisTurn == 3;
+                case "combo": return a.ComboThisTurn;
+                default: return false;
+            }
+        }
+
+        /// <summary>무작위 K개 (서로 다른 것). 길운이면 한 번 더 굴려 앞쪽(먼저 적은 쪽)을 고르고 길운 1이 준다.</summary>
+        List<(int start, int end)> Pick(CardContext ctx, List<(int start, int end)> groups, int k)
+        {
+            var left = groups.ToList();
+            var chosen = new List<(int, int)>();
+            var lucky = UseLuck(ctx.Chosen != null && ctx.Chosen.IsAlly && ctx.Chosen.Has(Fx.Luck) ? ctx.Chosen : ctx.Actor);
+            for (int n = 0; n < k && left.Count > 0; n++)
+            {
+                int r = Rng.Next(left.Count);
+                if (lucky) r = Math.Min(r, Rng.Next(left.Count));
+                chosen.Add(left[r]);
+                left.RemoveAt(r);
+            }
+            return chosen;
+        }
+
+        /// <summary>길운이 있으면 1 줄이고 true.</summary>
+        bool UseLuck(Unit u)
+        {
+            if (u == null || !u.Has(Fx.Luck)) return false;
+            u.FxVal[(int)Fx.Luck]--;
+            Log.Add(L.F("  {0}: 길운 — 한 번 더 굴림", u.Name));
+            return true;
+        }
+
         int Val(CardContext ctx, EffectStep s, int index) => s.Int(index, ctx.Def.N, ctx.Def.M);
+
+        /// <summary>조각의 대상: @대상이 있으면 그것, 없으면 카드 대상 (적 쪽 효과면 적, 아니면 아군).</summary>
+        List<Unit> Scoped(CardContext ctx, EffectStep s, bool enemyDefault)
+        {
+            var a = ctx.Actor;
+            switch (s.Scope)
+            {
+                case null: return enemyDefault ? EnemyTargets(ctx) : AllyTargets(ctx);
+                case "self": return new List<Unit> { a };
+                case "ally": return AllyTargets(ctx);
+                case "allies": return Allies.Where(x => x.Alive).Cast<Unit>().ToList();
+                case "others": return Allies.Where(x => x.Alive && x != a).Cast<Unit>().ToList();
+                case "random_ally":
+                {
+                    var alive = Allies.Where(x => x.Alive).Cast<Unit>().ToList();
+                    return alive.Count == 0 ? alive : new List<Unit> { Rng.Pick(alive) };
+                }
+                case "downed": return Allies.Where(x => x.Downed && !x.IsSummon).Cast<Unit>().ToList();
+                case "target": return EnemyTargets(ctx);
+                case "enemies": return LivingEnemies();
+                case "front": { var e = LivingEnemies(); return e.Count == 0 ? e : new List<Unit> { e[0] }; }
+                case "back": { var e = LivingEnemies(); return e.Count == 0 ? e : new List<Unit> { e[e.Count - 1] }; }
+                default: return new List<Unit>();
+            }
+        }
 
         void RunStep(CardContext ctx, EffectStep s, List<EffectStep> mods)
         {
             var a = ctx.Actor;
+            List<Unit> Allyish() => Scoped(ctx, s, false);
             switch (s.Op)
             {
                 case "none": break;
@@ -53,13 +148,17 @@ namespace Mudang.Core.Battle
 
                 // ---- 피해 ----
                 case "dmg":
-                    DamageStep(ctx, Scale(Val(ctx, s, 0)), s.Args.Count > 1 ? Val(ctx, s, 1) : 1, mods);
+                    DamageStep(ctx, s, Scale(Val(ctx, s, 0)), s.Args.Count > 1 ? Val(ctx, s, 1) : 1, mods);
                     break;
                 case "dmg_chance":
-                    DamageStep(ctx, Scale(Val(ctx, s, 0)), RollHits(s.Args[1]), mods);
+                {
+                    int hits = RollHits(s.Args[1]);
+                    if (UseLuck(a)) hits = Math.Max(hits, RollHits(s.Args[1]));
+                    DamageStep(ctx, s, Scale(Val(ctx, s, 0)), hits, mods);
                     break;
+                }
                 case "dmg_equal_block":
-                    DamageStep(ctx, a.Block, 1, mods);
+                    DamageStep(ctx, s, a.Block, 1, mods);
                     break;
                 case "chain_on_kill":
                 {
@@ -77,16 +176,19 @@ namespace Mudang.Core.Battle
 
                 // ---- 방어 ----
                 case "block":
-                    foreach (var t in AllyTargets(ctx)) t.Block += Doubled(ctx, Scale(Val(ctx, s, 0)), mods, t);
+                    foreach (var t in Allyish()) t.Block += Doubled(ctx, Scale(Val(ctx, s, 0)), mods, t);
                     break;
                 case "block_self":
                     a.Block += Doubled(ctx, Scale(Val(ctx, s, 0)), mods, a);
                     break;
+                case "block_self_per_enemy":
+                    a.Block += Val(ctx, s, 0) * LivingEnemies().Count;
+                    break;
                 case "shield":
-                    foreach (var t in AllyTargets(ctx)) t.Shield += Scale(Val(ctx, s, 0));
+                    foreach (var t in Allyish()) GainShield(t, Scale(Val(ctx, s, 0)));
                     break;
                 case "shield_self":
-                    a.Shield += Scale(Val(ctx, s, 0));
+                    GainShield(a, Scale(Val(ctx, s, 0)));
                     break;
                 case "share_shield":
                     ShareShield(a);
@@ -95,35 +197,26 @@ namespace Mudang.Core.Battle
                     if (ctx.KilledAny) a.Block += Val(ctx, s, 0);
                     break;
                 case "on_kill_energy_self":
-                    if (ctx.KilledAny) a.Energy = System.Math.Min(a.Def.EnergyMax, a.Energy + Val(ctx, s, 0));
-                    break;
-                case "undying_self":
-                    a.Undying = true;
-                    break;
-                case "counter_self":
-                    a.Counter += Val(ctx, s, 0);
-                    break;
-                case "cover":
-                    foreach (var t in AllyTargets(ctx)) if (t != a) t.CoveredBy = a;
+                    if (ctx.KilledAny) a.Energy = Math.Min(a.Def.EnergyMax, a.Energy + Val(ctx, s, 0));
                     break;
 
                 // ---- 회복 · 부활 ----
                 case "heal":
-                    foreach (var t in AllyTargets(ctx)) Heal(t, Scale(Val(ctx, s, 0)));
+                    foreach (var t in Allyish()) Heal(t, Scale(Val(ctx, s, 0)));
                     break;
                 case "heal_self_per_kill":
                     Heal(a, a.KillsThisBattle);
                     break;
                 case "regen":
-                    foreach (var t in AllyTargets(ctx)) ((AllyUnit)t).Regen += Val(ctx, s, 0);
+                    foreach (var t in Allyish()) ApplyFx(t, Fx.Regen, Val(ctx, s, 0), 0, a);
                     break;
                 case "revive":
-                    foreach (var t in AllyTargets(ctx)) Revive(t, Val(ctx, s, 0));
+                    foreach (var t in Allyish()) Revive(t, Val(ctx, s, 0));
                     break;
 
                 // ---- 카드 · 에너지 ----
                 case "draw":
-                    foreach (var t in AllyTargets(ctx)) Draw((AllyUnit)t, Val(ctx, s, 0));
+                    foreach (var t in Allyish()) Draw((AllyUnit)t, Val(ctx, s, 0));
                     break;
                 case "draw_self":
                     Draw(a, Val(ctx, s, 0));
@@ -135,7 +228,7 @@ namespace Mudang.Core.Battle
                     a.Energy = Math.Min(a.Def.EnergyMax, a.Energy + Val(ctx, s, 0));
                     break;
                 case "energy_next_turn":
-                    foreach (var t in AllyTargets(ctx)) ((AllyUnit)t).PendingEnergy += Val(ctx, s, 0);
+                    foreach (var t in Allyish()) ((AllyUnit)t).PendingEnergy += Val(ctx, s, 0);
                     break;
                 case "next_attack_cost_down_self":
                     a.NextAttackCostDown += Val(ctx, s, 0);
@@ -144,12 +237,12 @@ namespace Mudang.Core.Battle
                     a.NextAttackDamageUp += Val(ctx, s, 0);
                     break;
 
-                // ---- 공격력 · 마법력 ----
+                // ---- 공격력 · 마법력 (이번 차례) ----
                 case "power":
-                    foreach (var t in AllyTargets(ctx)) t.AddPower(((AllyUnit)t).Kind, Val(ctx, s, 0));
+                    foreach (var t in Allyish()) GivePower(a, t, Val(ctx, s, 0));
                     break;
                 case "power_self":
-                    a.AddPower(a.Kind, Val(ctx, s, 0));
+                    GivePower(a, a, Val(ctx, s, 0));
                     break;
                 case "power_on_attack_self":
                     a.PowerOnAttack += Val(ctx, s, 0);
@@ -170,18 +263,51 @@ namespace Mudang.Core.Battle
                         s.Op == "fx_self" ? new List<Unit> { a } :
                         s.Op == "fx_allies" ? Allies.Where(x => x.Alive).Cast<Unit>().ToList() :
                         s.Op == "fx_enemies" ? LivingEnemies() :
-                        TargetsEnemies(ctx.Def.Target) ? EnemyTargets(ctx) : AllyTargets(ctx);
+                        Scoped(ctx, s, TargetsEnemies(ctx.Def.Target));
                     foreach (var t in list) ApplyFx(t, f, v, r, a);
                     break;
                 }
-                case "cleanse":
-                    foreach (var t in AllyTargets(ctx)) Cleanse(t);
+                case "fx_scatter":
+                {
+                    FxInfo.TryParse(s.Args[0], out var f);
+                    int v = Val(ctx, s, 1), times = Val(ctx, s, 2);
+                    for (int n = 0; n < times; n++)
+                    {
+                        var alive = LivingEnemies();
+                        if (alive.Count == 0) break;
+                        ApplyFx(Rng.Pick(alive), f, v, 0, a);
+                    }
                     break;
+                }
+                case "immune":
+                    foreach (var t in Allyish()) ApplyImmune(t, s.Args[0], Val(ctx, s, 1), s.Args.Count > 2 ? Val(ctx, s, 2) : 0);
+                    break;
+                case "resist_up":
+                {
+                    int v = Val(ctx, s, 0), r = s.Args.Count > 1 ? Val(ctx, s, 1) : 0;
+                    foreach (var t in Allyish()) { ApplyFx(t, Fx.PhysResistUp, v, r, a); ApplyFx(t, Fx.MagicResistUp, v, r, a); }
+                    break;
+                }
+                case "cleanse":
+                    foreach (var t in Allyish()) Cleanse(t, s.Args.Count > 0 ? Val(ctx, s, 0) : 0);
+                    break;
+                case "cleanse_fx":
+                {
+                    FxInfo.TryParse(s.Args[0], out var f);
+                    foreach (var t in Allyish()) Cleanse(t, 0, f);
+                    break;
+                }
                 case "dispel":
-                    foreach (var t in EnemyTargets(ctx)) DispelOne(t);
+                    foreach (var t in Scoped(ctx, s, true)) Dispel(t, s.Args.Count > 0 ? Val(ctx, s, 0) : 0);
+                    break;
+                case "dispel_fx":
+                    foreach (var t in Scoped(ctx, s, true)) Dispel(t, 0, s.Args[0]);
                     break;
                 case "strip_fortify_enemies":
                     foreach (var t in LivingEnemies()) ClearFx(t, Fx.Fortify);
+                    break;
+                case "break":
+                    foreach (var t in Scoped(ctx, s, true)) BreakPlan(t, Val(ctx, s, 0));
                     break;
 
                 // ---- 기타 ----
@@ -194,32 +320,47 @@ namespace Mudang.Core.Battle
             }
         }
 
+        /// <summary>공격력 · 마법력 주기 (이번 차례). 한주원 「부적술」: 한주원이 주면 더 주고 회복.</summary>
+        void GivePower(AllyUnit giver, Unit t, int amount)
+        {
+            if (!(t is AllyUnit ally) || ally.Downed) return;
+            if (Is(giver, "han_juwon"))
+            {
+                amount += giver.Passive.P("plus");
+                if (giver.Passive.P("heal") > 0) Heal(ally, giver.Passive.P("heal"));
+            }
+            ally.AddTempPower(ally.Kind, amount);
+        }
+
         // ---------- 피해 ----------
 
-        void DamageStep(CardContext ctx, int baseDamage, int hits, List<EffectStep> mods)
+        void DamageStep(CardContext ctx, EffectStep s, int baseDamage, int hits, List<EffectStep> mods)
         {
             var a = ctx.Actor;
             ctx.KilledAny = false;
             int ramp = mods.Where(m => m.Op == "ramp_per_hit").Sum(m => Val(ctx, m, 0));
+            bool pierce = mods.Any(m => m.Op == "pierce_hit");
             int flatBonus = a.PowerFor(a.Kind) + a.NextAttackDamageUp
                             + (ctx.Def.Target == CardTarget.Chosen || ctx.Def.Target == CardTarget.Back ? a.ChosenBackBonus : 0);
 
             void Hit(Unit t, int hitIndex)
             {
                 int raw = Doubled(ctx, baseDamage + ramp * hitIndex + flatBonus, mods, t);
-                var r = DealDamage(a, t, raw, a.Range, a.Kind);
+                var r = DealDamage(a, t, raw, a.Range, a.Kind, true, pierce);
                 a.EnemiesAttackedThisTurn.Add(t.UnitId);
                 if (r.Killed) ctx.KilledAny = true;
                 foreach (var m in mods)
                 {
                     if (m.Op == "gain_block_from_hp" && r.HpLost > 0) a.Block += r.HpLost;           // 막힌 양은 방어도로 안 바뀜
-                    if (m.Op == "heal_from_hp" && r.HpLost > 0) Heal(a, r.HpLost);
+                    if ((m.Op == "heal_from_hp" || m.Op == "lifesteal_hit") && r.HpLost > 0) Heal(a, r.HpLost);
                     if (m.Op == "heal_from_hit" && r.HpLost + r.Blocked > 0) Heal(a, r.HpLost + r.Blocked);
+                    if (m.Op == "fx_on_hit" && t.Alive && FxInfo.TryParse(m.Args[0], out var f))
+                        ApplyFx(t, f, Val(ctx, m, 1), m.Args.Count > 2 ? Val(ctx, m, 2) : 0, a);
                 }
             }
 
             // 무작위 여러 번도 고른 적 1명에게만, 쓰러지면 남은 타격은 버림 (2026-12-16 정지원)
-            foreach (var t in EnemyTargets(ctx))
+            foreach (var t in Scoped(ctx, s, true))
                 for (int h = 0; h < hits && t.Alive; h++) Hit(t, h);
         }
 
@@ -236,11 +377,18 @@ namespace Mudang.Core.Battle
                     "x2_if_attacked_this_turn" => ctx.AttackedBeforeThisCard.Contains(target.UnitId),
                     "x2_if_target_full_hp" => target.Hp == target.MaxHp,
                     "x2_if_self_hp_half" => a.Hp * 2 <= a.MaxHp,
+                    "x2_if_debuffed" => HasDebuff(target),
                     _ => false,
                 };
                 if (on) value *= 2;
             }
             return value;
+        }
+
+        static bool HasDebuff(Unit u)
+        {
+            for (int i = 0; i < FxInfo.Count; i++) if (u.FxVal[i] > 0 && FxInfo.IsNegative((Fx)i)) return true;
+            return false;
         }
 
         int RollHits(string table)
@@ -290,7 +438,7 @@ namespace Mudang.Core.Battle
             {
                 case CardTarget.Front: return new List<Unit> { alive[0] };              // 선두: 살아 있는 가장 앞
                 case CardTarget.Back: return new List<Unit> { alive[alive.Count - 1] }; // 후방: 살아 있는 가장 뒤
-                case CardTarget.Chosen: return ctx.Chosen != null && ctx.Chosen.Alive ? new List<Unit> { ctx.Chosen } : new List<Unit>();
+                case CardTarget.Chosen: return ctx.Chosen != null && ctx.Chosen.Alive && !ctx.Chosen.IsAlly ? new List<Unit> { ctx.Chosen } : new List<Unit>();
                 case CardTarget.AllEnemies: return alive;
                 case CardTarget.Random:
                     if (ctx.RandomPick == null) ctx.RandomPick = Rng.Pick(alive);
@@ -353,6 +501,20 @@ namespace Mudang.Core.Battle
             EmitRevive(t);
         }
 
+        /// <summary>파훼: 적이 이번에 낼 카드를 앞에서부터 N장 없앤다 (버린 더미로).</summary>
+        void BreakPlan(Unit u, int n)
+        {
+            if (!(u is EnemyUnit e) || e.Downed) return;
+            for (int i = 0; i < n && e.Planned.Count > 0; i++)
+            {
+                var card = e.Planned[0];
+                e.Planned.RemoveAt(0);
+                if (e.Hand.Remove(card)) e.DiscardPile.Add(card);
+                Log.Add(L.F("  {0}: 파훼 — 「{1}」을(를) 못 냄", e.Name, card.Name));
+            }
+            EmitBuff(e, "break", n);
+        }
+
         /// <summary>오늘의 운세: 무작위로 하나 — 공격력/마법력 +N · 카드 2장 뽑기 · 방어도 M.</summary>
         void Fortune(CardContext ctx, int power, int block)
         {
@@ -361,7 +523,7 @@ namespace Mudang.Core.Battle
                 var ally = (AllyUnit)t;
                 switch (Rng.Next(3))
                 {
-                    case 0: ally.AddPower(ally.Kind, power); Log.Add(L.F("  운세: {0} 힘 +{1}", ally.Name, power)); break;
+                    case 0: GivePower(ctx.Actor, ally, power); Log.Add(L.F("  운세: {0} 힘 +{1}", ally.Name, power)); break;
                     case 1: Draw(ally, 2); Log.Add(L.F("  운세: {0} 카드 2장", ally.Name)); break;
                     default: ally.Block += block; Log.Add(L.F("  운세: {0} 방어도 +{1}", ally.Name, block)); break;
                 }

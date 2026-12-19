@@ -34,7 +34,7 @@ namespace Mudang.Tests
 
         static AllySetup Ally(GameDatabase db, string id, int slot) => new AllySetup
         {
-            CharacterId = id, Slot = slot, Hp = db.Characters[id].MaxHp, DeckCardIds = Enumerable.Repeat("pg1", 20).ToList(),
+            CharacterId = id, Slot = slot, Hp = db.Characters[id].MaxHp, DeckCardIds = Enumerable.Repeat("pk1", 20).ToList(),
         };
 
         static Battle New(GameDatabase db, string[] allies, string enemy = "dummy", int enemyDamage = 0)
@@ -57,36 +57,57 @@ namespace Mudang.Tests
         }
 
         [Test]
-        public void 출혈은_공격한_뒤_중첩만큼_피해_1씩_줄어듦()
+        public void 넋나감은_공격피해_절반_공격할때마다_1씩_줄어듦()
         {
             var db = Db();
-            var hit = Card(db, "hit", CardType.Attack, CardTarget.Front, "dmg:N", 5);
+            var hit = Card(db, "hit", CardType.Attack, CardTarget.Front, "dmg:N", 10);
             var b = New(db, new[] { "ha_young" });
             var a = Cur(b);
-            b.ApplyFx(a, Fx.Bleed, 3);
-            int hp = a.Hp;
+            a.AttackPower = 0;
+            b.ApplyFx(a, Fx.Dazed, 1);
             Play(b, hit);
-            Assert.AreEqual(hp - 3, a.Hp);
-            Assert.AreEqual(2, a.Get(Fx.Bleed));
+            Assert.AreEqual(200 - 5, b.Enemies[0].Hp);
+            Assert.AreEqual(0, a.Get(Fx.Dazed));
+            Play(b, hit);
+            Assert.AreEqual(200 - 5 - 10, b.Enemies[0].Hp);
         }
 
         [Test]
-        public void 독은_차례_시작에_화상은_차례_끝에()
+        public void 독은_차례_시작에_이무기독이면_안줄어듦()
         {
             var db = Db();
             var b = New(db, new[] { "ha_young" });
             var a = Cur(b);
             b.ApplyFx(a, Fx.Poison, 4);
-            b.ApplyFx(a, Fx.Burn, 2);
             int hp = a.Hp;
-            b.EndTurn(a.UnitId);           // 화상 2 → 적 차례 → 내 차례 시작 독 4
-            Assert.AreEqual(hp - 2 - 4, a.Hp);
-            Assert.AreEqual(1, a.Get(Fx.Burn));
+            b.EndTurn(a.UnitId);           // 적 차례 → 내 차례 시작 독 4
+            Assert.AreEqual(hp - 4, a.Hp);
             Assert.AreEqual(3, a.Get(Fx.Poison));
+            b.ApplyFx(a, Fx.Venom, 3);
+            b.EndTurn(a.UnitId);
+            Assert.AreEqual(hp - 4 - 3, a.Hp);
+            Assert.AreEqual(3, a.Get(Fx.Poison), "이무기 독: 독이 줄지 않음");
         }
 
         [Test]
-        public void 취약은_저항을_내리고_저항무시가_이김()
+        public void 재생은_회복할때마다_1씩_포만이면_안줄어듦()
+        {
+            var db = Db();
+            var b = New(db, new[] { "ha_young" });
+            var a = Cur(b);
+            a.Hp = 30;
+            b.ApplyFx(a, Fx.Regen, 3);
+            b.EndTurn(a.UnitId);
+            Assert.AreEqual(33, a.Hp);
+            Assert.AreEqual(2, a.Get(Fx.Regen));
+            b.ApplyFx(a, Fx.Full, 3);
+            b.EndTurn(a.UnitId);
+            Assert.AreEqual(35, a.Hp);
+            Assert.AreEqual(2, a.Get(Fx.Regen));
+        }
+
+        [Test]
+        public void 물리취약은_물리저항을_내리고_저항무시가_이김()
         {
             var db = Db();
             var hit = Card(db, "hit", CardType.Attack, CardTarget.Front, "dmg:N", 10);
@@ -97,7 +118,7 @@ namespace Mudang.Tests
 
             Play(b, hit);                        // 저항 25% → 8 (7.5 반올림)
             Assert.AreEqual(192, e.Hp);
-            b.ApplyFx(e, Fx.Vulnerable, 10);     // 25 - 50 = -25% → 12.5 → 13
+            b.ApplyFx(e, Fx.PhysVuln, 10);       // 25 - 50 = -25% → 12.5 → 13
             Play(b, hit);
             Assert.AreEqual(179, e.Hp);
             b.ApplyFx(a, Fx.Pierce, 1);          // 저항 무시 = 저항 0 → 10
@@ -122,18 +143,90 @@ namespace Mudang.Tests
         }
 
         [Test]
-        public void 기절은_이번바퀴_맨뒤로_가고_다음바퀴엔_풀림()
+        public void 속박은_이번바퀴_맨뒤로_가고_다음바퀴엔_풀림()
         {
             var db = Db();
-            var b = New(db, new[] { "ha_young", "shin_jihyun" }); // 하영 12, 신지현 10, 허수아비 1
+            var b = New(db, new[] { "ha_young", "shin_jihyun" });
             var shin = b.Allies[1];
-            b.ApplyFx(shin, Fx.Stun, 1);
+            b.ApplyFx(shin, Fx.Bind, 1);
             Assert.AreSame(shin, b.TurnOrder.Last());
             Assert.AreEqual(0, shin.CurSpeed);
             b.EndTurn(Cur(b).UnitId);            // 하영 끝 → 허수아비 → 신지현
             Assert.AreSame(shin, b.CurrentActor);
             b.EndTurn(shin.UnitId);              // 새 바퀴
-            Assert.IsFalse(shin.Has(Fx.Stun));
+            Assert.IsFalse(shin.Has(Fx.Bind));
+        }
+
+        [Test]
+        public void 부적은_3이되면_속박하고_0()
+        {
+            var db = Db();
+            var b = New(db, new[] { "ha_young" });
+            var e = b.Enemies[0];
+            b.ApplyFx(e, Fx.Talisman, 2);
+            Assert.IsFalse(e.Has(Fx.Bind));
+            b.ApplyFx(e, Fx.Talisman, 1);
+            Assert.IsTrue(e.Has(Fx.Bind));
+            Assert.AreEqual(0, e.Get(Fx.Talisman));
+        }
+
+        [Test]
+        public void 이겨낸몸은_나쁜효과를_막고_거울은_되돌림()
+        {
+            var db = Db();
+            var b = New(db, new[] { "ha_young" });
+            var a = Cur(b);
+            var e = b.Enemies[0];
+            b.ApplyFx(a, Fx.Overcome, 1);
+            b.ApplyFx(a, Fx.Weak, 4, 0, e);
+            Assert.AreEqual(0, a.Get(Fx.Weak));
+            Assert.AreEqual(0, a.Get(Fx.Overcome));
+            b.ApplyFx(a, Fx.Mirror, 1);
+            b.ApplyFx(a, Fx.Weak, 4, 0, e);
+            Assert.AreEqual(0, a.Get(Fx.Weak));
+            Assert.AreEqual(4, e.Get(Fx.Weak), "거울: 건 적에게 되돌림");
+        }
+
+        [Test]
+        public void 상태이상저항_100이면_면역()
+        {
+            var db = Db();
+            var b = New(db, new[] { "ha_young" });
+            var a = Cur(b);
+            b.ApplyImmune(a, "poison", 100, 1);
+            b.ApplyFx(a, Fx.Poison, 5);
+            Assert.AreEqual(0, a.Get(Fx.Poison));
+            b.ApplyFx(a, Fx.Weak, 4);
+            Assert.AreEqual(4, a.Get(Fx.Weak), "다른 종류는 걸림");
+        }
+
+        [Test]
+        public void 표식은_공격피해_더하고_맞을때마다_1씩()
+        {
+            var db = Db();
+            var hit = Card(db, "hit", CardType.Attack, CardTarget.Front, "dmg:N", 10);
+            var b = New(db, new[] { "ha_young" });
+            var a = Cur(b);
+            a.AttackPower = 0;
+            var e = b.Enemies[0];
+            b.ApplyFx(e, Fx.Mark, 3);
+            Play(b, hit);
+            Assert.AreEqual(200 - 13, e.Hp);
+            Assert.AreEqual(2, e.Get(Fx.Mark));
+        }
+
+        [Test]
+        public void 카드로_얻은_공격력은_차례가_끝나면_사라짐()
+        {
+            var db = Db();
+            var pw = Card(db, "pw", CardType.Skill, CardTarget.Self, "power_self:N", 3);
+            var b = New(db, new[] { "ha_young" });
+            var a = Cur(b);
+            int atk = a.AttackPower;
+            Play(b, pw);
+            Assert.AreEqual(atk + 3, a.AttackPower);
+            b.EndTurn(a.UnitId);
+            Assert.AreEqual(atk, a.AttackPower);
         }
 
         [Test]
@@ -154,26 +247,24 @@ namespace Mudang.Tests
         }
 
         [Test]
-        public void 반격효과는_맞은피해의_절반을_돌려줌()
+        public void 반격은_맞을때마다_중첩만큼_돌려줌()
         {
             var db = Db();
-            var b = New(db, new[] { "shin_jihyun" }, "dummy", 10);
+            var b = New(db, new[] { "ha_young" }, "dummy", 10);
             var a = Cur(b);
-            b.ApplyFx(a, Fx.Reflect, 2);
-            int hp = a.Hp;
-            b.EndTurn(a.UnitId);                 // 허수아비가 10 (신지현 물리 저항 20% + 「월도의 저항」 12% → 6.8 → 7)
-            Assert.AreEqual(hp - 7, a.Hp);
-            Assert.AreEqual(200 - 4, b.Enemies[0].Hp);
+            b.ApplyFx(a, Fx.Counter, 3, 2);
+            b.EndTurn(a.UnitId);                 // 허수아비가 때림 → 3 돌려줌
+            Assert.AreEqual(200 - 3, b.Enemies[0].Hp);
         }
 
         [Test]
-        public void 대신맞기는_다른_아군을_노린_공격을_가져감()
+        public void 도발은_다른_아군을_노린_공격을_가져감()
         {
             var db = Db();
             var b = New(db, new[] { "ha_young", "shin_jihyun" }, "dummy", 10);
             var front = b.Allies[0];
             var guard = b.Allies[1];
-            b.ApplyFx(guard, Fx.Guard, 3);
+            b.ApplyFx(guard, Fx.Taunt, 3);
             int hp = front.Hp;
             b.EndTurn(front.UnitId);
             b.EndTurn(guard.UnitId);             // 허수아비가 선두(하영)를 노림 → 신지현이 맞음
@@ -198,14 +289,11 @@ namespace Mudang.Tests
         }
 
         [Test]
-        public void 상태이상저항_100이면_안걸리고_정화는_다_지움()
+        public void 정화는_나쁜효과만_다_지움()
         {
             var db = Db();
             var b = New(db, new[] { "ha_young" });
             var a = Cur(b);
-            b.ApplyFx(a, Fx.StatusResist, 100, 2);
-            Assert.IsFalse(b.ApplyFx(a, Fx.Poison, 5));
-            b.ClearFx(a, Fx.StatusResist);
             b.ApplyFx(a, Fx.Poison, 5);
             b.ApplyFx(a, Fx.Weak, 3);
             b.ApplyFx(a, Fx.Fortify, 2);

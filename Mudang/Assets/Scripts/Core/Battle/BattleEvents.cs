@@ -66,8 +66,7 @@ namespace Mudang.Core.Battle
 
         struct UnitStats
         {
-            public int Block, Shield, Attack, Spell, Counter, PendingEnergy, Regen;
-            public bool Undying, Covered;
+            public int Block, Shield, Attack, Spell, PendingEnergy;
         }
 
         Dictionary<int, UnitStats> WatchStats()
@@ -81,10 +80,9 @@ namespace Mudang.Core.Battle
         {
             var s = new UnitStats
             {
-                Block = u.Block, Shield = u.Shield, Attack = u.AttackPower, Spell = u.SpellPower, Counter = u.Counter,
-                Undying = u.Undying, Covered = u.CoveredBy != null,
+                Block = u.Block, Shield = u.Shield, Attack = u.AttackPower, Spell = u.SpellPower,
             };
-            if (u is AllyUnit a) { s.PendingEnergy = a.PendingEnergy; s.Regen = a.Regen; }
+            if (u is AllyUnit a) s.PendingEnergy = a.PendingEnergy;
             return s;
         }
 
@@ -100,12 +98,8 @@ namespace Mudang.Core.Battle
                 if (n.Shield > b.Shield) Buff("shield", n.Shield - b.Shield);
                 if (n.Attack > b.Attack) Buff("attack", n.Attack - b.Attack);
                 if (n.Spell > b.Spell) Buff("spell", n.Spell - b.Spell);
-                if (n.Counter > b.Counter) Buff("counter", n.Counter - b.Counter);
-                if (n.Undying && !b.Undying) Buff("undying", 0);
-                if (n.Covered && !b.Covered) Buff("cover", 0);
                 if (n.PendingEnergy > b.PendingEnergy) Buff("energy", n.PendingEnergy - b.PendingEnergy);
                 if (n.PendingEnergy < b.PendingEnergy) Buff("energy_down", b.PendingEnergy - n.PendingEnergy);
-                if (n.Regen > b.Regen) Buff("regen", n.Regen - b.Regen);
             }
         }
 

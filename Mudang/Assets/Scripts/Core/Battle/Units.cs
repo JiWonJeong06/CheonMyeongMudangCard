@@ -29,26 +29,24 @@ namespace Mudang.Core.Battle
         public int Hp;
         public int Block;          // 방어도: 다음 바퀴가 시작될 때 사라짐
         public int Shield;         // 보호막: 다음 바퀴가 시작될 때 방어도로 바뀜 (그전엔 피해를 막지 않음)
-        public int AttackPower;    // 공격력 (물리 피해에 더함)
-        public int SpellPower;     // 마법력 (마법 피해에 더함)
+        public int AttackPower;    // 공격력 (물리 피해에 더함) = 전투 내내 + 이번 차례 몫(TempAttack)
+        public int SpellPower;     // 마법력 (마법 피해에 더함) = 전투 내내 + 이번 차례 몫(TempSpell)
+        /// <summary>카드로 얻은 공격력 · 마법력: 받은 캐릭터의 차례가 끝나면 사라짐 (15번 문서, 2026-12-18 정지원).</summary>
+        public int TempAttack, TempSpell;
         public bool Downed;        // 쓰러짐
-
-        // 「이번 턴」 방어 효과: 내 다음 차례가 시작될 때까지 유지
-        public bool Undying;       // 체력이 1 아래로 떨어지지 않음
-        public int Counter;        // 공격받을 때마다 반격 피해
-        public Unit CoveredBy;     // 나를 노린 공격을 대신 받는 아군
 
         // 버프 · 상태이상 (StatusDefs.cs). 값 · 남은 바퀴
         public readonly int[] FxVal = new int[FxInfo.Count];
         public readonly int[] FxRounds = new int[FxInfo.Count];
-        public int ContractOwner;  // 계약: 이 적과 계약한 아군 UnitId
-        public int Regen;          // 재생: 자기 차례 시작마다 회복
+        /// <summary>상태이상 저항: 종류마다 % · 남은 바퀴 (0이면 전투 내내). 100% = 면역.</summary>
+        public readonly int[] FxImmune = new int[FxInfo.Count];
+        public readonly int[] FxImmuneRounds = new int[FxInfo.Count];
 
         public int Get(Fx f) => FxVal[(int)f];
         public bool Has(Fx f) => FxVal[(int)f] > 0;
 
-        /// <summary>지금 속도: 기절이면 0, 아니면 기본 + 속도 증가 - 속도 감소 (0 아래로는 안 내려감).</summary>
-        public int CurSpeed => Has(Fx.Stun) ? 0 : System.Math.Max(0, Speed + Get(Fx.SpeedUp) - Get(Fx.SpeedDown));
+        /// <summary>지금 속도: 속박이면 0, 아니면 기본 + 속도 증가 - 속도 감소 (0 아래로는 안 내려감).</summary>
+        public int CurSpeed => Has(Fx.Bind) ? 0 : System.Math.Max(0, Speed + Get(Fx.SpeedUp) - Get(Fx.SpeedDown));
 
         protected Unit(int unitId, string name, int maxHp, int speed, Resistances resist)
         {
@@ -60,9 +58,24 @@ namespace Mudang.Core.Battle
 
         public int PowerFor(AttackKind kind) => kind == AttackKind.Physical ? AttackPower : SpellPower;
 
+        /// <summary>전투 내내 가는 공격력 · 마법력 (패시브 · 장비 · 영력).</summary>
         public void AddPower(AttackKind kind, int amount)
         {
             if (kind == AttackKind.Physical) AttackPower += amount; else SpellPower += amount;
+        }
+
+        /// <summary>이번 차례 공격력 · 마법력 (카드): 받은 캐릭터의 차례가 끝나면 사라짐.</summary>
+        public void AddTempPower(AttackKind kind, int amount)
+        {
+            AddPower(kind, amount);
+            if (kind == AttackKind.Physical) TempAttack += amount; else TempSpell += amount;
+        }
+
+        /// <summary>차례 끝: 이번 차례 몫을 뺌.</summary>
+        public void ClearTempPower()
+        {
+            AttackPower -= TempAttack; SpellPower -= TempSpell;
+            TempAttack = 0; TempSpell = 0;
         }
 
         public override string ToString() => Name;
@@ -92,7 +105,7 @@ namespace Mudang.Core.Battle
         public int NextCardCostDown;
         public readonly List<int> Beats = new List<int>(); // 이번 차례에 낸 카드 소리 (콤보 확인용)
         public bool ComboThisTurn;
-        public bool IsSummon;              // 소환된 아군 (구원의 뱀): 덱 없이 자동 행동, 전투가 끝나면 사라짐         // 이번 차례에 콤보를 성공했는지 (하영 궁극기 조건)       // 다음에 낼 카드 비용 - (임훈 「천연두의 저항」)
+        public bool IsSummon;              // 소환된 아군: 덱 없이 자동 행동, 전투가 끝나면 사라짐
         public readonly Dictionary<string, int> PassiveCount = new Dictionary<string, int>(); // 패시브 발동 횟수 (이름 → 횟수)
         public int PendingEnergy;          // 에너지 전달: 다음 차례 시작 때 더함
         public int PowerOnAttack;          // 지속 「공격 강화」

@@ -9,36 +9,35 @@ namespace Mudang.Core.Battle
         public int Blocked;   // 방어도가 막은 양
         public int HpLost;    // 실제로 깎인 체력
         public bool Killed;
-        public Unit HitUnit;  // 실제로 맞은 대상 (대신 맞기로 바뀌었을 수 있음)
+        public Unit HitUnit;  // 실제로 맞은 대상
     }
 
     public sealed partial class Battle
     {
         /// <summary>
-        /// 피해 처리: 약화로 줄이고 → 방어도가 먼저 막고 → 남은 피해에 저항(%)을 적용(반올림)해 체력을 깎는다.
-        /// raw는 공격력 · 마법력까지 더한 값.
+        /// 피해 처리: 약화 · 흐름 · 넋 나감으로 바꾸고 → 패시브 → 표식(+) · 과녁(×1.5) · 결의(-) → 방어도가 먼저 막고 →
+        /// 남은 피해에 저항(%)을 적용(반올림)해 체력을 깎는다. raw는 공격력 · 마법력까지 더한 값.
+        /// isAttack = false면 반격 · 되비춤 피해 (다시 반격하지 않고, 표식 등을 쓰지 않음).
         /// </summary>
-        public DamageResult DealDamage(Unit source, Unit target, int raw, AttackRange range, AttackKind kind, bool canCounter = true)
+        public DamageResult DealDamage(Unit source, Unit target, int raw, AttackRange range, AttackKind kind, bool isAttack = true, bool pierce = false)
         {
-            var result = new DamageResult();
-
-            // 대신 맞기: 적이 노린 아군을 지키는 아군이 있으면 그쪽이 맞음 (카드 「지킴」 → 「대신 맞기」 효과 순)
-            if (!source.IsAlly && target.IsAlly)
-            {
-                if (target.CoveredBy != null && target.CoveredBy.Alive) target = target.CoveredBy;
-                else if (!target.Has(Fx.Guard))
-                {
-                    var guard = Allies.FirstOrDefault(a => a.Alive && a != target && a.Has(Fx.Guard));
-                    if (guard != null) target = guard;
-                }
-            }
-            result.HitUnit = target;
+            var result = new DamageResult { HitUnit = target };
             if (raw <= 0 || target.Downed) return result;
 
+            bool marked = target.Has(Fx.Mark);
             raw = Weakened(source, raw);
-            raw = BeforeHit(source, target, raw);   // 패시브 (소담희 등)
+            if (source.Has(Fx.Flow)) raw = Percent(raw, 100 + FxInfo.FlowPercent * source.Get(Fx.Flow));
+            if (source.Has(Fx.Dazed)) raw = Percent(raw, FxInfo.DazedPercent);
+            raw = BeforeHit(source, target, raw);   // 패시브 (최환조 · 구원 등)
+            if (isAttack)
+            {
+                if (target.Has(Fx.Mark)) { raw += target.Get(Fx.Mark); target.FxVal[(int)Fx.Mark]--; }
+                if (target.Has(Fx.Bullseye)) { raw = Percent(raw, FxInfo.BullseyePercent); target.FxVal[(int)Fx.Bullseye]--; }
+            }
+            if (target.Has(Fx.Resolve)) { raw -= target.Get(Fx.Resolve); target.FxVal[(int)Fx.Resolve]--; }
             if (raw <= 0) return result;
 
+            int blockBefore = target.Block;
             int blocked = Math.Min(target.Block, raw);
             target.Block -= blocked;
             result.Blocked = blocked;
@@ -46,11 +45,10 @@ namespace Mudang.Core.Battle
             int rest = raw - blocked;
             if (rest > 0)
             {
-                int resist = ResistAgainst(source, target, range, kind);
+                int resist = ResistAgainst(source, target, kind, pierce);
                 int dmg = Math.Max(0, (int)Math.Round(rest * (100 - resist) / 100.0, MidpointRounding.AwayFromZero));
                 int before = target.Hp;
                 target.Hp -= dmg;
-                if (target.Undying && target.Hp < 1) target.Hp = 1;
                 if (target.Hp <= 0)
                 {
                     target.Hp = 0;
@@ -64,39 +62,29 @@ namespace Mudang.Core.Battle
             Log.Add(L.F("  {0} → {1}: 피해 {2} (방어도 {3} 막음, 체력 -{4}) 남은 체력 {5}", source.Name, target.Name, raw, blocked, result.HpLost, target.Hp));
             EmitHit(source, target, blocked, result.HpLost, result.Killed);
             NoteHitForGauge(source, target);
+            NoteBlocked(target, blocked);
             OnHit(source, target, result);
 
-            // 흡혈 · 계약: 체력을 깎은 만큼 회복 (방어도로 막힌 양은 회복하지 않음)
-            if (result.HpLost > 0 && source.Alive)
-            {
-                if (source.Has(Fx.Lifesteal)) Heal(source, result.HpLost);
-                else if (target.Has(Fx.Contract) && target.ContractOwner == source.UnitId) Heal(source, result.HpLost);
-            }
+            // 흡혈: 체력을 깎은 만큼 회복 (방어도로 막힌 양은 회복하지 않음)
+            if (result.HpLost > 0 && source.Alive && source.Has(Fx.Lifesteal)) Heal(source, result.HpLost);
             if (result.Killed) OnUnitDowned(target);
 
-            // 반격 (카드 「반격 N」): 공격받을 때마다 (반격끼리는 다시 반격하지 않음)
-            if (canCounter && target.Alive && target.Counter > 0 && source.Alive && target is AllyUnit counterer)
-                DealDamage(counterer, source, target.Counter + counterer.PowerFor(counterer.Kind),
-                    counterer.Range, counterer.Kind, canCounter: false);
-
-            // 반격 (효과): 맞은 피해(방어도로 막은 양 포함)의 50%를 되받아침
-            if (canCounter && target.Alive && target.Has(Fx.Reflect) && source.Alive && source != target)
+            if (isAttack && source.Alive && source != target && target.Alive)
             {
-                int back = Percent(blocked + result.HpLost, FxInfo.ReflectPercent);
-                if (back > 0)
-                {
-                    var r = DealDamage(target, source, back, range, kind, canCounter: false);
-                    AfterReflect(target, r);
-                }
+                // 반격: 맞을 때마다 중첩만큼 돌려줌 (반격끼리는 다시 반격하지 않음)
+                if (target.Has(Fx.Counter))
+                    DealDamage(target, source, target.Get(Fx.Counter), range, target is AllyUnit ca ? ca.Kind : kind, isAttack: false);
+                markedBeforeHit = marked;
+                if (source.Alive) AfterHitPassives(source, target, blockBefore, kind);
             }
-
             return result;
         }
 
-        /// <summary>회복: 회복 감소(-5%/중첩)를 적용한다. 실제로 오른 체력을 돌려준다.</summary>
+        /// <summary>회복: 축복(+중첩) → 회복 감소(-5%/중첩). 실제로 오른 체력을 돌려준다.</summary>
         int Heal(Unit u, int amount)
         {
             if (u.Downed || amount <= 0) return 0;
+            amount += u.Get(Fx.Bless);
             if (u.Has(Fx.HealDown)) amount = Percent(amount, 100 - FxInfo.DecayPercent * u.Get(Fx.HealDown));
             int before = u.Hp;
             u.Hp = Math.Max(before, Math.Min(u.MaxHp, u.Hp + amount)); // 최대 체력보다 많으면(시험용) 줄이지 않음
@@ -106,6 +94,14 @@ namespace Mudang.Core.Battle
             if (gained > 0 && resolvingCard) cardHealed = true;
             if (gained > 0) OnHealed(u, gained);
             return gained;
+        }
+
+        /// <summary>재생: 차례 시작에 중첩만큼 회복, 회복하면 1 줄어듦 (포만이면 안 줄어듦).</summary>
+        void RegenTick(Unit u)
+        {
+            if (u.Downed || !u.Has(Fx.Regen)) return;
+            Heal(u, u.Get(Fx.Regen));
+            if (!u.Has(Fx.Full)) u.FxVal[(int)Fx.Regen]--;
         }
     }
 }

@@ -19,14 +19,13 @@ namespace Mudang.Core.Battle
     [Serializable]
     public sealed class UnitSnap
     {
-        public int Id, Hp, Block, Shield, AttackPower, SpellPower, Counter, CoveredBy;
-        public bool Downed, Undying;
-        public int[] FxVal = new int[0], FxRounds = new int[0];
-        public int ContractOwner;
+        public int Id, Hp, Block, Shield, AttackPower, SpellPower, TempAttack, TempSpell;
+        public bool Downed;
+        public int[] FxVal = new int[0], FxRounds = new int[0], FxImmune = new int[0], FxImmuneRounds = new int[0];
 
         // 아군
         public string Character;
-        public int Slot, Energy, KillsThisBattle, PendingEnergy, Regen, PowerOnAttack, ChosenBackBonus;
+        public int Slot, Energy, KillsThisBattle, PendingEnergy, PowerOnAttack, ChosenBackBonus;
         public int AttacksPlayedThisTurn, NextAttackCostDown, NextAttackDamageUp, FirstTurnExtraDraw, FirstTurnAttackUp;
         public List<int> EnemiesAttackedThisTurn = new List<int>();
         public int Gauge, PassiveLevel, UltLevel, NextCardCostDown, RoleNow;
@@ -46,6 +45,7 @@ namespace Mudang.Core.Battle
         public string Disguise;
         public int IntentTargetType, IntentTarget;
         public int Row, Planned; // 줄 · 다음 차례에 낼 카드 장수 (내용은 안 보냄)
+        public List<string> Revealed = new List<string>(); // 심판: 앞에서부터 중첩 수만큼 낼 카드 이름
     }
 
     [Serializable]
@@ -100,6 +100,7 @@ namespace Mudang.Core.Battle
                 u.SummonedBy = e.SummonedBy?.UnitId ?? 0; u.StolenJade = e.StolenJade; u.Fled = e.Fled;
                 u.Redisguised = e.Redisguised; u.Disguise = e.Disguise?.Id ?? "";
                 u.Row = (int)e.Row; u.Planned = e.Planned.Count; u.Energy = e.Energy;
+                u.Revealed = e.Planned.Take(e.Get(Fx.Judge)).Select(x => x.Name).ToList();
                 u.Equipment = e.Equipment.Select(x => x.Id).ToList();
                 u.HasIntent = e.Intent != null;
                 if (e.Intent != null)
@@ -115,8 +116,9 @@ namespace Mudang.Core.Battle
         static UnitSnap Common(Unit x) => new UnitSnap
         {
             Id = x.UnitId, Hp = x.Hp, Block = x.Block, Shield = x.Shield, AttackPower = x.AttackPower, SpellPower = x.SpellPower,
-            Counter = x.Counter, CoveredBy = x.CoveredBy?.UnitId ?? 0, Downed = x.Downed, Undying = x.Undying,
-            FxVal = (int[])x.FxVal.Clone(), FxRounds = (int[])x.FxRounds.Clone(), ContractOwner = x.ContractOwner, Regen = x.Regen,
+            TempAttack = x.TempAttack, TempSpell = x.TempSpell, Downed = x.Downed,
+            FxVal = (int[])x.FxVal.Clone(), FxRounds = (int[])x.FxRounds.Clone(),
+            FxImmune = (int[])x.FxImmune.Clone(), FxImmuneRounds = (int[])x.FxImmuneRounds.Clone(),
         };
 
         static List<CardSnap> Cards(IEnumerable<CardInstance> cards) =>
@@ -136,7 +138,7 @@ namespace Mudang.Core.Battle
             foreach (var u in s.Allies)
             {
                 var equipment = u.Equipment.Select(id => db.GetEquipment(id) ?? throw new System.ArgumentException(id)).ToList();
-                var a = u.Summon ? new AllyUnit(u.Id, SnakeDef(u.SummonSpeed), u.Slot, Math.Max(1, u.Hp)) { IsSummon = true }
+                var a = u.Summon ? new AllyUnit(u.Id, SummonDef(u.SummonSpeed), u.Slot, Math.Max(1, u.Hp)) { IsSummon = true }
                                  : new AllyUnit(u.Id, db.Characters[u.Character], u.Slot, Math.Max(1, u.Hp), equipment, u.BonusHp, u.BonusSpeed, u.BonusResist);
                 Fill(a, u);
                 a.Energy = u.Energy; a.KillsThisBattle = u.KillsThisBattle; a.PendingEnergy = u.PendingEnergy;
@@ -158,7 +160,8 @@ namespace Mudang.Core.Battle
                 var gear = (u.Equipment ?? new List<string>()).Select(id => db.GetEquipment(id) ?? throw new System.ArgumentException(id)).ToList();
                 var e = new EnemyUnit(u.Id, db.Enemies[u.Enemy], u.Order, gear);
                 e.Row = (EnemyRow)u.Row; e.Energy = u.Energy;
-                for (int i = 0; i < u.Planned; i++) e.Planned.Add(new EnemyActionDef { Name = "?", Effects = new List<EffectStep>() });
+                for (int i = 0; i < u.Planned; i++)
+                    e.Planned.Add(new EnemyActionDef { Name = u.Revealed != null && i < u.Revealed.Count ? u.Revealed[i] : "?", Effects = new List<EffectStep>() });
                 Fill(e, u);
                 e.Phase = u.Phase; e.ActionsPerRound = u.ActionsPerRound; e.StolenJade = u.StolenJade; e.Fled = u.Fled;
                 e.Redisguised = u.Redisguised;
@@ -169,7 +172,6 @@ namespace Mudang.Core.Battle
             foreach (var u in s.Allies.Concat(s.Enemies))
             {
                 var x = FindUnit(u.Id);
-                x.CoveredBy = u.CoveredBy != 0 ? FindUnit(u.CoveredBy) : null;
                 if (x is EnemyUnit e)
                 {
                     e.SummonedBy = u.SummonedBy != 0 ? FindUnit(u.SummonedBy) as EnemyUnit : null;
@@ -199,9 +201,9 @@ namespace Mudang.Core.Battle
         static void Fill(Unit x, UnitSnap u)
         {
             x.Hp = u.Hp; x.Block = u.Block; x.Shield = u.Shield; x.AttackPower = u.AttackPower; x.SpellPower = u.SpellPower;
-            x.Counter = u.Counter; x.Downed = u.Downed; x.Undying = u.Undying; x.Regen = u.Regen; x.ContractOwner = u.ContractOwner;
-            if (u.FxVal != null) Array.Copy(u.FxVal, x.FxVal, Math.Min(u.FxVal.Length, x.FxVal.Length));
-            if (u.FxRounds != null) Array.Copy(u.FxRounds, x.FxRounds, Math.Min(u.FxRounds.Length, x.FxRounds.Length));
+            x.TempAttack = u.TempAttack; x.TempSpell = u.TempSpell; x.Downed = u.Downed;
+            void Copy(int[] from, int[] to) { if (from != null) Array.Copy(from, to, Math.Min(from.Length, to.Length)); }
+            Copy(u.FxVal, x.FxVal); Copy(u.FxRounds, x.FxRounds); Copy(u.FxImmune, x.FxImmune); Copy(u.FxImmuneRounds, x.FxImmuneRounds);
         }
 
         static void AddCards(GameDatabase db, List<CardInstance> list, List<CardSnap> cards)

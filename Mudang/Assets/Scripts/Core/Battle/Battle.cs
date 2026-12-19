@@ -120,7 +120,7 @@ namespace Mudang.Core.Battle
             if (a.Downed || !shinStart.TryGetValue(a, out var s)) return;
             if (s.power != 0) a.AddPower(a.Kind, s.power);
             a.PendingEnergy += s.energy;
-            a.Shield += s.block;
+            GainShield(a, s.block);
         }
 
         void ApplyEquipmentAtStart(AllyUnit a)
@@ -128,7 +128,7 @@ namespace Mudang.Core.Battle
             if (a.Downed || a.Equipment.Count == 0) return;
             int power = EquipStats.Sum(a.Equipment, "power");
             if (power != 0) a.AddPower(a.Kind, power);
-            a.Shield += EquipStats.Sum(a.Equipment, "shield_start");
+            GainShield(a, EquipStats.Sum(a.Equipment, "shield_start"));
             a.PendingEnergy += EquipStats.Sum(a.Equipment, "energy_start");
             a.FirstTurnExtraDraw += EquipStats.Sum(a.Equipment, "draw_start");
             a.FirstTurnAttackUp += EquipStats.Sum(a.Equipment, "first_attack_up");
@@ -243,7 +243,8 @@ namespace Mudang.Core.Battle
             if (isAttack)
             {
                 ally.NextAttackDamageUp = 0;
-                if (ally.PowerOnAttack > 0) ally.AddPower(ally.Kind, ally.PowerOnAttack);
+                if (ally.PowerOnAttack > 0) ally.AddTempPower(ally.Kind, ally.PowerOnAttack);
+                if (ally.Has(Fx.Dazed)) ally.FxVal[(int)Fx.Dazed]--;
             }
 
             if (combo != null && ally.Alive) OnCombo(ally);
@@ -259,9 +260,6 @@ namespace Mudang.Core.Battle
                 ally.Hand.Clear();
                 PendingDiscard = 0;
             }
-
-            // 출혈: 공격한 뒤 중첩만큼 피해
-            if (State == BattleState.Running && HasDamage(card.Def.Effects)) DotTick(ally, Fx.Bleed);
 
             CheckBattleEnd();
             if (State == BattleState.Running && ally.Downed) FinishAllyTurn(ally);
@@ -292,7 +290,6 @@ namespace Mudang.Core.Battle
             if (PendingDiscard > 0) return L.F("먼저 손패 {0}장을 버려야 함", PendingDiscard);
 
             Log.Add(L.F("{0}: 차례 끝", ally.Name));
-            DotTick(ally, Fx.Burn); // 화상: 차례 끝에
             FinishAllyTurn(ally);
             return null;
         }
@@ -307,6 +304,9 @@ namespace Mudang.Core.Battle
             ally.NextAttackCostDown = 0;
             ally.NextAttackDamageUp = 0;
             ally.EnemiesAttackedThisTurn.Clear();
+            // 카드로 얻은 공격력 · 마법력은 차례가 끝나면 사라짐. 흐름은 콤보 없이 끝내면 사라짐
+            ally.ClearTempPower();
+            if (!ally.ComboThisTurn) ClearFx(ally, Fx.Flow);
             ally.ComboThisTurn = false;
             ally.Beats.Clear();
             PendingDiscard = 0;
@@ -410,16 +410,10 @@ namespace Mudang.Core.Battle
                 if (actor is EnemyUnit enemy)
                 {
                     EnemyTurn(enemy);
-                    if (State == BattleState.Running) DotTick(enemy, Fx.Burn); // 화상: 차례 끝에
                     continue;
                 }
                 if (actor.Downed) continue;
-                if (actor is AllyUnit summon && summon.IsSummon)
-                {
-                    SnakeAct(summon);
-                    if (State == BattleState.Running) DotTick(summon, Fx.Burn);
-                    continue;
-                }
+                if (actor is AllyUnit summon && summon.IsSummon) continue;
                 return; // 아군 차례: 명령을 기다림
             }
             CurrentActor = null;
@@ -429,17 +423,15 @@ namespace Mudang.Core.Battle
         bool StartTurn(Unit u)
         {
             // 방어도 · 보호막은 내 차례가 아니라 새 바퀴가 시작될 때 바뀜 (BeginRound, 2026-12-14 정지원)
-            u.Undying = false;
-            u.Counter = 0;
-            foreach (var a in Allies) if (a.CoveredBy == u) a.CoveredBy = null;
-
-            DotTick(u, Fx.Poison); // 독: 차례 시작에
+            PoisonTick(u); // 독: 차례 시작에
             if (u.Downed || State != BattleState.Running) return false;
-            if (u.Regen > 0) Heal(u, u.Regen);
+            RegenTick(u);
             OnTurnStart(u);
 
             if (u is AllyUnit ally)
             {
+                // 오방 기운: 차례 시작에 에너지 +1
+                if (ally.Has(Fx.Obang)) ally.PendingEnergy += 1;
                 ally.Energy = Math.Max(0, Math.Min(ally.Def.EnergyMax, ally.Energy + ally.Def.EnergyPerTurn + ally.PendingEnergy));
                 ally.PendingEnergy = 0;
                 Draw(ally, ally.Def.HandSize + ally.FirstTurnExtraDraw);

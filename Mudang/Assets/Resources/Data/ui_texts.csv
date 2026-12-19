@@ -44,18 +44,18 @@ fx.block,방어도 +{0},Block +{0},ブロック +{0},BattleFx.cs 떠오르는 �
 fx.shield,보호막 +{0},Shield +{0},シールド +{0},BattleFx.cs 떠오르는 글
 fx.attack,공격력 +{0},Attack +{0},攻撃力 +{0},BattleFx.cs 떠오르는 글
 fx.spell,마법력 +{0},Magic power +{0},魔法力 +{0},BattleFx.cs 떠오르는 글
-fx.counter,반격 +{0},Counter +{0},反撃 +{0},BattleFx.cs 떠오르는 글
+fx.counter,반격 {0},Counter {0},反撃 {0},BattleFx.cs 떠오르는 글
 fx.undying,버팀,Endure,踏ん張り,BattleFx.cs 떠오르는 글
 fx.cover,지킴,Cover,かばう,BattleFx.cs 떠오르는 글
 fx.energy,에너지 +{0},Energy +{0},エネルギー +{0},BattleFx.cs 떠오르는 글
 fx.energy_down,에너지 -{0},Energy -{0},エネルギー -{0},BattleFx.cs 떠오르는 글
-fx.regen,재생 +{0},Regen +{0},再生 +{0},BattleFx.cs 떠오르는 글
+fx.regen,재생 {0},Regen {0},再生 {0},BattleFx.cs 떠오르는 글
 fx.revive,부활,Revived,復活,BattleFx.cs 떠오르는 글
 status.block,<b>방어도 {0}</b>\n받는 피해를 먼저 막아요. 다음 바퀴가 시작되면 사라져요.,<b>Block {0}</b>\nAbsorbs incoming damage first. Disappears when the next round starts.,<b>ブロック {0}</b>\n受けるダメージを先に防ぎます。次のラウンドが始まると消えます。,UnitView.cs 효과 아이콘 설명
 status.shield,<b>보호막 {0}</b>\n다음 바퀴가 시작되면 방어도로 바뀌어요. 그전에는 피해를 막지 않아요.,<b>Shield {0}</b>\nTurns into Block when the next round starts. Does not block damage before then.,<b>シールド {0}</b>\n次のラウンドが始まるとブロックに変わります。それまではダメージを防ぎません。,UnitView.cs 효과 아이콘 설명
-status.attack,<b>공격력 {0}</b>\n물리 피해에 {0}을 더해요. 이번 전투 동안 이어져요.,<b>Attack {0}</b>\nAdds {0} to physical damage. Lasts for this battle.,<b>攻撃力 {0}</b>\n物理ダメージに {0} を加えます。この戦闘中ずっと続きます。,UnitView.cs 효과 아이콘 설명
-status.spell,<b>마법력 {0}</b>\n마법 피해에 {0}을 더해요. 이번 전투 동안 이어져요.,<b>Magic power {0}</b>\nAdds {0} to magic damage. Lasts for this battle.,<b>魔法力 {0}</b>\n魔法ダメージに {0} を加えます。この戦闘中ずっと続きます。,UnitView.cs 효과 아이콘 설명
-status.counter,<b>반격 {0}</b>\n공격받을 때마다 공격한 상대에게 피해 {0}을 돌려줘요. 내 다음 차례가 시작되면 사라져요.,"<b>Counter {0}</b>\nWhenever attacked, deals {0} damage back to the attacker. Disappears when your next turn starts.",<b>反撃 {0}</b>\n攻撃を受けるたびに、攻撃した相手に {0} ダメージを返します。自分の次のターンが始まると消えます。,UnitView.cs 효과 아이콘 설명
+status.attack,<b>공격력 {0}</b>\n물리 피해에 {0}을 더해요. 카드로 얻은 몫은 차례가 끝나면 사라져요.,<b>Attack {0}</b>\nAdds {0} to physical damage. Amounts gained from cards vanish when the turn ends.,<b>攻撃力 {0}</b>\n物理ダメージに {0} を加えます。カードで得た分はターン終了時に消えます。,UnitView.cs 효과 아이콘 설명
+status.spell,<b>마법력 {0}</b>\n마법 피해에 {0}을 더해요. 카드로 얻은 몫은 차례가 끝나면 사라져요.,<b>Magic power {0}</b>\nAdds {0} to magic damage. Amounts gained from cards vanish when the turn ends.,<b>魔法力 {0}</b>\n魔法ダメージに {0} を加えます。カードで得た分はターン終了時に消えます。,UnitView.cs 효과 아이콘 설명
+status.counter,<b>반격 {0}</b>\n맞을 때마다 때린 적에게 피해 {0}을 돌려줘요.{1},"<b>Counter {0}</b>\nWhenever hit, deals {0} damage back to the attacker.{1}",<b>反撃 {0}</b>\n攻撃を受けるたびに、攻撃した相手に {0} ダメージを返します。{1},UnitView.cs 효과 아이콘 설명 (수치 임시)
 status.undying,<b>버팀</b>\n체력이 1 아래로 떨어지지 않아요. 내 다음 차례가 시작되면 사라져요.,<b>Endure</b>\nHP cannot drop below 1. Disappears when your next turn starts.,<b>踏ん張り</b>\nHPが1未満になりません。自分の次のターンが始まると消えます。,UnitView.cs 효과 아이콘 설명
 status.cover,<b>지킴</b>\n{0}이(가) 이 캐릭터를 노린 공격을 대신 받아요. {0}의 다음 차례가 시작되면 사라져요.,<b>Cover</b>\n{0} takes attacks aimed at this character instead. Disappears when {0}'s next turn starts.,<b>かばう</b>\n{0}がこのキャラクターへの攻撃を代わりに受けます。{0}の次のターンが始まると消えます。,UnitView.cs 효과 아이콘 설명
 decklist.01,{0}  체력 {1}/{2}  덱 {3}장,{0}  HP {1}/{2}  Deck {3},{0}  HP {1}/{2}  デッキ {3}枚,DeckList.cs
@@ -234,66 +234,39 @@ battle.drawpile,남은 덱,Draw pile,山札,BattleScreen 뒤집힌 카드 아래
 codex.by_role,직업군,Role,職業,CodexScreen.cs
 codex.by_group,소속,Affiliation,所属,CodexScreen.cs
 status.rounds,\n남은 바퀴 {0},\nRounds left: {0},\n残り {0} ラウンド,UnitView.cs 효과 설명 끝 (기간이 있는 효과)
-status.fortify,<b>보강 {0}바퀴</b>\n방어도가 새 바퀴에도 사라지지 않아요.,<b>Fortify {0} rounds</b>\nBlock doesn't disappear at the start of a new round.,<b>補強 {0} ラウンド</b>\n新しいラウンドになってもブロックが消えません。,UnitView.cs 효과 아이콘 설명
-status.reflect,<b>반격 {0}바퀴</b>\n맞은 피해의 50%를 공격한 상대에게 되돌려줘요.,<b>Counter {0} rounds</b>\nReturns 50% of damage taken to the attacker.,<b>反撃 {0} ラウンド</b>\n受けたダメージの50%を攻撃した相手に返します。,UnitView.cs 효과 아이콘 설명 (50% 임시)
-status.lifesteal,<b>흡혈 {0}바퀴</b>\n깎은 체력만큼 회복해요. 방어도로 막힌 양은 회복하지 않아요.,<b>Lifesteal {0} rounds</b>\nHeals for HP dealt. Damage stopped by Block doesn't heal.,<b>吸血 {0} ラウンド</b>\n削ったHP分だけ回復します。ブロックで防がれた分は回復しません。,UnitView.cs 효과 아이콘 설명
-status.pierce,<b>저항 무시 {0}바퀴</b>\n상대의 저항을 무시하고 피해를 그대로 줘요.,<b>Pierce {0} rounds</b>\nIgnores the target's Resistance and deals full damage.,<b>耐性無視 {0} ラウンド</b>\n相手の耐性を無視してダメージをそのまま与えます。,UnitView.cs 효과 아이콘 설명
-status.guard,<b>대신 맞기 {0}바퀴</b>\n아군을 노린 적의 공격을 모두 대신 맞아요.,<b>Cover {0} rounds</b>\nTakes every enemy attack aimed at allies.,<b>身代わり {0} ラウンド</b>\n味方を狙った敵の攻撃をすべて代わりに受けます。,UnitView.cs 효과 아이콘 설명
-status.speed_up,<b>속도 +{0}</b>\n다음 바퀴 행동 순서가 빨라져요.{1},<b>Speed +{0}</b>\nActs earlier next round.{1},<b>速度 +{0}</b>\n次のラウンドの行動順が早くなります。{1},UnitView.cs 효과 아이콘 설명
-status.resist_up,<b>저항 +{0}%</b>\n저항 4종이 모두 올라가요.{1},<b>Resistance +{0}%</b>\nRaises all 4 Resistances.{1},<b>耐性 +{0}%</b>\n4種の耐性がすべて上がります。{1},UnitView.cs 효과 아이콘 설명
-status.status_resist,<b>상태이상 저항 {0}%</b>\n나쁜 효과에 걸리지 않을 확률이에요.{1},<b>Status Resist {0}%</b>\nChance to avoid negative effects.{1},<b>状態異常耐性 {0}%</b>\n悪い効果にかからない確率です。{1},UnitView.cs 효과 아이콘 설명
-status.bleed,<b>출혈 {0}</b>\n공격할 때마다 피해 {0}을 받고 1 줄어요.,"<b>Bleed {0}</b>\nTakes {0} damage each time it attacks, then decreases by 1.",<b>出血 {0}</b>\n攻撃するたびに {0} ダメージを受け、1減ります。,UnitView.cs 효과 아이콘 설명
-status.poison,<b>독 {0}</b>\n차례가 시작될 때 피해 {0}을 받고 1 줄어요.,"<b>Poison {0}</b>\nTakes {0} damage at the start of its turn, then decreases by 1.",<b>毒 {0}</b>\nターン開始時に {0} ダメージを受け、1減ります。,UnitView.cs 효과 아이콘 설명
-status.burn,<b>화상 {0}</b>\n차례가 끝날 때 피해 {0}을 받고 1 줄어요.,"<b>Burn {0}</b>\nTakes {0} damage at the end of its turn, then decreases by 1.",<b>火傷 {0}</b>\nターン終了時に {0} ダメージを受け、1減ります。,UnitView.cs 효과 아이콘 설명
-status.stun,<b>기절 {0}바퀴</b>\n속도가 0이 되어 맨 마지막에 행동해요.,<b>Stun {0} rounds</b>\nSpeed becomes 0; acts last.,<b>気絶 {0} ラウンド</b>\n速度が0になり、最後に行動します。,UnitView.cs 효과 아이콘 설명
-status.attack_seal,<b>공격 봉인 {0}바퀴</b>\n공격 카드를 쓸 수 없어요.,<b>Attack Seal {0} rounds</b>\nCannot play Attack cards.,<b>攻撃封印 {0} ラウンド</b>\n攻撃カードを使えません。,UnitView.cs 효과 아이콘 설명
-status.heal_seal,<b>회복 봉인 {0}바퀴</b>\n회복 · 재생 카드를 쓸 수 없어요.,<b>Heal Seal {0} rounds</b>\nCannot play heal or regeneration cards.,<b>回復封印 {0} ラウンド</b>\n回復・再生カードを使えません。,UnitView.cs 효과 아이콘 설명
+status.fortify,<b>보강 {0}바퀴</b>\n방어도가 새 바퀴에도 사라지지 않아요.,<b>Fortify {0} rounds</b>\nBlock doesn't disappear at the start of a new round.,<b>補強 {0} ラウンド</b>\n新しいラウンドになってもブロックが消えません。,UnitView.cs 효과 아이콘 설명 (수치 임시)
+status.lifesteal,<b>흡혈 {0}바퀴</b>\n깎은 체력만큼 회복해요. 방어도로 막힌 양은 회복하지 않아요.,<b>Lifesteal {0} rounds</b>\nHeals for HP dealt. Damage stopped by Block doesn't heal.,<b>吸血 {0} ラウンド</b>\n削ったHP分だけ回復します。ブロックで防がれた分は回復しません。,UnitView.cs 효과 아이콘 설명 (수치 임시)
+status.pierce,<b>저항 무시 {0}바퀴</b>\n상대의 저항을 무시하고 피해를 그대로 줘요.,<b>Pierce {0} rounds</b>\nIgnores the target's Resistance and deals full damage.,<b>耐性無視 {0} ラウンド</b>\n相手の耐性を無視してダメージをそのまま与えます。,UnitView.cs 효과 아이콘 설명 (수치 임시)
+status.speed_up,<b>속도 +{0}</b>\n다음 바퀴 행동 순서가 빨라져요.{1},<b>Speed +{0}</b>\nActs earlier next round.{1},<b>速度 +{0}</b>\n次のラウンドの行動順が早くなります。{1},UnitView.cs 효과 아이콘 설명 (수치 임시)
+status.status_resist,<b>상태이상 저항 {0}%</b>\n나쁜 효과에 걸리지 않을 확률이에요. 100%면 면역이에요.{1},<b>Status Resist {0}%</b>\nChance to avoid debuffs. 100% means immune.{1},<b>状態異常耐性 {0}%</b>\n悪い効果にかからない確率です。100%なら免疫です。{1},UnitView.cs 효과 아이콘 설명 (수치 임시)
+status.poison,<b>독 {0}</b>\n차례가 시작될 때 피해 {0}을 받고 1 줄어요.,"<b>Poison {0}</b>\nTakes {0} damage at the start of its turn, then decreases by 1.",<b>毒 {0}</b>\nターン開始時に {0} ダメージを受け、1減ります。,UnitView.cs 효과 아이콘 설명 (수치 임시)
+status.attack_seal,<b>공격 봉인 {0}바퀴</b>\n공격 카드를 쓸 수 없어요.,<b>Attack Seal {0} rounds</b>\nCannot play Attack cards.,<b>攻撃封印 {0} ラウンド</b>\n攻撃カードを使えません。,UnitView.cs 효과 아이콘 설명 (수치 임시)
+status.heal_seal,<b>회복 봉인 {0}바퀴</b>\n회복 · 재생 카드를 쓸 수 없어요.,<b>Heal Seal {0} rounds</b>\nCannot play heal or regeneration cards.,<b>回復封印 {0} ラウンド</b>\n回復・再生カードを使えません。,UnitView.cs 효과 아이콘 설명 (수치 임시)
 status.weak,<b>약화 {0}</b>\n주는 피해가 {0}×5% 줄어요. 바퀴마다 2씩 줄어요.,<b>Weak {0}</b>\nDamage dealt is reduced by {0}×5%. Decreases by 2 each round.,<b>弱体 {0}</b>\n与えるダメージが {0}×5% 減ります。ラウンドごとに2減ります。,UnitView.cs 효과 아이콘 설명 (수치 임시)
-status.vulnerable,<b>취약 {0}</b>\n저항 4종이 {0}×5% 내려가요. 바퀴마다 2씩 줄어요.,<b>Vulnerable {0}</b>\nAll 4 Resistances are lowered by {0}×5%. Decreases by 2 each round.,<b>脆弱 {0}</b>\n4種の耐性が {0}×5% 下がります。ラウンドごとに2減ります。,UnitView.cs 효과 아이콘 설명 (수치 임시)
 status.heal_down,<b>회복 감소 {0}</b>\n받는 회복이 {0}×5% 줄어요. 바퀴마다 2씩 줄어요.,<b>Heal Down {0}</b>\nHealing received is reduced by {0}×5%. Decreases by 2 each round.,<b>回復減少 {0}</b>\n受ける回復が {0}×5% 減ります。ラウンドごとに2減ります。,UnitView.cs 효과 아이콘 설명 (수치 임시)
-status.speed_down,<b>속도 -{0}</b>\n다음 바퀴 행동 순서가 늦어져요.{1},<b>Speed -{0}</b>\nActs later next round.{1},<b>速度 -{0}</b>\n次のラウンドの行動順が遅くなります。{1},UnitView.cs 효과 아이콘 설명
-status.magic_exposed,<b>마법 저항 무시 {0}바퀴</b>\n이 대상이 받는 마법 피해는 저항을 무시해요.,<b>Magic Exposed {0} rounds</b>\nMagic damage taken by this unit ignores Resistance.,<b>魔法耐性無視 {0} ラウンド</b>\nこの対象が受ける魔法ダメージは耐性を無視します。,UnitView.cs 효과 아이콘 설명
-status.contract,<b>계약 {0}바퀴</b>\n계약한 캐릭터가 이 대상을 때리면 깎은 체력만큼 회복해요.,"<b>Contract {0} rounds</b>\nWhen the contracted character hits this unit, they heal for HP dealt.",<b>契約 {0} ラウンド</b>\n契約したキャラクターがこの対象を攻撃すると、削ったHP分だけ回復します。,UnitView.cs 효과 아이콘 설명
+status.speed_down,<b>속도 -{0}</b>\n다음 바퀴 행동 순서가 늦어져요.{1},<b>Speed -{0}</b>\nActs later next round.{1},<b>速度 -{0}</b>\n次のラウンドの行動順が遅くなります。{1},UnitView.cs 효과 아이콘 설명 (수치 임시)
 fxicon.fortify,강,Fo,固,UnitView.cs 효과 아이콘 글자
-fxicon.reflect,반,Co,反,UnitView.cs 효과 아이콘 글자
 fxicon.lifesteal,흡,Ls,吸,UnitView.cs 효과 아이콘 글자
 fxicon.pierce,무,Pi,貫,UnitView.cs 효과 아이콘 글자
-fxicon.guard,대,Cv,庇,UnitView.cs 효과 아이콘 글자
 fxicon.speed_up,빠,Sp,速,UnitView.cs 효과 아이콘 글자
-fxicon.resist_up,저,Rs,耐,UnitView.cs 효과 아이콘 글자
 fxicon.status_resist,면,Im,免,UnitView.cs 효과 아이콘 글자
-fxicon.bleed,혈,Bl,血,UnitView.cs 효과 아이콘 글자
 fxicon.poison,독,Ps,毒,UnitView.cs 효과 아이콘 글자
-fxicon.burn,화,Bu,火,UnitView.cs 효과 아이콘 글자
-fxicon.stun,절,St,絶,UnitView.cs 효과 아이콘 글자
 fxicon.attack_seal,봉,AS,封,UnitView.cs 효과 아이콘 글자
 fxicon.heal_seal,금,HS,禁,UnitView.cs 효과 아이콘 글자
 fxicon.weak,약,Wk,弱,UnitView.cs 효과 아이콘 글자
-fxicon.vulnerable,취,Vu,脆,UnitView.cs 효과 아이콘 글자
 fxicon.heal_down,감,HD,減,UnitView.cs 효과 아이콘 글자
 fxicon.speed_down,느,Sl,遅,UnitView.cs 효과 아이콘 글자
-fxicon.magic_exposed,노,Mx,露,UnitView.cs 효과 아이콘 글자
-fxicon.contract,계,Ct,契,UnitView.cs 효과 아이콘 글자
 fx.fortify,보강 {0},Fortify {0},補強 {0},BattleFx.cs 떠오르는 글
-fx.reflect,반격 {0},Counter {0},反撃 {0},BattleFx.cs 떠오르는 글
 fx.lifesteal,흡혈 {0},Lifesteal {0},吸血 {0},BattleFx.cs 떠오르는 글
 fx.pierce,저항 무시,Pierce,耐性無視,BattleFx.cs 떠오르는 글
-fx.guard,대신 맞기,Cover,身代わり,BattleFx.cs 떠오르는 글
 fx.speed_up,속도 +{0},Speed +{0},速度 +{0},BattleFx.cs 떠오르는 글
-fx.resist_up,저항 +{0}%,Resistance +{0}%,耐性 +{0}%,BattleFx.cs 떠오르는 글
 fx.status_resist,상태이상 저항 {0}%,Status Resist {0}%,状態異常耐性 {0}%,BattleFx.cs 떠오르는 글
-fx.bleed,출혈 {0},Bleed {0},出血 {0},BattleFx.cs 떠오르는 글
 fx.poison,독 {0},Poison {0},毒 {0},BattleFx.cs 떠오르는 글
-fx.burn,화상 {0},Burn {0},火傷 {0},BattleFx.cs 떠오르는 글
-fx.stun,기절,Stun,気絶,BattleFx.cs 떠오르는 글
 fx.attack_seal,공격 봉인,Attack Seal,攻撃封印,BattleFx.cs 떠오르는 글
 fx.heal_seal,회복 봉인,Heal Seal,回復封印,BattleFx.cs 떠오르는 글
 fx.weak,약화 {0},Weak {0},弱体 {0},BattleFx.cs 떠오르는 글
-fx.vulnerable,취약 {0},Vulnerable {0},脆弱 {0},BattleFx.cs 떠오르는 글
 fx.heal_down,회복 감소 {0},Heal Down {0},回復減少 {0},BattleFx.cs 떠오르는 글
 fx.speed_down,속도 -{0},Speed -{0},速度 -{0},BattleFx.cs 떠오르는 글
-fx.magic_exposed,마법 저항 무시,Magic Exposed,魔法耐性無視,BattleFx.cs 떠오르는 글
-fx.contract,계약,Contract,契約,BattleFx.cs 떠오르는 글
 fx.resisted,저항함,Resisted,抵抗,BattleFx.cs 떠오르는 글 (상태이상 저항으로 막음)
 fx.cleanse,정화,Cleanse,浄化,BattleFx.cs 떠오르는 글 (부정한 효과 제거)
 fx.sealed,봉인됨,Sealed,封印中,BattleFx.cs 떠오르는 글 (공격 봉인으로 행동 못 함)
@@ -435,3 +408,74 @@ keys.row.TargetRight,대상 오른쪽,Target right,対象を右へ,SettingsScree
 keys.row.Confirm,사용,Play,使用,SettingsScreen.cs 조작 (Enter도)
 keys.row.EndTurn,차례 끝,End turn,ターン終了,SettingsScreen.cs 조작
 keys.row.ComboHelp,장단 도움말,Jangdan help,チャンダンのヘルプ,SettingsScreen.cs 조작
+fxicon.counter,반,Co,反,UnitView.cs 효과 아이콘 글자
+fxicon.regen,재,Rg,再,UnitView.cs 효과 아이콘 글자
+status.regen,<b>재생 {0}</b>\n차례가 시작될 때 체력 {0}을 회복하고 1 줄어요.,"<b>Regen {0}</b>\nHeals {0} HP at the start of its turn, then decreases by 1.",<b>再生 {0}</b>\nターン開始時にHPを {0} 回復し、1減ります。,UnitView.cs 효과 아이콘 설명 (수치 임시)
+fxicon.bless,축,Bl,祝,UnitView.cs 효과 아이콘 글자
+fx.bless,축복 {0},Blessing {0},祝福 {0},BattleFx.cs 떠오르는 글
+status.bless,<b>축복 {0}</b>\n받는 회복이 {0} 늘어요. 바퀴마다 1씩 줄어요.,<b>Blessing {0}</b>\nHealing received is increased by {0}. Decreases by 1 each round.,<b>祝福 {0}</b>\n受ける回復が {0} 増えます。ラウンドごとに1減ります。,UnitView.cs 효과 아이콘 설명 (수치 임시)
+fxicon.taunt,도,Ta,挑,UnitView.cs 효과 아이콘 글자
+fx.taunt,도발 {0},Taunt {0},挑発 {0},BattleFx.cs 떠오르는 글
+status.taunt,<b>도발 {0}바퀴</b>\n아군 한 명을 노린 적의 공격이 나에게 와요.,<b>Taunt {0} rounds</b>\nEnemy attacks aimed at a single ally come to this character.,<b>挑発 {0} ラウンド</b>\n味方1人を狙った敵の攻撃が自分に来ます。,UnitView.cs 효과 아이콘 설명 (수치 임시)
+fxicon.phys_resist_up,물,PR,物,UnitView.cs 효과 아이콘 글자
+fx.phys_resist_up,물리 저항 +{0}%,Physical resistance +{0}%,物理耐性 +{0}%,BattleFx.cs 떠오르는 글
+status.phys_resist_up,<b>물리 저항 +{0}%</b>\n받는 물리 피해가 줄어요.{1},<b>Physical resistance +{0}%</b>\nReduces physical damage taken.{1},<b>物理耐性 +{0}%</b>\n受ける物理ダメージが減ります。{1},UnitView.cs 효과 아이콘 설명 (수치 임시)
+fxicon.magic_resist_up,법,MR,魔,UnitView.cs 효과 아이콘 글자
+fx.magic_resist_up,마법 저항 +{0}%,Magic resistance +{0}%,魔法耐性 +{0}%,BattleFx.cs 떠오르는 글
+status.magic_resist_up,<b>마법 저항 +{0}%</b>\n받는 마법 피해가 줄어요.{1},<b>Magic resistance +{0}%</b>\nReduces magic damage taken.{1},<b>魔法耐性 +{0}%</b>\n受ける魔法ダメージが減ります。{1},UnitView.cs 효과 아이콘 설명 (수치 임시)
+fxicon.resolve,결,Rs,決,UnitView.cs 효과 아이콘 글자
+fx.resolve,결의 {0},Resolve {0},決意 {0},BattleFx.cs 떠오르는 글
+status.resolve,<b>결의 {0}</b>\n받는 피해가 {0} 줄어요. 맞을 때마다 1씩 줄어요.,<b>Resolve {0}</b>\nDamage taken is reduced by {0}. Decreases by 1 each time you are hit.,<b>決意 {0}</b>\n受けるダメージが {0} 減ります。攻撃を受けるたびに1減ります。,UnitView.cs 효과 아이콘 설명 (수치 임시)
+fxicon.moonlight,월,Mn,月,UnitView.cs 효과 아이콘 글자
+fx.moonlight,월광 {0},Moonlight {0},月光 {0},BattleFx.cs 떠오르는 글
+status.moonlight,<b>월광 {0}</b>\n보호막을 얻을 때 {0} 더 얻어요. 바퀴마다 1씩 줄어요.,<b>Moonlight {0}</b>\nGain {0} more whenever you gain Shield. Decreases by 1 each round.,<b>月光 {0}</b>\nシールドを得るたびに {0} 多く得ます。ラウンドごとに1減ります。,UnitView.cs 효과 아이콘 설명 (수치 임시)
+fxicon.mirror,거,Mi,鏡,UnitView.cs 효과 아이콘 글자
+fx.mirror,거울 {0},Mirror {0},鏡 {0},BattleFx.cs 떠오르는 글
+status.mirror,<b>거울 {0}</b>\n나쁜 효과가 걸리면 건 적에게 되돌려요. {0}번 남았어요.,<b>Mirror {0}</b>\nReflects debuffs back to the enemy that applied them. {0} uses left.,<b>鏡 {0}</b>\n悪い効果をかけた敵に跳ね返します。残り {0} 回。,UnitView.cs 효과 아이콘 설명 (수치 임시)
+fxicon.flow,흐,Fl,流,UnitView.cs 효과 아이콘 글자
+fx.flow,흐름 {0},Flow {0},流れ {0},BattleFx.cs 떠오르는 글
+status.flow,"<b>흐름 {0}</b>\n주는 피해가 {0}×10% 늘어요. 콤보에 성공하면 1 늘고, 콤보 없이 차례를 끝내면 사라져요.",<b>Flow {0}</b>\nDamage dealt is increased by {0}×10%. +1 on combo; lost if the turn ends without a combo.,<b>流れ {0}</b>\n与えるダメージが {0}×10% 増えます。コンボ成功で1増え、コンボなしでターンを終えると消えます。,UnitView.cs 효과 아이콘 설명 (수치 임시)
+fxicon.overcome,극,Hd,克,UnitView.cs 효과 아이콘 글자
+fx.overcome,이겨 낸 몸 {0},Hardened {0},克服 {0},BattleFx.cs 떠오르는 글
+status.overcome,<b>이겨 낸 몸 {0}</b>\n나쁜 효과를 막아요. {0}번 남았어요.,<b>Hardened {0}</b>\nBlocks debuffs. {0} uses left.,<b>克服 {0}</b>\n悪い効果を防ぎます。残り {0} 回。,UnitView.cs 효과 아이콘 설명 (수치 임시)
+fxicon.full,만,Fu,満,UnitView.cs 효과 아이콘 글자
+fx.full,포만 {0},Full {0},満腹 {0},BattleFx.cs 떠오르는 글
+status.full,<b>포만 {0}</b>\n재생이 줄지 않아요. 바퀴마다 1씩 줄어요.,<b>Full {0}</b>\nRegen doesn't decrease. Decreases by 1 each round.,<b>満腹 {0}</b>\n再生が減りません。ラウンドごとに1減ります。,UnitView.cs 효과 아이콘 설명 (수치 임시)
+fxicon.luck,길,Fo,吉,UnitView.cs 효과 아이콘 글자
+fx.luck,길운 {0},Fortune {0},吉運 {0},BattleFx.cs 떠오르는 글
+status.luck,<b>길운 {0}</b>\n무작위 효과를 한 번 더 굴려 좋은 쪽을 골라요. 쓸 때마다 1씩 줄어요.,"<b>Fortune {0}</b>\nRandom effects are rolled twice, taking the better result. Decreases by 1 each use.",<b>吉運 {0}</b>\nランダム効果をもう一度振り、良いほうを選びます。使うたびに1減ります。,UnitView.cs 효과 아이콘 설명 (수치 임시)
+fxicon.obang,오,Ob,五,UnitView.cs 효과 아이콘 글자
+fx.obang,오방 기운 {0},Obang Spirit {0},五方の気 {0},BattleFx.cs 떠오르는 글
+status.obang,<b>오방 기운 {0}</b>\n차례가 시작될 때 에너지 +1. 바퀴마다 1씩 줄어요.,<b>Obang Spirit {0}</b>\n+1 Energy at the start of its turn. Decreases by 1 each round.,<b>五方の気 {0}</b>\nターン開始時にエネルギー+1。ラウンドごとに1減ります。,UnitView.cs 효과 아이콘 설명 (수치 임시)
+fxicon.mark,표,Mk,印,UnitView.cs 효과 아이콘 글자
+fx.mark,표식 {0},Mark {0},印 {0},BattleFx.cs 떠오르는 글
+status.mark,<b>표식 {0}</b>\n공격으로 맞을 때 피해가 {0} 늘어요. 맞을 때마다 1씩 줄어요.,<b>Mark {0}</b>\nTakes {0} more damage from attacks. Decreases by 1 each hit.,<b>印 {0}</b>\n攻撃で受けるダメージが {0} 増えます。攻撃を受けるたびに1減ります。,UnitView.cs 효과 아이콘 설명 (수치 임시)
+fxicon.bind,박,Bd,縛,UnitView.cs 효과 아이콘 글자
+fx.bind,속박,Bind,束縛,BattleFx.cs 떠오르는 글
+status.bind,<b>속박 {0}바퀴</b>\n속도가 0이 되어 맨 마지막에 행동해요.,<b>Bind {0} rounds</b>\nSpeed becomes 0; acts last.,<b>束縛 {0} ラウンド</b>\n速度が0になり、最後に行動します。,UnitView.cs 효과 아이콘 설명 (수치 임시)
+fxicon.phys_vuln,취,PV,脆,UnitView.cs 효과 아이콘 글자
+fx.phys_vuln,물리 취약 {0},Physical Vulnerable {0},物理脆弱 {0},BattleFx.cs 떠오르는 글
+status.phys_vuln,<b>물리 취약 {0}</b>\n물리 저항이 {0}×5% 내려가요. 바퀴마다 2씩 줄어요.,<b>Physical Vulnerable {0}</b>\nPhysical resistance is lowered by {0}×5%. Decreases by 2 each round.,<b>物理脆弱 {0}</b>\n物理耐性が {0}×5% 下がります。ラウンドごとに2減ります。,UnitView.cs 효과 아이콘 설명 (수치 임시)
+fxicon.magic_vuln,노,MV,露,UnitView.cs 효과 아이콘 글자
+fx.magic_vuln,마법 취약 {0},Magic Vulnerable {0},魔法脆弱 {0},BattleFx.cs 떠오르는 글
+status.magic_vuln,<b>마법 취약 {0}</b>\n마법 저항이 {0}×5% 내려가요. 바퀴마다 2씩 줄어요.,<b>Magic Vulnerable {0}</b>\nMagic resistance is lowered by {0}×5%. Decreases by 2 each round.,<b>魔法脆弱 {0}</b>\n魔法耐性が {0}×5% 下がります。ラウンドごとに2減ります。,UnitView.cs 효과 아이콘 설명 (수치 임시)
+fxicon.judge,심,Jg,審,UnitView.cs 효과 아이콘 글자
+fx.judge,심판 {0},Judgment {0},審判 {0},BattleFx.cs 떠오르는 글
+status.judge,<b>심판 {0}</b>\n이 적이 낼 카드를 앞에서부터 {0}장 보여 줘요. 바퀴마다 1씩 줄어요.,<b>Judgment {0}</b>\nReveals the first {0} cards this enemy will play. Decreases by 1 each round.,<b>審判 {0}</b>\nこの敵が出すカードを先頭から {0} 枚見せます。ラウンドごとに1減ります。,UnitView.cs 효과 아이콘 설명 (수치 임시)
+fxicon.ledger,명,Lg,冥,UnitView.cs 효과 아이콘 글자
+fx.ledger,명부 {0},Death Ledger {0},冥簿 {0},BattleFx.cs 떠오르는 글
+status.ledger,<b>명부 {0}</b>\n이 적이 쓰러지면 아군 전체가 방어도 {0}을 얻어요.,"<b>Death Ledger {0}</b>\nWhen this enemy falls, all allies gain {0} Block.",<b>冥簿 {0}</b>\nこの敵が倒れると、味方全体がブロック {0} を得ます。,UnitView.cs 효과 아이콘 설명 (수치 임시)
+fxicon.bullseye,과,Be,的,UnitView.cs 효과 아이콘 글자
+fx.bullseye,과녁 {0},Bullseye {0},的 {0},BattleFx.cs 떠오르는 글
+status.bullseye,<b>과녁 {0}</b>\n공격으로 맞을 때 피해가 1.5배예요. 맞을 때마다 1씩 줄어요.,<b>Bullseye {0}</b>\nTakes 1.5x damage from attacks. Decreases by 1 each hit.,<b>的 {0}</b>\n攻撃で受けるダメージが1.5倍。攻撃を受けるたびに1減ります。,UnitView.cs 효과 아이콘 설명 (수치 임시)
+fxicon.venom,이,Vn,蛇,UnitView.cs 효과 아이콘 글자
+fx.venom,이무기 독 {0},Imugi Venom {0},イムギの毒 {0},BattleFx.cs 떠오르는 글
+status.venom,<b>이무기 독 {0}</b>\n독이 줄지 않아요. 바퀴마다 1씩 줄어요.,<b>Imugi Venom {0}</b>\nPoison doesn't decrease. Decreases by 1 each round.,<b>イムギの毒 {0}</b>\n毒が減りません。ラウンドごとに1減ります。,UnitView.cs 효과 아이콘 설명 (수치 임시)
+fxicon.dazed,넋,Dz,放,UnitView.cs 효과 아이콘 글자
+fx.dazed,넋 나감 {0},Dazed {0},放心 {0},BattleFx.cs 떠오르는 글
+status.dazed,<b>넋 나감 {0}</b>\n다음 공격의 피해가 절반이에요. 공격할 때마다 1씩 줄어요.,<b>Dazed {0}</b>\nIts next attack deals half damage. Decreases by 1 each attack.,<b>放心 {0}</b>\n次の攻撃のダメージが半分になります。攻撃するたびに1減ります。,UnitView.cs 효과 아이콘 설명 (수치 임시)
+fxicon.talisman,부,Tl,符,UnitView.cs 효과 아이콘 글자
+fx.talisman,부적 {0},Talisman {0},符 {0},BattleFx.cs 떠오르는 글
+status.talisman,<b>부적 {0}</b>\n3이 되면 1바퀴 속박되고 0이 돼요.,"<b>Talisman {0}</b>\nAt 3, becomes Bound for 1 round and resets to 0.",<b>符 {0}</b>\n3になると1ラウンド束縛され、0に戻ります。,UnitView.cs 효과 아이콘 설명 (수치 임시)
+fx.break,파훼,Disrupt,看破,BattleFx.cs 떠오르는 글 (적이 낼 카드를 없앰)
+unit.judge,\n심판: {0},\nJudgment: {0},\n審判: {0},UnitView.cs 심판으로 보이는 적 카드

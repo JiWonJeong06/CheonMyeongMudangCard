@@ -55,20 +55,18 @@ namespace Mudang.Tests
         }
 
         [Test]
-        public void 고유카드_캐릭터마다_6장()
+        public void 고유카드_캐릭터마다_30장()
         {
             var db = Load().Database;
             foreach (var ch in db.Characters.Values)
-                Assert.AreEqual(6, db.Cards.Values.Count(c => c.OwnerCharacterId == ch.Id), ch.Name);
+                Assert.AreEqual(30, db.Cards.Values.Count(c => c.OwnerCharacterId == ch.Id), ch.Name);
         }
 
         [Test]
-        public void 공통카드_수호8_공격16_지원8()
+        public void 공통카드는_없음()
         {
             var db = Load().Database;
-            Assert.AreEqual(8, db.Cards.Values.Count(c => c.OwnerRole == ClassRole.Guardian));
-            Assert.AreEqual(16, db.Cards.Values.Count(c => c.OwnerRole == ClassRole.Attack));
-            Assert.AreEqual(8, db.Cards.Values.Count(c => c.OwnerRole == ClassRole.Support));
+            Assert.AreEqual(0, db.Cards.Values.Count(c => c.OwnerCharacterId == null && !c.IsUltimate));
         }
 
         [Test]
@@ -91,9 +89,9 @@ namespace Mudang.Tests
         [Test]
         public void 부활카드_산신의숨()
         {
-            var card = Load().Database.Cards["sy6"];
+            var card = Load().Database.Cards["sy19"];
             Assert.AreEqual(CardTarget.DownedAlly, card.Target);
-            Assert.AreEqual(2, card.Cost);
+            Assert.AreEqual(3, card.Cost);
             Assert.IsTrue(card.Exhaust);
             Assert.AreEqual("revive", card.Effects[0].Op);
             Assert.AreEqual(30, card.Effects[0].Int(0, card.N, card.M));

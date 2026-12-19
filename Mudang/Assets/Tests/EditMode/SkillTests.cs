@@ -36,7 +36,7 @@ namespace Mudang.Tests
         {
             var setups = allies.Select((id, i) => new AllySetup
             {
-                CharacterId = id, Slot = i, Hp = db.Characters[id].MaxHp, DeckCardIds = Enumerable.Repeat("pg1", 20).ToList(),
+                CharacterId = id, Slot = i, Hp = db.Characters[id].MaxHp, DeckCardIds = Enumerable.Repeat("pk1", 20).ToList(),
                 PassiveLevel = passiveLevel, UltLevel = ultLevel,
             }).ToList();
             var b = new Battle(db, setups, enemies ?? new[] { "dummy" }, 1);
@@ -149,9 +149,9 @@ namespace Mudang.Tests
             park.Energy = 0;
             Assert.IsNull(b.PlayCard(park.UnitId, ult.InstanceId));
             Assert.AreEqual(0, park.Gauge);
-            Assert.AreEqual(10, park.Block);
-            Assert.AreEqual(10, b.Allies[1].Block);
-            Assert.AreEqual(2, b.Allies[1].Get(Fx.Fortify));
+            Assert.AreEqual(8, park.Block);
+            Assert.AreEqual(8, b.Allies[1].Block);
+            Assert.AreEqual(4, E(b).Get(Fx.Weak));
             Assert.IsTrue(park.ExhaustPile.Contains(ult));
             Assert.IsFalse(park.Hand.Any(c => c.Def.IsUltimate));
         }
@@ -169,7 +169,7 @@ namespace Mudang.Tests
         }
 
         [Test]
-        public void 신내림_단계마다_궁극기_값이_바뀜()
+        public void 영력_단계마다_궁극기_값이_바뀜()
         {
             var db = Db();
             var b = New(db, new[] { "park_gyuhyuk", "shin_jihyun" }, null, 0, 0, 2);
@@ -177,24 +177,22 @@ namespace Mudang.Tests
             b.AddGauge(park, 80);
             var ult = park.Hand.Single(c => c.Def.IsUltimate);
             Assert.IsNull(b.PlayCard(park.UnitId, ult.InstanceId));
-            Assert.AreEqual(15, b.Allies[1].Block);
-            Assert.AreEqual(3, b.Allies[1].Get(Fx.Fortify));
+            Assert.AreEqual(12, b.Allies[1].Block);
+            Assert.AreEqual(4, E(b).Get(Fx.Weak), "2단계: 적 전체 약화 4");
         }
 
         [Test]
-        public void 하영_궁극기는_콤보를_성공해야()
+        public void 하영_궁극기는_콤보없이_적전체_피해12()
         {
             var db = Db();
             var b = New(db, new[] { "ha_young" });
             var a = Cur(b);
+            a.AttackPower = 0;
             b.AddGauge(a, 100);
             var ult = a.Hand.Single(c => c.Def.IsUltimate);
-            Assert.IsNotNull(b.CantPlay(a, ult));
-            a.ComboThisTurn = true;
             Assert.IsNull(b.CantPlay(a, ult));
-            int before = b.Enemies[0].Hp;
             Assert.IsNull(b.PlayCard(a.UnitId, ult.InstanceId));
-            Assert.Less(b.Enemies[0].Hp, before - 19);
+            Assert.AreEqual(200 - 12, b.Enemies[0].Hp);
         }
 
         [Test]
@@ -233,98 +231,112 @@ namespace Mudang.Tests
         static EnemyUnit E(Battle b) => b.Enemies[0];
 
         [Test]
-        public void 박규혁_리더의힘_체력절반아래면_방어도와_보강_한번()
+        public void 박규혁_아군체력_30퍼센트아래면_그아군에게_방어도_한번()
         {
             var db = Db();
-            var b = New(db, new[] { "park_gyuhyuk" });
-            var park = Cur(b);
-            b.DealDamage(E(b), park, 60, AttackRange.Melee, AttackKind.Magic); // 저항 25% → 45, 체력 35
-            Assert.AreEqual(15, park.Block);
-            Assert.AreEqual(2, park.Get(Fx.Fortify));
-            b.DealDamage(E(b), park, 20, AttackRange.Melee, AttackKind.Magic);
-            Assert.AreEqual(0, park.Block, "두 번째는 없음 (방어도 15가 다 막힘)");
+            var b = New(db, new[] { "park_gyuhyuk", "ha_young" });
+            var ha = b.Allies[1];
+            ha.Hp = 20;
+            b.DealDamage(E(b), ha, 5, AttackRange.Melee, AttackKind.Magic);
+            Assert.Less(ha.Hp * 100, ha.MaxHp * 30);
+            Assert.AreEqual(10, ha.Block);
+            ha.Block = 0;
+            b.DealDamage(E(b), ha, 2, AttackRange.Melee, AttackKind.Magic);
+            Assert.AreEqual(0, ha.Block, "아군마다 전투 1번");
         }
 
         [Test]
-        public void 임훈_천연두의저항_30퍼센트아래면_회복과_다음카드비용감소()
-        {
-            var db = Db();
-            var b = New(db, new[] { "im_hoon" });
-            var im = Cur(b);
-            im.Hp = 25;
-            b.DealDamage(E(b), im, 10, AttackRange.Ranged, AttackKind.Magic);
-            Assert.AreEqual(1, im.NextCardCostDown);
-            Assert.Greater(im.Hp, 25);
-            var c = Card(db, "c2", CardType.Skill, CardTarget.Self, 2, "block_self:N", 1);
-            var inst = Give(b, c);
-            Assert.AreEqual(1, b.CostOf(im, inst));
-        }
-
-        [Test]
-        public void 최환조_명사수_거리만큼_최대3_한차례에_한번()
-        {
-            var db = Db();
-            var hit = Card(db, "hit", CardType.Attack, CardTarget.Front, 0, "dmg:N", 5);
-            var b = New(db, new[] { "park_gyuhyuk", "sim_yeore", "choi_hwanjo" });
-            var hw = Cur(b);
-            Assert.AreEqual("choi_hwanjo", hw.Def.Id);
-            Assert.AreEqual(3, b.Distance(hw, E(b)), "앞의 아군 2 + 적 1");
-            hw.AttackPower = 0;
-            Play(b, hit);
-            Assert.AreEqual(200 - 8, E(b).Hp);
-            Play(b, hit);
-            Assert.AreEqual(200 - 8 - 5, E(b).Hp);
-        }
-
-        [Test]
-        public void 신지현은_아군저항_심여레는_매바퀴_회복()
+        public void 신지현_아군전체_저항_심여레_가장낮은아군_회복()
         {
             var db = Db();
             var b = New(db, new[] { "shin_jihyun", "sim_yeore" });
-            Assert.AreEqual(12, b.Allies[1].Get(Fx.ResistUp));
+            Assert.AreEqual(10, b.Allies[1].Get(Fx.PhysResistUp));
+            Assert.AreEqual(10, b.Allies[1].Get(Fx.MagicResistUp));
             var shin = b.Allies[0];
             shin.Hp = 50;
-            b.EndTurn(shin.UnitId);
-            b.EndTurn(b.Allies[1].UnitId);      // 새 바퀴 → 밥심 +3
-            Assert.AreEqual(53, shin.Hp);
+            b.EndTurn(Cur(b).UnitId);
+            b.EndTurn(Cur(b).UnitId);           // 새 바퀴 → 밥심 +5 (체력이 가장 낮은 신지현)
+            Assert.AreEqual(55, shin.Hp);
         }
 
         [Test]
-        public void 한주원_배반자_혼자남으면_공격직업군_마법력()
+        public void 최환조_명사수_후방적만_피해더함()
         {
             var db = Db();
-            var b = New(db, new[] { "park_gyuhyuk", "han_juwon" });
-            var han = b.Allies[1];
-            int spell = han.SpellPower;
-            b.DealDamage(E(b), b.Allies[0], 999, AttackRange.Melee, AttackKind.Physical);
-            Assert.AreEqual(ClassRole.Attack, han.RoleNow);
-            Assert.AreEqual(spell + 5, han.SpellPower);
+            var back = Card(db, "back", CardType.Attack, CardTarget.Back, 0, "dmg:N", 5);
+            var front = Card(db, "front", CardType.Attack, CardTarget.Front, 0, "dmg:N", 5);
+            var b = New(db, new[] { "choi_hwanjo" }, new[] { "dummy", "dummy2" });
+            var hw = Cur(b);
+            hw.AttackPower = 0;
+            Play(b, back);
+            Assert.AreEqual(200 - 8, b.Enemies[1].Hp);
+            Play(b, front);
+            Assert.AreEqual(200 - 5, b.Enemies[0].Hp);
         }
 
         [Test]
-        public void 소담희_지정한_적에게_맞으면_절반_줄어든피해만큼_보호막()
+        public void 구원_독걸린적_피해더함()
         {
             var db = Db();
-            Fake(db, "sodam", "소담희", ClassRole.Guardian, AttackKind.Physical, 10);
+            var hit = Card(db, "hit", CardType.Attack, CardTarget.Front, 0, "dmg:N", 5);
+            var b = New(db, new[] { "gu_yeonghyeok" });
+            var a = Cur(b);
+            a.SpellPower = 0;
+            b.ApplyFx(E(b), Fx.Poison, 3);
+            Play(b, hit);
+            Assert.AreEqual(200 - 7, E(b).Hp);
+        }
+
+        [Test]
+        public void 소담희_표식있는적_때리면_방어도_한바퀴2번()
+        {
+            var db = Db();
+            var hit = Card(db, "hit", CardType.Attack, CardTarget.Front, 0, "dmg:N", 1);
             var b = New(db, new[] { "sodam" });
-            var sd = Cur(b);
-            b.DealDamage(E(b), sd, 20, AttackRange.Melee, AttackKind.Physical);
-            Assert.AreEqual(60 - 10, sd.Hp);
-            Assert.AreEqual(10, sd.Shield, "0단계: 줄어든 피해만큼 (원본)");
-            b.DealDamage(E(b), sd, 20, AttackRange.Melee, AttackKind.Physical);
-            Assert.AreEqual(60 - 10 - 20, sd.Hp, "한 차례에 1번 (보호막은 다음 바퀴에 방어도가 됨)");
+            var a = Cur(b);
+            b.ApplyFx(E(b), Fx.Mark, 5);
+            int block = a.Block;
+            Play(b, hit); Play(b, hit); Play(b, hit);
+            Assert.AreEqual(block + 6, a.Block);
         }
 
         [Test]
-        public void 소담희_신내림2는_원래피해만큼_보호막()
+        public void 백진만_방어도가_있을때_맞으면_반격3()
         {
             var db = Db();
-            Fake(db, "sodam", "소담희", ClassRole.Guardian, AttackKind.Physical, 10);
-            var b = New(db, new[] { "sodam" }, passiveLevel: 2);
-            var sd = Cur(b);
-            b.DealDamage(E(b), sd, 20, AttackRange.Melee, AttackKind.Physical);
-            Assert.AreEqual(60 - 10, sd.Hp);
-            Assert.AreEqual(20, sd.Shield);
+            var b = New(db, new[] { "baek_jinman" }, null, 10);
+            var a = Cur(b);
+            a.Block = 5;
+            a.Shield = 5;                       // 새 바퀴 전에 맞으니 방어도 5가 남아 있음
+            b.EndTurn(a.UnitId);                // 허수아비가 때림
+            Assert.AreEqual(200 - 3, E(b).Hp);
+        }
+
+        [Test]
+        public void 한주원_공격력_올려줄때_1더()
+        {
+            var db = Db();
+            var pw = Card(db, "pw", CardType.Skill, CardTarget.AllAllies, 0, "power:N", 2);
+            var b = New(db, new[] { "han_juwon", "ha_young" }, null, 0, 1);
+            var han = b.Allies[0];
+            var ha = b.Allies[1];
+            b.EndTurn(ha.UnitId);               // 하영(13)이 먼저
+            Assert.AreSame(han, Cur(b));
+            int atk = ha.AttackPower;
+            ha.Hp = 30;
+            Play(b, pw);
+            Assert.AreEqual(atk + 3, ha.AttackPower);
+            Assert.AreEqual(33, ha.Hp, "1단계: 그 아군 회복 3");
+        }
+
+        [Test]
+        public void 최랑_마법아군_마법력2()
+        {
+            var db = Db();
+            var b = New(db, new[] { "choi_rang", "park_gyuhyuk", "ha_young" });
+            var rang = b.Allies[0];
+            Assert.AreEqual(2, b.Allies[1].SpellPower, "박규혁 = 마법");
+            Assert.AreEqual(0, b.Allies[2].SpellPower, "하영 = 물리");
         }
 
         [Test]
@@ -334,50 +346,6 @@ namespace Mudang.Tests
             foreach (var s in db.Skills.Values)
                 if (s.Level > 0) Assert.IsFalse(string.IsNullOrEmpty(s.Change), s.CharacterId + " " + s.Kind + " " + s.Level);
         }
-
-        [Test]
-        public void 백진만은_시작부터_3바퀴_반격()
-        {
-            var db = Db();
-            Fake(db, "baek_jinman", "백진만", ClassRole.Guardian, AttackKind.Magic, 10);
-            var b = New(db, new[] { "baek_jinman" });
-            Assert.AreEqual(3, Cur(b).Get(Fx.Reflect));
-        }
-
-        [Test]
-        public void 최랑_마법아군_마법력2()
-        {
-            var db = Db();
-            Fake(db, "choi_rang", "최랑", ClassRole.Attack, AttackKind.Magic, 12);
-            var b = New(db, new[] { "choi_rang", "park_gyuhyuk", "ha_young" });
-            Assert.AreEqual(2, b.Allies[0].SpellPower);
-            Assert.AreEqual(2, b.Allies[1].SpellPower, "박규혁 = 마법");
-            Assert.AreEqual(0, b.Allies[2].SpellPower, "하영 = 물리");
-        }
-
-        [Test]
-        public void 구원_아군이_쓰러지면_뱀_최대2번_전투끝나면_사라짐()
-        {
-            var db = Db();
-            Fake(db, "gu_yeonghyeok", "구원", ClassRole.Attack, AttackKind.Magic, 12);
-            var b = New(db, new[] { "park_gyuhyuk", "ha_young", "gu_yeonghyeok" });
-            var park = b.Allies[0];
-            b.DealDamage(E(b), park, 999, AttackRange.Melee, AttackKind.Physical);
-            var snake = b.Allies.Single(a => a.IsSummon);
-            Assert.AreEqual(park.Speed, snake.Speed);
-            Assert.AreEqual(20, snake.Hp);
-            b.DealDamage(E(b), b.Allies[1], 999, AttackRange.Melee, AttackKind.Physical);
-            b.DealDamage(E(b), snake, 999, AttackRange.Melee, AttackKind.Physical);
-            Assert.AreEqual(2, b.Allies.Count(a => a.IsSummon), "뱀이 쓰러져도 새 뱀은 안 나옴, 최대 2");
-            Assert.AreEqual(BattleState.Running, b.State);
-
-            // 뱀 차례: 맨 앞 적에게 5
-            int hp = E(b).Hp;
-            for (int i = 0; i < 20 && b.State == BattleState.Running && E(b).Hp == hp; i++) b.EndTurn(b.CurrentActor.UnitId);
-            Assert.AreEqual(hp - 5, E(b).Hp);
-        }
-
-        // ---------- 콤보 ----------
 
         static int S(GameDatabase db, string name) => db.Sounds.FindIndex(s => s.name == name);
 
@@ -434,7 +402,7 @@ namespace Mudang.Tests
         {
             var db = Db();
             var blk = Card(db, "blk", CardType.Skill, CardTarget.Self, 0, "block_self:N", 1);
-            var b = New(db, new[] { "ha_young" });
+            var b = New(db, new[] { "ha_young" }, null, 0, 1);
             var a = Cur(b);
             PlayWithSound(b, blk, S(db, "덩"));
             PlayWithSound(b, blk, S(db, "쿵"));

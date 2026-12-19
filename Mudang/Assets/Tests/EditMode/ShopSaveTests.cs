@@ -40,15 +40,10 @@ namespace Mudang.Tests
         }
 
         [Test]
-        public void 강화_카드는_직업군_공통_카드만()
+        public void 고유_카드는_강화하지_않음()
         {
             var db = Db();
-            Assert.Greater(db.UpgradedCards.Count, 40);
-            foreach (var c in db.UpgradedCards.Values)
-            {
-                Assert.IsNotNull(db.Cards[c.BaseId].OwnerRole, c.Id);
-                Assert.AreEqual(c.BaseId + "+" + c.UpgradePath, c.Id);
-            }
+            Assert.AreEqual(0, db.UpgradedCards.Count);
         }
 
         [Test]
@@ -65,14 +60,7 @@ namespace Mudang.Tests
             Assert.IsNotNull(run.BuyCard(0), "같은 물건 두 번");
 
             var tank = run.Party[0];
-            int i = tank.Deck.IndexOf("tk2");
-            int gold = run.Jade;
-            Assert.IsNull(run.UpgradeCard(0, i, "B"));
-            Assert.AreEqual("tk2+B", tank.Deck[i]);
-            Assert.AreEqual(gold - run.UpgradePrice, run.Jade);
-            Assert.IsNotNull(run.UpgradeCard(0, i, "A"), "두 번 강화");
-            int unique = tank.Deck.FindIndex(id => run.Db.Cards.TryGetValue(id, out var c) && c.OwnerCharacterId != null);
-            Assert.IsNotNull(run.UpgradeCard(0, unique, "A"), "고유 카드 강화");
+            Assert.IsNotNull(run.UpgradeCard(0, 0, "A"), "고유 카드 강화");
 
             while (tank.Deck.Count > run.MinDeck) Assert.IsNull(run.SellCard(0, 0));
             Assert.IsNotNull(run.SellCard(0, 0), "최소 덱 아래로");

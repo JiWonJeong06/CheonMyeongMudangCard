@@ -189,9 +189,8 @@ namespace Mudang.UI.Battle
             SetStatus(1, u.Shield > 0, u.Shield.ToString());
             SetStatus(2, u.AttackPower != 0, u.AttackPower.ToString());
             SetStatus(3, u.SpellPower != 0, u.SpellPower.ToString());
-            SetStatus(4, u.Counter > 0, u.Counter.ToString());
-            SetStatus(5, u.Undying, "");
-            SetStatus(6, u.CoveredBy != null, "", u.CoveredBy?.Name);
+            // 반격 · 도발은 효과 아이콘으로 (2026-12-19: 반격은 효과, 버티기 삭제, 대신 맞기 → 도발)
+            SetStatus(4, false, ""); SetStatus(5, false, ""); SetStatus(6, false, "");
             SetFxIcons(u);
             if (shownTip >= 0) ShowStatusTip(shownTip); // 보는 중에 값이 바뀌면 글도 바꿈
 
@@ -222,6 +221,9 @@ namespace Mudang.UI.Battle
                                 + (e.Disguise != null ? Texts.T("unit.12", e.Disguise.Name) : "")
                                 + (e.StolenJade > 0 ? Texts.T("unit.13", e.StolenJade) : "")
                                 + (e.Phase == 2 ? Texts.T("unit.14") : "")
+                                // 심판: 낼 카드를 앞에서부터 중첩 수만큼 보여 줌 (2026-12-19)
+                                + (e.Has(Core.Data.Fx.Judge) && e.Planned.Count > 0
+                                    ? Texts.T("unit.judge", string.Join(" · ", e.Planned.Take(e.Get(Core.Data.Fx.Judge)).Select(x => Texts.Tr(x.Name)))) : "")
                                 + (e.Equipment.Count > 0 ? Texts.T("unit.17", string.Join(" · ", e.Equipment.Select(x => x.Name))) : "");
                 if (e.Fled) hpText.text = Texts.T("unit.15");
                 // 여러 줄이면 (둔갑 · 장비 등) 줄 수만큼 위로 올려 이름과 안 겹치게

@@ -226,12 +226,15 @@ namespace Mudang.Core.Battle
                 RunEnemyStep(e, intent, step);
                 EmitStatChanges(watch);
             }
-            if (attack && e.Alive) DotTick(e, Fx.Bleed); // 출혈: 공격한 뒤
+            if (attack && e.Has(Fx.Dazed)) e.FxVal[(int)Fx.Dazed]--; // 넋 나감: 공격할 때마다 1
         }
 
         List<Unit> PartyTargets(EnemyIntent intent)
         {
             if (intent.TargetType == EnemyTarget.AllParty) return Allies.Where(x => x.Alive).Cast<Unit>().ToList();
+            // 도발: 한 명을 노리는 행동은 도발한 아군에게 (여럿이면 앞쪽)
+            var taunt = Allies.Where(x => x.Alive && x.Has(Fx.Taunt)).OrderBy(x => x.Slot).FirstOrDefault();
+            if (taunt != null && intent.Target != null && intent.Target.IsAlly) return new List<Unit> { taunt };
             return intent.Target != null && intent.Target.Alive ? new List<Unit> { intent.Target } : new List<Unit>();
         }
 
@@ -278,12 +281,11 @@ namespace Mudang.Core.Battle
                     Log.Add(L.F("  {0}: 옥구슬 {1}을 들고 도망침", e.Name, e.StolenJade));
                     break;
                 case "block_self": e.Block += V(0); Log.Add(L.F("  {0}: 방어도 +{1}", e.Name, V(0))); break;
-                case "shield_self": e.Shield += V(0); Log.Add(L.F("  {0}: 보호막 +{1}", e.Name, V(0))); break;
+                case "shield_self": GainShield(e, V(0)); Log.Add(L.F("  {0}: 보호막 +{1}", e.Name, V(0))); break;
                 case "power_self": e.AddPower(a.Kind, V(0)); Log.Add($"  {e.Name}: {PowerName(a.Kind)} +{V(0)}"); break;
                 case "heal_self": Heal(e, V(0)); break;
-                case "undying_self": e.Undying = true; break;
                 case "block_allies": foreach (var f in foes) f.Block += V(0); Log.Add(L.F("  적 전체: 방어도 +{0}", V(0))); break;
-                case "shield_allies": foreach (var f in foes) f.Shield += V(0); Log.Add(L.F("  적 전체: 보호막 +{0}", V(0))); break;
+                case "shield_allies": foreach (var f in foes) GainShield(f, V(0)); Log.Add(L.F("  적 전체: 보호막 +{0}", V(0))); break;
                 case "power_allies": foreach (var f in foes) f.AddPower(a.Kind, V(0)); Log.Add(L.F("  적 전체: {0} +{1}", PowerName(a.Kind), V(0))); break;
                 case "heal_allies": foreach (var f in foes) Heal(f, V(0)); break;
                 case "heal_lowest_ally":
@@ -390,7 +392,6 @@ namespace Mudang.Core.Battle
                     case "revive": Add("revive_ally", V(0)); break;
                     case "power_self":
                     case "power": Add("power_self", V(0)); break;
-                    case "undying_self": Add("undying_self"); break;
                     case "fortune": Add("power_self", V(0)); Add("block_self", V(1)); break;
                 }
             }

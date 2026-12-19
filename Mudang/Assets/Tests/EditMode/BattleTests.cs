@@ -50,7 +50,7 @@ namespace Mudang.Tests
         static AllySetup Ally(GameDatabase db, string characterId, int slot, int? hp = null, int deckSize = 20) => new AllySetup
         {
             CharacterId = characterId, Slot = slot, Hp = hp ?? db.Characters[characterId].MaxHp,
-            DeckCardIds = Enumerable.Repeat("pg1", deckSize).ToList(), // 덱 내용은 테스트마다 손패를 직접 넣어서 씀
+            DeckCardIds = Enumerable.Repeat("pk1", deckSize).ToList(), // 덱 내용은 테스트마다 손패를 직접 넣어서 씀
         };
 
         /// <summary>현재 차례인 아군 손패에 시험 카드를 넣고 그 카드를 돌려준다.</summary>
@@ -215,7 +215,7 @@ namespace Mudang.Tests
         {
             var db = Db();
             var multi = Card(db, "multi", CardType.Attack, CardTarget.Front, 0, "dmg:N:3", 2);
-            var b = New(db, new[] { Ally(db, "im_hoon", 0) }, new[] { "dummy" });
+            var b = New(db, new[] { Ally(db, "ha_young", 0) }, new[] { "dummy" });
             b.Start();
             var a = Cur(b);
             a.AttackPower = 3;
@@ -234,8 +234,8 @@ namespace Mudang.Tests
             b.PlayCard(a.UnitId, Give(b, poke, 1).InstanceId);
             b.PlayCard(a.UnitId, Give(b, poke, 2).InstanceId);
             int before = b.Enemies[0].Hp;
-            b.PlayCard(a.UnitId, Give(b, db.Cards["hy1"], 3).InstanceId); // 칼바람 N=6
-            Assert.AreEqual(12, before - b.Enemies[0].Hp);
+            b.PlayCard(a.UnitId, Give(b, db.Cards["hy5"], 3).InstanceId); // 칼바람 7
+            Assert.AreEqual(14, before - b.Enemies[0].Hp);
         }
 
         [Test]
@@ -244,7 +244,7 @@ namespace Mudang.Tests
             var db = Db();
             var b = New(db, new[] { Ally(db, "park_gyuhyuk", 0, hp: 40) }, new[] { "dummy" });
             b.Start();
-            b.PlayCard(Cur(b).UnitId, Give(b, db.Cards["pg3"], 1).InstanceId); // N=6
+            b.PlayCard(Cur(b).UnitId, Give(b, db.Cards["pk6"], 1).InstanceId); // 버티기 6
             Assert.AreEqual(12, Cur(b).Block);
         }
 
@@ -255,12 +255,11 @@ namespace Mudang.Tests
             var b = New(db, new[] { Ally(db, "shin_jihyun", 0), Ally(db, "ha_young", 1, hp: 30), Ally(db, "sim_yeore", 2) }, new[] { "dummy" });
             b.Start();
             var shin = b.Allies[0];
-            // 하영(속도 12)이 먼저 → 차례 넘기고, 심여레(9) 넘기고, 신지현(8) 차례
+            // 하영(속도 13)이 먼저 → 차례 넘기면 신지현(10) 차례
             b.EndTurn(b.Allies[1].UnitId);
-            b.EndTurn(b.Allies[2].UnitId);
             Assert.AreEqual(shin, b.CurrentActor);
             shin.Shield = 11;
-            b.PlayCard(shin.UnitId, Give(b, db.Cards["sj3"], 1).InstanceId);
+            b.PlayCard(shin.UnitId, Give(b, db.Cards["sj13"], 1).InstanceId);
             Assert.AreEqual(0, shin.Shield);
             Assert.AreEqual(6, b.Allies[1].Block, "5 + 나머지 1 (체력 낮은 하영)");
             Assert.AreEqual(5, b.Allies[2].Block);
@@ -276,7 +275,7 @@ namespace Mudang.Tests
             b.Start();
             var ha = b.Allies[1];
             Assert.IsTrue(ha.Downed);
-            var card = Give(b, db.Cards["sy6"], 1);
+            var card = Give(b, db.Cards["sy19"], 1);
             Assert.IsNotNull(b.PlayCard(Cur(b).UnitId, card.InstanceId, Cur(b).UnitId), "살아 있는 아군은 고를 수 없음");
             Assert.IsNull(b.PlayCard(Cur(b).UnitId, card.InstanceId, ha.UnitId));
             Assert.IsFalse(ha.Downed);
@@ -311,19 +310,18 @@ namespace Mudang.Tests
         }
 
         [Test]
-        public void 대신맞기_반격()
+        public void 도발_반격_카드()
         {
             var db = Db();
-            var b = New(db, new[] { Ally(db, "ha_young", 0), Ally(db, "shin_jihyun", 1) }, new[] { "dummy" }, attack: true);
-            b.Start(); // 하영(12) → 신지현(8) → 허수아비(1)
+            var b = New(db, new[] { Ally(db, "ha_young", 0), Ally(db, "baek_jinman", 1) }, new[] { "dummy" }, attack: true);
+            b.Start(); // 하영(13) → 백진만(10) → 허수아비(1)
             b.EndTurn(b.Allies[0].UnitId);
-            var shin = b.Allies[1];
-            b.PlayCard(shin.UnitId, Give(b, db.Cards["tk6"], 1).InstanceId, b.Allies[0].UnitId); // 대신 맞기 → 하영
-            b.PlayCard(shin.UnitId, Give(b, db.Cards["tk3"], 2).InstanceId);                       // 반격 N=3
-            b.EndTurn(shin.UnitId);
-            Assert.AreEqual(65, b.Allies[0].Hp, "하영 대신 신지현이 맞음");
-            Assert.Less(shin.Hp, 80);
-            Assert.AreEqual(200 - 3, b.Enemies[0].Hp, "반격 3");
+            var baek = b.Allies[1];
+            b.PlayCard(baek.UnitId, Give(b, db.Cards["bj8"], 1).InstanceId);   // 나를 봐라: 도발 1바퀴 + 방어도 5
+            b.PlayCard(baek.UnitId, Give(b, db.Cards["bj9"], 2).InstanceId);   // 되받아치기: 반격 4 (1바퀴)
+            b.EndTurn(baek.UnitId);
+            Assert.AreEqual(65, b.Allies[0].Hp, "하영 대신 백진만이 맞음");
+            Assert.AreEqual(200 - 4 - 3, b.Enemies[0].Hp, "반격 4 + 되비춤 3");
         }
 
         // ---------- 실제 카드 전부 돌려 보기 ----------
