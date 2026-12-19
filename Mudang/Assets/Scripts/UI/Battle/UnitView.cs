@@ -21,6 +21,9 @@ namespace Mudang.UI.Battle
         [SerializeField] Image body;
         [SerializeField] TMP_Text nameText;
         [SerializeField] Image hpFill;
+        [Tooltip("궁극기 게이지 막대 (머리 위, 아군만)")]
+        [SerializeField] GameObject ultGaugeRoot;
+        [SerializeField] Image ultGaugeFill;
         [SerializeField] TMP_Text hpText;
         [Tooltip("상태 아이콘. 순서: 방어도 · 보호막 · 공격력 · 마법력 · 반격 · 버팀 · 지킴 (그림은 Art/UI/StatusIcons)")]
         [SerializeField] GameObject[] statusIcons;
@@ -46,6 +49,10 @@ namespace Mudang.UI.Battle
         [SerializeField] Color energyEmpty = new Color(0.35f, 0.35f, 0.38f);   // 빈 칸: 회색
         [SerializeField] Color energyNow = new Color(0.3f, 0.8f, 0.35f);       // 지금 에너지: 초록
         [SerializeField] Color energyNext = new Color(0.95f, 0.8f, 0.2f);      // 다음 차례에 더 받는 몫: 노랑
+
+        [Header("궁극기 게이지 색 (2026-12-19 정지원: 하늘색, 다 차면 금색)")]
+        [SerializeField] Color ultGaugeColor = new Color(0.45f, 0.8f, 1f);
+        [SerializeField] Color ultGaugeFullColor = new Color(1f, 0.8f, 0.25f);
 
         [Header("색")]
         [SerializeField] Color allyColor = new Color(0.3f, 0.5f, 0.8f);
@@ -191,9 +198,9 @@ namespace Mudang.UI.Battle
             if (u is AllyUnit a)
             {
                 // 덱 · 버림 · 손패 수는 따로 만들 예정 (2026-12-14 정지원). 손패는 아래 카드로 보임
-                // 궁극기 게이지 (2026-12-16): 이름 밑 글자. 차면 금색
-                infoText.text = a.Ult == null || a.Downed ? ""
-                    : Texts.T(a.GaugeFull ? "unit.gauge_full" : "unit.gauge", a.Gauge, a.GaugeMax);
+                // 궁극기 게이지: 머리 위 막대 (2026-12-19 정지원). 하늘색, 다 차면 금색
+                SetUltGauge(a.Ult != null && !a.Downed, a.GaugeMax == 0 ? 0 : (float)a.Gauge / a.GaugeMax, a.GaugeFull);
+                infoText.text = "";
                 // 이번 차례에 이어 온 장단 소리 (콤보 확인용)
                 if (a.Beats.Count > 0 && !a.Downed)
                 {
@@ -205,6 +212,7 @@ namespace Mudang.UI.Battle
             }
             else if (u is EnemyUnit e)
             {
+                SetUltGauge(false, 0, false);
                 // 적도 캐릭터처럼 에너지 칸 (2026-12-16 정지원)
                 SetEnergyCells(!e.Downed, e.Energy,
                     Math.Min(Core.Battle.Battle.EnemyEnergyMax, e.Energy + Core.Battle.Battle.EnemyEnergyPerTurn * e.ActionsPerRound + e.PendingEnergy),
@@ -259,6 +267,15 @@ namespace Mudang.UI.Battle
 
         [Header("아군 궁극기 게이지 · 장단 글 자리 (2026-12-16)")]
         [SerializeField] Vector2 allyInfoAt = new Vector2(0, 16);
+
+        void SetUltGauge(bool show, float fill, bool full)
+        {
+            if (ultGaugeRoot == null) return;
+            ultGaugeRoot.SetActive(show);
+            if (!show || ultGaugeFill == null) return;
+            ultGaugeFill.fillAmount = Mathf.Clamp01(fill);
+            ultGaugeFill.color = full ? ultGaugeFullColor : ultGaugeColor;
+        }
 
         /// <summary>에너지 네모 칸: 초록 = 지금, 노랑 = 다음 차례에 더 받는 몫 (최대까지), 회색 = 빈 칸.</summary>
         void SetEnergy(AllyUnit a) =>

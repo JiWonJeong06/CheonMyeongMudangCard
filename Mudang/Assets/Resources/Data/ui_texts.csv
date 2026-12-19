@@ -300,10 +300,8 @@ fx.sealed,봉인됨,Sealed,封印中,BattleFx.cs 떠오르는 글 (공격 봉인
 card.15,가장 강한 아군,Strongest ally,最も強い味方,CardView.cs
 card.16,가장 강한 적,Strongest enemy,最も強い敵,CardView.cs
 card.ult,궁극기,Ultimate,奥義,CardView.cs 궁극기 카드 종류 글
-unit.gauge,<size=85%>궁극기 {0}/{1}</size>,<size=85%>Ultimate {0}/{1}</size>,<size=85%>奥義 {0}/{1}</size>,UnitView.cs 아군 궁극기 게이지
-unit.gauge_full,<size=85%><color=#FFD24A>궁극기 {0}/{1} 준비!</color></size>,<size=85%><color=#FFD24A>Ultimate {0}/{1} Ready!</color></size>,<size=85%><color=#FFD24A>奥義 {0}/{1} 準備完了！</color></size>,UnitView.cs 아군 궁극기 게이지 (찼을 때)
 fx.combo,콤보! {0},Combo! {0},コンボ！ {0},BattleFx.cs 떠오르는 글 (콤보 이름)
-unit.beats,<size=85%><color=#E8B4A0> · 장단 {0}</color></size>,<size=85%><color=#E8B4A0> · Jangdan {0}</color></size>,<size=85%><color=#E8B4A0> · チャンダン {0}</color></size>,UnitView.cs 이번 차례에 이어 온 소리 (게이지 글 뒤)
+unit.beats,<size=85%><color=#E8B4A0>장단 {0}</color></size>,<size=85%><color=#E8B4A0>Jangdan {0}</color></size>,<size=85%><color=#E8B4A0>チャンダン {0}</color></size>,UnitView.cs 이번 차례에 이어 온 소리 (게이지는 머리 위 막대)
 codex.page.0,소개,Profile,紹介,CodexScreen.cs 가운데 쪽 버튼
 codex.page.1,기술,Skills,技,CodexScreen.cs 가운데 쪽 버튼 (패시브 · 궁극기)
 codex.page.2,신내림,Spirit Descent,神降ろし,CodexScreen.cs 가운데 쪽 버튼
